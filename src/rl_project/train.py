@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import platform
 import shutil
@@ -89,7 +90,8 @@ class ValidationCallback(BaseCallback):
         print(f"VALIDATION step={self.num_timesteps} success={success:.3f}", flush=True)
 
     def _on_training_start(self):
-        """Record the untrained policy before collecting training experience."""
+        """Record the starting policy and schedule the next evaluation."""
+        self.next_eval = (self.num_timesteps // self.interval + 1) * self.interval
         self.evaluate()
 
     def _on_step(self):
@@ -117,13 +119,17 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--eval-every", type=int, default=10000)
     parser.add_argument("--eval-episodes", type=int, default=10)
+    parser.add_argument("--resume", help="Completed run to continue; --steps is the total target budget")
     args = parser.parse_args()
     torch.set_num_threads(1)
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     factories = [partial(make_env, "train", args.horizon, str(output / f"train_{i}")) for i in range(args.envs)]
     raw = SubprocVecEnv(factories, start_method="spawn") if args.envs > 1 else DummyVecEnv(factories)
-    train_env = VecNormalize(raw, norm_obs=True, norm_reward=False, clip_obs=10)
+    parent = Path(args.resume) if args.resume else None
+    train_env = (VecNormalize.load(parent / "final_vecnormalize.pkl", raw) if parent
+                 else VecNormalize(raw, norm_obs=True, norm_reward=False, clip_obs=10))
+    train_env.training = True
     eval_env = VecNormalize(DummyVecEnv([partial(make_env, "validation", args.horizon)]), training=False, norm_reward=False)
     parameters = dict(learning_rate=args.learning_rate, n_steps=256, batch_size=256,
                       n_epochs=10, gamma=0.99, gae_lambda=0.95, clip_range=0.2,
@@ -136,13 +142,30 @@ def main():
                 "project_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
                 "reward": "original_sparse", "observation": "qpos_qvel_eef_drawer_v1",
                 "success_termination": True, "settling_steps": 5}
+    if parent:
+        parent_manifest = json.loads((parent / "manifest.json").read_text())
+        parent_complete = json.loads((parent / "complete.json").read_text())
+        if parent_manifest["ppo"] != parameters or parent_manifest["args"]["horizon"] != args.horizon:
+            raise ValueError("Resume must preserve PPO hyperparameters and horizon")
+        for key in ("libero_commit", "reward", "observation", "success_termination", "settling_steps"):
+            if parent_manifest[key] != manifest[key]:
+                raise ValueError(f"Resume environment mismatch: {key}")
+        if args.steps <= parent_complete["timesteps"]:
+            raise ValueError("Resume target must exceed the parent's completed steps")
+        manifest["resume"] = {
+            "parent": str(parent), "parent_timesteps": parent_complete["timesteps"],
+            "checkpoint_sha256": hashlib.sha256((parent / "final_model.zip").read_bytes()).hexdigest(),
+            "semantics": "Continue optimizer and normalization; fresh environment resets, not bitwise uninterrupted training",
+        }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
     shutil.copytree(ROOT / "src/rl_project", output / "source", ignore=shutil.ignore_patterns("__pycache__"))
     try:
-        model = PPO("MlpPolicy", train_env, verbose=1, **parameters)
+        model = (PPO.load(parent / "final_model.zip", env=train_env, device="cpu") if parent
+                 else PPO("MlpPolicy", train_env, verbose=1, **parameters))
         model.set_logger(configure(str(output), ["stdout", "csv"]))
         callback = ValidationCallback(eval_env, output, args.eval_every, args.eval_episodes)
-        model.learn(total_timesteps=args.steps, callback=callback)
+        model.learn(total_timesteps=args.steps - model.num_timesteps, callback=callback,
+                    reset_num_timesteps=parent is None)
         model.save(output / "final_model")
         train_env.save(output / "final_vecnormalize.pkl")
         (output / "complete.json").write_text(json.dumps({"timesteps": model.num_timesteps}))

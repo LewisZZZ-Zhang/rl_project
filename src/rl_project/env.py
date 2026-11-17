@@ -14,18 +14,21 @@ class DrawerEnv(gym.Env):
     No demonstration actions or trained weights are used.
     """
 
-    metadata = {"render_modes": []}
+    metadata = {"render_modes": ["rgb_array"], "render_fps": 20}
 
-    def __init__(self, split="train", horizon=250):
+    def __init__(self, split="train", horizon=250, render_mode=None):
         """Load the fixed task and reserve disjoint official initial states."""
         task_file = configure_libero()
         from libero.libero.envs.env_wrapper import ControlEnv
         import torch
 
+        if render_mode not in (None, "rgb_array"):
+            raise ValueError(f"Unsupported render mode: {render_mode}")
+        self.render_mode = render_mode
         self.control = ControlEnv(
             bddl_file_name=str(task_file), robots=["Panda"],
             use_camera_obs=False, has_renderer=False,
-            has_offscreen_renderer=False, hard_reset=False,
+            has_offscreen_renderer=render_mode == "rgb_array", hard_reset=False,
             horizon=horizon, control_freq=20, ignore_done=True,
         )
         self.native = self.control.env
@@ -105,3 +108,9 @@ class DrawerEnv(gym.Env):
     def close(self):
         """Release simulator resources."""
         self.control.close()
+
+    def render(self):
+        """Render an upright agent-view frame for evaluation only."""
+        if self.render_mode != "rgb_array":
+            raise RuntimeError("Construct with render_mode='rgb_array' to render")
+        return self.native.sim.render(width=640, height=480, camera_name="agentview")[::-1].copy()

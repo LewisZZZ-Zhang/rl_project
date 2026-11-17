@@ -40,6 +40,18 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
 
 ## 当前状态
 
-Conda 环境与 LIBERO 已就绪，接口、确定性 reset 和目标抽屉成功判据检查通过。观测 85 维、动作 7 维；4 回合零动作、4 回合随机动作均未成功。1,024 步 PPO 流程测试已完成，训练、验证和保存模型正常。尚无足够预算的训练结论，见实验记录。
+Conda 环境与 LIBERO 已就绪，接口、确定性 reset 和目标抽屉成功判据检查通过。观测 85 维、动作 7 维；4 回合零动作、4 回合随机动作均未成功。首轮单 seed 稀疏奖励 PPO 完成 50,176 步，验证成功率最高 50%、最终 30%；尚非跨 seed 稳健性结论。详见[实验记录](doc/RESEARCH_LOG.md)。
+
+初始场景截图：`MUJOCO_GL=egl python -m rl_project.render_task`。预实验汇总：`python -m rl_project.summarize outputs/pilot_sparse_seed0 --output doc/results/pilot_sparse_seed0`。
+
+保持超参数不变继续训练到指定总步数：
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
+  --output outputs/pilot_sparse_seed0_200k --resume outputs/pilot_sparse_seed0 \
+  --steps 200000 --envs 4 --eval-every 20000
+```
+
+续训保留模型、优化器和归一化统计，但重新初始化环境；它不是新的独立训练 seed。正式多 seed 实验应从零开始。
 
 项目安排见 [PROJECT_PLAN](doc/PROJECT_PLAN.md)。
