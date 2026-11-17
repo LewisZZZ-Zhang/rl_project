@@ -336,3 +336,11 @@ CUDA 安装主包已下载；从该官方 wheel 的 METADATA 核对剩余依赖�
 从干净提交 3d7ed73 顺序运行 seeds 991–993 的 GPU smoke，三次均以退出码 0 完成 256 步。检查实际保存模型的 8 维 state、两路 3×84×84 uint8 图像、只对 state 做归一化及 997,711 个参数；源码/配置/预算/日志审计、归档 CRC 与逐文件哈希均通过。硬件记录实际 CUDA 12.4、RTX 4070 和 D3D12/NVIDIA 渲染；结束后宿主确认协调器退出，显存释放。这些 8 步回合的短测不纳入研究得分，证据存入 preflight/vision_gpu_smoke。
 
 另做一次正常 250 步回合、4 采样环境的 1,024 步性能探测：采样 22.481 秒、优化 1.162 秒，合计 23.643 秒，约 43.31 环境步/秒。PyTorch 峰值 tensor 分配约 186 MiB，不包含驱动/GL 上下文；运行中 nvidia-smi 单次采样约 1,712 MiB 显存、59% GPU 使用率，可用系统内存约 3.2 GiB。此时三个 CPU 状态作业同时运行，只有一个 rollout，且不含启动/验证耗时，不能作为受控硬件比较。按此短窗粗估三次百万步视觉训练约 20 小时，实际可能变化。脚本 scripts/benchmark_visual_ppo.py 和原始测量一并保留。
+
+### HPC 可用性只读检查
+
+本机已有 NYU Torch SSH 配置。第一次额外启用严格 host-key 检查时因配置使用 /dev/null known_hosts 而失败；核对 NYU 官方连接说明，用户现有设置与学校示例一致。随后按现有配置做一次禁止交互、禁止 agent forwarding 的只读登录，服务器返回 Permission denied，未登录远程系统、未提交或修改任何作业。官方说明采用交互认证，已询问用户是否愿意完成 HPC 登录；本机训练继续，不把可选 HPC 访问当作整个目标的阻塞条件。
+
+视觉协调器兼容性准备允许 WSL GLX 或原生 Linux EGL，但仍要求运行时检测实际 NVIDIA 渲染器及 CUDA 运算成功，拒绝 llvmpipe。原生 HPC 路径尚未实测，不宣称已经部署。官方来源：https://services.rt.nyu.edu/docs/hpc/connecting_to_hpc/connecting_to_hpc/ 。
+
+兼容入口修改后，单独 GLX/CUDA 硬件 probe 再次通过，结果输出到新的 visual_portable_glx_probe 目录，原 GPU smoke 记录保持不变。原生 EGL 路径仍待目标 HPC 实测。

@@ -23,7 +23,7 @@ def probe_runtime(config, runs):
             raise RuntimeError(f"Unexpected renderer: {renderer}")
         tensor = torch.ones((64, 64), device="cuda")
         assert float((tensor @ tensor)[0, 0]) == 64
-        hardware = {"render_backend": "glx", "renderer": renderer,
+        hardware = {"render_backend": os.environ["MUJOCO_GL"], "renderer": renderer,
                     "gpu": torch.cuda.get_device_name(), "torch": torch.__version__,
                     "cuda": torch.version.cuda, "parallel_seeds": 1,
                     "environment": {key: os.environ.get(key) for key in (
@@ -45,8 +45,8 @@ def main():
         parser.error("Require a visual CUDA protocol")
     if len(config["seeds"]) != 3 or len(set(config["seeds"])) != 3:
         parser.error("Require all three matched seeds")
-    if os.environ.get("MUJOCO_GL") != "glx":
-        parser.error("Use the verified with_wsl_gpu_rendering.sh wrapper")
+    if os.environ.get("MUJOCO_GL") not in ("glx", "egl"):
+        parser.error("Use verified GLX on WSL or native NVIDIA EGL; hardware probe must pass")
     if args.probe_only:
         probe_runtime(config, args.runs)
         return
