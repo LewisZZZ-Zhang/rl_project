@@ -1,0 +1,54 @@
+{
+  "kind": "actual initial policy input audit; not final research results",
+  "runs": "outputs/ladder_visual_continuation/open-drawer-visual-long",
+  "models": [
+    {
+      "seed": 601,
+      "checkpoint_steps": 0,
+      "parameter_count": 997711,
+      "state_dim": 8,
+      "image_shape": [
+        3,
+        84,
+        84
+      ],
+      "normalized_keys": [
+        "state"
+      ],
+      "actor_critic_feature_dim": 264,
+      "checkpoint_sha256": "aa8e1e2928802dba9a4532f1637cbf83fa433d67670c5debbc274fa4091162a2"
+    },
+    {
+      "seed": 602,
+      "checkpoint_steps": 0,
+      "parameter_count": 997711,
+      "state_dim": 8,
+      "image_shape": [
+        3,
+        84,
+        84
+      ],
+      "normalized_keys": [
+        "state"
+      ],
+      "actor_critic_feature_dim": 264,
+      "checkpoint_sha256": "424b9e653b5fd7b64a0916ffc6610134a44b7d2e8ad9bb9b6c92834218d729fc"
+    },
+    {
+      "seed": 603,
+      "checkpoint_steps": 0,
+      "parameter_count": 997711,
+      "state_dim": 8,
+      "image_shape": [
+        3,
+        84,
+        84
+      ],
+      "normalized_keys": [
+        "state"
+      ],
+      "actor_critic_feature_dim": 264,
+      "checkpoint_sha256": "c38d19a2736ff6b45a39edfc7d38622c5913598d9a1ab17ce59ac968e9d100ea"
+    }
+  ]
+}
