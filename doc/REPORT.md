@@ -18,6 +18,8 @@
 
 使用 LIBERO-90 的 `KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet`，底层为 robosuite 1.4.0 与 MuJoCo 2.3.7。Panda 通过 OSC_POSE 控制器执行六维末端位姿增量与一维夹爪命令，控制频率 20 Hz；每回合最多 250 个计分步。重置后先执行五步零动作稳定仿真。
 
+LIBERO 原本用于研究机器人终身学习与知识迁移；本项目借用其中一个操作任务，并未执行其跨任务终身学习评估协议。因此本文的状态分区和单任务结果不能与原论文的整体基准成绩直接比较。[Liu 等，2023](https://arxiv.org/abs/2306.03310v2) 环境框架及物理引擎依据分别见 [robosuite 论文](https://arxiv.org/abs/2009.12293v2)和 [MuJoCo 2.3.7 文档](https://mujoco.readthedocs.io/en/2.3.7/overview.html)。
+
 将物理与控制器状态记为 s，仿真转移为 P(s′|s,a)，策略接收观测 o=f(s)。观测包含 qpos/qvel 共 76 维、末端和目标区域的绝对与相对位置 9 维、夹爪内部累积命令 2 维，共 87 维。动作空间为 [-1,1]⁷。折扣因子 γ=0.99。观测包含充分的任务信息，但本文不声称已经形式化证明它覆盖全部仿真器隐藏状态。
 
 沿用原始成功谓词：目标抽屉关节位置超过关闭阈值 0。成功步奖励为 1，并立即终止；其余步奖励为 0。不进行奖励塑形。250 步超时作为时间截断，训练时允许终点价值自举；成功终止不自举。策略观测进行在线标准化，评估时冻结统计，奖励不标准化。
@@ -36,7 +38,7 @@ Lclip(θ)=Eₜ[min(rₜ(θ)Âₜ, clip(rₜ(θ),1−ε,1+ε)Âₜ)]。
 
 本项目 ε=0.2，用 GAE 估计优势，λ=0.95；损失为负裁剪策略目标加 0.5 倍价值均方误差。显式熵系数为 0，仍通过高斯策略采样进行探索。算法来源为 [Schulman 等（2017）](https://arxiv.org/abs/1707.06347)。
 
-我们使用 Stable-Baselines3 2.4.1 的 PPO，而非声称自行实现其优化器。actor 和 critic 各有两个 64 单元 Tanh 隐层，采用 Adam；每个 rollout 收集 4×256=1,024 个转移，进行 10 轮更新，minibatch 为 256，梯度范数上限为 0.5。不使用 KL 提前停止。裁剪目标本身不保证实际 KL 或所有概率比有硬上界。
+我们使用 [Stable-Baselines3（Raffin 等，2021）](https://www.jmlr.org/papers/v22/20-1364.html) 的 2.4.1 版本 PPO，而非声称自行实现其优化器。actor 和 critic 各有两个 64 单元 Tanh 隐层，采用 Adam；每个 rollout 收集 4×256=1,024 个转移，进行 10 轮更新，minibatch 为 256，梯度范数上限为 0.5。不使用 KL 提前停止。裁剪目标本身不保证实际 KL 或所有概率比有硬上界。
 
 ```text
 初始化策略、价值网络、优化器与观测归一化统计
@@ -114,3 +116,11 @@ Lclip(θ)=Eₜ[min(rₜ(θ)Âₜ, clip(rₜ(θ),1−ε,1+ε)Âₜ)]。
 源码、配置、方法说明和小型结果摘要纳入私有 Git；第三方 LIBERO 固定 commit，模型、数据和完整运行日志保留本地。运行命令见 [README](../README.md)，逐次实验和操作纠正见 [RESEARCH_LOG](RESEARCH_LOG.md)。Codex 协助编写环境适配、实验工具、诊断与文稿；PPO 来自 Stable-Baselines3，环境来自 LIBERO/robosuite/MuJoCo。作者需要复核技术内容并按课程要求说明工具使用与个人分工。
 
 参考算法论文：[Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)，本仓库亦保存 [PDF](1707.06347v2.pdf)。
+
+## 参考文献
+
+1. Schulman, J., et al. (2017). *Proximal Policy Optimization Algorithms*. arXiv:1707.06347.
+2. Liu, B., et al. (2023). *LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning*. arXiv:2306.03310.
+3. Raffin, A., et al. (2021). *Stable-Baselines3: Reliable Reinforcement Learning Implementations*. Journal of Machine Learning Research, 22(268), 1–8.
+4. Zhu, Y., et al. (2020; v2 revised 2022). *robosuite: A Modular Simulation Framework and Benchmark for Robot Learning*. arXiv:2009.12293v2.
+5. *MuJoCo Documentation*, version 2.3.7, Overview. 访问日期：2026-11-17。

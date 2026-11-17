@@ -64,6 +64,8 @@ OSC_POSE 的固定默认设置来自 robosuite 1.4.0：位置增量缩放上限�
 | 观测标准化 | VecNormalize，clip_obs=10 | 训练时更新统计，评估冻结并同步训练统计 |
 | 设备 | CPU，PyTorch 单线程 | 小型 MLP 与 CPU 仿真 |
 
+当前网络共有 20,111 个参数，所用 PyTorch 为 CPU 构建。SB3 2.4.1 对非 CNN 的 PPO 建议优先使用 CPU 和多进程环境，见 [版本文档](https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/ppo.html#example)。本项目尚未进行同配置 CPU/GPU 速度对照，不报告 GPU 加速比。增加独立训练并发改变墙钟资源利用率，不改变单次运行的冻结训练参数。
+
 伪代码对应实际训练流程：
 
 ```text
