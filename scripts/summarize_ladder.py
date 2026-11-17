@@ -8,6 +8,39 @@ from pathlib import Path
 import statistics
 import zipfile
 
+import rl_project  # Set project-local plotting caches before importing SB3/matplotlib.
+
+
+def inspect_checkpoint(run, config):
+    """Check actual saved policy/normalization, not just their manifest labels."""
+    import pickle
+    # These checkpoints were produced locally by this experiment.
+    from stable_baselines3 import PPO
+    model = PPO.load(run / "final_model.zip", device="cpu")
+    with (run / "final_vecnormalize.pkl").open("rb") as stream:
+        normalization = pickle.load(stream)
+    if model.num_timesteps != config["steps"] or normalization.norm_reward:
+        raise ValueError("Checkpoint budget or reward normalization differs from protocol")
+    if config["observation_mode"] == "proprio8":
+        if (model.observation_space.shape != (8,) or normalization.obs_rms.mean.shape != (8,)
+                or model.policy.mlp_extractor.policy_net[0].in_features != 8
+                or model.policy.mlp_extractor.value_net[0].in_features != 8):
+            raise ValueError("Actual actor/critic input is not eight robot sensors")
+    else:
+        if (set(model.observation_space.spaces) != {"state", "agentview", "wrist"}
+                or model.observation_space["state"].shape != (8,)
+                or set(normalization.obs_rms) != {"state"}
+                or normalization.obs_rms["state"].mean.shape != (8,)
+                or not model.policy.normalize_images):
+            raise ValueError("Incorrect visual policy input or image normalization")
+        for camera in ("agentview", "wrist"):
+            space = model.observation_space[camera]
+            if space.shape != (3, 84, 84) or str(space.dtype) != "uint8":
+                raise ValueError("Image observation differs from protocol")
+    return {"parameter_count": sum(p.numel() for p in model.policy.parameters()),
+            "actual_model_steps": model.num_timesteps,
+            "actual_observation_space": str(model.observation_space)}
+
 
 def audit(runs, config_path):
     config_bytes = config_path.read_bytes()
@@ -68,6 +101,7 @@ def audit(runs, config_path):
         for filename in ("final_model.zip", "final_vecnormalize.pkl"):
             models[filename] = hashlib.sha256((run / filename).read_bytes()).hexdigest()
         summaries.append({"seed": manifest["seed"], "steps": config["steps"],
+            **inspect_checkpoint(run, config),
             "success_rate": statistics.mean(float(r["success"]) for r in final),
             "mean_goal_gap": statistics.mean(float(r["goal_gap"]) for r in final),
             "goal_gap_unit": final[0]["goal_gap_unit"], "training_episodes": len(episodes),
@@ -107,7 +141,35 @@ def main():
             archive.writestr(relative, content)
             hashes[relative] = hashlib.sha256(content).hexdigest()
         archive.writestr("sha256.json", json.dumps(hashes, indent=2))
+    plot_curves(summary, curves, args.output / "learning_curves.png")
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
+
+
+def plot_curves(summary, curves, output):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+    for seed in summary["config"]["seeds"]:
+        # An interval can coincide with final step: use post-update final evaluation.
+        points = {row["step"]: row for row in curves if row["seed"] == seed}
+        ordered = [points[step] for step in sorted(points)]
+        steps = [row["step"] for row in ordered]
+        axes[0].plot(steps, [100 * row["success_rate"] for row in ordered], label=f"seed {seed}")
+        axes[1].plot(steps, [row["mean_goal_gap"] for row in ordered], label=f"seed {seed}")
+    axes[0].set_ylabel("Validation success (%)")
+    axes[0].set_ylim(-3, 103)
+    axes[1].set_ylabel("Mean goal gap (" + summary["seeds"][0]["goal_gap_unit"] + ")")
+    for ax in axes:
+        ax.set_xlabel("Training transitions")
+        ax.xaxis.set_major_locator(MaxNLocator(4))
+        ax.grid(alpha=0.2)
+        ax.legend(fontsize=8)
+    fig.suptitle(summary["config"]["task"] + " / " + summary["config"]["observation_mode"])
+    fig.tight_layout()
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

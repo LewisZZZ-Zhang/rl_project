@@ -1,0 +1,19 @@
+{
+  "parameter_count": 997711,
+  "actual_model_steps": 256,
+  "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+  "smoke_only": true,
+  "horizon": 8,
+  "cnn_feature_changes": {
+    "agentview": 5.558650016784668,
+    "wrist": 4.441909313201904
+  },
+  "first_conv_gradient_l1": {
+    "agentview": 135.78427124023438,
+    "wrist": 106.12435150146484
+  },
+  "normalization_keys": [
+    "state"
+  ],
+  "image_normalization_preserves_uint8": true
+}
