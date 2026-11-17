@@ -22,3 +22,14 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python \
 ```
 
 放碗任务使用对应清单及独立输出目录。协调器会实际检查 CUDA 和 NVIDIA 渲染器；这里的命令仍需通过上述研究判据才执行。
+
+`scripts/continue_ladder_visual.py` 可等待一个正在运行的状态阶梯，并在满足上述条件后自动接续视觉实验。它固定配置哈希、核实状态调度器的进程身份，在调度器退出后重新审计实际状态检查点及全部验证，再调用单 GPU 协调器。若全部状态任务通过则停止并要求选择更难任务；异常只保留证据，不重启已有训练。视觉训练完成后自动审计，回放和报告仍需后续完成。当前工作站使用：
+
+```bash
+/home/lewis/miniconda3/envs/rl-ppo/bin/python scripts/continue_ladder_visual.py \
+  --campaign outputs/ladder_state_campaign_v2 \
+  --output outputs/ladder_visual_continuation \
+  --vision-python .runtime/envs/rl-vision/bin/python
+```
+
+同一 campaign 只启动一个接续进程，先检查现有进程和输出状态，不能重复执行上述命令。
