@@ -18,8 +18,8 @@ def main():
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
-    if args.jobs not in (1, 2):
-        parser.error("Use one or two concurrent runs on this workstation")
+    if args.jobs not in (1, 2, 3, 4):
+        parser.error("Use one to four concurrent runs; check CPU and memory before increasing")
     study = json.loads(args.study.read_text())
     digest = hashlib.sha256(args.study.read_bytes()).hexdigest()
     if study["phase"] != "confirmatory":

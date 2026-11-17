@@ -1,0 +1,87 @@
+{
+  "sample_seconds": 20.02049274000092,
+  "cpu_busy_percent": {
+    "cpu": 38.8,
+    "cpu0": 25.0,
+    "cpu1": 46.7,
+    "cpu2": 37.2,
+    "cpu3": 49.8,
+    "cpu4": 54.1,
+    "cpu5": 13.0,
+    "cpu6": 44.3,
+    "cpu7": 20.7,
+    "cpu8": 16.5,
+    "cpu9": 68.6,
+    "cpu10": 22.2,
+    "cpu11": 67.6,
+    "cpu12": 5.3,
+    "cpu13": 76.3,
+    "cpu14": 66.9,
+    "cpu15": 8.0
+  },
+  "training_processes": [
+    {
+      "pid": 13644,
+      "rss_mib": 16.54296875,
+      "cpu_percent_one_core": 0.0
+    },
+    {
+      "pid": 14978,
+      "rss_mib": 1200.7578125,
+      "cpu_percent_one_core": 9.3
+    },
+    {
+      "pid": 14995,
+      "rss_mib": 1120.06640625,
+      "cpu_percent_one_core": 76.5
+    },
+    {
+      "pid": 14996,
+      "rss_mib": 1124.9296875,
+      "cpu_percent_one_core": 74.2
+    },
+    {
+      "pid": 14997,
+      "rss_mib": 1123.5234375,
+      "cpu_percent_one_core": 76.3
+    },
+    {
+      "pid": 14998,
+      "rss_mib": 1124.09375,
+      "cpu_percent_one_core": 82.1
+    },
+    {
+      "pid": 15066,
+      "rss_mib": 1200.50390625,
+      "cpu_percent_one_core": 30.2
+    },
+    {
+      "pid": 15083,
+      "rss_mib": 1119.875,
+      "cpu_percent_one_core": 63.4
+    },
+    {
+      "pid": 15084,
+      "rss_mib": 1123.6484375,
+      "cpu_percent_one_core": 63.1
+    },
+    {
+      "pid": 15085,
+      "rss_mib": 1124.58984375,
+      "cpu_percent_one_core": 64.7
+    },
+    {
+      "pid": 15086,
+      "rss_mib": 1121.8671875,
+      "cpu_percent_one_core": 63.3
+    }
+  ],
+  "concurrent_training_runs": 2,
+  "gpu": {
+    "name": "RTX 4070 Laptop",
+    "utilization_percent_snapshot": 0,
+    "used_mib_snapshot": 0,
+    "total_mib": 8188
+  },
+  "notes": "CPU sampled over 20 seconds; GPU is one snapshot. RSS includes shared pages and should not be summed as private memory. WSL exposes 16 logical CPUs."
+}
