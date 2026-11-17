@@ -1,0 +1,43 @@
+{
+  "scope": "Selected validation episodes, not an unbiased test estimate",
+  "run": "outputs/drawer_proprio_pilot/seed401",
+  "checkpoint": "final",
+  "model_sha256": "d121a8e276cab8a65af532ede26d7c5d606a206ce8737d11401e7e453f9fad90",
+  "observation_mode": "proprio8",
+  "policy": "deterministic",
+  "episodes": [
+    {
+      "state_id": 30,
+      "length": 14,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.1511180498823181,
+      "is_success": true,
+      "drawer_qpos": 0.001616399799919745,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.10440547907745537,
+      "initial_state_id": 30
+    },
+    {
+      "state_id": 31,
+      "length": 16,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.1586391803945637,
+      "is_success": true,
+      "drawer_qpos": 0.0016351587518318202,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.10042037220194688,
+      "initial_state_id": 31
+    },
+    {
+      "state_id": 32,
+      "length": 15,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.15632148414951255,
+      "is_success": true,
+      "drawer_qpos": 0.0012452349859737783,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.10917532375757608,
+      "initial_state_id": 32
+    }
+  ]
+}

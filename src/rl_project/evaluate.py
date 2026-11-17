@@ -12,7 +12,8 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
 from rl_project.env import DrawerEnv
-from rl_project.paths import ROOT
+from rl_project.paths import ROOT, TASK
+from rl_project.proprio import ProprioObservation
 
 
 def main():
@@ -27,18 +28,32 @@ def main():
     if not (args.run / "complete.json").exists():
         raise RuntimeError("Evaluate completed runs to avoid partially written checkpoints")
     manifest = json.loads((args.run / "manifest.json").read_text())
-    if manifest["libero_commit"] != (ROOT / "third_party/libero-revision.txt").read_text().strip():
+    robot_only = manifest.get("observation_mode") == "proprio8"
+    if robot_only:
+        from rl_project.drawer_proprio import fingerprint
+        if manifest["config"]["task"] != TASK or manifest["fingerprint"] != fingerprint():
+            raise ValueError("Robot-only replay requires the matching drawer task and runtime")
+        libero_commit = manifest["fingerprint"]["libero_commit"]
+        horizon = manifest["config"]["horizon"]
+    else:
+        libero_commit = manifest["libero_commit"]
+        horizon = manifest["args"]["horizon"]
+    if libero_commit != (ROOT / "third_party/libero-revision.txt").read_text().strip():
         raise ValueError("Checkpoint LIBERO version differs from installed source")
     torch.set_num_threads(1)
     args.output.mkdir(parents=True, exist_ok=False)
-    raw = DrawerEnv(split="validation", horizon=manifest["args"]["horizon"],
+    raw = DrawerEnv(split="validation", horizon=horizon,
                     render_mode="rgb_array" if args.video else None,
                     protocol=manifest.get("environment_protocol", "v1"))
+    if robot_only:
+        raw = ProprioObservation(raw)
     normalizer = VecNormalize.load(args.run / f"{args.checkpoint}_vecnormalize.pkl", DummyVecEnv([lambda: raw]))
     normalizer.training = False
     normalizer.norm_reward = False
     model_path = args.run / f"{args.checkpoint}_model.zip"
     model = PPO.load(model_path, device="cpu")
+    if robot_only:
+        assert model.observation_space.shape == (8,) and normalizer.obs_rms.mean.shape == (8,)
     results = []
     try:
         for state_id in args.state_ids:
@@ -52,7 +67,7 @@ def main():
                     frame = raw.render()
                     imageio.imwrite(args.output / f"state_{state_id}_initial.png", frame)
                     writer.append_data(frame)
-                for step in range(raw.horizon):
+                for step in range(horizon):
                     normalized = normalizer.normalize_obs(obs[None])[0]
                     action, _ = model.predict(normalized, deterministic=True)
                     obs, reward, terminated, truncated, info = raw.step(action)
@@ -76,6 +91,7 @@ def main():
         report = {"scope": "Selected validation episodes, not an unbiased test estimate",
                   "run": str(args.run), "checkpoint": args.checkpoint,
                   "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
+                  "observation_mode": manifest.get("observation_mode", "privileged"),
                   "policy": "deterministic", "episodes": results}
         (args.output / "evaluation.json").write_text(json.dumps(report, indent=2))
     finally:

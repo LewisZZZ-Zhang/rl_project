@@ -12,7 +12,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 @media(max-width:700px){main{padding:24px}table{font-size:12px}}
 </style><main><h1>学习率如何影响稀疏奖励机器人操作中的 PPO</h1>
 <h2>文稿状态</h2>
-<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 新增附录 A，记录机器人自身状态输入的探索基线。组员名单、个人分工及课程提交信息仍待补充。</p>
+<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 新增附录 A、B，分别记录机器人自身状态输入的黑碗放置与简单关抽屉探索。组员名单、个人分工及课程提交信息仍待补充。</p>
 <h2>摘要</h2>
 <p>我们研究 PPO 在 LIBERO 单个关抽屉任务上的从零学习，使用 87 维特权状态、原始稀疏奖励和 Panda 连续控制。验证预实验后冻结学习率 A=0.0003、B=0.003，其他参数相同，每组使用五个新的训练 seed，各训练 200,704 步。在十个固定预留测试状态上，最终成功率跨训练 seed 的均值 ± 样本标准差分别为 100% ± 0 和 68% ± 43.2 个百分点。较大学习率组的平均成功率低 32 个百分点，且 seed 间差异更大，但其中两个 seed 也达到 100%。结果支持该任务在原始稀疏奖励下可以学习，并显示学习率选择影响固定预算下的表现；没有据此宣称统计显著性或跨任务泛化。实验还发现并修正了夹爪控制器跨回合状态残留问题，旧协议结果不纳入正式统计。</p>
 <h2>1. 引言</h2>
@@ -295,4 +295,56 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p>原始数据见 <a href="results/bowl_proprio_pilot/final_per_seed.csv">逐 seed 结果</a>、<a href="results/bowl_proprio_pilot/summary.json">指标摘要</a>、<a href="results/bowl_proprio_pilot/evidence.zip">源码与日志证据</a>及 <a href="results/bowl_proprio_pilot/behavior_seed301/evaluation.json">固定回放</a>。完整模型和 MP4 留在本地 outputs。</p>
 <h3>A.4 可以得出的结论与下一步</h3>
 <p>当前 8 维、无视觉、无记忆 PPO 在给定预算内没有学会黑碗放置任务，训练日志也未出现任务成功奖励。这与探索缺乏成功反馈一致，但不能把失败单独归因于缺少视觉：任务难度、稀疏奖励、模型和预算共同变化或起作用。</p>
-<p>本轮建立了可复现的机器人自身状态基线。下一步可在同一任务、seed 和预算下增加图像输入，并单独注明视觉编码器是否预训练。若进一步使用示范初始化或奖励塑形，应分别建立对照，避免同时改变多个因素后无法解释差异。无需为得到非零成绩而修改本轮已完成的结果。</p></main></html>
+<p>本轮建立了可复现的机器人自身状态基线。下一步可在同一任务、seed 和预算下增加图像输入，并单独注明视觉编码器是否预训练。若进一步使用示范初始化或奖励塑形，应分别建立对照，避免同时改变多个因素后无法解释差异。无需为得到非零成绩而修改本轮已完成的结果。</p>
+<h2>附录 B：8 维自身状态能否完成简单关抽屉任务？（2026-11-18）</h2>
+<h3>B.1 设置与研究目的</h3>
+<p>根据用户提出“先测试最简单任务”的研究顺序，我们回到正文的 <code>KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet</code>，保留附录 A 的 8 维机器人自身状态输入。actor 与 critic 都不接收图像、物体位置、目标位置或抽屉开合程度；奖励仍是原始成功奖励，成功即终止，最多 250 步。使用相同 v2 重置协议清零夹爪内部命令，但命令不作为策略输入。</p>
+<p>固定三个新训练 seed 401–403，各从零训练 200,704 步，学习率 0.0003，其他 PPO 参数与正文基础配置一致。每 20,480 步评估验证状态 30–39，最后一次优化后再评估；未使用测试状态。清单在运行前提交为 <code>98e0cb6</code>，三次运行均从干净工作区启动，没有使用旧模型初始化。主结果固定为最终模型，不按早期成功或验证峰值停止和选模。</p>
+<p>预算与正文 87 维关抽屉研究一致，但 seed、观测和评估分区不同，不能当作严格配对的观测消融。与附录 A 黑碗任务相比，任务和预算也发生变化，不能据此孤立推断某一个失败原因。</p>
+<h3>B.2 完整结果</h3>
+<table>
+<thead>
+<tr>
+<th>seed</th>
+<th style="text-align: right;">最终验证成功率</th>
+<th style="text-align: right;">终点关闭距离（m）</th>
+<th style="text-align: right;">首个成功训练日志步数</th>
+<th style="text-align: right;">训练成功 / 完整回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10,240</td>
+<td style="text-align: right;">7,843 / 7,977</td>
+</tr>
+<tr>
+<td>402</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,072</td>
+<td style="text-align: right;">10,057 / 10,152</td>
+</tr>
+<tr>
+<td>403</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,048</td>
+<td style="text-align: right;">10,767 / 10,854</td>
+</tr>
+</tbody>
+</table>
+<p>每个最终模型在十个固定验证状态上均成功，跨三个训练 seed 的成功率为 100% ± 0 个百分点，关闭距离为 0 ± 0 m（均值 ± 样本标准差）。这只描述本次有限样本，不代表总体不确定性为零。训练共 602,112 个环境步，日志记录 28,983 个完整回合，其中 28,667 个成功；未完成片段不计入回合统计。</p>
+<p>表中的“首个成功训练日志步数”是首次记录到非零滚动成功率的 rollout 检查点，是首次成功交互步数的上界，不是精确发生时刻。三个 seed 都较早获得了任务成功反馈。</p>
+<p>在 20,480 步验证时，三个 seed 的成功率分别为 100%、90%、90%；从 40,960 步直到最终 200,704 步，所有记录的验证检查点均为 100%。早期成绩没有触发停止，全部运行都完成了预定预算。</p>
+<p><img alt="8 维自身状态关抽屉的逐 seed 验证曲线" src="results/drawer_proprio_pilot/pilot_curves.png" /></p>
+<h3>B.3 行为回放与证据</h3>
+<p>固定选择第一个 seed 401 的最终模型，在验证状态 30、31、32 回放，分别用 14、16、15 个计分控制步成功。状态 30 的初始目标抽屉关节位置约为 −0.1511 m，终点约为 0.00162 m，满足原始关闭判据；画面确认最上层抽屉被推关。这里只检查任务完成，不据此宣称动作具有真实机器人部署所需的安全性。</p>
+<p><img alt="seed 401，验证状态 30 的成功终点" src="results/drawer_proprio_pilot/behavior_seed401/state_30_final.png" /></p>
+<p>回放图像只用于检查，不是策略输入；模型、价值网络与观测归一化统计均独立核对为 8 维。回放结果与最终验证日志一致。原始数据见 <a href="results/drawer_proprio_pilot/final_per_seed.csv">逐 seed 表</a>、<a href="results/drawer_proprio_pilot/summary.json">汇总</a>、<a href="results/drawer_proprio_pilot/evidence.zip">源码与日志证据</a>和 <a href="results/drawer_proprio_pilot/behavior_seed401/evaluation.json">回放记录</a>。MP4 保留在本地 <code>outputs/drawer_proprio_replay_seed401/</code>。</p>
+<h3>B.4 解释与研究顺序</h3>
+<p>实验表明，在当前固定厨房布局和有限初始状态范围内，PPO 可以仅凭 8 维机器人自身状态学会关抽屉；87 维环境真值不是本任务获得成功的必要条件。策略仍能观察自身位置与姿态并据此反馈控制，任务位置也可能被编码进固定任务策略的参数中，但本文没有通过额外消融确定其内部机制。</p>
+<p>这不等于策略获得了视觉感知、语言理解或跨场景泛化，也不能直接与带图像和预训练知识的 π0 成绩比较。简单任务较早出现正奖励，而黑碗短预算实验没有成功奖励，为先在简单任务上验证训练流程提供了依据；不能据此保证黑碗只要延长训练就会成功。</p>
+<p>本轮完成了简单任务的无视觉基线。后续若加入视觉，应保持同任务、同预算及一致评估协议；若要检验是否真正依赖视觉，还需明确设计场景变化，不能仅凭固定布局中的高成功率宣称学会了环境感知。</p></main></html>

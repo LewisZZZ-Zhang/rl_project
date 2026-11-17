@@ -1,0 +1,272 @@
+[
+  {
+    "step": 1,
+    "action": [
+      1.0,
+      -0.32413530349731445,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.06952051818370819,
+      0.6371175050735474
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.24106477099868598,
+    "initial_state_id": 32
+  },
+  {
+    "step": 2,
+    "action": [
+      1.0,
+      -0.2158375382423401,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.010750636458396912,
+      0.582019031047821
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.22168949819040767,
+    "initial_state_id": 32
+  },
+  {
+    "step": 3,
+    "action": [
+      1.0,
+      -0.10635793954133987,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.12084470689296722,
+      0.36101844906806946
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.20321037212620083,
+    "initial_state_id": 32
+  },
+  {
+    "step": 4,
+    "action": [
+      1.0,
+      -0.09019342809915543,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.20635682344436646,
+      -0.09688448160886765
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.18700489348690677,
+    "initial_state_id": 32
+  },
+  {
+    "step": 5,
+    "action": [
+      1.0,
+      -0.23037493228912354,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.22800278663635254,
+      -0.47553327679634094
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.17209670172152522,
+    "initial_state_id": 32
+  },
+  {
+    "step": 6,
+    "action": [
+      1.0,
+      -0.5757191777229309,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.14740537106990814,
+      -0.40649116039276123
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.1561512382979444,
+    "initial_state_id": 32
+  },
+  {
+    "step": 7,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.034483522176742554,
+      0.029965829104185104
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.1369505245817973,
+    "initial_state_id": 32
+  },
+  {
+    "step": 8,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.04412442445755005,
+      0.4297666847705841
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.11503587080117325,
+    "initial_state_id": 32
+  },
+  {
+    "step": 9,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.11023426055908203,
+      0.45313701033592224
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.15632148414951255,
+    "closure_distance": 0.15632148414951255,
+    "eef_drawer_distance": 0.09112043277439126,
+    "initial_state_id": 32
+  },
+  {
+    "step": 10,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.17428453266620636,
+      0.12305285036563873
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.14350170835830867,
+    "closure_distance": 0.14350170835830867,
+    "eef_drawer_distance": 0.07851449906388554,
+    "initial_state_id": 32
+  },
+  {
+    "step": 11,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.1903093308210373,
+      -0.4369790852069855
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.11522577950816044,
+    "closure_distance": 0.11522577950816044,
+    "eef_drawer_distance": 0.0787744106402337,
+    "initial_state_id": 32
+  },
+  {
+    "step": 12,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.1564171016216278,
+      -0.7594942450523376
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.08310439823038127,
+    "closure_distance": 0.08310439823038127,
+    "eef_drawer_distance": 0.0817737987579703,
+    "initial_state_id": 32
+  },
+  {
+    "step": 13,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.9169932007789612,
+      -0.12833645939826965,
+      -0.6164485812187195
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.0507940577509211,
+    "closure_distance": 0.0507940577509211,
+    "eef_drawer_distance": 0.08592872179082936,
+    "initial_state_id": 32
+  },
+  {
+    "step": 14,
+    "action": [
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -0.35401469469070435,
+      -0.07220273464918137,
+      -0.14812175929546356
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "drawer_qpos": -0.015099686885522207,
+    "closure_distance": 0.015099686885522207,
+    "eef_drawer_distance": 0.09139505401833053,
+    "initial_state_id": 32
+  },
+  {
+    "step": 15,
+    "action": [
+      0.9875020980834961,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.1371641755104065,
+      -0.04028671979904175,
+      0.4066602885723114
+    ],
+    "reward": 1.0,
+    "is_success": true,
+    "drawer_qpos": 0.0012452349859737783,
+    "closure_distance": 0.0,
+    "eef_drawer_distance": 0.10917532375757608,
+    "initial_state_id": 32
+  }
+]

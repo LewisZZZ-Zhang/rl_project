@@ -127,3 +127,22 @@ MUJOCO_GL=egl python scripts/replay_bowl_proprio.py \
 ```
 
 以上输出目录也必须不存在。第一个 seed 的固定验证状态 30、31、32 视频已保存到 `outputs/bowl_proprio_replay_seed301/`；图像仅用于回放，不输入策略。
+
+
+## 简单任务对照：8 维自身状态关抽屉
+
+按最新研究顺序，回到原来的“推关最上层抽屉”，继续使用 8 维机器人自身状态，不输入图像或目标位置。配置为三个新 seed（401–403），各 200,704 步、学习率 0.0003、原始稀疏奖励；训练 0–29、验证 30–39，未使用测试集。配置见 [drawer-proprio-pilot.json](configs/drawer-proprio-pilot.json)。
+
+```bash
+python scripts/run_bowl_pilots.py --module rl_project.drawer_proprio \
+  --config configs/drawer-proprio-pilot.json --runs outputs/drawer_proprio_pilot
+python scripts/summarize_drawer_proprio.py --runs outputs/drawer_proprio_pilot \
+  --output outputs/drawer_proprio_summary_rebuilt
+MUJOCO_GL=egl python -m rl_project.evaluate outputs/drawer_proprio_pilot/seed401 \
+  --output outputs/drawer_proprio_replay_rebuilt --video
+```
+
+所有输出目录要求不存在。关抽屉回放读取保存的模型清单，自动选择 8 维观测；图像只用于回放。不同于先前 87 维正式研究，本轮是三个 seed 的验证探索，不能直接当作与其严格配对的观测消融。
+
+
+本轮关抽屉实验已完成：三个 seed 最终验证均为 10/10 成功，40,960 步起所有记录的验证检查点均为 100%。第一个最终模型在状态 30、31、32 分别用 14、16、15 步成功。见 [报告附录 B](doc/REPORT.md)、[PDF](doc/REPORT.pdf)及 [曲线和证据](doc/results/drawer_proprio_pilot/)。示例视频位于 `outputs/drawer_proprio_replay_seed401/state_30.mp4`。这些结果支持固定场景下的自身状态控制，不代表视觉或跨场景泛化能力。
