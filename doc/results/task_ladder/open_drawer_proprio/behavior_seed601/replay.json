@@ -1,0 +1,64 @@
+{
+  "seed": 601,
+  "observation_mode": "proprio8",
+  "model_sha256": "5fc1dbedc71a4302f0ffa93fca4d0855b29a2e9b0af049a8319a97f004b89c15",
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 30,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 30,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "steps": 250,
+      "return": 0.0
+    },
+    {
+      "initial_state_id": 31,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 31,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 31,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "steps": 250,
+      "return": 0.0
+    },
+    {
+      "initial_state_id": 32,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 32,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 32,
+        "joint_qpos": 0.0,
+        "goal_gap": 0.14,
+        "goal_gap_unit": "m"
+      },
+      "steps": 250,
+      "return": 0.0
+    }
+  ]
+}

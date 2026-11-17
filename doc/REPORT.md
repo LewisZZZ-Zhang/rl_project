@@ -344,4 +344,32 @@ seed 501 的 301,056 步中途模型及配对归一化统计另行保留，并�
 
 完整[汇总](results/task_ladder/microwave_proprio_long/summary.json)、[源码与日志证据](results/task_ladder/microwave_proprio_long/evidence.zip)、[最终回放](results/task_ladder/microwave_proprio_long/behavior_seed501/replay.json)和[角度诊断](results/task_ladder/microwave_proprio_long/angle_intervention.json)已归档。视频保留本地 `outputs/ladder_microwave_long_replay_seed501/`。
 
-据 C.5 修正后的可行性判据，下一项是 `KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet`，继续保持 8 维状态和原始稀疏奖励。seeds 601–603、每次 200,704 步已启动，尚无最终结果；微波炉未进行正式视觉对照。
+据 C.5 修正后的可行性判据，下一项是 `KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet`，继续保持 8 维状态和原始稀疏奖励。seeds 601–603 的 200,704 步短预算已完成，详见附录 D；微波炉未进行正式视觉对照。
+
+## 附录 D：任务阶梯第二档——8 维状态拉开顶层抽屉
+
+### D.1 短预算最终结果
+
+任务为 `KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet`，actor/critic 均仅输入相同 8 维机器人自身状态，不输入抽屉位置或图像。其余 PPO 设置、原始稀疏奖励和训练/验证分区沿用任务阶梯协议。三个 seed 各完成 200,704 步，退出码均为 0；实际模型输入、9,999 个参数、归一化、源码、配置、预算和验证覆盖均通过审计。
+
+| Seed | 最终验证成功率 | 平均剩余距离（m） | 完整训练回合 | 成功训练回合 |
+|---|---:|---:|---:|---:|
+| 601 | 0% | 0.1400 | 800 | 0 |
+| 602 | 0% | 0.1400 | 800 | 0 |
+| 603 | 0% | 0.1400 | 800 | 0 |
+
+总计 602,112 个训练转移，2,400 个完整训练回合均无成功奖励；三个 seed 的全部 33 次预定验证（每次十个状态，含初始与最终验证）成功率均为零。原生成功要求顶层抽屉关节位置 `q < -0.14`，诊断距离为 `max(0, q + 0.14)`，单位米，不参与奖励。最终均值为 0% ± 0 个百分点，未观察到达到任务推进门槛的策略。
+
+![开抽屉短预算曲线](results/task_ladder/open_drawer_proprio/learning_curves.png)
+
+### D.2 固定回放及解释范围
+
+固定选择第一个 seed 601 的最终模型，在验证状态 30、31、32 各回放 250 步，均未成功，终点剩余距离均为 0.14 m。三条完整轨迹的抽屉关节位置始终为 0，没有拉开抽屉；终点图像也显示抽屉关闭。回放模型哈希和逐状态结果与最终验证逐项核对一致。仅凭这些记录不能断言没有任何机械臂接触，因为本轮没有记录接触传感诊断。
+
+![seed 601，验证状态 30 的终点](results/task_ladder/open_drawer_proprio/behavior_seed601/state_30_final.png)
+
+本轮说明当前稀疏奖励 PPO 在短预算内未找到成功行为，不能区分探索、优化和观测限制，更不能证明 8 维输入理论上无法完成任务。图像仅用于事后回放，没有进入状态策略。完整[汇总](results/task_ladder/open_drawer_proprio/summary.json)、[源码与日志证据](results/task_ladder/open_drawer_proprio/evidence.zip)、[回放记录](results/task_ladder/open_drawer_proprio/behavior_seed601/replay.json)均已归档；证据 ZIP 的 CRC 与 79 个文件的 SHA256 独立复核通过。视频保留于本地 `outputs/ladder_open_drawer_replay_seed601/`。
+
+### D.3 后续固定预算
+
+按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 `329264e`。本节尚无长预算最终成绩。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。
