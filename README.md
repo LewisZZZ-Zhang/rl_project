@@ -1,6 +1,6 @@
 # PPO 具身智能课程项目
 
-使用 PPO 研究一个固定具身任务的学习表现与局限。当前环境候选为 LIBERO 或其他基于 MuJoCo 的任务，尚未确定具体任务。
+使用 PPO 研究一个固定具身任务的学习表现与局限。首个任务选定为 LIBERO `libero_90` 中的 `KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet`（关闭柜子最上层抽屉），计划先使用状态输入进行可行性验证。
 
 ## 目录
 
@@ -13,26 +13,33 @@
 
 ## 环境准备
 
-先获取源码：
+创建独立环境并获取固定版本的源码：
 
 ```bash
-bash scripts/fetch_libero.sh
+conda env create -f environment.yml
+conda activate rl-ppo
+bash scripts/fetch_libero.sh 8f1084e3132a39270c3a13ebe37270a43ece2a01
+bash scripts/install_python_deps.sh
 ```
 
-LIBERO 上游依赖包含 `robosuite==1.4.0`、`numpy==1.22.4` 和 `gym==0.25.2`。应使用独立环境，按下载版本的 README 安装，不直接混入新的仿真或训练依赖。MuJoCo 的具体版本需结合该版本 robosuite 做兼容验证；本项目暂未生成经过验证的依赖锁文件。
+已有 `third_party/LIBERO` 时跳过获取步骤，脚本会拒绝覆盖。当前使用 Python 3.10、MuJoCo 2.3.7、robosuite 1.4.0、CPU PyTorch 2.5.1 和 Stable-Baselines3 2.4.1。该组合已通过环境检查和 1,024 步 PPO 流程测试；`requirements.txt` 是直接依赖清单，`requirements-lock.txt` 记录当前 Python 包的精确版本。
 
-上游安装入口为：
+运行环境检查和一次稀疏奖励预实验：
 
 ```bash
-# 激活按上游 README 准备的独立 Python 环境后执行
-python -m pip install -r third_party/LIBERO/requirements.txt
-python -m pip install -e third_party/LIBERO
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.preflight
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
+  --output outputs/pilot_sparse_seed0 --seed 0 --steps 50000 --envs 4
 ```
 
-这些命令仅是上游安装入口，并不表示 PPO 环境已就绪。下一步需验证环境 reset/step、奖励、成功条件和渲染，再选定 PPO 实现与接口适配方式。暂不下载示范数据集或预训练权重。
+任务资产和官方初始状态随 LIBERO 源码下载。从零训练 PPO 不使用人类示范动作，因此不下载整套示范数据。适配器把 `.pruned_init` 初始状态按顺序分成 60% 训练、20% 验证、20% 最终测试，预实验不读取测试分区。
+
+策略输入为仿真器 qpos/qvel、末端位置、抽屉区域位置及其相对位置，属于特权状态观测。动作保留原始 Panda OSC_POSE 接口。先执行 5 步零动作稳定仿真，随后开始计步；成功即终止，默认 250 步外部时间限制为截断。原始稀疏奖励保留，观测标准化，奖励不标准化。这些适配设置均需在报告中说明，不将结果宣称为标准视觉 LIBERO 榜单成绩。
+
+实验目录保存配置清单、实际源码快照、逐回合训练日志、验证结果和模型及归一化统计。每次运行要求新的输出目录，以免覆盖已有结果。
 
 ## 当前状态
 
-仓库骨架和依赖获取脚本已建立，本地 Git 仓库已初始化，主分支为 `main`。LIBERO 未下载，仿真依赖未安装，训练与测试尚未实现。
+Conda 环境与 LIBERO 已就绪，接口、确定性 reset 和目标抽屉成功判据检查通过。观测 85 维、动作 7 维；4 回合零动作、4 回合随机动作均未成功。1,024 步 PPO 流程测试已完成，训练、验证和保存模型正常。尚无足够预算的训练结论，见实验记录。
 
 项目安排见 [PROJECT_PLAN](doc/PROJECT_PLAN.md)。

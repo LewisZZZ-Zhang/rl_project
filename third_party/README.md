@@ -16,7 +16,7 @@ bash scripts/fetch_libero.sh <commit-sha>
 - robosuite：LIBERO 使用的机器人仿真框架，通过 Python 包安装。
 - MuJoCo：底层物理引擎，通过 `mujoco` Python 包安装，无需将引擎源码放入本目录。
 
-如果最终选择其他 MuJoCo 任务，则无需安装 LIBERO。当前源码尚未下载，版本尚未锁定。
+当前使用 LIBERO，源码已下载，固定 commit 为 `8f1084e3132a39270c3a13ebe37270a43ece2a01`，另见 `libero-revision.txt`。任务资产和初始状态在源码中；本轮从零训练 PPO 不使用人类示范数据。
 
 官方来源：
 

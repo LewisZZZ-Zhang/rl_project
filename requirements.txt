@@ -1,0 +1,19 @@
+# Python 3.10. Environment-only LIBERO stack, without imitation-learning models.
+numpy==1.23.5
+scipy==1.10.1
+numba==0.60.0
+mujoco==2.3.7
+robosuite==1.4.0
+bddl==1.0.1
+gym==0.25.2
+gymnasium==1.0.0
+stable-baselines3==2.4.1
+easydict==1.13
+PyYAML==6.0.2
+h5py==3.12.1
+matplotlib==3.9.4
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+pytest==8.3.4
+termcolor==2.5.0
+future==1.0.0

@@ -1,0 +1,8 @@
+name: rl-ppo
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+# Install torch separately, then requirements.txt and editable local packages.

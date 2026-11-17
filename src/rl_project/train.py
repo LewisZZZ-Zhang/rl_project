@@ -1,0 +1,155 @@
+"""Reproducible state-input PPO pilots with held-out validation logging."""
+
+import argparse
+import csv
+import json
+import platform
+import shutil
+import subprocess
+from functools import partial
+from pathlib import Path
+
+import torch
+import numpy as np
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.logger import configure
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize, sync_envs_normalization
+
+from rl_project.env import DrawerEnv
+from rl_project.paths import ROOT
+
+
+def make_env(split, horizon, monitor_path=None):
+    """Create a monitored environment inside the owning worker process."""
+    return Monitor(DrawerEnv(split=split, horizon=horizon), filename=monitor_path,
+                   info_keywords=("is_success", "closure_distance"))
+
+
+class ValidationCallback(BaseCallback):
+    """Evaluate fixed validation seeds; never inspect the test split."""
+
+    def __init__(self, env, output, interval, episodes):
+        """Configure validation intervals in total environment transitions."""
+        super().__init__()
+        self.eval_env = env
+        self.output = output
+        self.interval = interval
+        self.episodes = episodes
+        self.next_eval = interval
+        self.best = float("-inf")
+        self.evaluation = 0
+        self.log_file = (output / "validation.csv").open("w", newline="")
+        self.writer = csv.DictWriter(self.log_file, fieldnames=["evaluation", "step", "episode", "return", "success", "closure_distance", "initial_state_id"])
+        self.writer.writeheader()
+
+    def evaluate(self):
+        """Synchronize frozen observation statistics and save all episode metrics."""
+        random_state = np.random.get_state()
+        try:
+            self._evaluate_policy()
+        finally:
+            np.random.set_state(random_state)
+
+    def _evaluate_policy(self):
+        """Execute validation while the caller preserves training RNG state."""
+        sync_envs_normalization(self.training_env, self.eval_env)
+        state_ids = self.eval_env.get_attr("state_ids")[0]
+        successes, returns = [], []
+        for episode in range(self.episodes):
+            self.eval_env.seed(10000 + episode)
+            self.eval_env.set_options({"initial_state_id": state_ids[episode % len(state_ids)]})
+            obs = self.eval_env.reset()
+            total = 0.0
+            while True:
+                action, _ = self.model.predict(obs, deterministic=True)
+                obs, rewards, dones, infos = self.eval_env.step(action)
+                total += float(rewards[0])
+                if dones[0]:
+                    info = infos[0]
+                    successes.append(float(info["is_success"]))
+                    returns.append(total)
+                    self.writer.writerow({"evaluation": self.evaluation, "step": self.num_timesteps, "episode": episode,
+                                          "return": total, "success": successes[-1],
+                                          "closure_distance": info["closure_distance"],
+                                          "initial_state_id": info["initial_state_id"]})
+                    break
+        self.log_file.flush()
+        self.evaluation += 1
+        success = sum(successes) / len(successes)
+        self.logger.record("validation/success_rate", success)
+        self.logger.record("validation/mean_return", sum(returns) / len(returns))
+        self.model.save(self.output / "latest_model")
+        self.training_env.save(self.output / "latest_vecnormalize.pkl")
+        if success > self.best:
+            self.best = success
+            self.model.save(self.output / "best_model")
+            self.training_env.save(self.output / "best_vecnormalize.pkl")
+        print(f"VALIDATION step={self.num_timesteps} success={success:.3f}", flush=True)
+
+    def _on_training_start(self):
+        """Record the untrained policy before collecting training experience."""
+        self.evaluate()
+
+    def _on_step(self):
+        """Trigger validation at the configured transition interval."""
+        if self.num_timesteps >= self.next_eval:
+            self.evaluate()
+            self.next_eval += self.interval
+        return True
+
+    def _on_training_end(self):
+        """Capture the final policy and close validation output."""
+        self.evaluate()
+        self.logger.dump(self.num_timesteps)
+        self.log_file.close()
+
+
+def main():
+    """Launch a fresh pilot with explicit parameters and a recorded manifest."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--steps", type=int, default=50000)
+    parser.add_argument("--envs", type=int, default=4)
+    parser.add_argument("--horizon", type=int, default=250)
+    parser.add_argument("--learning-rate", type=float, default=3e-4)
+    parser.add_argument("--eval-every", type=int, default=10000)
+    parser.add_argument("--eval-episodes", type=int, default=10)
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=False)
+    factories = [partial(make_env, "train", args.horizon, str(output / f"train_{i}")) for i in range(args.envs)]
+    raw = SubprocVecEnv(factories, start_method="spawn") if args.envs > 1 else DummyVecEnv(factories)
+    train_env = VecNormalize(raw, norm_obs=True, norm_reward=False, clip_obs=10)
+    eval_env = VecNormalize(DummyVecEnv([partial(make_env, "validation", args.horizon)]), training=False, norm_reward=False)
+    parameters = dict(learning_rate=args.learning_rate, n_steps=256, batch_size=256,
+                      n_epochs=10, gamma=0.99, gae_lambda=0.95, clip_range=0.2,
+                      ent_coef=0.0, vf_coef=0.5, max_grad_norm=0.5,
+                      policy_kwargs={"net_arch": {"pi": [64, 64], "vf": [64, 64]}},
+                      seed=args.seed, device="cpu")
+    manifest = {"args": vars(args), "ppo": parameters, "python": platform.python_version(),
+                "libero_commit": (ROOT / "third_party/libero-revision.txt").read_text().strip(),
+                "project_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                "project_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
+                "reward": "original_sparse", "observation": "qpos_qvel_eef_drawer_v1",
+                "success_termination": True, "settling_steps": 5}
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    shutil.copytree(ROOT / "src/rl_project", output / "source", ignore=shutil.ignore_patterns("__pycache__"))
+    try:
+        model = PPO("MlpPolicy", train_env, verbose=1, **parameters)
+        model.set_logger(configure(str(output), ["stdout", "csv"]))
+        callback = ValidationCallback(eval_env, output, args.eval_every, args.eval_episodes)
+        model.learn(total_timesteps=args.steps, callback=callback)
+        model.save(output / "final_model")
+        train_env.save(output / "final_vecnormalize.pkl")
+        (output / "complete.json").write_text(json.dumps({"timesteps": model.num_timesteps}))
+    finally:
+        train_env.close()
+        eval_env.close()
+
+
+if __name__ == "__main__":
+    main()
