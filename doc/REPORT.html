@@ -397,4 +397,43 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="状态 30 的失败终点" src="results/task_ladder/microwave_proprio/behavior_seed501/state_30_final.png" /></p>
 <p><img alt="状态 32 的成功终点" src="results/task_ladder/microwave_proprio/behavior_seed501/state_32_final.png" /></p>
 <p>图像只用于回放，未输入这个 8 维策略。完整<a href="results/task_ladder/microwave_proprio/summary.json">汇总</a>、<a href="results/task_ladder/microwave_proprio/evidence.zip">原始证据</a>和<a href="results/task_ladder/microwave_proprio/behavior_seed501/replay.json">回放记录</a>已归档；ZIP 的 CRC 和逐文件 SHA256 已独立复核。视频位于本地 <code>outputs/ladder_microwave_replay_seed501/</code>。</p>
-<p>按预定规则，目前进入长预算验证，暂不切换到开抽屉。视觉数据流已通过短 smoke，WSL 相机也已验证使用 RTX 4070 渲染；这些工程检查不属于视觉任务学习成绩。</p></main></html>
+<p>按预定规则，目前进入长预算验证，暂不切换到开抽屉。视觉数据流已通过短 smoke，WSL 相机也已验证使用 RTX 4070 渲染；这些工程检查不属于视觉任务学习成绩。</p>
+<h3>C.4 事后门角度干预诊断</h3>
+<p>官方十个验证初始状态中，门角度与机器人自身姿态都会变化。为进一步检查 seed 501 的失败模式，另做一次事后诊断：固定状态 30 的机器人、所有速度和重置随机 seed，只在重置后修改门关节角度。此过程产生合成初始条件，不属于官方验证成绩，也不参与推进门槛。</p>
+<table>
+<thead>
+<tr>
+<th>人工设置的初始门角度（rad）</th>
+<th>结果</th>
+<th style="text-align: right;">控制步数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−2.05</td>
+<td>失败</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr>
+<td>−1.85</td>
+<td>失败</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr>
+<td>−1.65</td>
+<td>失败</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr>
+<td>−1.45</td>
+<td>成功</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>−1.30</td>
+<td>成功</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+<p>五次初始 8 维观测逐元素相同，确定性策略的第一步动作也完全相同。随着接触发生，后续机器人状态可以不同，因此不能把整个策略称为完全开环。结果支持“这个已训练策略在固定机器人初态下只能处理部分门姿态”的有限结论；它不证明所有无视觉策略都无法成功。只用了一个模型和一个机器人初态，不将该小网格计算成新的任务成功率。可复现脚本为 <code>scripts/probe_microwave_angles.py</code>，原始数据见<a href="results/task_ladder/microwave_proprio/angle_intervention.json">干预记录</a>。</p></main></html>

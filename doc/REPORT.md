@@ -299,3 +299,17 @@ seed 501 的验证曲线波动，不能用较早的高点替代固定预算最�
 图像只用于回放，未输入这个 8 维策略。完整[汇总](results/task_ladder/microwave_proprio/summary.json)、[原始证据](results/task_ladder/microwave_proprio/evidence.zip)和[回放记录](results/task_ladder/microwave_proprio/behavior_seed501/replay.json)已归档；ZIP 的 CRC 和逐文件 SHA256 已独立复核。视频位于本地 `outputs/ladder_microwave_replay_seed501/`。
 
 按预定规则，目前进入长预算验证，暂不切换到开抽屉。视觉数据流已通过短 smoke，WSL 相机也已验证使用 RTX 4070 渲染；这些工程检查不属于视觉任务学习成绩。
+
+### C.4 事后门角度干预诊断
+
+官方十个验证初始状态中，门角度与机器人自身姿态都会变化。为进一步检查 seed 501 的失败模式，另做一次事后诊断：固定状态 30 的机器人、所有速度和重置随机 seed，只在重置后修改门关节角度。此过程产生合成初始条件，不属于官方验证成绩，也不参与推进门槛。
+
+| 人工设置的初始门角度（rad） | 结果 | 控制步数 |
+|---|---|---:|
+| −2.05 | 失败 | 250 |
+| −1.85 | 失败 | 250 |
+| −1.65 | 失败 | 250 |
+| −1.45 | 成功 | 31 |
+| −1.30 | 成功 | 40 |
+
+五次初始 8 维观测逐元素相同，确定性策略的第一步动作也完全相同。随着接触发生，后续机器人状态可以不同，因此不能把整个策略称为完全开环。结果支持“这个已训练策略在固定机器人初态下只能处理部分门姿态”的有限结论；它不证明所有无视觉策略都无法成功。只用了一个模型和一个机器人初态，不将该小网格计算成新的任务成功率。可复现脚本为 `scripts/probe_microwave_angles.py`，原始数据见[干预记录](results/task_ladder/microwave_proprio/angle_intervention.json)。
