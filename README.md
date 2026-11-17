@@ -29,18 +29,18 @@ bash scripts/install_python_deps.sh
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.preflight
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
-  --output outputs/pilot_sparse_seed0 --seed 0 --steps 50000 --envs 4
+  --output outputs/example_v2_50k --seed 0 --steps 50000 --envs 4
 ```
 
 任务资产和官方初始状态随 LIBERO 源码下载。从零训练 PPO 不使用人类示范动作，因此不下载整套示范数据。适配器把 `.pruned_init` 初始状态按顺序分成 60% 训练、20% 验证、20% 最终测试，预实验不读取测试分区。
 
-策略输入为仿真器 qpos/qvel、末端位置、抽屉区域位置及其相对位置，属于特权状态观测。动作保留原始 Panda OSC_POSE 接口。先执行 5 步零动作稳定仿真，随后开始计步；成功即终止，默认 250 步外部时间限制为截断。原始稀疏奖励保留，观测标准化，奖励不标准化。这些适配设置均需在报告中说明，不将结果宣称为标准视觉 LIBERO 榜单成绩。
+默认使用修正版 `v2` 协议：策略输入为仿真器 qpos/qvel、末端位置、抽屉区域位置及其相对位置，再加两维夹爪内部命令，共 87 维，属于特权状态观测。每次 reset 清零夹爪命令累积器，防止上一回合影响下一回合。动作保留原始 Panda OSC_POSE 的 7 维接口。先执行 5 步零动作稳定仿真，随后开始计步；成功即终止，默认 250 步外部时间限制为截断。原始稀疏奖励保留，观测标准化，奖励不标准化。这些适配设置均需在报告中说明，不将结果宣称为标准视觉 LIBERO 榜单成绩。
 
 实验目录保存配置清单、实际源码快照、逐回合训练日志、验证结果和模型及归一化统计。每次运行要求新的输出目录，以免覆盖已有结果。
 
 ## 当前状态
 
-Conda 环境与 LIBERO 已就绪，接口、确定性 reset 和目标抽屉成功判据检查通过。观测 85 维、动作 7 维；4 回合零动作、4 回合随机动作均未成功。首轮单 seed 稀疏奖励 PPO 完成 50,176 步，验证成功率最高 50%、最终 30%；尚非跨 seed 稳健性结论。详见[实验记录](doc/RESEARCH_LOG.md)。
+Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 正在从零重新训练。详见[实验记录](doc/RESEARCH_LOG.md)。
 
 初始场景截图：`MUJOCO_GL=egl python -m rl_project.render_task`。预实验汇总：`python -m rl_project.summarize outputs/pilot_sparse_seed0 --output doc/results/pilot_sparse_seed0`。
 
@@ -48,11 +48,13 @@ Conda 环境与 LIBERO 已就绪，接口、确定性 reset 和目标抽屉成�
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
-  --output outputs/pilot_sparse_seed0_200k --resume outputs/pilot_sparse_seed0 \
+  --output outputs/example_v2_200k --resume outputs/example_v2_50k \
   --steps 200000 --envs 4 --eval-every 20000
 ```
 
 续训保留模型、优化器和归一化统计，但重新初始化环境；它不是新的独立训练 seed。正式多 seed 实验应从零开始。
+
+`--protocol v1` 仅用于复现旧预实验，不能与 v2 结果混用；不同观测版本禁止直接续训。视频评估会根据模型的清单选择相应协议。
 
 记录指定验证状态的视频与动作轨迹：
 

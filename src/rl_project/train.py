@@ -22,9 +22,9 @@ from rl_project.env import DrawerEnv
 from rl_project.paths import ROOT
 
 
-def make_env(split, horizon, monitor_path=None):
+def make_env(split, horizon, monitor_path=None, protocol="v2"):
     """Create a monitored environment inside the owning worker process."""
-    return Monitor(DrawerEnv(split=split, horizon=horizon), filename=monitor_path,
+    return Monitor(DrawerEnv(split=split, horizon=horizon, protocol=protocol), filename=monitor_path,
                    info_keywords=("is_success", "closure_distance"))
 
 
@@ -120,17 +120,18 @@ def main():
     parser.add_argument("--eval-every", type=int, default=10000)
     parser.add_argument("--eval-episodes", type=int, default=10)
     parser.add_argument("--resume", help="Completed run to continue; --steps is the total target budget")
+    parser.add_argument("--protocol", choices=["v1", "v2"], default="v2")
     args = parser.parse_args()
     torch.set_num_threads(1)
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
-    factories = [partial(make_env, "train", args.horizon, str(output / f"train_{i}")) for i in range(args.envs)]
+    factories = [partial(make_env, "train", args.horizon, str(output / f"train_{i}"), args.protocol) for i in range(args.envs)]
     raw = SubprocVecEnv(factories, start_method="spawn") if args.envs > 1 else DummyVecEnv(factories)
     parent = Path(args.resume) if args.resume else None
     train_env = (VecNormalize.load(parent / "final_vecnormalize.pkl", raw) if parent
                  else VecNormalize(raw, norm_obs=True, norm_reward=False, clip_obs=10))
     train_env.training = True
-    eval_env = VecNormalize(DummyVecEnv([partial(make_env, "validation", args.horizon)]), training=False, norm_reward=False)
+    eval_env = VecNormalize(DummyVecEnv([partial(make_env, "validation", args.horizon, protocol=args.protocol)]), training=False, norm_reward=False)
     parameters = dict(learning_rate=args.learning_rate, n_steps=256, batch_size=256,
                       n_epochs=10, gamma=0.99, gae_lambda=0.95, clip_range=0.2,
                       ent_coef=0.0, vf_coef=0.5, max_grad_norm=0.5,
@@ -140,7 +141,8 @@ def main():
                 "libero_commit": (ROOT / "third_party/libero-revision.txt").read_text().strip(),
                 "project_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 "project_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
-                "reward": "original_sparse", "observation": "qpos_qvel_eef_drawer_v1",
+                "reward": "original_sparse", "observation": f"qpos_qvel_eef_drawer_{args.protocol}",
+                "environment_protocol": args.protocol,
                 "success_termination": True, "settling_steps": 5}
     if parent:
         parent_manifest = json.loads((parent / "manifest.json").read_text())

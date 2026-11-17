@@ -32,7 +32,8 @@ def main():
     torch.set_num_threads(1)
     args.output.mkdir(parents=True, exist_ok=False)
     raw = DrawerEnv(split="validation", horizon=manifest["args"]["horizon"],
-                    render_mode="rgb_array" if args.video else None)
+                    render_mode="rgb_array" if args.video else None,
+                    protocol=manifest.get("environment_protocol", "v1"))
     normalizer = VecNormalize.load(args.run / f"{args.checkpoint}_vecnormalize.pkl", DummyVecEnv([lambda: raw]))
     normalizer.training = False
     normalizer.norm_reward = False

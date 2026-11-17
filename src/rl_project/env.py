@@ -16,12 +16,15 @@ class DrawerEnv(gym.Env):
 
     metadata = {"render_modes": ["rgb_array"], "render_fps": 20}
 
-    def __init__(self, split="train", horizon=250, render_mode=None):
+    def __init__(self, split="train", horizon=250, render_mode=None, protocol="v2"):
         """Load the fixed task and reserve disjoint official initial states."""
         task_file = configure_libero()
         from libero.libero.envs.env_wrapper import ControlEnv
         import torch
 
+        if protocol not in ("v1", "v2"):
+            raise ValueError(f"Unknown environment protocol: {protocol}")
+        self.protocol = protocol
         if render_mode not in (None, "rgb_array"):
             raise ValueError(f"Unsupported render mode: {render_mode}")
         self.render_mode = render_mode
@@ -32,6 +35,8 @@ class DrawerEnv(gym.Env):
             horizon=horizon, control_freq=20, ignore_done=True,
         )
         self.native = self.control.env
+        if self.protocol == "v2":
+            self._reset_gripper_command()
         initial_file = ROOT / "third_party/LIBERO/libero/libero/init_files" / SUITE / f"{TASK}.pruned_init"
         # This pickle is part of the pinned, trusted upstream source checkout.
         states = torch.load(initial_file, weights_only=False)
@@ -59,7 +64,15 @@ class DrawerEnv(gym.Env):
         data = self.native.sim.data
         eef = data.site_xpos[self.native.robots[0].eef_site_id]
         drawer = data.get_site_xpos(self.site)
-        return np.concatenate([data.qpos, data.qvel, eef, drawer, drawer - eef]).astype(np.float32)
+        parts = [data.qpos, data.qvel, eef, drawer, drawer - eef]
+        if self.protocol == "v2":
+            parts.append(self.native.robots[0].gripper.current_action)
+        return np.concatenate(parts).astype(np.float32)
+
+    def _reset_gripper_command(self):
+        """Clear Panda's persistent two-finger command accumulator each episode."""
+        for robot in self.native.robots:
+            robot.gripper.current_action = np.zeros(2, dtype=np.float64)
 
     def _info(self):
         """Expose the original success predicate and task progress metrics."""
@@ -78,6 +91,8 @@ class DrawerEnv(gym.Env):
         """Restore a selected state within this split; seed sampling locally."""
         super().reset(seed=seed)
         self.control.seed(int(self.np_random.integers(0, 2**31 - 1)))
+        if self.protocol == "v2":
+            self._reset_gripper_command()
         self.control.reset()
         requested = (options or {}).get("initial_state_id")
         if requested is not None and requested not in self.state_ids:

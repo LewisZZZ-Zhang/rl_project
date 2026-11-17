@@ -17,13 +17,24 @@ def main():
     parser.add_argument("--episodes", type=int, default=4)
     parser.add_argument("--horizon", type=int, default=250)
     parser.add_argument("--output", default="outputs/preflight.json")
+    parser.add_argument("--protocol", choices=["v1", "v2"], default="v2")
     args = parser.parse_args()
-    env = DrawerEnv(horizon=args.horizon)
+    env = DrawerEnv(horizon=args.horizon, protocol=args.protocol)
     try:
         check_env(env, warn=True)
         first, _ = env.reset(seed=17)
         second, _ = env.reset(seed=17)
         np.testing.assert_allclose(first, second, atol=1e-6)
+        # A reset must also clear state left by an entire preceding action trace.
+        traces = []
+        for _ in range(2):
+            obs, _ = env.reset(seed=10000, options={"initial_state_id": 0})
+            trace = [obs.copy()]
+            for _ in range(30):
+                obs, _, _, _, _ = env.step(np.array([0, 0, 0, 0, 0, 0, 1], dtype=np.float32))
+                trace.append(obs.copy())
+            traces.append(np.asarray(trace))
+        np.testing.assert_array_equal(traces[0], traces[1])
         # Verify that the intended joint, not a different drawer, governs success.
         env.native.sim.data.set_joint_qpos(env.joint, 0.005)
         env.native.sim.forward()
@@ -49,11 +60,11 @@ def main():
                         break
                 results.append({"policy": policy, "seed": seed, "length": length,
                                 "return": total, "initial_drawer_qpos": initial["drawer_qpos"], **info})
-        report = {"observation_dim": env.observation_space.shape[0],
+        report = {"environment_protocol": args.protocol, "observation_dim": env.observation_space.shape[0],
                   "action_dim": env.action_space.shape[0],
                   "initial_state_count": len(env.states), "train_state_ids": env.state_ids,
                   "steps": steps, "seconds": time.perf_counter() - start,
-                  "checks": {"gymnasium": True, "seeded_reset": True, "success_boundary": True},
+                  "checks": {"gymnasium": True, "seeded_reset": True, "cross_episode_replay": True, "success_boundary": True},
                   "episodes": results}
         target = Path(args.output)
         target.parent.mkdir(parents=True, exist_ok=True)
