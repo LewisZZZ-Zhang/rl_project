@@ -1,0 +1,42 @@
+{
+  "scope": "Selected validation episodes, not an unbiased test estimate",
+  "run": "outputs/study_v2_lr/A_seed101",
+  "checkpoint": "final",
+  "model_sha256": "a6971a57929770358d1527a5f297b1dc469e7ab7c8d37dc34b61d5faebaf343c",
+  "policy": "deterministic",
+  "episodes": [
+    {
+      "state_id": 30,
+      "length": 15,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.1511180498823181,
+      "is_success": true,
+      "drawer_qpos": 0.0016665160935927423,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.12721663072371348,
+      "initial_state_id": 30
+    },
+    {
+      "state_id": 31,
+      "length": 15,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.1586391803945637,
+      "is_success": true,
+      "drawer_qpos": 0.0017832611601970045,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.13575898334132,
+      "initial_state_id": 31
+    },
+    {
+      "state_id": 32,
+      "length": 18,
+      "return": 1.0,
+      "initial_drawer_qpos": -0.15632148414951255,
+      "is_success": true,
+      "drawer_qpos": 0.0016627353023637953,
+      "closure_distance": 0.0,
+      "eef_drawer_distance": 0.12088679383945115,
+      "initial_state_id": 32
+    }
+  ]
+}

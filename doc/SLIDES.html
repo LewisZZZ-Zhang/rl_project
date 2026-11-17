@@ -104,7 +104,7 @@ body.present section.active { display:flex; }
 
 <section id="s10"><span class="kicker">BEHAVIORAL DIAGNOSIS</span><h2>相同验证状态下，行为差异可见</h2>
 <div class="columns"><div><img src="results/pilot_v2_lr3e4_seed0/behavior/state_30_final.png" alt="基础学习率：16 步成功关闭"><p>A 候选：16 步关闭。</p></div><div><img src="results/pilot_v2_lr3e3_seed0/behavior/state_30_final.png" alt="高学习率：250 步后抽屉仍打开"><p>B 候选：250 步超时，仍差 0.1325 m。</p></div></div>
-<p class="caption">来自 seed 0、预先固定的验证状态 30。后期 KL 与探索变化是相关诊断，不是因果证明。</p>
+<p class="caption">本页来自 seed 0 预实验。正式 seed 101 在同样三个验证状态下两组都成功，不能用本页推断 B 必然失败；优化诊断也不构成因果证明。</p>
 <details><summary>讲稿 · 45 秒</summary>补充两个模型都回放了固定的三个验证状态，没有只挑成功视频。高学习率模型在状态 30 一度有进展，随后末端离开抽屉。三个失败回放不能替代完整验证集的 30% 成功率。</details>
 <footer><span>截图、逐步轨迹及检查点 SHA256 已保存</span><span>10 / 12</span></footer></section>
 
