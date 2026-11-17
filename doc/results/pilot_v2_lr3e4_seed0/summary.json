@@ -1,0 +1,66 @@
+{
+  "run": "outputs/pilot_v2_lr3e4_seed0",
+  "scope": "single-seed pilot; validation only",
+  "environment_protocol": "v2",
+  "limitations": "One training seed; no robustness or final test claim",
+  "completed": {
+    "timesteps": 200704
+  },
+  "training_episodes": 3959,
+  "training_successes": 3601,
+  "final_validation": {
+    "mean_return": 1.0,
+    "success_rate": 1.0,
+    "closure_distance": 0.0
+  },
+  "best_validation_success_rate": 1.0,
+  "manifest": {
+    "args": {
+      "output": "outputs/pilot_v2_lr3e4_seed0",
+      "seed": 0,
+      "steps": 200000,
+      "envs": 4,
+      "horizon": 250,
+      "learning_rate": 0.0003,
+      "eval_every": 20000,
+      "eval_episodes": 10,
+      "resume": null,
+      "protocol": "v2"
+    },
+    "ppo": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        }
+      },
+      "seed": 0,
+      "device": "cpu"
+    },
+    "python": "3.10.22",
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "project_commit": "2f896be4effc2e8428ac59f05560dd91936513b2",
+    "project_dirty": false,
+    "reward": "original_sparse",
+    "observation": "qpos_qvel_eef_drawer_v2",
+    "environment_protocol": "v2",
+    "success_termination": true,
+    "settling_steps": 5
+  }
+}
