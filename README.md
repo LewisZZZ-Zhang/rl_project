@@ -73,12 +73,14 @@ MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.eval
 
 ```bash
 python -m rl_project.run_study configs/study-v2-lr-confirmatory.json \
-  --runs outputs/study_v2_lr --jobs 2
+  --runs outputs/study_v2_lr --jobs 3
 python -m rl_project.aggregate configs/study-v2-lr-confirmatory.json \
   --runs outputs/study_v2_lr --output doc/results/study_v2_lr
 ```
 
 汇总要求全部十次运行完成并满足清单约定。运行器跳过已完成且匹配的运行，遇到未完成目录会停止并要求检查，不覆盖或静默重跑。
+
+当前工作站采用三路独立训练并发，每次训练仍为四个环境；资源检查见 `doc/results/resource_usage/`。可用 `python scripts/probe_resources.py --seconds 30 --output outputs/resource_audit/sample.json` 测量 CPU、内存及总训练吞吐量；应在能看见训练进程的宿主环境运行。WSL 当前只分配主机 24 个线程中的 16 个，正式训练期间未重启或扩容。
 
 归档小型复现证据并生成展示稿：
 

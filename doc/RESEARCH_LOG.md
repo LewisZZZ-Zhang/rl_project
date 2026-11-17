@@ -156,3 +156,7 @@ v2 已通过 Gymnasium 接口、同 seed 重置、跨回合逐步轨迹完全一
 用户指出资源可能没有充分使用。宿主连续 20 秒采样显示 WSL 的 16 个逻辑 CPU 总体忙碌率为 38.8%；GPU 单次快照为 RTX 4070 Laptop、利用率 0%、显存 0/8188 MiB。内存约 19 GiB，可用约 10 GiB，无显著 CPU/内存压力。当前 CPU 版 PyTorch 与小型状态 MLP 并未使用 GPU。两路独立训练的限制偏保守，决定先增加到三路并验证总吞吐量，而非把 GPU 占用率当作优化目标。[原始测量摘要](results/resource_usage/two_jobs_baseline.json)。
 
 调整的是独立运行的调度并发，单次运行仍为四环境、原冻结 PPO 参数、相同步数和 seeds；运行源码与依赖指纹保持一致。新增 `expand_study_parallelism.py`，暂挂旧调度器但保持两组现有训练继续，接管待运行队列并补足三路；仅在旧调度器的全部训练子进程退出后清理旧调度器。已通过模拟十个任务的真实子进程交接测试，不重跑或重复统计 seed。原生 `run_study` 也支持最多四路，但本次先使用三路实测。
+
+三路调度交接进程为宿主 PID 15412，保留原 A/B seed 102 进程 14978、15066，并启动 A seed 103（15413）。状态与交接日志保存在正式运行目录。45 秒与 30 秒两个采样窗口的 CPU 忙碌率分别为 48.0%、50.3%，总日志环境步吞吐量分别为 500、546 步/秒；可用内存约 6.9 GiB，swap 使用约 0.19 MiB。窗口包含串行评估、优化阶段和 rollout 日志量化，不能作为严格控制条件下的精确加速比。GPU 两个快照均为 0%、0 MiB。[采样 1](results/resource_usage/three_jobs_sample.json)、[采样 2](results/resource_usage/three_jobs_second_sample.json)。
+
+进一步读取 Windows CIM 和 `.wslconfig`：主机实际为 16 核 / 24 线程、31.7 GiB RAM，但 WSL 限制为 16 个逻辑处理器、20GB 内存、8GB swap。当前策略共 20,111 个参数，PyTorch 为 2.5.1+cpu，未编译 CUDA 支持。已记录 [硬件与限制](results/resource_usage/hardware_limits.json)；没有修改 WSL 配置或重启正在承载实验的虚拟机。若后续扩容 WSL，应安排在当前训练批次结束后。

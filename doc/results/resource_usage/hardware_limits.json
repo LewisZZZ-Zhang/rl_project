@@ -1,0 +1,19 @@
+{
+  "windows": {
+    "cpu": "Intel Core i7-13700HX",
+    "physical_cores": 16,
+    "logical_processors": 24,
+    "ram_gib": 31.7
+  },
+  "wsl_config": {
+    "processors": 16,
+    "memory": "20GB",
+    "swap": "8GB"
+  },
+  "policy": {
+    "torch_version": "2.5.1+cpu",
+    "cuda_build": null,
+    "parameter_count": 20111
+  },
+  "scope": "Read from Windows CIM, current .wslconfig and a completed local policy checkpoint; no host or WSL settings changed."
+}

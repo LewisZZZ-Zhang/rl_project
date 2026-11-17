@@ -1,0 +1,23 @@
+{
+  "sample_seconds": 45.04517234599916,
+  "logical_cpus": 16,
+  "cpu_busy_percent": 48.025936203533256,
+  "logged_step_increments": {
+    "A_seed102": 8192,
+    "B_seed102": 11264,
+    "A_seed103": 3072
+  },
+  "aggregate_logged_steps_per_second": 500.12018661975213,
+  "memory_before": {
+    "total_mib": 20001.86328125,
+    "available_mib": 7091.38671875,
+    "swap_used_mib": 0.19140625
+  },
+  "memory_after": {
+    "total_mib": 20001.86328125,
+    "available_mib": 7096.85546875,
+    "swap_used_mib": 0.19140625
+  },
+  "limitations": "Short-window CPU and logged-step throughput. Includes evaluation pauses and rollout logging quantization; not a controlled speedup benchmark.",
+  "gpu_end_snapshot": "name, utilization.gpu [%], memory.used [MiB], memory.total [MiB], power.draw [W]\nNVIDIA GeForce RTX 4070 Laptop GPU, 0 %, 0 MiB, 8188 MiB, 16.43 W"
+}
