@@ -1,0 +1,10 @@
+{
+  "runs": [
+    "outputs/pilot_v2_lr3e4_seed0",
+    "outputs/pilot_v2_lr1e3_seed0",
+    "outputs/pilot_v2_lr3e3_seed0"
+  ],
+  "scope": "Exploratory validation pilots; no across-training confidence claim",
+  "tail_rule": "Last 20 distinct logged optimizer update counters; chosen before generating this table",
+  "limitations": "SB3 diagnostics summarize different minibatch/epoch sets; logged steps can follow the measured optimizer update. Associations do not establish failure causality."
+}

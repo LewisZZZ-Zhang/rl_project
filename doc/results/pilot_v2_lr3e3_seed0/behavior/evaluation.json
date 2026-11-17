@@ -1,0 +1,42 @@
+{
+  "scope": "Selected validation episodes, not an unbiased test estimate",
+  "run": "outputs/pilot_v2_lr3e3_seed0",
+  "checkpoint": "final",
+  "model_sha256": "ffab5aaf5dfa085086308a90f8a5fe78405e2074eccd7c6c3cc91e140fb7c145",
+  "policy": "deterministic",
+  "episodes": [
+    {
+      "state_id": 30,
+      "length": 250,
+      "return": 0.0,
+      "initial_drawer_qpos": -0.1511180498823181,
+      "is_success": false,
+      "drawer_qpos": -0.13248307982462543,
+      "closure_distance": 0.13248307982462543,
+      "eef_drawer_distance": 0.6835305903665195,
+      "initial_state_id": 30
+    },
+    {
+      "state_id": 31,
+      "length": 250,
+      "return": 0.0,
+      "initial_drawer_qpos": -0.1586391803945637,
+      "is_success": false,
+      "drawer_qpos": -0.15109084048174848,
+      "closure_distance": 0.15109084048174848,
+      "eef_drawer_distance": 1.1419345727616295,
+      "initial_state_id": 31
+    },
+    {
+      "state_id": 32,
+      "length": 250,
+      "return": 0.0,
+      "initial_drawer_qpos": -0.15632148414951255,
+      "is_success": false,
+      "drawer_qpos": -0.061107260673903895,
+      "closure_distance": 0.061107260673903895,
+      "eef_drawer_distance": 0.9206109545600571,
+      "initial_state_id": 32
+    }
+  ]
+}
