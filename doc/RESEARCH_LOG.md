@@ -108,3 +108,9 @@ v2 已通过 Gymnasium 接口、同 seed 重置、跨回合逐步轨迹完全一
 使用 v2、学习率 0.0003、seed 0 的最终模型，对验证状态 30、31、32 各连续执行三次相同 seed 的确定性策略回放。每次回合均为 16 步；同一状态的三次完整观测轨迹逐元素完全一致。该检查补充固定动作的重置测试，仅覆盖上述模型和三个验证状态，不代表所有策略或状态均已验证。
 
 审计命令：`python -m rl_project.audit_reset outputs/pilot_v2_lr3e4_seed0 --output doc/results/pilot_v2_lr3e4_seed0/reset_audit.json`。脚本在轨迹不一致时直接失败；[审计结果](results/pilot_v2_lr3e4_seed0/reset_audit.json)记录模型 SHA256，模型文件保留在本地 `outputs/`。
+
+### 恢复研究时发现两次运行中断
+
+恢复研究后核查进程表：没有存活的训练进程。`pilot_v2_lr3e3_seed0` 和 `pilot_v2_lr3e4_seed1` 均缺少 `complete.json`，最后记录的训练步数分别为 158,720 和 145,408；日志没有足够信息确定退出原因，不能宣称已完成。
+
+截至 140,000 步，0.003 的验证成功率为 0/10（此前最高 2/10），基础配置 seed 1 为 10/10。它们仅作为未完成运行的中间观察保留。计划在新目录 `pilot_v2_lr3e3_seed0_rerun1`、`pilot_v2_lr3e4_seed1_rerun1` 使用原参数从零重跑至 200,704 步，旧目录不改动；同一个 seed 的重跑不计为额外独立训练。正式测试分区仍未使用。
