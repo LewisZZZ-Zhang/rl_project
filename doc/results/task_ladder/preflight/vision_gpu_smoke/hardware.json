@@ -1,0 +1,16 @@
+{
+  "render_backend": "glx",
+  "renderer": "D3D12 (NVIDIA GeForce RTX 4070 Laptop GPU)",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.5.1+cu124",
+  "cuda": "12.4",
+  "parallel_seeds": 1,
+  "environment": {
+    "MUJOCO_GL": "glx",
+    "PYOPENGL_PLATFORM": "glx",
+    "DISPLAY": ":0",
+    "GALLIUM_DRIVER": "d3d12",
+    "MESA_D3D12_DEFAULT_ADAPTER_NAME": "NVIDIA",
+    "LD_LIBRARY_PATH": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-vision/lib/python3.10/site-packages/cv2/../../lib64:/usr/lib/wsl/lib"
+  }
+}
