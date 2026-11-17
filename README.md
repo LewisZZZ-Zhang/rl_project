@@ -175,3 +175,5 @@ MUJOCO_GL=egl python scripts/replay_ladder.py --run outputs/ladder_microwave_pro
 bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_project.ladder_train \
   --config <frozen-visual-config.json> --seed <planned-seed> --output <new-output-directory>
 ```
+
+微波炉首轮已完成：三个 seed 最终验证为 30%、0%、0%，目前按预定规则运行长预算，详见[报告附录 C](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign/status.json`。在其运行期间不要重复启动同一阶段。

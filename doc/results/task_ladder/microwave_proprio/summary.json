@@ -1,0 +1,105 @@
+{
+  "config": {
+    "phase": "exploratory",
+    "task": "close_microwave",
+    "seeds": [
+      501,
+      502,
+      503
+    ],
+    "steps": 200704,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 20480,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "original_sparse",
+    "observation_dim": 8,
+    "observation_mode": "proprio8",
+    "device": "cpu",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cpu",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    }
+  },
+  "seeds": [
+    {
+      "seed": 501,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 0.3,
+      "mean_goal_gap": 1.059370561067721,
+      "goal_gap_unit": "rad",
+      "training_episodes": 1112,
+      "training_successes": 409,
+      "checkpoint_sha256": {
+        "final_model.zip": "eef19414c393ac59a718682313492cf9af5afbdaeafd17b7b482b3a46af20b32",
+        "final_vecnormalize.pkl": "39cf45b0a82426c75804012c8f4fdf9d4ed4d1606d8e21959bb7c647cde0ab4f"
+      }
+    },
+    {
+      "seed": 502,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 0.0,
+      "mean_goal_gap": 1.6923425274748087,
+      "goal_gap_unit": "rad",
+      "training_episodes": 802,
+      "training_successes": 4,
+      "checkpoint_sha256": {
+        "final_model.zip": "e557c5781870b1a6b27c20e46f215449f255a2aad50728450d2a068cc51d057f",
+        "final_vecnormalize.pkl": "a4205ce04290b763fc288f4986a42c65943811340cc2dcb97cf8d68839ef84b0"
+      }
+    },
+    {
+      "seed": 503,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 0.0,
+      "mean_goal_gap": 1.6276156026107378,
+      "goal_gap_unit": "rad",
+      "training_episodes": 817,
+      "training_successes": 21,
+      "checkpoint_sha256": {
+        "final_model.zip": "f91fda6cf0b1d68deab80070ccf3e78da1e1bb0734c56d6c4b07b819b2bf1d89",
+        "final_vecnormalize.pkl": "52a5ed791a2db036bece6e599bb979f3cfde139b222f8b1c5baede8294ff55f1"
+      }
+    }
+  ],
+  "mean_success_rate": 0.09999999999999999,
+  "sample_std_success_rate": 0.17320508075688773,
+  "stable_pass": false,
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false
+}
