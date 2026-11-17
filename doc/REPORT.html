@@ -528,4 +528,8 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="seed 601，验证状态 30 的终点" src="results/task_ladder/open_drawer_proprio/behavior_seed601/state_30_final.png" /></p>
 <p>本轮说明当前稀疏奖励 PPO 在短预算内未找到成功行为，不能区分探索、优化和观测限制，更不能证明 8 维输入理论上无法完成任务。图像仅用于事后回放，没有进入状态策略。完整<a href="results/task_ladder/open_drawer_proprio/summary.json">汇总</a>、<a href="results/task_ladder/open_drawer_proprio/evidence.zip">源码与日志证据</a>、<a href="results/task_ladder/open_drawer_proprio/behavior_seed601/replay.json">回放记录</a>均已归档；证据 ZIP 的 CRC 与 79 个文件的 SHA256 独立复核通过。视频保留于本地 <code>outputs/ladder_open_drawer_replay_seed601/</code>。</p>
 <h3>D.3 后续固定预算</h3>
-<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。本节尚无长预算最终成绩。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。</p></main></html>
+<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。本节尚无长预算最终成绩。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。</p>
+<h3>D.4 视觉输入的任务场景检查</h3>
+<p>在独立诊断环境中固定验证初态 30、重置 seed 10000，仅把顶层抽屉 qpos 从 0 改为 −0.10 m，不进行策略训练。两侧一致调用 <code>sim.forward()</code> 后，8 维机器人观测逐元素相同、所有速度不变，而实际 84×84 图像中 agentview 有 371 个像素变化、wrist 有 186 个像素变化。图像检查表明外部相机能显示抽屉打开，手腕相机中的抽屉位于画面边缘。两路均为 3×84×84 uint8，实际使用 NVIDIA/D3D12 渲染。</p>
+<p>这证明所选相机在这个初态能提供机器人状态之外的抽屉信息，不证明 CNN 已学会利用它，也不保证所有姿态下都可见。第一次诊断直接比较 reset 返回状态与干预后 forward 状态，因派生运动学缓存刷新造成约 6.9×10⁻⁵ 的最大分量差而未通过相等断言；最终诊断对两侧统一刷新，且验证刷新没有改变 qpos/qvel。冻结的训练环境未修改。原始<a href="results/task_ladder/preflight/open_drawer_visual_inputs/inputs.json">诊断记录与图像</a>已归档，可用 <code>scripts/probe_drawer_visual_inputs.py</code> 复现。</p>
+<p><img alt="开抽屉任务实际相机输入，左右机器人状态相同" src="results/task_ladder/preflight/open_drawer_visual_inputs/camera_inputs.png" /></p></main></html>
