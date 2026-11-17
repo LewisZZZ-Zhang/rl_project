@@ -1,0 +1,46 @@
+{
+  "phase": "exploratory",
+  "task": "KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "steps": 51200,
+  "envs": 4,
+  "horizon": 250,
+  "learning_rate": 0.0003,
+  "eval_every": 25600,
+  "eval_state_ids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "reward": "original_sparse",
+  "observation_dim": 87,
+  "fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.5.1+cpu",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "bowl_env.py": "7dbd1bbd2d003c8759ebbd5176c807b8978fd268b084ef491a21dca0694caf2d",
+      "bowl_pilot.py": "8fc4018cb30c8be5bae80e77b7c7fe007ff5b5b8b0149030e60e16923f66c4c1"
+    }
+  },
+  "notes": "Three fresh validation-only pilots, fixed before training. No demonstrations, shaping, transfer, test evaluation or success-dependent budget changes. Short feasibility budget, not matched to the 200704-step drawer study."
+}

@@ -101,3 +101,17 @@ python scripts/build_slides.py
 - 可选排版检查：在独立工具环境安装 Playwright 1.56.0 及匹配 Chromium 后运行 `python scripts/check_slides.py`。它检查本地图片、导航和横向溢出，并导出截图与 PDF 到 `.runtime/slide-review/`。Linux 还需浏览器依赖及可用中文字体；这些工具不属于冻结的训练环境。
 
 十次正式训练、六张图、统计表、报告和展示材料已完成。组员名单、个人分工、截止日期、提交方式以及实际 10 分钟录制或现场展示仍需落实；当前不声称已完成课程提交。
+
+## 新方向：只有机器人自身状态的基线
+
+根据 2026-11-18 的研究调整，新任务为“把黑碗放进最上层抽屉”。先使用与 OpenPI LIBERO 对齐的 8 维机器人输入：末端位置 3 + 轴角姿态 3 + 夹爪关节位置 2；不使用图像、物体位置或目标位置。actor 和 critic 都只使用这 8 维。保持原始稀疏奖励，从零训练 PPO；这是部分可观测基线，不是 π0 复现。
+
+三个探索 seed（301–303）各训练 51,200 步，只评估验证状态 30–39。新实现不改动原正式 drawer 实验的冻结训练代码，配置和结果分开管理。此前 87 维黑碗方案仅完成 1,024 步 smoke，完整 pilot 未启动，旧配置以 `superseded` 标记。
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest tests/test_proprio_observation.py -q
+python scripts/run_bowl_pilots.py --config configs/bowl-proprio-pilot.json \
+  --runs outputs/bowl_proprio_pilot
+```
+
+运行目录必须不存在；调度器最多同时运行三个独立 seed，每次四个采样环境，实际进程退出码记入 `status.json`。新计划与解释边界见 [PROJECT_PLAN 第 9 节](doc/PROJECT_PLAN.md)。
