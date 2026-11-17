@@ -1,0 +1,5 @@
+,test_return,test_return,success_rate,success_rate,closure_distance,closure_distance
+,mean,std,mean,std,mean,std
+configuration,,,,,,
+A,1.0,0.0,1.0,0.0,0.0,0.0
+B,0.6799999999999999,0.43243496620879307,0.6799999999999999,0.43243496620879307,0.04283924503138402,0.06542463674262412

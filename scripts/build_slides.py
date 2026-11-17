@@ -19,7 +19,8 @@ def formal_content():
     if not table.exists():
         pending = '<div class="pending">正式五 seed 实验正在运行<br><small>此处不使用验证预实验代替最终测试结果。</small></div>'
         return {"STATUS": "工作稿 · 正式结果待完成", "FORMAL_REWARD": pending,
-                "FORMAL_SANITY": pending, "FORMAL_SUMMARY": "十次独立训练与六张正式图表尚待完成。"}
+                "FORMAL_SUCCESS": pending, "FORMAL_DISTANCE": pending,
+                "FORMAL_SUMMARY": "十次独立训练与六张正式图表尚待完成。"}
     if (results / "study.json").read_bytes() != study_path.read_bytes():
         raise ValueError("Presentation results do not match the frozen study")
     with table.open(newline="") as handle:
@@ -35,7 +36,7 @@ def formal_content():
         values = [float(r["success_rate"]) for r in rows if r["configuration"] == config["name"]]
         if any(not 0 <= value <= 1 for value in values):
             raise ValueError("Invalid success rate")
-        cells.append(f'{html.escape(config["name"])}：{statistics.mean(values):.0%} ± {statistics.stdev(values):.1%}')
+        cells.append(f'{html.escape(config["name"])}：{statistics.mean(values):.0%} ± {100 * statistics.stdev(values):.1f} 个百分点')
     def figures(metrics):
         """Require each requested figure and reference its local export."""
         parts = []
@@ -48,7 +49,8 @@ def formal_content():
         return '<div class="figures">' + "".join(parts) + '</div>'
     return {"STATUS": "正式数值已汇总 · 讲者与提交信息待确认",
             "FORMAL_REWARD": figures(["reward"]),
-            "FORMAL_SANITY": figures(["success_rate", "closure_distance"]),
+            "FORMAL_SUCCESS": figures(["success_rate"]),
+            "FORMAL_DISTANCE": figures(["closure_distance"]),
             "FORMAL_SUMMARY": "；".join(cells) + "（五个训练 seed 的均值 ± 样本标准差）。"}
 
 

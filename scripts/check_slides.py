@@ -23,12 +23,12 @@ def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto((ROOT / "doc/SLIDES.html").as_uri())
         page.evaluate("document.fonts.ready")
-        assert page.locator("section").count() == 12
+        assert page.locator("section").count() == 13
         assert page.locator("img").evaluate_all("images => images.every(i => i.complete && i.naturalWidth > 0)")
         page.locator("#mode").click()
         assert page.locator("section:visible").count() == 1
         checks = []
-        for index in range(12):
+        for index in range(13):
             if index:
                 page.keyboard.press("ArrowRight")
             section = page.locator(f"#s{index + 1}")
@@ -40,16 +40,16 @@ def main():
             section.screenshot(path=str(args.output / f"slide_{index + 1:02d}.png"))
             checks.append({"slide": index + 1, "height": box["height"], "horizontal_overflow": overflow})
         page.keyboard.press("ArrowLeft")
-        assert page.locator("#s11").is_visible()
+        assert page.locator("#s12").is_visible()
         page.keyboard.press("Escape")
-        assert page.locator("section:visible").count() == 12
+        assert page.locator("section:visible").count() == 13
         page.emulate_media(media="print")
         page.pdf(path=str(args.output / "slides.pdf"), width="13.333in", height="7.5in",
                  print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
         browser.close()
         assert not errors, errors
     (args.output / "layout_checks.json").write_text(json.dumps(checks, indent=2))
-    print(f"Checked 12 slides, local images, navigation and horizontal layout; PDF at {args.output / 'slides.pdf'}")
+    print(f"Checked 13 slides, local images, navigation and horizontal layout; PDF at {args.output / 'slides.pdf'}")
 
 
 if __name__ == "__main__":

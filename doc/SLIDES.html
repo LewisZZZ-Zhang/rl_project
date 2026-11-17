@@ -26,7 +26,7 @@ th,td { padding:13px 14px; border-bottom:1px solid #d7dfdf; text-align:left; }
 th { color:var(--accent); font-weight:600; }
 img { max-width:100%; max-height:370px; object-fit:contain; background:white; }
 .figures { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.figures img { width:100%; max-height:225px; }
+.figures img { width:100%; max-height:360px; }
 .formula { font-size:25px; background:#edf2ef; padding:18px; margin:18px 0; font-family:Georgia,serif; }
 ol,ul { padding-left:26px; margin:10px 0; }
 li { margin:10px 0; }
@@ -38,7 +38,7 @@ body.present section { display:none; margin:0; min-height:calc(100vh - 58px); bo
 body.present section.active { display:flex; }
 @media(max-width:800px) { section { padding:28px; min-height:auto; } h1 { font-size:36px; } h2 { font-size:28px; } .columns,.figures { grid-template-columns:1fr; } nav { flex-wrap:wrap; } }
 @page { size:landscape; margin:0; }
-@media print { nav,details { display:none!important; } body { background:white; font-size:15px; } .deck { max-width:none; } body.present section,section { display:flex!important; width:100%; height:100vh; min-height:0; margin:0; padding:24px 36px; break-after:page; box-shadow:none; overflow:hidden; } h1 { font-size:40px; } h2 { font-size:28px; } h3 { font-size:20px; } table { font-size:16px; } th,td { padding:8px; } .figures img { max-height:180px; } img { max-height:300px; } }
+@media print { nav,details { display:none!important; } body { background:white; font-size:15px; } .deck { max-width:none; } body.present section,section { display:flex!important; width:100%; height:100vh; min-height:0; margin:0; padding:24px 36px; break-after:page; box-shadow:none; overflow:hidden; } h1 { font-size:40px; } h2 { font-size:28px; } h3 { font-size:20px; } table { font-size:16px; } th,td { padding:8px; } .figures img { max-height:320px; } img { max-height:300px; } }
 </style>
 <nav><strong>PPO × LIBERO</strong><span id="position"></span><button id="previous">上一页</button><button id="next">下一页</button><button id="mode">演示模式</button><button onclick="window.print()">打印 / PDF</button><span>← → 翻页 · Esc 退出演示</span></nav>
 <main class="deck">
@@ -46,79 +46,86 @@ body.present section.active { display:flex; }
 <h1>学习率如何影响<br>PPO 的机器人操作学习？</h1>
 <p>LIBERO 单任务 · 特权状态 · 原始稀疏奖励</p>
 <div class="hero"><strong>问题：</strong>相同环境、相同样本预算，只改变学习率，表现会怎样变化？</div>
-<p style="margin-top:30px"><span class="tag">工作稿 · 正式结果待完成</span></p>
-<p class="caption">组员与讲者分工待补充；当前材料为研究工作稿。</p>
-<details><summary>讲稿 · 30 秒</summary>介绍任务与研究问题。强调这不是视觉语言模型实验，而是先隔离控制与策略优化。正式结果尚未完成时必须说明工作稿状态。</details>
-<footer><span>固定一算法、一环境、两组超参数</span><span>01 / 12</span></footer></section>
+<p style="margin-top:30px"><span class="tag">正式数值已汇总 · 讲者与提交信息待确认</span></p>
+<p class="caption">正式实验与统计已完成；组员与讲者分工待补充。</p>
+<details><summary>讲稿 · 30 秒</summary>介绍任务与研究问题。强调这不是视觉语言模型实验，而是先隔离控制与策略优化。介绍两组各五个训练 seed 的受控比较。</details>
+<footer><span>固定一算法、一环境、两组超参数</span><span>01 / 13</span></footer></section>
 
 <section id="s2"><span class="kicker">TASK</span><h2>一个明确的接触操作目标</h2>
 <div class="columns"><div><img src="results/pilot_v2_lr3e4_seed0/behavior/state_30_initial.png" alt="初始状态：最上层抽屉打开"><p class="caption">固定验证状态 30，初始抽屉打开。</p></div><div class="card"><h3>关闭最上层抽屉</h3><p>Panda 机械臂，LIBERO-90 单任务。</p><p>目标是接触并推动抽屉，直到原始成功谓词满足。</p><p>关节位置可以连续衡量接近目标的程度。</p><p><strong>20 Hz · 最多 250 步</strong></p></div></div>
 <details><summary>讲稿 · 45 秒</summary>解释为什么先选关抽屉：目标单一、动作链较短、失败进展可度量。实际学习难度由实验验证，不以任务名字判断。所有对照沿用相同场景与成功标准。</details>
-<footer><span>KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet</span><span>02 / 12</span></footer></section>
+<footer><span>KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet</span><span>02 / 13</span></footer></section>
 
 <section id="s3"><span class="kicker">MDP & OBSERVATION</span><h2>状态输入把视觉学习暂时分离</h2>
 <div class="columns"><table><tr><th>观测</th><th>维度</th></tr><tr><td>机器人、物体与抽屉 qpos/qvel</td><td>76</td></tr><tr><td>末端 / 目标 / 相对位置</td><td>9</td></tr><tr><td>夹爪内部累积命令</td><td>2</td></tr><tr><th>总计</th><th>87</th></tr></table><div class="card"><p><strong>动作：</strong>6 维末端位姿增量 + 夹爪。</p><p><strong>转移：</strong>OSC 控制器 + MuJoCo 动力学。</p><p><strong>奖励：</strong>成功 1，否则 0。</p><p><strong>γ：</strong>0.99。</p><p>成功即终止；超时是截断，可做价值自举。</p></div></div>
 <p class="caption">特权状态基线；不是标准视觉 LIBERO 成绩，也未证明观测覆盖所有仿真器隐藏状态。</p>
 <details><summary>讲稿 · 60 秒</summary>用状态、动作、转移、奖励、折扣五要素说明问题。解释成功终止和外部时间截断的区别。额外两维来自重置问题，不是图像特征。</details>
-<footer><span>奖励不塑形；观测标准化，评估统计冻结</span><span>03 / 12</span></footer></section>
+<footer><span>奖励不塑形；观测标准化，评估统计冻结</span><span>03 / 13</span></footer></section>
 
 <section id="s4"><span class="kicker">ALGORITHM</span><h2>PPO 用裁剪目标控制更新动机</h2>
 <div class="formula">L = E[min(rₜ Âₜ, clip(rₜ, 1−ε, 1+ε) Âₜ)]</div>
 <div class="columns"><ol><li>四个环境各采集 256 步。</li><li>用 GAE 计算优势与价值目标。</li><li>每批 256 样本，更新 10 轮。</li><li>重新收集交互，再继续优化。</li></ol><div class="card"><p>actor / critic：各 64 × 64 Tanh。</p><p>clip ε=0.2；GAE λ=0.95。</p><p>梯度范数上限 0.5。</p><p><strong>本实验只改变 Adam 学习率。</strong></p></div></div>
 <p class="caption">裁剪目标不保证实际 KL 有硬上界。实现采用 Stable-Baselines3 2.4.1。</p>
 <details><summary>讲稿 · 75 秒</summary>先说明概率比 r 是新策略与采样策略对同一个动作的概率之比。优势为正时，过度增大概率不再改善裁剪项；优势为负时同理。但共享参数和多轮更新仍可能让部分概率比越界。本实验不设置 target KL 提前停止。</details>
-<footer><span>Schulman et al., Proximal Policy Optimization Algorithms, 2017</span><span>04 / 12</span></footer></section>
+<footer><span>Schulman et al., Proximal Policy Optimization Algorithms, 2017</span><span>04 / 13</span></footer></section>
 
 <section id="s5"><span class="kicker">EXPERIMENTAL CONTROL</span><h2>先选参数，再用新 seed 检验</h2>
 <table><tr><th>设置</th><th>A</th><th>B</th></tr><tr><td>学习率</td><td>0.0003</td><td>0.003</td></tr><tr><td>独立训练 seed</td><td>101–105</td><td>101–105</td></tr><tr><td>每次训练预算</td><td>200,704 步</td><td>200,704 步</td></tr><tr><td>测试状态</td><td colspan="2">40–49；每个检查点各十回合</td></tr></table>
 <p>训练 0–29 → 验证选配置 30–39 → 冻结清单 → 测试 40–49。</p>
 <p class="caption">每组五次独立训练；十个测试回合不能当作十个训练 seed。</p>
 <details><summary>讲稿 · 60 秒</summary>强调相同 seed 跨配置配对，但不共享模型。源码与依赖指纹已冻结。以固定预算的最终模型比较，不按测试峰值挑模型，不剔除表现差的 seed。误差带是样本标准差而非置信区间。</details>
-<footer><span>冻结配置提交：89ff2e7 · 后续训练代码指纹不变</span><span>05 / 12</span></footer></section>
+<footer><span>冻结配置提交：89ff2e7 · 后续训练代码指纹不变</span><span>05 / 13</span></footer></section>
 
 <section id="s6"><span class="kicker">REPRODUCIBILITY FINDING</span><h2>固定随机 seed 还不够</h2>
 <div class="columns"><div class="card"><h3>发现</h3><p>相同初始状态，第一次与重复回放不同。</p><p>软重置没有清空夹爪的 <code>current_action</code>。</p><p>上一回合的命令残留影响下一回合。</p></div><div class="card"><h3>v2 修正</h3><p>每回合清零两指内部命令。</p><p>观测由 85 维扩展到 87 维。</p><p>固定动作及已训练策略的重复轨迹检查通过。</p></div></div>
 <p>旧 v1 只保留为诊断历史，正式实验全部从 v2 零初始化。</p>
 <details><summary>讲稿 · 45 秒</summary>解释复现问题是通过独立回放发现的，不是观察到学习失败后随意修改任务。修正的是跨回合状态协议，奖励和任务目标保持相同。检查覆盖有限模型和状态，不夸大为对所有隐藏状态的形式证明。</details>
-<footer><span>重置协议、模型 SHA256 和审计结果均有版本记录</span><span>06 / 12</span></footer></section>
+<footer><span>重置协议、模型 SHA256 和审计结果均有版本记录</span><span>06 / 13</span></footer></section>
 
 <section id="s7"><span class="kicker">VALIDATION PILOTS</span><h2>候选结果支持选择 A / B</h2>
 <table><tr><th>学习率</th><th>seed</th><th>最终验证成功率</th></tr><tr><td>0.0003</td><td>0 / 1</td><td>100% / 100%</td></tr><tr><td>0.001</td><td>0</td><td>100%</td></tr><tr><td>0.003</td><td>0</td><td>30%</td></tr></table>
 <div class="hero">同样 200,704 步；0.001 同样成功，不能把它标为失败候选。</div>
 <p class="caption">这是验证预实验，不是五 seed 正式测试结果。</p>
 <details><summary>讲稿 · 45 秒</summary>说明选择过程：先比较基础和中等学习率，两者都成功；进一步测试更大的步长得到较差表现。所有候选都保留。预实验不能单独证明参数排序可以跨 seed 泛化。</details>
-<footer><span>原始稀疏奖励 · 无示范动作 · 无预训练策略</span><span>07 / 12</span></footer></section>
+<footer><span>原始稀疏奖励 · 无示范动作 · 无预训练策略</span><span>07 / 13</span></footer></section>
 
 <section id="s8"><span class="kicker">CONFIRMATORY RESULTS</span><h2>正式回报：训练与测试同图</h2>
-<div class="pending">正式五 seed 实验正在运行<br><small>此处不使用验证预实验代替最终测试结果。</small></div>
-<p>十次独立训练与六张正式图表尚待完成。</p>
+<div class="figures"><img src="results/study_v2_lr/A_reward.png" alt="A reward"><img src="results/study_v2_lr/B_reward.png" alt="B reward"></div>
+<p>A：100% ± 0.0 个百分点；B：68% ± 43.2 个百分点（五个训练 seed 的均值 ± 样本标准差）。</p>
 <p class="caption">训练：随机策略的回合滚动均值；测试：固定状态、确定性策略。二者差异不能直接解释为过拟合。</p>
-<details><summary>讲稿 · 75 秒</summary>正式结果完成后，说明两组学习曲线和最终固定预算表现，明确跨 seed 变异。若结果不支持预实验假设，也如实报告。工作稿阶段不要用预实验数字补充此页。</details>
-<footer><span>均值 ± 样本标准差；不是置信区间</span><span>08 / 12</span></footer></section>
+<details><summary>讲稿 · 75 秒</summary>A 最终五个 seed 都是 100%；B 分别为 100%、0%、50%、100%、90%，均值 68%，标准差 43.2 个百分点。A 在 102,400 步首次平均达到 100%，随后有一次小幅回落。B 波动较大，两个 seed 也能完全成功。均值差是 32 个百分点，不宣称统计显著性。</details>
+<footer><span>均值 ± 样本标准差；不是置信区间</span><span>08 / 13</span></footer></section>
 
-<section id="s9"><span class="kicker">SANITY CHECKS</span><h2>成功判据与关闭距离共同检查</h2>
-<div class="pending">正式五 seed 实验正在运行<br><small>此处不使用验证预实验代替最终测试结果。</small></div>
-<p class="caption">本任务回报与成功率数值等价；成功率是语义检查，关闭距离提供失败程度信息。</p>
-<details><summary>讲稿 · 60 秒</summary>明确两项指标并不完全独立。关闭距离可以区分部分进展与完全未关闭，但不能衡量全部物理合理性。因此还需要行为回放。</details>
-<footer><span>关闭距离 max(0, −抽屉关节位置)，单位米</span><span>09 / 12</span></footer></section>
+<section id="s9"><span class="kicker">SANITY CHECK · SUCCESS</span><h2>成功率核对奖励与任务语义</h2>
+<div class="figures"><img src="results/study_v2_lr/A_success_rate.png" alt="A success_rate"><img src="results/study_v2_lr/B_success_rate.png" alt="B success_rate"></div>
+<p class="caption">本任务回报与成功率数值等价；此图是语义检查，不是独立性能证据。</p>
+<details><summary>讲稿 · 30 秒</summary>成功奖励为 1 且立即终止，所以平均回报等于成功率。五个 seed 的标准差不是置信区间；阴影超出零到一不代表概率超界。A 零样本标准差也不代表不存在不确定性。</details>
+<footer><span>固定最终模型；不按测试峰值选模型</span><span>09 / 13</span></footer></section>
 
-<section id="s10"><span class="kicker">BEHAVIORAL DIAGNOSIS</span><h2>相同验证状态下，行为差异可见</h2>
+<section id="s10"><span class="kicker">SANITY CHECK · DISTANCE</span><h2>关闭距离区分失败程度</h2>
+<div class="figures"><img src="results/study_v2_lr/A_closure_distance.png" alt="A closure_distance"><img src="results/study_v2_lr/B_closure_distance.png" alt="B closure_distance"></div>
+<p>A 最终平均剩余距离为 0；B 为 4.28 cm。</p>
+<p class="caption">B seed 102 平均仍差 14.86 cm；seed 105 成功率 90%，平均仅差约 0.069 cm。</p>
+<details><summary>讲稿 · 30 秒</summary>关闭距离提供二元成功判据之外的信息，但不能衡量全部物理合理性。这里是每个 seed 十回合的平均，不能将 seed 105 的平均距离误读为单个失败回合的距离。</details>
+<footer><span>关闭距离 max(0, −抽屉关节位置)，单位米</span><span>10 / 13</span></footer></section>
+
+<section id="s11"><span class="kicker">BEHAVIORAL DIAGNOSIS</span><h2>相同验证状态下，行为差异可见</h2>
 <div class="columns"><div><img src="results/pilot_v2_lr3e4_seed0/behavior/state_30_final.png" alt="基础学习率：16 步成功关闭"><p>A 候选：16 步关闭。</p></div><div><img src="results/pilot_v2_lr3e3_seed0/behavior/state_30_final.png" alt="高学习率：250 步后抽屉仍打开"><p>B 候选：250 步超时，仍差 0.1325 m。</p></div></div>
 <p class="caption">本页来自 seed 0 预实验。正式 seed 101 在同样三个验证状态下两组都成功，不能用本页推断 B 必然失败；优化诊断也不构成因果证明。</p>
 <details><summary>讲稿 · 45 秒</summary>补充两个模型都回放了固定的三个验证状态，没有只挑成功视频。高学习率模型在状态 30 一度有进展，随后末端离开抽屉。三个失败回放不能替代完整验证集的 30% 成功率。</details>
-<footer><span>截图、逐步轨迹及检查点 SHA256 已保存</span><span>10 / 12</span></footer></section>
+<footer><span>截图、逐步轨迹及检查点 SHA256 已保存</span><span>11 / 13</span></footer></section>
 
-<section id="s11"><span class="kicker">LIMITATIONS & ATTRIBUTION</span><h2>把结论限定在证据覆盖的范围</h2>
+<section id="s12"><span class="kicker">LIMITATIONS & ATTRIBUTION</span><h2>把结论限定在证据覆盖的范围</h2>
 <div class="columns"><ul><li>仅一个任务与少量初始状态。</li><li>特权状态，不评估视觉或语言。</li><li>索引互斥不等于分布外泛化。</li><li>五个 seed 的统计仍然有限。</li></ul><div class="card"><p>PPO：Stable-Baselines3。</p><p>环境：LIBERO / robosuite / MuJoCo。</p><p>项目工作：适配、重置诊断、实验、审计和分析。</p><p>Codex 协助代码与文稿；成员需复核并披露分工。</p></div></div>
 <details><summary>讲稿 · 45 秒</summary>主动解释研究边界和代码来源。我们没有提出新算法，也没有证明真实机器人泛化。说明为什么复现流程与失败分析仍是有价值的课程工作。</details>
-<footer><span>组员名单、个人分工与提交信息待补充</span><span>11 / 12</span></footer></section>
+<footer><span>组员名单、个人分工与提交信息待补充</span><span>12 / 13</span></footer></section>
 
-<section id="s12"><span class="kicker">TAKEAWAYS</span><h2>控制变量，也检查控制器状态</h2>
-<div class="hero"><p>稀疏奖励下，PPO 在该状态输入任务上已有学习证据。</p><p>学习率影响需要用独立 seed 与固定预算检验。</p><p>可复现研究同时需要可靠的重置、统计和版本记录。</p></div>
-<p>十次独立训练与六张正式图表尚待完成。</p>
+<section id="s13"><span class="kicker">TAKEAWAYS</span><h2>控制变量，也检查控制器状态</h2>
+<div class="hero"><p>稀疏奖励下，PPO 在该状态输入任务上已有学习证据。</p><p>本预算内，十倍学习率的平均成功率较低，seed 间波动更大。</p><p>可复现研究同时需要可靠的重置、统计和版本记录。</p></div>
+<p>A：100% ± 0.0 个百分点；B：68% ± 43.2 个百分点（五个训练 seed 的均值 ± 样本标准差）。</p>
 <p class="caption">方法与完整证据：本仓库 README、METHODS、REPORT、RESEARCH_LOG。</p>
-<details><summary>讲稿 · 15 秒</summary>用正式完成后的证据总结，避免扩大到多任务、视觉或真实机器人。十二页建议时间合计十分钟；成员分工确认后安排每位成员参与。</details>
-<footer><span>Questions</span><span>12 / 12</span></footer></section>
+<details><summary>讲稿 · 15 秒</summary>用正式证据总结，避免扩大到多任务、视觉或真实机器人。十三页建议时间合计十分钟；成员分工确认后安排每位成员参与。</details>
+<footer><span>Questions</span><span>13 / 13</span></footer></section>
 </main>
 <script>
 const slides=[...document.querySelectorAll('section')]; let current=0;

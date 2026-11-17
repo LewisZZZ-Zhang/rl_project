@@ -1,12 +1,12 @@
 # PPO 具身智能课程项目
 
-使用 PPO 研究一个固定具身任务的学习表现与局限。首个任务选定为 LIBERO `libero_90` 中的 `KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet`（关闭柜子最上层抽屉），计划先使用状态输入进行可行性验证。
+使用 PPO 研究一个固定具身任务的学习表现与局限。首个任务选定为 LIBERO `libero_90` 中的 `KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet`（关闭柜子最上层抽屉），已完成状态输入下的两组、各五个 seed 正式对照。
 
 ## 目录
 
 - `doc/`：课程要求、PPO 论文与项目计划。
 - `src/rl_project/`：项目自己的算法、环境适配、评估代码。
-- `configs/`：后续环境配置与 A/B 超参数配置。
+- `configs/`：冻结的环境与 A/B 超参数配置。
 - `scripts/`：依赖获取等辅助脚本。
 - `third_party/`：第三方源码与版本记录，见[依赖说明](third_party/README.md)。
 - `outputs/`：运行时生成的日志、模型和图表，不纳入版本管理。
@@ -40,7 +40,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
 
 ## 当前状态
 
-Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 的 seed 0 预实验已完成：学习率 0.0003、0.001、0.003 的最终验证成功率分别为 100%、100%、30%。这些是单 seed 验证结果，正式研究使用新的五个训练 seed。详见[实验记录](doc/RESEARCH_LOG.md)和[方法说明](doc/METHODS.md)。
+Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 的 seed 0 预实验已完成：学习率 0.0003、0.001、0.003 的最终验证成功率分别为 100%、100%、30%。这些预实验用于选参。正式两组各五个新 seed 已全部完成：A=0.0003 的测试成功率为 100% ± 0 个百分点，B=0.003 为 68% ± 43.2 个百分点（跨训练 seed 的均值 ± 样本标准差）。B 的五个结果为 100%、0%、50%、100%、90%，不能解释为必然失败。六张正式图及审计证据见 [结果目录](doc/results/study_v2_lr/)。详见[实验记录](doc/RESEARCH_LOG.md)和[方法说明](doc/METHODS.md)。
 
 初始场景截图：`MUJOCO_GL=egl python -m rl_project.render_task`。预实验汇总：`python -m rl_project.summarize outputs/pilot_sparse_seed0 --output doc/results/pilot_sparse_seed0`。
 
@@ -80,7 +80,7 @@ python -m rl_project.aggregate configs/study-v2-lr-confirmatory.json \
 
 汇总要求全部十次运行完成并满足清单约定。运行器跳过已完成且匹配的运行，遇到未完成目录会停止并要求检查，不覆盖或静默重跑。
 
-当前工作站经测量采用四路独立训练并发，每次训练仍为四个环境；可用内存约 3 GiB，其他机器应按资源降低 `--jobs`。资源检查见 `doc/results/resource_usage/`。可用 `python scripts/probe_resources.py --seconds 30 --output outputs/resource_audit/sample.json` 测量 CPU、内存及总训练吞吐量；应在能看见训练进程的宿主环境运行。WSL 当前只分配主机 24 个线程中的 16 个，正式训练期间未重启或扩容。
+本轮工作站经测量采用四路独立训练并发，每次训练仍为四个环境；四路训练时可用内存约 3 GiB，其他机器应按资源降低 `--jobs`。资源检查见 `doc/results/resource_usage/`。可用 `python scripts/probe_resources.py --seconds 30 --output outputs/resource_audit/sample.json` 测量 CPU、内存及总训练吞吐量；应在能看见训练进程的宿主环境运行。WSL 当前只分配主机 24 个线程中的 16 个，正式训练期间未重启或扩容。
 
 归档小型复现证据并生成展示稿：
 
@@ -94,10 +94,10 @@ python scripts/build_slides.py
 
 ## 报告与展示材料
 
-- [报告工作稿](doc/REPORT.md)：方法、预实验、局限与待填的正式结果。
-- [报告浏览版](doc/REPORT.html)：从 Markdown 原文生成，适合阅读和打印；使用独立工具环境中的 `requirements-presentation.txt` 依赖运行 `python scripts/build_report.py --pdf .runtime/report-review/report.pdf` 可重新导出。
-- [12 页展示稿](doc/SLIDES.html)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
+- [研究报告](doc/REPORT.md)与 [PDF](doc/REPORT.pdf)：方法、预实验、完整正式结果和局限。
+- [报告浏览版](doc/REPORT.html)：从 Markdown 原文生成，适合阅读和打印；使用独立工具环境中的 `requirements-presentation.txt` 依赖运行 `python scripts/build_report.py --pdf doc/REPORT.pdf` 可重新导出。
+- [13 页展示稿](doc/SLIDES.html)与 [PDF](doc/SLIDES.pdf)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
 - 展示稿模板为 `doc/SLIDES.template.html`，修改后运行 `scripts/build_slides.py`。正式结果缺失时显示“待完成”，不会用预实验替代。
 - 可选排版检查：在独立工具环境安装 Playwright 1.56.0 及匹配 Chromium 后运行 `python scripts/check_slides.py`。它检查本地图片、导航和横向溢出，并导出截图与 PDF 到 `.runtime/slide-review/`。Linux 还需浏览器依赖及可用中文字体；这些工具不属于冻结的训练环境。
 
-正式结果、组员分工与最终录制尚未完成，当前材料不是最终提交包。
+十次正式训练、六张图、统计表、报告和展示材料已完成。组员名单、个人分工、截止日期、提交方式以及实际 10 分钟录制或现场展示仍需落实；当前不声称已完成课程提交。
