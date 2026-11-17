@@ -1,0 +1,14 @@
+{
+  "state_shape": [
+    8
+  ],
+  "image_shape": [
+    3,
+    84,
+    84
+  ],
+  "image_mean_abs_diff_after_door_change": {
+    "agentview": 5.4367441421012845,
+    "wrist": 13.09736394557823
+  }
+}

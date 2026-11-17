@@ -1,0 +1,92 @@
+"""Replay the fixed first seed on three fixed validation states, with optional video."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from rl_project.ladder_env import LadderEnv
+from rl_project.ladder_train import fingerprint
+import imageio.v2 as imageio
+import numpy as np
+from stable_baselines3 import PPO
+from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--video", action="store_true")
+    args = parser.parse_args()
+    manifest = json.loads((args.run / "manifest.json").read_text())
+    config = manifest["config"]
+    if json.loads((args.run / "complete.json").read_text())["timesteps"] != config["steps"]:
+        raise ValueError("Incomplete run")
+    if config["fingerprint"] != fingerprint():
+        raise ValueError("Replay source/runtime differs from training")
+    if manifest["seed"] != config["seeds"][0]:
+        raise ValueError("Replay must use predetermined first seed")
+    vision = config["observation_mode"] == "proprio8_rgb"
+    raw = DummyVecEnv([lambda: LadderEnv(config["task"], "validation", config["horizon"],
+                                       vision, render_mode="rgb_array")])
+    env = VecNormalize.load(args.run / "final_vecnormalize.pkl", raw)
+    env.training, env.norm_reward = False, False
+    model = PPO.load(args.run / "final_model.zip", device=config["device"])
+    if model.num_timesteps != config["steps"]:
+        raise ValueError("Checkpoint budget mismatch")
+    if vision:
+        assert model.observation_space["state"].shape == (8,)
+        assert set(env.obs_rms) == {"state"}
+    else:
+        assert model.observation_space.shape == env.obs_rms.mean.shape == (8,)
+        assert model.policy.mlp_extractor.policy_net[0].in_features == 8
+        assert model.policy.mlp_extractor.value_net[0].in_features == 8
+    args.output.mkdir(parents=True, exist_ok=False)
+    results = []
+    try:
+        for state_id in (30, 31, 32):
+            env.seed(10000 + state_id - 30)
+            env.set_options({"initial_state_id": state_id})
+            obs = env.reset()
+            native_env = raw.envs[0]
+            initial = native_env._info()
+            frame = native_env.render()
+            imageio.imwrite(args.output / f"state_{state_id}_initial.png", frame)
+            writer = (imageio.get_writer(args.output / f"state_{state_id}.mp4", fps=20)
+                      if args.video else None)
+            trajectory, total = [], 0.0
+            try:
+                if writer:
+                    writer.append_data(frame)
+                for step in range(config["horizon"]):
+                    action, _ = model.predict(obs, deterministic=True)
+                    # Step raw env to preserve terminal frame before VecEnv auto-reset.
+                    raw_obs, reward, done, truncated, info = native_env.step(action[0])
+                    total += reward
+                    trajectory.append({"step": step + 1, "action": action[0].tolist(),
+                                       "reward": reward, **info})
+                    if writer:
+                        writer.append_data(native_env.render())
+                    if done or truncated:
+                        break
+                    batched = ({k: v[None] for k, v in raw_obs.items()} if vision else raw_obs[None])
+                    obs = env.normalize_obs(batched)
+                imageio.imwrite(args.output / f"state_{state_id}_final.png", native_env.render())
+                results.append({"initial_state_id": state_id, "initial": initial, "final": info,
+                                "steps": step + 1, "return": total})
+                (args.output / f"state_{state_id}_trajectory.json").write_text(json.dumps(trajectory, indent=2))
+            finally:
+                if writer:
+                    writer.close()
+        report = {"seed": manifest["seed"], "observation_mode": config["observation_mode"],
+                  "model_sha256": hashlib.sha256((args.run / "final_model.zip").read_bytes()).hexdigest(),
+                  "episodes": results}
+        (args.output / "replay.json").write_text(json.dumps(report, indent=2) + "\n")
+        print(json.dumps(report, indent=2))
+    finally:
+        env.close()
+
+
+if __name__ == "__main__":
+    main()

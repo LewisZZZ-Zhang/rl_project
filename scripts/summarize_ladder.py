@@ -9,7 +9,9 @@ import statistics
 import zipfile
 
 
-def audit(runs):
+def audit(runs, config_path):
+    config_bytes = config_path.read_bytes()
+    planned = json.loads(config_bytes)
     status = json.loads((runs / "status.json").read_text())
     if status["active"] or not status["exit_codes"] or any(status["exit_codes"].values()):
         raise ValueError("Stage has not completed successfully")
@@ -19,6 +21,9 @@ def audit(runs):
         run = runs / name
         manifest = json.loads((run / "manifest.json").read_text())
         config = manifest["config"]
+        if (config != planned or manifest["config_sha256"] != hashlib.sha256(config_bytes).hexdigest()
+                or manifest["test_evaluated"] or manifest["observation_mode"] != config["observation_mode"]):
+            raise ValueError("Manifest differs from the supplied frozen plan")
         if reference is None:
             reference = config
         if config != reference or name != f"seed{manifest['seed']}":
@@ -84,9 +89,10 @@ def audit(runs):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    summary, curves, artifacts = audit(args.runs)
+    summary, curves, artifacts = audit(args.runs, args.config)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     with (args.output / "curves.csv").open("w", newline="") as stream:

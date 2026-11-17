@@ -146,3 +146,25 @@ MUJOCO_GL=egl python -m rl_project.evaluate outputs/drawer_proprio_pilot/seed401
 
 
 本轮关抽屉实验已完成：三个 seed 最终验证均为 10/10 成功，40,960 步起所有记录的验证检查点均为 100%。第一个最终模型在状态 30、31、32 分别用 14、16、15 步成功。见 [报告附录 B](doc/REPORT.md)、[PDF](doc/REPORT.pdf)及 [曲线和证据](doc/results/drawer_proprio_pilot/)。示例视频位于 `outputs/drawer_proprio_replay_seed401/state_30.mp4`。这些结果支持固定场景下的自身状态控制，不代表视觉或跨场景泛化能力。
+
+## 当前扩展：8 维任务阶梯
+
+简单关抽屉的三个 8 维 seed 已全部通过。目前先做稍难的关微波炉门，之后按预定规则尝试开抽屉和放碗。每个任务先三个 seed 各 200,704 步；不稳定则验证 1,003,520 步预算，再决定是否在同任务加入双相机。完整决策标准见[计划第 11 节](doc/PROJECT_PLAN.md)。此处各任务从零训练，并非策略迁移的 curriculum learning。
+
+微波炉启动命令（要求全新的输出目录）：
+
+```bash
+python scripts/run_bowl_pilots.py --module rl_project.ladder_train \
+  --config configs/ladder-microwave-proprio.json --runs outputs/ladder_microwave_proprio
+```
+
+完成后审计与汇总；模型回放固定选第一个 seed、验证初始状态 30–32：
+
+```bash
+python scripts/summarize_ladder.py --config configs/ladder-microwave-proprio.json \
+  --runs outputs/ladder_microwave_proprio --output doc/results/task_ladder/microwave_proprio
+MUJOCO_GL=egl python scripts/replay_ladder.py --run outputs/ladder_microwave_proprio/seed501 \
+  --output outputs/ladder_microwave_replay_seed501 --video
+```
+
+视觉路径保留 8 维状态，另加 agentview/手腕相机各 84×84 RGB。改变门角度时图像会改变，而机器人状态不变；该输入检查已通过。视觉 CUDA 环境在 `.runtime/envs/rl-vision` 单独准备，尚未开始视觉研究训练；CPU 运行环境仍为 `rl-ppo`。
