@@ -1,4 +1,4 @@
-"""Adopt existing training workers and keep three independent runs active."""
+"""Adopt existing workers and increase independent-run concurrency by one."""
 
 import argparse
 import fcntl
@@ -26,32 +26,50 @@ def still_running(pid, identity):
     return current is not None and current[1] == identity[1] and current[0] != "Z"
 
 
+def live_children(pid):
+    """Read direct non-zombie children to detect a scheduler snapshot race."""
+    children = set()
+    for path in Path("/proc").glob("[0-9]*"):
+        try:
+            fields = (path / "stat").read_text().rsplit(")", 1)[1].split()
+            if int(fields[1]) == pid and fields[0] != "Z":
+                children.add(int(path.name))
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+    return children
+
+
 def main():
-    """Keep current training workers alive while expanding two jobs to three."""
+    """Keep current training workers alive while adding one concurrency slot."""
     parser = argparse.ArgumentParser()
     parser.add_argument("study", type=Path)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--runner-pid", type=int, required=True)
+    parser.add_argument("--jobs", type=int, choices=(3, 4), default=3)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     status = json.loads((args.runs / "status.json").read_text())
     study = json.loads(args.study.read_text())
     old_identity = process_identity(args.runner_pid)
     command = Path(f"/proc/{args.runner_pid}/cmdline").read_bytes().split(b"\0")
-    if b"rl_project.run_study" not in command or str(args.runs).encode() not in command:
+    is_coordinator = (b"rl_project.run_study" in command or any(
+        item.endswith(b"/expand_study_parallelism.py") for item in command))
+    if not is_coordinator or str(args.runs).encode() not in command:
         raise ValueError("PID is not the expected study scheduler")
-    if not old_identity or old_identity[0] in ("Z", "T") or len(status["active"]) != 2 or not status["pending"]:
-        raise ValueError("Expected a live scheduler with exactly two active runs and pending work")
+    if not old_identity or old_identity[0] in ("Z", "T") or len(status["active"]) != args.jobs - 1 or not status["pending"]:
+        raise ValueError("Expected a live scheduler with one fewer active run than the target")
     active = {name: (pid, process_identity(pid)) for name, pid in status["active"].items()}
     if any(identity is None or not still_running(pid, identity) for pid, identity in active.values()):
         raise ValueError("Active process changed; recheck status before handoff")
+    if live_children(args.runner_pid) != set(status["active"].values()):
+        raise ValueError("Wait for the previous adoption to finish; workers must belong to this scheduler")
     name = status["pending"][0]
     candidates = {f"{c['name']}_seed{seed}": (c, seed) for c in study["configurations"] for seed in study["seeds"]}
     config, seed = candidates[name]
     if (args.runs / name).exists():
         raise FileExistsError("The additional run already exists; do not overwrite it")
     plan = {"old_runner_pid": args.runner_pid, "old_runner_start_ticks": old_identity[1],
-            "existing_workers": status["active"], "additional_run": name, "target_jobs": 3}
+            "existing_workers": status["active"], "additional_run": name, "target_jobs": args.jobs}
     print(json.dumps(plan), flush=True)
     if args.dry_run:
         return
@@ -65,6 +83,11 @@ def main():
     else:
         os.kill(args.runner_pid, signal.SIGCONT)
         raise RuntimeError("Could not suspend the old scheduler")
+    frozen_status = json.loads((args.runs / "status.json").read_text())
+    if (frozen_status["active"] != status["active"] or frozen_status["pending"] != status["pending"]
+            or live_children(args.runner_pid) != set(status["active"].values())):
+        os.kill(args.runner_pid, signal.SIGCONT)
+        raise RuntimeError("Scheduler changed during handoff; resumed it without launching a new job")
     def launch(run_name):
         """Start one untouched frozen run with exactly the original arguments."""
         config, seed = candidates[run_name]
@@ -99,7 +122,9 @@ def main():
     owned = {name: first}
     pending = list(status["pending"][1:])
     finished, failed = list(status["finished"]), list(status["failed"])
-    plan.update(handoff_pid=os.getpid(), additional_pid=first[0].pid, state="three_job_scheduler_active")
+    control_file = args.runs / "parallelism.json"
+    control_file.write_text(json.dumps({"jobs": args.jobs}) + "\n")
+    plan.update(handoff_pid=os.getpid(), additional_pid=first[0].pid, state=f"{args.jobs}_job_scheduler_active")
     (args.runs / "handoff.json").write_text(json.dumps(plan, indent=2))
     (args.runs / "runner.pid").write_text(str(os.getpid()) + "\n")
     lock = None
@@ -123,14 +148,18 @@ def main():
                 (finished if code == 0 and completed(run_name) else failed).append(run_name)
                 del owned[run_name]
                 print(f"EXIT {run_name} code={code}", flush=True)
-        while pending and len(active) + len(owned) < 3 and not failed:
+        try:
+            target_jobs = max(1, min(args.jobs, int(json.loads(control_file.read_text())["jobs"])))
+        except (FileNotFoundError, KeyError, ValueError, TypeError):
+            target_jobs = args.jobs
+        while pending and len(active) + len(owned) < target_jobs and not failed:
             run_name = pending.pop(0)
             owned[run_name] = launch(run_name)
         current = {"study_sha256": status["study_sha256"],
                    "active": {**{key: value[0] for key, value in active.items()},
                               **{key: value[0].pid for key, value in owned.items()}},
                    "pending": pending, "finished": finished, "failed": failed,
-                   "jobs": 3, "coordinator_pid": os.getpid()}
+                   "jobs": target_jobs, "maximum_jobs": args.jobs, "coordinator_pid": os.getpid()}
         temporary = args.runs / "status.tmp"
         temporary.write_text(json.dumps(current, indent=2))
         temporary.replace(args.runs / "status.json")
@@ -140,7 +169,7 @@ def main():
         lock.close()
     if failed:
         raise RuntimeError(f"Study stopped after failed jobs: {failed}")
-    print("All frozen study runs finished with three-job scheduling", flush=True)
+    print(f"All frozen study runs finished with {args.jobs}-job scheduling", flush=True)
 
 
 if __name__ == "__main__":
