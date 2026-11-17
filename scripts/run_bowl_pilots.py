@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/bowl-proprio-pilot.json"))
     parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--module", choices=("rl_project.bowl_pilot", "rl_project.drawer_proprio"),
+    parser.add_argument("--module", choices=("rl_project.bowl_pilot", "rl_project.drawer_proprio", "rl_project.ladder_train"),
                         default="rl_project.bowl_pilot")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())

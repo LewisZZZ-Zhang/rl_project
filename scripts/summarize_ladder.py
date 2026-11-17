@@ -1,0 +1,108 @@
+"""Audit all planned final checkpoints and summarize a complete ladder stage."""
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import zipfile
+
+
+def audit(runs):
+    status = json.loads((runs / "status.json").read_text())
+    if status["active"] or not status["exit_codes"] or any(status["exit_codes"].values()):
+        raise ValueError("Stage has not completed successfully")
+    summaries, curves, artifacts = [], [], []
+    reference = None
+    for name in sorted(status["exit_codes"]):
+        run = runs / name
+        manifest = json.loads((run / "manifest.json").read_text())
+        config = manifest["config"]
+        if reference is None:
+            reference = config
+        if config != reference or name != f"seed{manifest['seed']}":
+            raise ValueError("Mixed protocols or incorrect seed")
+        if json.loads((run / "complete.json").read_text())["timesteps"] != config["steps"]:
+            raise ValueError("Incorrect final budget")
+        if manifest["fingerprint"] != config["fingerprint"]:
+            raise ValueError("Source fingerprint differs from plan")
+        digest = hashlib.sha256()
+        for source in ("__init__.py", "paths.py", "env.py", "train.py"):
+            digest.update(source.encode() + b"\0" + (run / "source" / source).read_bytes())
+        if digest.hexdigest() != config["fingerprint"]["implementation_sha256"]:
+            raise ValueError("Frozen base source mismatch")
+        for source, expected in config["fingerprint"]["extension_sha256"].items():
+            if hashlib.sha256((run / "source" / source).read_bytes()).hexdigest() != expected:
+                raise ValueError("Extension source mismatch")
+        rows = list(csv.DictReader((run / "validation.csv").open()))
+        groups = {}
+        for row in rows:
+            groups.setdefault(int(row["evaluation"]), []).append(row)
+        for evaluation, episodes in groups.items():
+            if sorted(int(r["initial_state_id"]) for r in episodes) != config["eval_state_ids"]:
+                raise ValueError("Missing or duplicate validation states")
+            if len({r["step"] for r in episodes}) != 1:
+                raise ValueError("Evaluation has mixed steps")
+            curves.append({"seed": manifest["seed"], "evaluation": evaluation,
+                           "step": int(episodes[0]["step"]),
+                           "success_rate": statistics.mean(float(r["success"]) for r in episodes),
+                           "mean_goal_gap": statistics.mean(float(r["goal_gap"]) for r in episodes)})
+        final = groups[max(groups)]
+        if int(final[0]["step"]) != config["steps"]:
+            raise ValueError("Missing final policy evaluation")
+        expected_steps = {0, config["steps"], *range(config["eval_every"], config["steps"] + 1, config["eval_every"])}
+        if {int(r["step"]) for r in rows} != expected_steps:
+            raise ValueError("Missing scheduled evaluations")
+        episodes = []
+        for monitor in sorted(run.glob("train_*.monitor.csv")):
+            with monitor.open() as stream:
+                next(stream)
+                episodes.extend(csv.DictReader(stream))
+        models = {}
+        for filename in ("final_model.zip", "final_vecnormalize.pkl"):
+            models[filename] = hashlib.sha256((run / filename).read_bytes()).hexdigest()
+        summaries.append({"seed": manifest["seed"], "steps": config["steps"],
+            "success_rate": statistics.mean(float(r["success"]) for r in final),
+            "mean_goal_gap": statistics.mean(float(r["goal_gap"]) for r in final),
+            "goal_gap_unit": final[0]["goal_gap_unit"], "training_episodes": len(episodes),
+            "training_successes": sum(r["is_success"] == "True" for r in episodes),
+            "checkpoint_sha256": models})
+        artifacts.extend([run / "manifest.json", run / "complete.json", run / "validation.csv",
+                          *run.glob("train_*.monitor.csv"), *run.glob("source/*.py")])
+    if sorted(s["seed"] for s in summaries) != sorted(reference["seeds"]):
+        raise ValueError("Missing planned seeds")
+    rates = [s["success_rate"] for s in summaries]
+    summary = {"config": reference, "seeds": summaries,
+        "mean_success_rate": statistics.mean(rates),
+        "sample_std_success_rate": statistics.stdev(rates) if len(rates) > 1 else None,
+        "stable_pass": statistics.mean(rates) >= 0.8 and min(rates) >= 0.6,
+        "selection": "all fixed-budget final checkpoints", "test_evaluated": False}
+    return summary, curves, artifacts
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    summary, curves, artifacts = audit(args.runs)
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    with (args.output / "curves.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(curves[0]))
+        writer.writeheader()
+        writer.writerows(curves)
+    with zipfile.ZipFile(args.output / "evidence.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        hashes = {}
+        for path in [args.runs / "status.json", *artifacts]:
+            relative = str(path.relative_to(args.runs))
+            content = path.read_bytes()
+            archive.writestr(relative, content)
+            hashes[relative] = hashlib.sha256(content).hexdigest()
+        archive.writestr("sha256.json", json.dumps(hashes, indent=2))
+    print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

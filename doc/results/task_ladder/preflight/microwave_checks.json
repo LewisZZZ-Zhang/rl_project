@@ -1,0 +1,487 @@
+{
+  "task": "close_microwave",
+  "initial_states": [
+    {
+      "is_success": false,
+      "initial_state_id": 0,
+      "joint_qpos": -1.501553261371256,
+      "goal_gap": 1.4965532613712562,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 1,
+      "joint_qpos": -1.412753974130529,
+      "goal_gap": 1.4077539741305292,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 2,
+      "joint_qpos": -1.9810355734834364,
+      "goal_gap": 1.9760355734834365,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 3,
+      "joint_qpos": -1.7972717602757369,
+      "goal_gap": 1.792271760275737,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 4,
+      "joint_qpos": -1.8698880905360231,
+      "goal_gap": 1.8648880905360232,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 5,
+      "joint_qpos": -1.9615442437924173,
+      "goal_gap": 1.9565442437924174,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 6,
+      "joint_qpos": -1.4593509116503687,
+      "goal_gap": 1.4543509116503688,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 7,
+      "joint_qpos": -1.698461830867401,
+      "goal_gap": 1.6934618308674012,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 8,
+      "joint_qpos": -1.3380166802179465,
+      "goal_gap": 1.3330166802179466,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 9,
+      "joint_qpos": -1.7370687575413593,
+      "goal_gap": 1.7320687575413594,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 10,
+      "joint_qpos": -2.082025869301101,
+      "goal_gap": 2.0770258693011012,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 11,
+      "joint_qpos": -1.411875679256884,
+      "goal_gap": 1.4068756792568842,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 12,
+      "joint_qpos": -1.5019478862881936,
+      "goal_gap": 1.4969478862881938,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 13,
+      "joint_qpos": -1.7826851357899776,
+      "goal_gap": 1.7776851357899777,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 14,
+      "joint_qpos": -1.7262174329336548,
+      "goal_gap": 1.721217432933655,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 15,
+      "joint_qpos": -1.6940335701547156,
+      "goal_gap": 1.6890335701547157,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 16,
+      "joint_qpos": -1.63909408174593,
+      "goal_gap": 1.6340940817459302,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 17,
+      "joint_qpos": -1.5519516572691492,
+      "goal_gap": 1.5469516572691493,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 18,
+      "joint_qpos": -1.725761035183048,
+      "goal_gap": 1.720761035183048,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 19,
+      "joint_qpos": -1.4809520472043394,
+      "goal_gap": 1.4759520472043395,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 20,
+      "joint_qpos": -1.3899809622277637,
+      "goal_gap": 1.3849809622277638,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 21,
+      "joint_qpos": -1.531278849271741,
+      "goal_gap": 1.5262788492717412,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 22,
+      "joint_qpos": -1.9184153308780365,
+      "goal_gap": 1.9134153308780366,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 23,
+      "joint_qpos": -2.0903267096387017,
+      "goal_gap": 2.085326709638702,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 24,
+      "joint_qpos": -2.0736934070458655,
+      "goal_gap": 2.0686934070458656,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 25,
+      "joint_qpos": -1.7536297358435227,
+      "goal_gap": 1.7486297358435228,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 26,
+      "joint_qpos": -1.8976318245694297,
+      "goal_gap": 1.8926318245694298,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 27,
+      "joint_qpos": -1.8598905316376078,
+      "goal_gap": 1.8548905316376079,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 28,
+      "joint_qpos": -1.6957160975085968,
+      "goal_gap": 1.6907160975085969,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 29,
+      "joint_qpos": -1.9277438644216787,
+      "goal_gap": 1.9227438644216788,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -2.0800556831201034,
+      "goal_gap": 2.0750556831201035,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -1.6746410348299756,
+      "goal_gap": 1.6696410348299757,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -1.3280069733336066,
+      "goal_gap": 1.3230069733336067,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -1.714609767486487,
+      "goal_gap": 1.7096097674864872,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -1.655141649468519,
+      "goal_gap": 1.650141649468519,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -1.5218714107845956,
+      "goal_gap": 1.5168714107845958,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -1.8999854468443247,
+      "goal_gap": 1.8949854468443248,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -1.6390519135297037,
+      "goal_gap": 1.6340519135297038,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -1.5718159422408617,
+      "goal_gap": 1.5668159422408618,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -1.888245453109909,
+      "goal_gap": 1.8832454531099092,
+      "goal_gap_unit": "rad"
+    }
+  ],
+  "baselines": [
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -2.0800556831201034,
+      "goal_gap": 2.0750556831201035,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -1.6746410348299756,
+      "goal_gap": 1.6696410348299757,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -1.3280069733336066,
+      "goal_gap": 1.3230069733336067,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -1.714609767486487,
+      "goal_gap": 1.7096097674864872,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -1.655141649468519,
+      "goal_gap": 1.650141649468519,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -1.5218714107845956,
+      "goal_gap": 1.5168714107845958,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -1.8999854468443247,
+      "goal_gap": 1.8949854468443248,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -1.6390519135297037,
+      "goal_gap": 1.6340519135297038,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -1.5718159422408617,
+      "goal_gap": 1.5668159422408618,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -1.888245453109909,
+      "goal_gap": 1.8832454531099092,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -2.0800556831201034,
+      "goal_gap": 2.0750556831201035,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -1.6746410348299756,
+      "goal_gap": 1.6696410348299757,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -0.37277464023235973,
+      "goal_gap": 0.36777464023235973,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -1.714609767486487,
+      "goal_gap": 1.7096097674864872,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -1.655141649468519,
+      "goal_gap": 1.650141649468519,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -1.5218714107845956,
+      "goal_gap": 1.5168714107845958,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -2.0780442844061144,
+      "goal_gap": 2.0730442844061145,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -1.6390519135297037,
+      "goal_gap": 1.6340519135297038,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -1.5718159422408617,
+      "goal_gap": 1.5668159422408618,
+      "goal_gap_unit": "rad"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -1.888245453109909,
+      "goal_gap": 1.8832454531099092,
+      "goal_gap_unit": "rad"
+    }
+  ]
+}
