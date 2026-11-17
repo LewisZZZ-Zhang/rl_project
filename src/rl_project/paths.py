@@ -2,6 +2,8 @@
 
 import os
 import sys
+import hashlib
+from importlib.metadata import version
 from pathlib import Path
 
 import yaml
@@ -9,6 +11,18 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 TASK = "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet"
 SUITE = "libero_90"
+
+
+def implementation_fingerprint():
+    """Hash runtime code and report the packages that define the experiment."""
+    digest = hashlib.sha256()
+    for name in ("__init__.py", "paths.py", "env.py", "train.py"):
+        digest.update(name.encode() + b"\0")
+        digest.update((ROOT / "src/rl_project" / name).read_bytes())
+    packages = ("torch", "numpy", "mujoco", "robosuite", "gym", "gymnasium", "stable-baselines3")
+    return {"implementation_sha256": digest.hexdigest(),
+            "runtime_versions": {name: version(name) for name in packages},
+            "libero_commit": (ROOT / "third_party/libero-revision.txt").read_text().strip()}
 
 
 def configure_libero() -> Path:

@@ -1,0 +1,13 @@
+{
+  "phase": "design",
+  "protocol": "v2",
+  "steps": 200704,
+  "envs": 4,
+  "horizon": 250,
+  "eval_every": 20480,
+  "eval_episodes": 10,
+  "test_state_ids": [40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
+  "seeds": [101, 102, 103, 104, 105],
+  "configurations": [],
+  "notes": "Not executable yet. Select two configurations using validation pilots, then freeze runtime fingerprints before any test evaluation."
+}

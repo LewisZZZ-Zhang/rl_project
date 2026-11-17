@@ -1,0 +1,70 @@
+{
+  "run": "outputs/pilot_sparse_seed0_200k",
+  "scope": "single-seed pilot; validation only",
+  "environment_protocol": "v1",
+  "limitations": "Legacy v1 has cross-episode gripper command leakage; diagnostic only",
+  "completed": {
+    "timesteps": 200704
+  },
+  "training_episodes": 4889,
+  "training_successes": 4764,
+  "final_validation": {
+    "mean_return": 1.0,
+    "success_rate": 1.0,
+    "closure_distance": 0.0
+  },
+  "best_validation_success_rate": 1.0,
+  "manifest": {
+    "args": {
+      "output": "outputs/pilot_sparse_seed0_200k",
+      "seed": 0,
+      "steps": 200000,
+      "envs": 4,
+      "horizon": 250,
+      "learning_rate": 0.0003,
+      "eval_every": 20000,
+      "eval_episodes": 10,
+      "resume": "outputs/pilot_sparse_seed0"
+    },
+    "ppo": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        }
+      },
+      "seed": 0,
+      "device": "cpu"
+    },
+    "python": "3.10.22",
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "project_commit": "36917e70ec77ee0123efa3fca8c428e1deb47c1d",
+    "project_dirty": false,
+    "reward": "original_sparse",
+    "observation": "qpos_qvel_eef_drawer_v1",
+    "success_termination": true,
+    "settling_steps": 5,
+    "resume": {
+      "parent": "outputs/pilot_sparse_seed0",
+      "parent_timesteps": 50176,
+      "checkpoint_sha256": "628e5250310ceaf43c3421c3cf62869af2a091e5e553465fbe4db50324863858",
+      "semantics": "Continue optimizer and normalization; fresh environment resets, not bitwise uninterrupted training"
+    }
+  }
+}

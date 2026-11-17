@@ -19,7 +19,7 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize, sync_envs_normalization
 
 from rl_project.env import DrawerEnv
-from rl_project.paths import ROOT
+from rl_project.paths import ROOT, implementation_fingerprint
 
 
 def make_env(split, horizon, monitor_path=None, protocol="v2"):
@@ -28,20 +28,21 @@ def make_env(split, horizon, monitor_path=None, protocol="v2"):
                    info_keywords=("is_success", "closure_distance"))
 
 
-class ValidationCallback(BaseCallback):
-    """Evaluate fixed validation seeds; never inspect the test split."""
+class EvaluationCallback(BaseCallback):
+    """Evaluate a fixed split; test use requires a frozen study specification."""
 
-    def __init__(self, env, output, interval, episodes):
+    def __init__(self, env, output, interval, episodes, split="validation"):
         """Configure validation intervals in total environment transitions."""
         super().__init__()
         self.eval_env = env
         self.output = output
         self.interval = interval
         self.episodes = episodes
+        self.split = split
         self.next_eval = interval
         self.best = float("-inf")
         self.evaluation = 0
-        self.log_file = (output / "validation.csv").open("w", newline="")
+        self.log_file = (output / f"{split}.csv").open("w", newline="")
         self.writer = csv.DictWriter(self.log_file, fieldnames=["evaluation", "step", "episode", "return", "success", "closure_distance", "initial_state_id"])
         self.writer.writeheader()
 
@@ -79,15 +80,16 @@ class ValidationCallback(BaseCallback):
         self.log_file.flush()
         self.evaluation += 1
         success = sum(successes) / len(successes)
-        self.logger.record("validation/success_rate", success)
-        self.logger.record("validation/mean_return", sum(returns) / len(returns))
+        self.logger.record(f"{self.split}/success_rate", success)
+        self.logger.record(f"{self.split}/mean_return", sum(returns) / len(returns))
         self.model.save(self.output / "latest_model")
         self.training_env.save(self.output / "latest_vecnormalize.pkl")
-        if success > self.best:
+        # Final test results must not be used for checkpoint selection.
+        if self.split == "validation" and success > self.best:
             self.best = success
             self.model.save(self.output / "best_model")
             self.training_env.save(self.output / "best_vecnormalize.pkl")
-        print(f"VALIDATION step={self.num_timesteps} success={success:.3f}", flush=True)
+        print(f"{self.split.upper()} step={self.num_timesteps} success={success:.3f}", flush=True)
 
     def _on_training_start(self):
         """Record the starting policy and schedule the next evaluation."""
@@ -121,7 +123,23 @@ def main():
     parser.add_argument("--eval-episodes", type=int, default=10)
     parser.add_argument("--resume", help="Completed run to continue; --steps is the total target budget")
     parser.add_argument("--protocol", choices=["v1", "v2"], default="v2")
+    parser.add_argument("--eval-split", choices=["validation", "test"], default="validation")
+    parser.add_argument("--study-config", help="Frozen confirmatory study JSON, required for test evaluation")
     args = parser.parse_args()
+    fingerprint = implementation_fingerprint()
+    study = None
+    if args.eval_split == "test":
+        if not args.study_config or args.resume:
+            parser.error("Test curves require a frozen study config and fresh independent training")
+        study = json.loads(Path(args.study_config).read_text())
+        required = {"protocol": args.protocol, "steps": args.steps, "envs": args.envs,
+                    "horizon": args.horizon, "eval_every": args.eval_every, "eval_episodes": args.eval_episodes}
+        if study.get("phase") != "confirmatory" or any(study.get(k) != v for k, v in required.items()):
+            parser.error("Run settings do not match the frozen confirmatory study")
+        if args.seed not in study["seeds"] or args.learning_rate not in [c["learning_rate"] for c in study["configurations"]]:
+            parser.error("Seed or learning rate is not in the frozen study")
+        if any(study.get(key) != value for key, value in fingerprint.items()):
+            parser.error("Runtime source or package versions differ from the frozen study")
     torch.set_num_threads(1)
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
@@ -131,7 +149,7 @@ def main():
     train_env = (VecNormalize.load(parent / "final_vecnormalize.pkl", raw) if parent
                  else VecNormalize(raw, norm_obs=True, norm_reward=False, clip_obs=10))
     train_env.training = True
-    eval_env = VecNormalize(DummyVecEnv([partial(make_env, "validation", args.horizon, protocol=args.protocol)]), training=False, norm_reward=False)
+    eval_env = VecNormalize(DummyVecEnv([partial(make_env, args.eval_split, args.horizon, protocol=args.protocol)]), training=False, norm_reward=False)
     parameters = dict(learning_rate=args.learning_rate, n_steps=256, batch_size=256,
                       n_epochs=10, gamma=0.99, gae_lambda=0.95, clip_range=0.2,
                       ent_coef=0.0, vf_coef=0.5, max_grad_norm=0.5,
@@ -144,6 +162,11 @@ def main():
                 "reward": "original_sparse", "observation": f"qpos_qvel_eef_drawer_{args.protocol}",
                 "environment_protocol": args.protocol,
                 "success_termination": True, "settling_steps": 5}
+    manifest.update(fingerprint)
+    if study:
+        content = Path(args.study_config).read_bytes()
+        manifest["study_sha256"] = hashlib.sha256(content).hexdigest()
+        manifest["study"] = study
     if parent:
         parent_manifest = json.loads((parent / "manifest.json").read_text())
         parent_complete = json.loads((parent / "complete.json").read_text())
@@ -165,7 +188,7 @@ def main():
         model = (PPO.load(parent / "final_model.zip", env=train_env, device="cpu") if parent
                  else PPO("MlpPolicy", train_env, verbose=1, **parameters))
         model.set_logger(configure(str(output), ["stdout", "csv"]))
-        callback = ValidationCallback(eval_env, output, args.eval_every, args.eval_episodes)
+        callback = EvaluationCallback(eval_env, output, args.eval_every, args.eval_episodes, split=args.eval_split)
         model.learn(total_timesteps=args.steps - model.num_timesteps, callback=callback,
                     reset_num_timesteps=parent is None)
         model.save(output / "final_model")
