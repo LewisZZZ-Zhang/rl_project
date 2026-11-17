@@ -79,3 +79,22 @@ python -m rl_project.aggregate configs/study-v2-lr-confirmatory.json \
 ```
 
 汇总要求全部十次运行完成并满足清单约定。运行器跳过已完成且匹配的运行，遇到未完成目录会停止并要求检查，不覆盖或静默重跑。
+
+归档小型复现证据并生成展示稿：
+
+```bash
+python -m rl_project.archive_study configs/study-v2-lr-confirmatory.json \
+  --runs outputs/study_v2_lr --output doc/results/study_v2_lr/evidence.zip
+python scripts/build_slides.py
+```
+
+归档会核对保存的运行源码、冻结设置和完成预算，包含逐回合日志、训练/测试表、配置与模型哈希；模型权重不打包。统计覆盖由 `aggregate` 另行检查，两项检查都需要通过。中断或不匹配的运行不能作为完整证据归档。
+
+## 报告与展示材料
+
+- [报告工作稿](doc/REPORT.md)：方法、预实验、局限与待填的正式结果。
+- [12 页展示稿](doc/SLIDES.html)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
+- 展示稿模板为 `doc/SLIDES.template.html`，修改后运行 `scripts/build_slides.py`。正式结果缺失时显示“待完成”，不会用预实验替代。
+- 可选排版检查：在独立工具环境安装 Playwright 1.56.0 及匹配 Chromium 后运行 `python scripts/check_slides.py`。它检查本地图片、导航和横向溢出，并导出截图与 PDF 到 `.runtime/slide-review/`。Linux 还需浏览器依赖及可用中文字体；这些工具不属于冻结的训练环境。
+
+正式结果、组员分工与最终录制尚未完成，当前材料不是最终提交包。

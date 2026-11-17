@@ -1,0 +1,68 @@
+"""Build repository-local presentation slides from audited study tables."""
+
+import csv
+import html
+import json
+from pathlib import Path
+import statistics
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def formal_content():
+    """Use complete matching seed tables, or display an explicit pending panel."""
+    study_path = ROOT / "configs/study-v2-lr-confirmatory.json"
+    study = json.loads(study_path.read_text())
+    results = ROOT / "doc/results/study_v2_lr"
+    table = results / "final_per_seed.csv"
+    if not table.exists():
+        pending = '<div class="pending">正式五 seed 实验正在运行<br><small>此处不使用验证预实验代替最终测试结果。</small></div>'
+        return {"STATUS": "工作稿 · 正式结果待完成", "FORMAL_REWARD": pending,
+                "FORMAL_SANITY": pending, "FORMAL_SUMMARY": "十次独立训练与六张正式图表尚待完成。"}
+    if (results / "study.json").read_bytes() != study_path.read_bytes():
+        raise ValueError("Presentation results do not match the frozen study")
+    with table.open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    expected = {(c["name"], seed) for c in study["configurations"] for seed in study["seeds"]}
+    observed = [(r["configuration"], int(r["seed"])) for r in rows]
+    if set(observed) != expected or len(observed) != len(expected):
+        raise ValueError("Missing or duplicate independent training seeds")
+    if any(int(r["step"]) != study["steps"] for r in rows):
+        raise ValueError("Final presentation table has unequal training budgets")
+    cells = []
+    for config in study["configurations"]:
+        values = [float(r["success_rate"]) for r in rows if r["configuration"] == config["name"]]
+        if any(not 0 <= value <= 1 for value in values):
+            raise ValueError("Invalid success rate")
+        cells.append(f'{html.escape(config["name"])}：{statistics.mean(values):.0%} ± {statistics.stdev(values):.1%}')
+    def figures(metrics):
+        """Require each requested figure and reference its local export."""
+        parts = []
+        for name in ("A", "B"):
+            for metric in metrics:
+                filename = f"{name}_{metric}.png"
+                if not (results / filename).is_file():
+                    raise FileNotFoundError(filename)
+                parts.append(f'<img src="results/study_v2_lr/{filename}" alt="{name} {metric}">')
+        return '<div class="figures">' + "".join(parts) + '</div>'
+    return {"STATUS": "正式数值已汇总 · 讲者与提交信息待确认",
+            "FORMAL_REWARD": figures(["reward"]),
+            "FORMAL_SANITY": figures(["success_rate", "closure_distance"]),
+            "FORMAL_SUMMARY": "；".join(cells) + "（五个训练 seed 的均值 ± 样本标准差）。"}
+
+
+def main():
+    """Render an offline HTML deck with repository-local figure references."""
+    template = (ROOT / "doc/SLIDES.template.html").read_text()
+    for key, value in formal_content().items():
+        template = template.replace("{{" + key + "}}", value)
+    if "{{" in template:
+        raise ValueError("Unfilled presentation template field")
+    output = ROOT / "doc/SLIDES.html"
+    output.write_text(template)
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

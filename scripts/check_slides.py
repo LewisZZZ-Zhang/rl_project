@@ -1,0 +1,56 @@
+"""Render the local HTML presentation and check navigation and layout."""
+
+import argparse
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    """Save page screenshots and a PDF; fail on missing images or overflow."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / ".runtime/slide-review")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto((ROOT / "doc/SLIDES.html").as_uri())
+        page.evaluate("document.fonts.ready")
+        assert page.locator("section").count() == 12
+        assert page.locator("img").evaluate_all("images => images.every(i => i.complete && i.naturalWidth > 0)")
+        page.locator("#mode").click()
+        assert page.locator("section:visible").count() == 1
+        checks = []
+        for index in range(12):
+            if index:
+                page.keyboard.press("ArrowRight")
+            section = page.locator(f"#s{index + 1}")
+            assert section.is_visible()
+            box = section.bounding_box()
+            overflow = section.evaluate("element => element.scrollWidth > element.clientWidth + 1")
+            assert not overflow, f"Horizontal overflow on slide {index + 1}"
+            assert box["height"] <= 850, f"Slide {index + 1} exceeds presentation viewport"
+            section.screenshot(path=str(args.output / f"slide_{index + 1:02d}.png"))
+            checks.append({"slide": index + 1, "height": box["height"], "horizontal_overflow": overflow})
+        page.keyboard.press("ArrowLeft")
+        assert page.locator("#s11").is_visible()
+        page.keyboard.press("Escape")
+        assert page.locator("section:visible").count() == 12
+        page.emulate_media(media="print")
+        page.pdf(path=str(args.output / "slides.pdf"), width="13.333in", height="7.5in",
+                 print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+        browser.close()
+        assert not errors, errors
+    (args.output / "layout_checks.json").write_text(json.dumps(checks, indent=2))
+    print(f"Checked 12 slides, local images, navigation and horizontal layout; PDF at {args.output / 'slides.pdf'}")
+
+
+if __name__ == "__main__":
+    main()
