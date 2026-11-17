@@ -1,0 +1,4 @@
+# Optional document/render tools. Install separately from the frozen training env.
+Markdown==3.9
+playwright==1.56.0
+pypdf==6.1.1

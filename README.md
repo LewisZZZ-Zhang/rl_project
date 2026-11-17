@@ -93,6 +93,7 @@ python scripts/build_slides.py
 ## 报告与展示材料
 
 - [报告工作稿](doc/REPORT.md)：方法、预实验、局限与待填的正式结果。
+- [报告浏览版](doc/REPORT.html)：从 Markdown 原文生成，适合阅读和打印；使用独立工具环境中的 `requirements-presentation.txt` 依赖运行 `python scripts/build_report.py --pdf .runtime/report-review/report.pdf` 可重新导出。
 - [12 页展示稿](doc/SLIDES.html)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
 - 展示稿模板为 `doc/SLIDES.template.html`，修改后运行 `scripts/build_slides.py`。正式结果缺失时显示“待完成”，不会用预实验替代。
 - 可选排版检查：在独立工具环境安装 Playwright 1.56.0 及匹配 Chromium 后运行 `python scripts/check_slides.py`。它检查本地图片、导航和横向溢出，并导出截图与 PDF 到 `.runtime/slide-review/`。Linux 还需浏览器依赖及可用中文字体；这些工具不属于冻结的训练环境。

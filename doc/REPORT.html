@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPO 学习率与 LIBERO 关抽屉研究报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eded;color:#1b2b38;font:17px/1.8 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+main{max-width:960px;margin:30px auto;padding:45px 60px;background:white}
+h1{font-size:32px;line-height:1.4}h2{font-size:24px;margin-top:36px;border-bottom:1px solid #d6e1e3;padding-bottom:8px}h3{font-size:19px;margin-top:24px}
+p{margin:12px 0}a{color:#126b77}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{padding:9px 12px;border:1px solid #d6e1e3;text-align:left}th{background:#edf3f3}
+img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pre-wrap;background:#f2f5f5;padding:18px;font:14px/1.8 "Microsoft YaHei",monospace}code{overflow-wrap:anywhere}
+@page{size:A4;margin:18mm 17mm 20mm}
+@media print{body{background:white;font-size:10.5pt;line-height:1.65}main{max-width:none;margin:0;padding:0}h1{font-size:22pt}h2{font-size:16pt;margin-top:22px}h3{font-size:12pt}h1,h2,h3{break-after:avoid}table,pre,img{break-inside:avoid}table{font-size:9pt}th,td{padding:6px 8px}pre{font-size:9pt}p{orphans:3;widows:3}a{color:inherit;text-decoration:none}}
+@media(max-width:700px){main{padding:24px}table{font-size:12px}}
+</style><main><h1>学习率如何影响稀疏奖励机器人操作中的 PPO</h1>
+<h2>文稿状态</h2>
+<p>研究报告工作稿，2026-11-17。正式五 seed 对照已启动，尚未完成；本文当前数值只来自验证预实验。正式结果、最终结论和作者分工将在对应证据齐全后补充，不能将本稿直接作为完整实验报告提交。</p>
+<h2>摘要</h2>
+<p>我们研究 PPO 在 LIBERO 单个关抽屉任务上的从零学习，使用 87 维特权状态、原始稀疏奖励和 Panda 连续控制。预实验固定环境与预算，仅改变学习率：在 200,704 个环境步后，seed 0 的学习率 0.0003、0.001、0.003 分别取得 100%、100%、30% 的验证成功率；基础学习率的独立 seed 1 也达到 100%。我们据此冻结 0.0003 与 0.003 两组配置，使用各五个新训练 seed 和预留测试状态检验差异。正式结果尚待完成，因此这些预实验仅支持可行性和参数选择，不构成跨 seed 性能结论。</p>
+<h2>1. 引言</h2>
+<p>机器人操作同时涉及状态感知、接触动力学、探索与策略优化。为了在课程项目中清楚分析 PPO 的行为，我们固定一个较短的操作任务——关闭柜子最上层抽屉——并先使用仿真状态输入。目标是回答两个问题：稀疏成功奖励能否支持从零学习，以及增大学习率是否会损害同预算下的学习效果。</p>
+<p>关闭任务的优势是目标明确、控制动作连续，并可通过抽屉关节位置独立检查运动进展。选择状态输入使实验主要考察控制与优化，而不是混入视觉编码器训练成本。代价是观测包含现实机器人通常无法直接取得的信息，因此结论只适用于本任务的特权状态设置，不代表视觉 LIBERO 标准榜单或真实机器人性能。</p>
+<h2>2. 环境与问题定义</h2>
+<p>使用 LIBERO-90 的 <code>KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet</code>，底层为 robosuite 1.4.0 与 MuJoCo 2.3.7。Panda 通过 OSC_POSE 控制器执行六维末端位姿增量与一维夹爪命令，控制频率 20 Hz；每回合最多 250 个计分步。重置后先执行五步零动作稳定仿真。</p>
+<p>将物理与控制器状态记为 s，仿真转移为 P(s′|s,a)，策略接收观测 o=f(s)。观测包含 qpos/qvel 共 76 维、末端和目标区域的绝对与相对位置 9 维、夹爪内部累积命令 2 维，共 87 维。动作空间为 [-1,1]⁷。折扣因子 γ=0.99。观测包含充分的任务信息，但本文不声称已经形式化证明它覆盖全部仿真器隐藏状态。</p>
+<p>沿用原始成功谓词：目标抽屉关节位置超过关闭阈值 0。成功步奖励为 1，并立即终止；其余步奖励为 0。不进行奖励塑形。250 步超时作为时间截断，训练时允许终点价值自举；成功终止不自举。策略观测进行在线标准化，评估时冻结统计，奖励不标准化。</p>
+<p>官方 50 个初始状态按索引分为训练 0–29、验证 30–39、测试 40–49。预实验只使用训练和验证；测试分区在配置冻结后才使用。我们没有使用示范动作或预训练策略。该划分只保证索引互斥，不证明测试分布明显不同于训练分布。</p>
+<h3>重置缺陷及修正</h3>
+<p>早期复现实验发现，同一模型、同一初始状态的首次与重复回放不同。检查确定 robosuite PandaGripper 的内部 <code>current_action</code> 在软重置中没有清零，导致上一回合影响下一回合。v2 协议每次重置清空两指命令，并把它们加入观测。固定动作轨迹及已训练模型的重复轨迹检查通过；旧 v1 结果仅作为诊断历史，不参与正式比较。该发现说明可复现实验除了固定 seed，还需检查控制器跨回合状态。</p>
+<h2>3. PPO 算法与实现</h2>
+<p>PPO 交替收集交互样本和执行多轮小批量优化。令 rₜ(θ)=πθ(aₜ|oₜ)/πold(aₜ|oₜ)，使用裁剪策略目标：</p>
+<p>Lclip(θ)=Eₜ[min(rₜ(θ)Âₜ, clip(rₜ(θ),1−ε,1+ε)Âₜ)]。</p>
+<p>本项目 ε=0.2，用 GAE 估计优势，λ=0.95；损失为负裁剪策略目标加 0.5 倍价值均方误差。显式熵系数为 0，仍通过高斯策略采样进行探索。算法来源为 <a href="https://arxiv.org/abs/1707.06347">Schulman 等（2017）</a>。</p>
+<p>我们使用 Stable-Baselines3 2.4.1 的 PPO，而非声称自行实现其优化器。actor 和 critic 各有两个 64 单元 Tanh 隐层，采用 Adam；每个 rollout 收集 4×256=1,024 个转移，进行 10 轮更新，minibatch 为 256，梯度范数上限为 0.5。不使用 KL 提前停止。裁剪目标本身不保证实际 KL 或所有概率比有硬上界。</p>
+<pre><code class="language-text">初始化策略、价值网络、优化器与观测归一化统计
+重复至达到固定环境步数预算：
+    在四个训练环境中各收集 256 步
+    对时间截断做价值自举，计算 GAE 优势和回归目标
+    重复十轮，每轮打乱样本并分成四个 minibatch：
+        标准化优势，计算裁剪策略损失和价值损失
+        反向传播，裁剪梯度，执行 Adam 更新
+    按固定间隔用确定性策略评估，不更新评估统计
+最后一次优化后评估并保存最终模型
+</code></pre>
+<p>完整参数、控制器配置和日志时序见 <a href="METHODS.md">METHODS</a>。</p>
+<h2>4. 实验设计</h2>
+<h3>4.1 参数选择与确认性实验分离</h3>
+<p>预实验比较三个学习率，预算均为 200,704 步。它们不参与正式跨 seed 统计。正式 A=0.0003、B=0.003，除学习率外保持相同设置，每组使用 seeds 101–105，从零初始化十个模型。清单在首次测试之前提交为 Git <code>89ff2e7</code>，记录源码和依赖指纹。</p>
+<p>两组在相同 seed 上配对，但独立训练，不共享权重。每 20,480 步评估十个固定测试初始状态，并在最终预算后再评估。不会根据测试结果改变超参数、提前停训、剔除 seed 或选择“最佳”模型。主结果使用固定预算的最终检查点。</p>
+<h3>4.2 指标与不确定性</h3>
+<p>每个训练 seed 先对十个测试回合求平均，再跨五个训练 seed 求均值与样本标准差。误差带是 seed 间标准差，不是置信区间，不能把五十个测试回合视为五十次独立训练。</p>
+<p>每组提供三张图，共六张：训练和测试回报同图、测试成功率、测试终点关闭距离。训练回报是最近至多 100 个完整回合的滚动均值，策略为随机采样；测试使用确定性策略和固定状态，因此两条曲线的差异不能直接视为泛化差距。</p>
+<p>由于成功即终止且仅成功奖励为 1，平均未折扣回报与成功率在本任务中完全对应。成功率图用于检查奖励语义，独立信息主要来自关闭距离和行为回放。关闭距离定义为 max(0,−抽屉关节位置)，以米计。额外记录 PPO 的近似 KL、clip fraction、策略标准差和价值 explained variance，但这些诊断不替代任务表现。</p>
+<h2>5. 当前验证预实验结果</h2>
+<table>
+<thead>
+<tr>
+<th>学习率</th>
+<th style="text-align: right;">训练 seed</th>
+<th style="text-align: right;">环境步数</th>
+<th style="text-align: right;">最终验证成功率</th>
+<th style="text-align: right;">平均剩余关闭距离</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0003</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200,704</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0 m</td>
+</tr>
+<tr>
+<td>0.0003</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">200,704</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0 m</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200,704</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0 m</td>
+</tr>
+<tr>
+<td>0.003</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200,704</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">0.05699 m</td>
+</tr>
+</tbody>
+</table>
+<p>所有数值来自完整验证状态 30–39。0.001 同样表现良好，因此不将其描述为失败配置。单 seed 结果不能给出一般性的学习率优劣排序；正式多 seed 实验将检验选定两组的差异。</p>
+<h3>5.1 更新诊断</h3>
+<p>对 seed 0 各候选最后 20 个不同的已记录更新计数取中位数，得到以下描述性统计。此窗口仅用于诊断，不是模型选择规则。</p>
+<table>
+<thead>
+<tr>
+<th>学习率</th>
+<th style="text-align: right;">近似 KL</th>
+<th style="text-align: right;">clip fraction</th>
+<th style="text-align: right;">策略标准差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0003</td>
+<td style="text-align: right;">0.0161</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">0.783</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td style="text-align: right;">0.1097</td>
+<td style="text-align: right;">0.447</td>
+<td style="text-align: right;">0.526</td>
+</tr>
+<tr>
+<td>0.003</td>
+<td style="text-align: right;">5.2741</td>
+<td style="text-align: right;">0.834</td>
+<td style="text-align: right;">0.203</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="验证预实验的优化诊断" src="results/pilot_v2_optimizer_diagnostics/optimizer_diagnostics.png" /></p>
+<p>较大学习率伴随更大的策略分布变化和更快下降的探索标准差，与其较差的任务表现一致。但 0.001 的 KL 高于基础配置仍能成功，说明不能用单个 KL 阈值等同于失败；也不能仅凭相关性区分过大更新、探索减少及其他因素的作用。当前没有额外因果消融。</p>
+<h3>5.2 具体行为</h3>
+<p>为避免只挑成功片段，两个 seed 0 模型均回放预先固定的验证状态 30、31、32。基础配置均在 16 步关闭抽屉。高学习率模型三个回合均在 250 步超时，终点距关闭阈值分别为 0.1325、0.1511、0.0611 米；终点末端到目标区域距离分别为 0.684、1.142、0.921 米。</p>
+<p>在状态 30，高学习率模型曾把剩余距离缩小到约 0.0993 米，但最终回到 0.1325 米，说明“接触后有进展”不等于完成或保持任务目标。截图显示该回合结束时末端已离开抽屉附近。这些选定回放用于解释失败模式，不能用三个回合的 0% 替代完整验证集的 30%。</p>
+<h2>6. 正式结果：待实验完成</h2>
+<p>十次独立训练正在运行。此处将加入每个 seed 的最终结果、跨 seed 均值和样本标准差、六张规定图表以及相同预算下的解释。只有在全部运行满足冻结清单、日志完整且统计检查通过后才填入结果。</p>
+<h2>7. 局限与结论边界</h2>
+<p>本研究只有一个任务、少量固定初始状态和五个正式训练 seed；它无法支持对整个 LIBERO、任意初始场景或真实机器人性能的结论。策略使用特权状态，未解决视觉与语言问题。索引分区不是强分布外泛化测试。成功率与回报冗余，距离指标也不能完整描述动作安全性或物理合理性。</p>
+<p>我们采用现有 PPO 实现，贡献主要是受控实验、环境适配、重置诊断、复现流程和失败分析，而非新算法。正式结果未完成前，只能得出“原始稀疏奖励下存在可学习信号，参数选择值得进一步验证”的阶段结论。</p>
+<h2>8. 复现、代码来源与工具使用</h2>
+<p>源码、配置、方法说明和小型结果摘要纳入私有 Git；第三方 LIBERO 固定 commit，模型、数据和完整运行日志保留本地。运行命令见 <a href="../README.md">README</a>，逐次实验和操作纠正见 <a href="RESEARCH_LOG.md">RESEARCH_LOG</a>。Codex 协助编写环境适配、实验工具、诊断与文稿；PPO 来自 Stable-Baselines3，环境来自 LIBERO/robosuite/MuJoCo。作者需要复核技术内容并按课程要求说明工具使用与个人分工。</p>
+<p>参考算法论文：<a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>，本仓库亦保存 <a href="1707.06347v2.pdf">PDF</a>。</p></main></html>
