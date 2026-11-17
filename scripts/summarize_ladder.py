@@ -112,10 +112,14 @@ def audit(runs, config_path):
     if sorted(s["seed"] for s in summaries) != sorted(reference["seeds"]):
         raise ValueError("Missing planned seeds")
     rates = [s["success_rate"] for s in summaries]
+    feasible = [{"seed": r["seed"], "evaluation": r["evaluation"], "step": r["step"],
+                 "success_rate": r["success_rate"]} for r in curves if r["success_rate"] >= 0.8]
     summary = {"config": reference, "seeds": summaries,
         "mean_success_rate": statistics.mean(rates),
         "sample_std_success_rate": statistics.stdev(rates) if len(rates) > 1 else None,
         "stable_pass": statistics.mean(rates) >= 0.8 and min(rates) >= 0.6,
+        "observed_feasible": bool(feasible), "feasibility_evidence": feasible,
+        "feasibility_note": "Exploratory task progression uses any scheduled checkpoint >=80%; primary results remain all final checkpoints.",
         "selection": "all fixed-budget final checkpoints", "test_evaluated": False}
     return summary, curves, artifacts
 

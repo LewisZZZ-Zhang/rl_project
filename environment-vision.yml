@@ -1,0 +1,8 @@
+name: rl-vision
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+# After fetching pinned LIBERO, install requirements-vision-lock.txt from repo root.

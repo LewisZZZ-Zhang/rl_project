@@ -40,9 +40,12 @@ def coordinator_alive(pid, runs):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--adopt-microwave", type=Path, required=True)
+    parser.add_argument("--adopt-microwave", type=Path)
+    parser.add_argument("--start-task", choices=[task for task, _ in TASK_STAGES], default="close_microwave")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.start_task == "close_microwave" and args.adopt_microwave is None:
+        parser.error("The first task must adopt the existing microwave pilot")
     args.output.mkdir(parents=True, exist_ok=False)
     history = []
 
@@ -63,7 +66,8 @@ def main():
             raise RuntimeError(f"Child exited {code}; inspect {log}")
 
     try:
-        for task, label in TASK_STAGES:
+        start = [task for task, _ in TASK_STAGES].index(args.start_task)
+        for task, label in TASK_STAGES[start:]:
             for extended in (False, True):
                 suffix = "-long" if extended else ""
                 config = Path(f"configs/ladder-{label}-proprio{suffix}.json")
@@ -97,8 +101,8 @@ def main():
                 history.append({"task": task, "stage": stage, "runs": str(runs),
                     "config": str(config), "summary": str(result_dir / "summary.json"),
                     "success_rates": [s["success_rate"] for s in summary["seeds"]],
-                    "stable_pass": summary["stable_pass"]})
-                if summary["stable_pass"]:
+                    "stable_pass": summary["stable_pass"], "observed_feasible": summary["observed_feasible"]})
+                if summary["observed_feasible"]:
                     break
                 if extended:
                     record("visual_comparison_required", task=task, state_runs=str(runs),

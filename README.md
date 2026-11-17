@@ -149,7 +149,7 @@ MUJOCO_GL=egl python -m rl_project.evaluate outputs/drawer_proprio_pilot/seed401
 
 ## 当前扩展：8 维任务阶梯
 
-简单关抽屉的三个 8 维 seed 已全部通过。目前先做稍难的关微波炉门，之后按预定规则尝试开抽屉和放碗。每个任务先三个 seed 各 200,704 步；不稳定则验证 1,003,520 步预算，再决定是否在同任务加入双相机。完整决策标准见[计划第 11 节](doc/PROJECT_PLAN.md)。此处各任务从零训练，并非策略迁移的 curriculum learning。
+简单关抽屉的三个 8 维 seed 已全部通过。目前先做稍难的关微波炉门，之后按预定规则尝试开抽屉和放碗。每个任务先三个 seed 各 200,704 步；预算内未观察到可行策略才验证 1,003,520 步预算，再决定是否在同任务加入双相机。可行性与跨 seed 稳定性分开记录，修正后的决策标准见[计划第 11.1 节](doc/PROJECT_PLAN.md)。此处各任务从零训练，并非策略迁移的 curriculum learning。
 
 微波炉启动命令（要求全新的输出目录）：
 
@@ -177,3 +177,10 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_
 ```
 
 微波炉首轮已完成：三个 seed 最终验证为 30%、0%、0%，目前按预定规则运行长预算，详见[报告附录 C](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign/status.json`。在其运行期间不要重复启动同一阶段。
+
+独立 GPU 环境已安装，CUDA 矩阵运算通过。重建可使用 `environment-vision.yml`，随后在仓库根目录执行 `python -m pip install -r requirements-vision-lock.txt`；先按前文获取固定版本 LIBERO。当前机器环境路径是 `.runtime/envs/rl-vision`。下面的三 seed 配置仅作短回合工程检查，不是研究成绩：
+
+```bash
+bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python scripts/run_visual_pilots.py \
+  --config configs/ladder-visual-gpu-smoke.json --runs outputs/vision_gpu_smoke
+```

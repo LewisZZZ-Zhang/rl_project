@@ -320,3 +320,13 @@ CUDA 安装主包已下载；从该官方 wheel 的 METADATA 核对剩余依赖�
 保留并逐包检查六个已经完整下载的官方 wheel（torch、torchvision、nvrtc、CUDA runtime、CUPTI、cuDNN），ZIP CRC 均通过，复制到 .runtime/vision-wheels；文件哈希记录在 outputs/ladder_preflight/recovered_cuda_wheels.json。正在运行的预取进程 33479 未重启。新的独立后台恢复器 PID 34127 等待预取退出后，从本地包安装；仅缺失包再从官方源补齐，最后执行 pip check。状态保存在 outputs/ladder_preflight/vision_install_status.json，日志 /tmp/rl-vision-recovery.log。实际 CUDA 运算与视觉训练仍须安装后验证。
 
 独立检查原 rl-ppo 的 torch 仍为 2.5.1+cpu，冻结训练环境未改动。
+
+### 看到可行策略后修正推进判据
+
+长预算 301,056 步预定验证为 100%、0%、0%。这使“某个模型已能完成任务”与“各 seed 都稳定学会”的区别变得具体：不能再用跨 seed 均值未达门槛宣称 8 维做不到。为忠实于用户要求的逐级能力边界，修正后续推进规则，完整说明见计划 11.1。该修正发生在看到中途成绩之后，属于探索性决策，不伪称事前规则；当前百万步预算、最终成绩口径和全部 seed 保留均不变。
+
+汇总器增加任一预定检查点达到 80% 的可行性证据，同时保留最终稳定性指标。更新后的调度器按可行性推进，并支持从指定下一任务开始；正在运行的旧调度器未重启，其可能产生的视觉节点必须由新判据复核，不能自动据此启动视觉。
+
+保留 seed 501 在 301,056 步的中途模型及配对归一化统计，检查实际模型步数及 RMS 计数一致，独立重跑十个验证状态全部成功。该模型根据验证表现选择，仅作能力诊断，不替代最终主成绩；小型检查点归档及逐回合验证记录位于 microwave_proprio/feasibility_checkpoint。该证据进一步支持先继续更难任务，而非将微波炉提前判为 8 维能力边界。
+
+所有 15 个 CUDA 安装包就绪后，独立恢复器成功从本地安装，pip check 通过。实际 CUDA 矩阵运算通过，版本 torch 2.5.1+cu124 / CUDA 12.4，设备 RTX 4070 Laptop。保存独立 GPU 环境清单和可安装版本锁；只将本机不可移植的 packaging 构建路径转换成同版本 26.3，并把两个 editable 项目改为本地路径，原始 pip freeze 保留在 outputs。三个 GPU smoke 使用 seeds 991–993、单环境、8 步回合、256 训练步，仅验证工程链路，不纳入研究结果。

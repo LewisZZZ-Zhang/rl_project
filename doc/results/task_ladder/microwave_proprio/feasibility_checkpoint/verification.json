@@ -1,0 +1,72 @@
+{
+  "kind": "validation-selected intermediate checkpoint; diagnostic only; not primary final score",
+  "seed": 501,
+  "step": 301056,
+  "successes": 10,
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "steps": 65,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 31,
+      "steps": 31,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 32,
+      "steps": 21,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 33,
+      "steps": 35,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 34,
+      "steps": 27,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 35,
+      "steps": 21,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 36,
+      "steps": 35,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 37,
+      "steps": 25,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 38,
+      "steps": 28,
+      "success": true,
+      "goal_gap": 0.0
+    },
+    {
+      "initial_state_id": 39,
+      "steps": 34,
+      "success": true,
+      "goal_gap": 0.0
+    }
+  ],
+  "sha256": {
+    "latest_model.zip": "48e3e1e0cb4619746ee1945090ef857c51954728d492f4152f53b5242465800c",
+    "latest_vecnormalize.pkl": "2622773a8c678b4bfcfd251bea59292990f517b825ec9abcdf14a56ae2077b11"
+  }
+}
