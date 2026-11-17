@@ -35,3 +35,14 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python \
 ```
 
 同一 campaign 只启动一个接续进程，先检查现有进程和输出状态，不能重复执行上述命令。
+
+两组全部完成后，使用配对汇总重新审计六个最终模型，输出逐 seed 差值、逐验证初态结果、输入文件哈希和学习曲线。该入口拒绝未完成的运行以及任务、seed、预算、奖励或代码不匹配的对照：
+
+```bash
+/home/lewis/miniconda3/envs/rl-ppo/bin/python scripts/compare_ladder_modalities.py \
+  --state-runs outputs/ladder_state_campaign_v2/open-drawer-proprio-long \
+  --state-config configs/ladder-open-drawer-proprio-long.json \
+  --visual-runs outputs/ladder_visual_continuation/open-drawer-visual-long \
+  --visual-config configs/ladder-open-drawer-visual-long.json \
+  --output outputs/ladder_open_drawer_modality_comparison
+```
