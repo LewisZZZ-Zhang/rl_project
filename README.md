@@ -40,7 +40,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
 
 ## 当前状态
 
-Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 正在从零重新训练。详见[实验记录](doc/RESEARCH_LOG.md)。
+Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 的 seed 0 预实验已完成：学习率 0.0003、0.001、0.003 的最终验证成功率分别为 100%、100%、30%。这些是单 seed 验证结果，正式研究使用新的五个训练 seed。详见[实验记录](doc/RESEARCH_LOG.md)和[方法说明](doc/METHODS.md)。
 
 初始场景截图：`MUJOCO_GL=egl python -m rl_project.render_task`。预实验汇总：`python -m rl_project.summarize outputs/pilot_sparse_seed0 --output doc/results/pilot_sparse_seed0`。
 
@@ -66,3 +66,16 @@ MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.eval
 默认回放验证状态 30、31、32，输出目录必须不存在。它用于行为诊断，正式数值结果以固定完整验证流程为准。
 
 项目安排见 [PROJECT_PLAN](doc/PROJECT_PLAN.md)。
+
+## 正式对照实验
+
+学习率 A=0.0003、B=0.003，其他设置相同；两组各五个独立训练 seed，预算各 200,704 步。运行前冻结源码和依赖指纹，测试分区不用于调参或选择最佳模型。
+
+```bash
+python -m rl_project.run_study configs/study-v2-lr-confirmatory.json \
+  --runs outputs/study_v2_lr --jobs 2
+python -m rl_project.aggregate configs/study-v2-lr-confirmatory.json \
+  --runs outputs/study_v2_lr --output doc/results/study_v2_lr
+```
+
+汇总要求全部十次运行完成并满足清单约定。运行器跳过已完成且匹配的运行，遇到未完成目录会停止并要求检查，不覆盖或静默重跑。
