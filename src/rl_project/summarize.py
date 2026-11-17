@@ -26,15 +26,20 @@ def main():
         mean_return=("return", "mean"), success_rate=("success", "mean"),
         closure_distance=("closure_distance", "mean"))
     train = pd.read_csv(args.run / "progress.csv")
+    manifest = json.loads((args.run / "manifest.json").read_text())
+    protocol = manifest.get("environment_protocol", "v1")
     episodes = pd.concat([pd.read_csv(p, comment="#") for p in args.run.glob("train_*.monitor.csv")], ignore_index=True)
     summary = {
         "run": str(args.run), "scope": "single-seed pilot; validation only",
+        "environment_protocol": protocol,
+        "limitations": ("Legacy v1 has cross-episode gripper command leakage; diagnostic only"
+                        if protocol == "v1" else "One training seed; no robustness or final test claim"),
         "completed": json.loads((args.run / "complete.json").read_text()),
         "training_episodes": len(episodes),
         "training_successes": int(episodes["is_success"].sum()),
         "final_validation": grouped.iloc[-1].to_dict(),
         "best_validation_success_rate": float(grouped.success_rate.max()),
-        "manifest": json.loads((args.run / "manifest.json").read_text()),
+        "manifest": manifest,
     }
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2))
@@ -52,7 +57,8 @@ def main():
     for ax in axes:
         ax.set_xlabel("Training environment steps")
         ax.grid(alpha=0.25)
-    fig.suptitle("Exploratory PPO pilot — one seed, no across-run uncertainty estimate")
+    fig.suptitle(f"Exploratory PPO pilot ({protocol}) — one seed, no across-run uncertainty estimate"
+                 + ("\nLegacy reset defect: diagnostic results only" if protocol == "v1" else ""))
     fig.tight_layout()
     fig.savefig(args.output / "pilot_curves.png", dpi=160)
     plt.close(fig)

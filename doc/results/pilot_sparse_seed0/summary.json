@@ -1,6 +1,8 @@
 {
   "run": "outputs/pilot_sparse_seed0",
   "scope": "single-seed pilot; validation only",
+  "environment_protocol": "v1",
+  "limitations": "Legacy v1 has cross-episode gripper command leakage; diagnostic only",
   "completed": {
     "timesteps": 50176
   },
