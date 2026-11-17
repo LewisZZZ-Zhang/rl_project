@@ -312,3 +312,11 @@ seeds 501–503 全部正常完成 200,704 步，最终验证分别 30%、0%、0
 对短预算 seed 501 固定验证状态 30 的机器人初始状态、所有速度和重置 seed，只改变门 qpos。预设诊断网格为 −2.05、−1.85、−1.65、−1.45、−1.30 rad；前三项在 250 步失败，后两项在 31/40 步成功。五次初始 state8 与第一步动作均逐元素相同。该合成初态诊断只说明这个策略的有效门姿态范围有限，不构成视觉必要性的证明，也不替代官方验证统计。原始数据、脚本和限制加入报告 C.4；任务推进标准未变。
 
 CUDA 安装主包已下载；从该官方 wheel 的 METADATA 核对剩余依赖版本，使用最多四个下载子进程预取后续库到 .runtime/vision-wheels，主安装进程保持运行。未改变版本要求或改用非官方来源。
+
+### CUDA 安装进程恢复
+
+原安装工具句柄返回退出码 143；宿主确认原 shell 31482 和 pip 31483 均已消失，日志没有提供更具体的终止原因。状态阶梯和三个长预算训练进程仍在正常运行。没有把工具观测超时当作进程退出；是在收到终态并检查真实 PID 后才恢复安装。
+
+保留并逐包检查六个已经完整下载的官方 wheel（torch、torchvision、nvrtc、CUDA runtime、CUPTI、cuDNN），ZIP CRC 均通过，复制到 .runtime/vision-wheels；文件哈希记录在 outputs/ladder_preflight/recovered_cuda_wheels.json。正在运行的预取进程 33479 未重启。新的独立后台恢复器 PID 34127 等待预取退出后，从本地包安装；仅缺失包再从官方源补齐，最后执行 pip check。状态保存在 outputs/ladder_preflight/vision_install_status.json，日志 /tmp/rl-vision-recovery.log。实际 CUDA 运算与视觉训练仍须安装后验证。
+
+独立检查原 rl-ppo 的 torch 仍为 2.5.1+cpu，冻结训练环境未改动。
