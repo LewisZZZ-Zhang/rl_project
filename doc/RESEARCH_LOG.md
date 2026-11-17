@@ -102,3 +102,9 @@ v2 已通过 Gymnasium 接口、同 seed 重置、跨回合逐步轨迹完全一
 - [0.001 结果](results/pilot_v2_lr1e3_seed0/summary.json)
 
 两组均表现良好，不能把它们作为已证实的好/坏对照。接下来运行 0.003、seed 0 的候选，并以 0.0003、seed 1 重复基础配置，检查对初始化的敏感性。这些都是验证集预实验；正式 seeds 101–105 和测试状态 40–49 继续保留。
+
+### 已训练策略的重复重置审计
+
+使用 v2、学习率 0.0003、seed 0 的最终模型，对验证状态 30、31、32 各连续执行三次相同 seed 的确定性策略回放。每次回合均为 16 步；同一状态的三次完整观测轨迹逐元素完全一致。该检查补充固定动作的重置测试，仅覆盖上述模型和三个验证状态，不代表所有策略或状态均已验证。
+
+审计命令：`python -m rl_project.audit_reset outputs/pilot_v2_lr3e4_seed0 --output doc/results/pilot_v2_lr3e4_seed0/reset_audit.json`。脚本在轨迹不一致时直接失败；[审计结果](results/pilot_v2_lr3e4_seed0/reset_audit.json)记录模型 SHA256，模型文件保留在本地 `outputs/`。
