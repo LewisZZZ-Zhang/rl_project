@@ -54,4 +54,13 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
 
 续训保留模型、优化器和归一化统计，但重新初始化环境；它不是新的独立训练 seed。正式多 seed 实验应从零开始。
 
+记录指定验证状态的视频与动作轨迹：
+
+```bash
+MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.evaluate \
+  outputs/pilot_sparse_seed0 --output outputs/pilot_sparse_seed0_video --video
+```
+
+默认回放验证状态 30、31、32，输出目录必须不存在。它用于行为诊断，正式数值结果以固定完整验证流程为准。
+
 项目安排见 [PROJECT_PLAN](doc/PROJECT_PLAN.md)。
