@@ -1,4 +1,4 @@
-"""Run a bounded set of fresh bowl pilots and record actual child exit codes."""
+"""Run bounded fresh bowl or drawer pilots and record actual child exit codes."""
 
 import argparse
 import json
@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/bowl-proprio-pilot.json"))
     parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--module", choices=("rl_project.bowl_pilot", "rl_project.drawer_proprio"),
+                        default="rl_project.bowl_pilot")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     if not 1 <= len(config["seeds"]) <= 3 or len(set(config["seeds"])) != len(config["seeds"]):
@@ -26,7 +28,7 @@ def main():
             name = f"seed{seed}"
             handles[name] = (args.runs / f"{name}.log").open("w")
             processes[name] = subprocess.Popen([
-                sys.executable, "-m", "rl_project.bowl_pilot", "--config", str(args.config),
+                sys.executable, "-m", args.module, "--config", str(args.config),
                 "--seed", str(seed), "--output", str(args.runs / name)],
                 stdout=handles[name], stderr=subprocess.STDOUT, env=child_env)
         while True:

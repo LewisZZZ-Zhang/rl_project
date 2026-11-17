@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from rl_project.bowl_env import BowlEnv
+from rl_project.env import DrawerEnv
 from rl_project.proprio import ProprioObservation, quaternion_to_axis_angle
 
 
@@ -14,9 +15,10 @@ def test_axis_angle_known_rotations():
                                [0, 0, np.pi / 2])
 
 
-def test_robot_sensors_and_object_invariance():
+@pytest.mark.parametrize("environment", [BowlEnv, DrawerEnv])
+def test_robot_sensors_and_object_invariance(environment):
     """Match native robot sensors and remain unchanged when only objects move."""
-    env = ProprioObservation(BowlEnv())
+    env = ProprioObservation(environment())
     try:
         obs, _ = env.reset(seed=17, options={"initial_state_id": 0})
         native = env.unwrapped.native
