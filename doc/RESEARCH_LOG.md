@@ -280,3 +280,11 @@ A 五个 seed 的最终测试成功率均为 100%；B 依次为 100%、0%、50%�
 视觉 CPU smoke 以单环境、8 步回合、256 训练步完成，专门验证数据流，绝不计入研究结果。保存模型的 state 仍为 8 维，图像为两路 uint8 3×84×84；只有 state 进入 VecNormalize，图像保持原值再由策略预处理。改变任一路门图像时编码特征会变，两路卷积均获得非零反向梯度。证据为 preflight/vision_cpu_pipeline_checks.json；CUDA 环境安装仍在下载，正式视觉实验尚未开始。
 
 汇总工具新增对实际保存模型的预算、actor/critic 输入、视觉观测空间和归一化统计检查，不仅依赖 manifest 标签；并生成各 seed 的成功率及物理进度曲线。已完成 smoke 的审计与曲线生成通过，原正式训练文件未更改。
+
+### WSL 相机渲染性能检查
+
+实测默认 EGL 是 Mesa llvmpipe 软件渲染，而非 NVIDIA GPU。20 次固定状态双相机渲染约 12.6 次/秒。参考 Microsoft WSLg 的 GPU 选择说明，使用 GLX/隐藏 GLFW 上下文、D3D12 后端、NVIDIA 适配器后，实际渲染器为 D3D12 (NVIDIA GeForce RTX 4070 Laptop GPU)，同样短测约 26.7 次/秒。两路图像已人工查看正常。短测期间还有 CPU 基线训练，不把它作为受控论文速度对照。
+
+增加 scripts/with_wsl_gpu_rendering.sh，仅对启动进程设置环境变量，不修改系统配置、第三方源码或当前无视觉训练。后续视觉正式训练与回放使用同一 GLX 路径；之前 EGL/CPU smoke 只作接口验证，不混合为视觉成绩。初次渲染器诊断因先导入 OpenGL、后初始化 EGL 导致平台冲突；明确平台并在环境创建后读 GL 信息即修复，原训练不受影响。
+
+官方说明：https://github.com/microsoft/wslg/wiki/GPU-selection-in-WSLg 。CUDA 推理/优化与 OpenGL 相机渲染是两条独立路径，不能以 nvidia-smi 可用代替渲染器检查。

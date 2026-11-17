@@ -168,3 +168,10 @@ MUJOCO_GL=egl python scripts/replay_ladder.py --run outputs/ladder_microwave_pro
 ```
 
 视觉路径保留 8 维状态，另加 agentview/手腕相机各 84×84 RGB。改变门角度时图像会改变，而机器人状态不变；该输入检查已通过。视觉 CUDA 环境在 `.runtime/envs/rl-vision` 单独准备，尚未开始视觉研究训练；CPU 运行环境仍为 `rl-ppo`。
+
+本机 WSL 的默认 EGL 实测落到 llvmpipe 软件渲染。视觉训练应通过以下包装器启动，使用已验证的 WSLg D3D12/NVIDIA 渲染路径；包装器只设置当前进程环境变量。CUDA 训练仍须在独立视觉环境安装完成后验证。
+
+```bash
+bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_project.ladder_train \
+  --config <frozen-visual-config.json> --seed <planned-seed> --output <new-output-directory>
+```
