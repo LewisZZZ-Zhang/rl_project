@@ -1,0 +1,290 @@
+[
+  {
+    "step": 1,
+    "action": [
+      -1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 2,
+    "action": [
+      -1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 3,
+    "action": [
+      -1.0,
+      1.0,
+      -0.2915137708187103,
+      -0.17807500064373016,
+      1.0,
+      -0.6863020062446594,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 4,
+    "action": [
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      0.1516774594783783,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 5,
+    "action": [
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      0.5360490083694458,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 6,
+    "action": [
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      0.6939172148704529,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 7,
+    "action": [
+      -0.7686759233474731,
+      0.73711097240448,
+      -1.0,
+      -1.0,
+      1.0,
+      0.2924489974975586,
+      0.3882189393043518
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 8,
+    "action": [
+      0.8239434957504272,
+      -0.2405708134174347,
+      -1.0,
+      -1.0,
+      1.0,
+      -0.15543091297149658,
+      1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 9,
+    "action": [
+      1.0,
+      -0.4560815691947937,
+      -1.0,
+      -1.0,
+      1.0,
+      -0.17964735627174377,
+      1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 10,
+    "action": [
+      1.0,
+      0.14871300756931305,
+      -1.0,
+      -1.0,
+      1.0,
+      -0.04168643802404404,
+      1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 11,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      -0.9132895469665527,
+      1.0,
+      0.24957048892974854,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 12,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      -0.19393318891525269,
+      1.0,
+      0.20712366700172424,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 13,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      0.46253708004951477,
+      0.2556522488594055,
+      -0.056814663112163544,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.3280069733336066,
+    "goal_gap": 1.3230069733336067,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 14,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -0.2060081958770752,
+      -1.0
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -1.0569906311821278,
+    "goal_gap": 1.0519906311821279,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 15,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -0.053618423640728,
+      -0.2595007121562958
+    ],
+    "reward": 0.0,
+    "is_success": false,
+    "initial_state_id": 32,
+    "joint_qpos": -0.40198646335464866,
+    "goal_gap": 0.39698646335464866,
+    "goal_gap_unit": "rad"
+  },
+  {
+    "step": 16,
+    "action": [
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      0.1000659242272377,
+      0.535424530506134
+    ],
+    "reward": 1.0,
+    "is_success": true,
+    "initial_state_id": 32,
+    "joint_qpos": 0.09470784791853983,
+    "goal_gap": 0.0,
+    "goal_gap_unit": "rad"
+  }
+]

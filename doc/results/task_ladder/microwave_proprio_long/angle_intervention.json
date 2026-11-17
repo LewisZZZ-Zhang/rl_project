@@ -1,0 +1,92 @@
+{
+  "kind": "post_hoc_counterfactual_diagnostic_not_official_validation",
+  "robot_initial_state_id": 30,
+  "reset_seed": 10000,
+  "model_seed": 501,
+  "budget": 1003520,
+  "intervention": "door qpos only after reset; all qvel and robot state held fixed",
+  "identical_initial_state8": true,
+  "identical_first_policy_action": true,
+  "initial_state8": [
+    -0.2067422866821289,
+    0.007750482764095068,
+    1.1776154041290283,
+    3.144348621368408,
+    -0.002135427435860038,
+    -0.06599811464548111,
+    0.020676264539361,
+    -0.020673057064414024
+  ],
+  "first_action": [
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    -1.0,
+    -1.0
+  ],
+  "records": [
+    {
+      "intervened_initial_door_angle_rad": -2.05,
+      "steps": 20,
+      "return": 1.0,
+      "final": {
+        "is_success": true,
+        "initial_state_id": 30,
+        "joint_qpos": 0.05451987714531235,
+        "goal_gap": 0.0,
+        "goal_gap_unit": "rad"
+      }
+    },
+    {
+      "intervened_initial_door_angle_rad": -1.85,
+      "steps": 18,
+      "return": 1.0,
+      "final": {
+        "is_success": true,
+        "initial_state_id": 30,
+        "joint_qpos": 0.05656613951421332,
+        "goal_gap": 0.0,
+        "goal_gap_unit": "rad"
+      }
+    },
+    {
+      "intervened_initial_door_angle_rad": -1.65,
+      "steps": 17,
+      "return": 1.0,
+      "final": {
+        "is_success": true,
+        "initial_state_id": 30,
+        "joint_qpos": 0.038746789306705984,
+        "goal_gap": 0.0,
+        "goal_gap_unit": "rad"
+      }
+    },
+    {
+      "intervened_initial_door_angle_rad": -1.45,
+      "steps": 17,
+      "return": 1.0,
+      "final": {
+        "is_success": true,
+        "initial_state_id": 30,
+        "joint_qpos": 0.08134103912715097,
+        "goal_gap": 0.0,
+        "goal_gap_unit": "rad"
+      }
+    },
+    {
+      "intervened_initial_door_angle_rad": -1.3,
+      "steps": 17,
+      "return": 1.0,
+      "final": {
+        "is_success": true,
+        "initial_state_id": 30,
+        "joint_qpos": 0.07043438723220719,
+        "goal_gap": 0.0,
+        "goal_gap_unit": "rad"
+      }
+    }
+  ],
+  "limits": "Single trained seed and one robot initialization. Later proprioception can differ through contact; this does not prove visual necessity."
+}

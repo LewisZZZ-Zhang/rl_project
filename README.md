@@ -176,7 +176,7 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_
   --config <frozen-visual-config.json> --seed <planned-seed> --output <new-output-directory>
 ```
 
-微波炉首轮已完成：三个 seed 最终验证为 30%、0%、0%，目前按预定规则运行长预算，详见[报告附录 C](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign/status.json`。在其运行期间不要重复启动同一阶段。
+微波炉短预算最终验证为 30%、0%、0%，长预算为 100%、100%、0%，已确认 8 维可行性，现继续开抽屉，详见[报告附录 C](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign_v2/status.json`。旧 campaign 的视觉标记来自已替代的稳定性判据，不代表正在运行视觉实验。在调度器运行期间不要重复启动同一阶段。
 
 独立 GPU 环境已安装，CUDA 矩阵运算通过。重建可使用 `environment-vision.yml`，随后在仓库根目录执行 `python -m pip install -r requirements-vision-lock.txt`；先按前文获取固定版本 LIBERO。当前机器环境路径是 `.runtime/envs/rl-vision`。下面的三 seed 配置仅作短回合工程检查，不是研究成绩：
 

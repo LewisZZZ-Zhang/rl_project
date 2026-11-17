@@ -352,7 +352,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <h3>C.1 协议与当前阶段</h3>
 <p>在关抽屉基线完成后，选择 <code>KITCHEN_SCENE6_close_the_microwave</code>。它仍以推动为主，但目标门绕铰链旋转。任务顺序依据操作复杂度预设，并不声称所有任务已有严格的难度排名。actor 和 critic 仍只看同一 8 维机器人传感器；原始稀疏奖励、250 步回合、4 个采样环境、学习率 0.0003 及其余 PPO 设置保持一致。</p>
 <p>预先规定：三个 seed 的最终验证平均成功率至少 80%，且每个 seed 至少 60%，才算“稳定通过”。短预算未通过，则相同 seed 从零训练 1,003,520 步；长预算仍未通过时，在该任务做相同 seed/预算的视觉对照。此标准是工程上的稳定性门槛，不是证明 8 维观测下任务不可解的数学判据。训练与验证分别使用本任务官方初始状态 0–29、30–39，不使用测试状态或示范。</p>
-<p>本节已完成的是 seeds 501–503 各 200,704 步的短预算实验。长预算已经启动，尚无最终结果；视觉对照也尚未启动。配置见 <a href="../configs/ladder-microwave-proprio.json">短预算清单</a>及<a href="../configs/ladder-microwave-proprio-long.json">长预算清单</a>。</p>
+<p>本节包含 seeds 501–503 各 200,704 步的短预算实验，以及随后各 1,003,520 步的长预算实验（见 C.6）。微波炉已观察到 8 维可行策略，继续测试开抽屉；尚未在该任务启动视觉对照。配置见 <a href="../configs/ladder-microwave-proprio.json">短预算清单</a>及<a href="../configs/ladder-microwave-proprio-long.json">长预算清单</a>。</p>
 <h3>C.2 全部最终模型结果</h3>
 <table>
 <thead>
@@ -397,7 +397,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="状态 30 的失败终点" src="results/task_ladder/microwave_proprio/behavior_seed501/state_30_final.png" /></p>
 <p><img alt="状态 32 的成功终点" src="results/task_ladder/microwave_proprio/behavior_seed501/state_32_final.png" /></p>
 <p>图像只用于回放，未输入这个 8 维策略。完整<a href="results/task_ladder/microwave_proprio/summary.json">汇总</a>、<a href="results/task_ladder/microwave_proprio/evidence.zip">原始证据</a>和<a href="results/task_ladder/microwave_proprio/behavior_seed501/replay.json">回放记录</a>已归档；ZIP 的 CRC 和逐文件 SHA256 已独立复核。视频位于本地 <code>outputs/ladder_microwave_replay_seed501/</code>。</p>
-<p>按预定规则，目前进入长预算验证，暂不切换到开抽屉。视觉数据流已通过短 smoke，WSL 相机也已验证使用 RTX 4070 渲染；这些工程检查不属于视觉任务学习成绩。</p>
+<p>短预算未通过后按预定规则进入长预算验证，最终结果见 C.6。视觉数据流和 CUDA 优化已通过短 smoke，WSL 相机也已验证使用 RTX 4070 渲染；这些工程检查不属于视觉任务学习成绩。</p>
 <h3>C.4 事后门角度干预诊断</h3>
 <p>官方十个验证初始状态中，门角度与机器人自身姿态都会变化。为进一步检查 seed 501 的失败模式，另做一次事后诊断：固定状态 30 的机器人、所有速度和重置随机 seed，只在重置后修改门关节角度。此过程产生合成初始条件，不属于官方验证成绩，也不参与推进门槛。</p>
 <table>
@@ -437,7 +437,50 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 </tbody>
 </table>
 <p>五次初始 8 维观测逐元素相同，确定性策略的第一步动作也完全相同。随着接触发生，后续机器人状态可以不同，因此不能把整个策略称为完全开环。结果支持“这个已训练策略在固定机器人初态下只能处理部分门姿态”的有限结论；它不证明所有无视觉策略都无法成功。只用了一个模型和一个机器人初态，不将该小网格计算成新的任务成功率。可复现脚本为 <code>scripts/probe_microwave_angles.py</code>，原始数据见<a href="results/task_ladder/microwave_proprio/angle_intervention.json">干预记录</a>。</p>
-<h3>C.5 进行中的长预算：可行性与稳定性分开</h3>
+<h3>C.5 长预算期间的判据修正：可行性与稳定性分开</h3>
 <p>长预算在 301,056 步的预定中途验证出现 100%、0%、0%。这不是长预算最终成绩，但已提供某个 8 维策略能完成十个验证状态的证据。因此，C.1 最初的跨 seed 稳定性门槛不能单独用来判定“8 维做不到”。</p>
-<p>研究在看到这一结果后明确修正推进规则：任一 seed 的任一预定验证检查点达到至少 80%，就记录观察到了可行策略；所有 seed 仍完成当前固定预算，并以最终模型报告主成绩，然后继续更难任务。只有长预算全部 seed 的全部预定检查点都没有这种可行性证据，才在该任务加入视觉。原稳定性指标继续保留，已冻结预算不变。此修正是事后探索性决策，不能称为最初预注册的规则；详情见<a href="PROJECT_PLAN.md">计划 11.1</a>。微波炉目前仍在训练，尚无长预算最终结果。</p>
-<p>seed 501 的 301,056 步中途模型及配对归一化统计另行保留，并独立重跑十个验证状态，仍为 10/10 成功。该模型根据中途验证表现选取，仅作能力诊断，不能代替最终检查点比较；<a href="results/task_ladder/microwave_proprio/feasibility_checkpoint/verification.json">独立验证记录</a>与<a href="results/task_ladder/microwave_proprio/feasibility_checkpoint/intermediate_checkpoint.zip">中途检查点</a>已归档。</p></main></html>
+<p>研究在看到这一结果后明确修正推进规则：任一 seed 的任一预定验证检查点达到至少 80%，就记录观察到了可行策略；所有 seed 仍完成当前固定预算，并以最终模型报告主成绩，然后继续更难任务。只有长预算全部 seed 的全部预定检查点都没有这种可行性证据，才在该任务加入视觉。原稳定性指标继续保留，已冻结预算不变。此修正是事后探索性决策，不能称为最初预注册的规则；详情见<a href="PROJECT_PLAN.md">计划 11.1</a>。修正时微波炉长预算仍在训练，其最终结果见 C.6。</p>
+<p>seed 501 的 301,056 步中途模型及配对归一化统计另行保留，并独立重跑十个验证状态，仍为 10/10 成功。该模型根据中途验证表现选取，仅作能力诊断，不能代替最终检查点比较；<a href="results/task_ladder/microwave_proprio/feasibility_checkpoint/verification.json">独立验证记录</a>与<a href="results/task_ladder/microwave_proprio/feasibility_checkpoint/intermediate_checkpoint.zip">中途检查点</a>已归档。</p>
+<h3>C.6 长预算最终结果与继续任务阶梯</h3>
+<p>三次从零训练均以退出码 0 完成 1,003,520 步，总计 3,010,560 训练转移。最终成绩如下，仍使用全部固定预算最终模型。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">最终验证成功率</th>
+<th style="text-align: right;">平均剩余角度（rad）</th>
+<th style="text-align: right;">完整训练回合</th>
+<th style="text-align: right;">成功训练回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>501</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">32,717</td>
+<td style="text-align: right;">31,627</td>
+</tr>
+<tr>
+<td>502</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">23,128</td>
+<td style="text-align: right;">20,947</td>
+</tr>
+<tr>
+<td>503</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">1.5758</td>
+<td style="text-align: right;">4,029</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+<p>最终均值为 <strong>66.7% ± 57.7 个百分点</strong>（跨三个 seed 的均值 ± 样本标准差）。两个最终策略完成全部十个验证状态，第三个未学会，因此“8 维输入可以完成这个任务”与“当前 PPO 设置对随机 seed 稳定”是不同结论。更长预算改善了前两次训练的结果，但没有保证所有 seed 都学会。短/长预算采用相同 seed 和训练参数，从零分别运行；验证频率不同，所有主成绩均来自最终更新后的模型。</p>
+<p><img alt="微波炉长预算曲线" src="results/task_ladder/microwave_proprio_long/learning_curves.png" /></p>
+<p>实际保存模型均为 8 维输入、9,999 个参数；源码快照、配置、预算、归一化统计、退出码与验证覆盖审计通过，归档 CRC 和逐文件 SHA256 独立复核通过。固定 seed 501 回放状态 30、31、32，分别在 <strong>63、17、16 步</strong>成功，与最后一次验证日志一致。图像确认门关闭；成功仍只代表原生关节阈值判据，不额外要求稳定保持或轻柔接触，部分终点存在超过名义关节上限的过冲。</p>
+<p><img alt="长预算 seed 501，状态 30 成功终点" src="results/task_ladder/microwave_proprio_long/behavior_seed501/state_30_final.png" /></p>
+<p>沿用 C.4 的五个合成门角度、同一机器人初态和诊断程序，长预算 seed 501 在全部五项成功，步数依次为 20、18、17、17、17。这表明短预算诊断中的失效范围能随训练改变，不能据此直接断定观测信息不足。它仍是单模型、单机器人初态的事后诊断，不计入官方验证率。</p>
+<p>完整<a href="results/task_ladder/microwave_proprio_long/summary.json">汇总</a>、<a href="results/task_ladder/microwave_proprio_long/evidence.zip">源码与日志证据</a>、<a href="results/task_ladder/microwave_proprio_long/behavior_seed501/replay.json">最终回放</a>和<a href="results/task_ladder/microwave_proprio_long/angle_intervention.json">角度诊断</a>已归档。视频保留本地 <code>outputs/ladder_microwave_long_replay_seed501/</code>。</p>
+<p>据 C.5 修正后的可行性判据，下一项是 <code>KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet</code>，继续保持 8 维状态和原始稀疏奖励。seeds 601–603、每次 200,704 步已启动，尚无最终结果；微波炉未进行正式视觉对照。</p></main></html>
