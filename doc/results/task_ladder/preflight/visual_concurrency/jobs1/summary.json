@@ -1,0 +1,133 @@
+{
+  "jobs": 1,
+  "workers": [
+    {
+      "kind": "engineering throughput probe, not a research score",
+      "task": "open_drawer",
+      "seed": 997,
+      "envs": 4,
+      "horizon": 250,
+      "steps": 4096,
+      "rollouts": 4,
+      "rollout_seconds": 60.62334687400289,
+      "optimizer_seconds": 3.053400246993988,
+      "training_seconds": 63.67674712099688,
+      "training_wall_start": 1794955055.667911,
+      "training_wall_end": 1794955120.9152346,
+      "steps_per_second_including_optimizer": 64.3248938614419,
+      "torch_peak_allocated_mib": 186.43310546875,
+      "runtime": {
+        "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+        "runtime_versions": {
+          "torch": "2.5.1+cu124",
+          "numpy": "1.23.5",
+          "mujoco": "2.3.7",
+          "robosuite": "1.4.0",
+          "gym": "0.25.2",
+          "gymnasium": "1.0.0",
+          "stable-baselines3": "2.4.1"
+        },
+        "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+        "extension_sha256": {
+          "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+          "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+          "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+        }
+      },
+      "benchmark_sha256": "d71e5385d54d62ad86c7d3b84694fa7dcd1a3156c4dea4645961f62e1bc7e022",
+      "context": "1 concurrent engineering jobs; state ladder finished; visual research held",
+      "limits": "Short throughput sample, excludes startup and validation; compare concurrent windows and resource conditions before drawing conclusions."
+    }
+  ],
+  "aggregate_training_steps_per_second": 62.77652138760847,
+  "training_window_seconds": 65.247323513031,
+  "full_overlap_fraction": 1.0,
+  "minimum_available_ram_mib": 13941.55078125,
+  "maximum_gpu_memory_mib": 1949.0,
+  "samples": [
+    {
+      "time": 1794955050.7992847,
+      "available_ram_mib": 18825.19921875,
+      "gpu_memory_mib": 0.0,
+      "gpu_utilization_percent": 0.0
+    },
+    {
+      "time": 1794955055.843294,
+      "available_ram_mib": 14733.671875,
+      "gpu_memory_mib": 1695.0,
+      "gpu_utilization_percent": 10.0
+    },
+    {
+      "time": 1794955060.886108,
+      "available_ram_mib": 14450.2265625,
+      "gpu_memory_mib": 1695.0,
+      "gpu_utilization_percent": 65.0
+    },
+    {
+      "time": 1794955065.9308732,
+      "available_ram_mib": 14350.4609375,
+      "gpu_memory_mib": 1695.0,
+      "gpu_utilization_percent": 64.0
+    },
+    {
+      "time": 1794955070.9691844,
+      "available_ram_mib": 14299.70703125,
+      "gpu_memory_mib": 1695.0,
+      "gpu_utilization_percent": 58.0
+    },
+    {
+      "time": 1794955076.0094066,
+      "available_ram_mib": 14042.6328125,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 61.0
+    },
+    {
+      "time": 1794955081.8344626,
+      "available_ram_mib": 13989.890625,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 64.0
+    },
+    {
+      "time": 1794955086.8778183,
+      "available_ram_mib": 13941.55078125,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 66.0
+    },
+    {
+      "time": 1794955091.9240105,
+      "available_ram_mib": 14087.9453125,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 65.0
+    },
+    {
+      "time": 1794955096.966186,
+      "available_ram_mib": 14020.15625,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 63.0
+    },
+    {
+      "time": 1794955102.0051901,
+      "available_ram_mib": 13973.125,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 59.0
+    },
+    {
+      "time": 1794955107.0461504,
+      "available_ram_mib": 14086.47265625,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 63.0
+    },
+    {
+      "time": 1794955112.8776457,
+      "available_ram_mib": 14052.859375,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 64.0
+    },
+    {
+      "time": 1794955117.9203854,
+      "available_ram_mib": 14010.49609375,
+      "gpu_memory_mib": 1949.0,
+      "gpu_utilization_percent": 66.0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "task": "open_drawer",
+  "steps_per_engineering_job": 4096,
+  "seeds_used_for_workload": 997,
+  "results": [
+    {
+      "jobs": 1,
+      "aggregate_training_steps_per_second": 62.77652138760847,
+      "training_window_seconds": 65.247323513031,
+      "full_overlap_fraction": 1.0,
+      "minimum_available_ram_mib": 13941.55078125,
+      "maximum_gpu_memory_mib": 1949.0
+    },
+    {
+      "jobs": 2,
+      "aggregate_training_steps_per_second": 78.3946796785425,
+      "training_window_seconds": 104.49688720703125,
+      "full_overlap_fraction": 0.9974988666908673,
+      "minimum_available_ram_mib": 9188.97265625,
+      "maximum_gpu_memory_mib": 3898.0
+    },
+    {
+      "jobs": 3,
+      "aggregate_training_steps_per_second": 83.31012351547248,
+      "training_window_seconds": 147.4970805644989,
+      "full_overlap_fraction": 0.9951684965331514,
+      "minimum_available_ram_mib": 4531.81640625,
+      "maximum_gpu_memory_mib": 5846.0
+    }
+  ],
+  "estimated_three_research_seeds_hours": {
+    "sequential": 13.321328550577164,
+    "two_then_one": 11.552036562893125,
+    "all_three": 10.03799576063951
+  },
+  "selected_parallel_seeds": 3,
+  "limits": "Short same-seed workload only. Excludes startup and validation and cannot guarantee sustained throughput or research success."
+}

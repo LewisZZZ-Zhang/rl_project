@@ -528,8 +528,87 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="seed 601，验证状态 30 的终点" src="results/task_ladder/open_drawer_proprio/behavior_seed601/state_30_final.png" /></p>
 <p>本轮说明当前稀疏奖励 PPO 在短预算内未找到成功行为，不能区分探索、优化和观测限制，更不能证明 8 维输入理论上无法完成任务。图像仅用于事后回放，没有进入状态策略。完整<a href="results/task_ladder/open_drawer_proprio/summary.json">汇总</a>、<a href="results/task_ladder/open_drawer_proprio/evidence.zip">源码与日志证据</a>、<a href="results/task_ladder/open_drawer_proprio/behavior_seed601/replay.json">回放记录</a>均已归档；证据 ZIP 的 CRC 与 79 个文件的 SHA256 独立复核通过。视频保留于本地 <code>outputs/ladder_open_drawer_replay_seed601/</code>。</p>
 <h3>D.3 后续固定预算</h3>
-<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。本节尚无长预算最终成绩。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。</p>
+<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。长预算现已完成，最终结果见 D.5。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。</p>
 <h3>D.4 视觉输入的任务场景检查</h3>
 <p>在独立诊断环境中固定验证初态 30、重置 seed 10000，仅把顶层抽屉 qpos 从 0 改为 −0.10 m，不进行策略训练。两侧一致调用 <code>sim.forward()</code> 后，8 维机器人观测逐元素相同、所有速度不变，而实际 84×84 图像中 agentview 有 371 个像素变化、wrist 有 186 个像素变化。图像检查表明外部相机能显示抽屉打开，手腕相机中的抽屉位于画面边缘。两路均为 3×84×84 uint8，实际使用 NVIDIA/D3D12 渲染。</p>
 <p>这证明所选相机在这个初态能提供机器人状态之外的抽屉信息，不证明 CNN 已学会利用它，也不保证所有姿态下都可见。第一次诊断直接比较 reset 返回状态与干预后 forward 状态，因派生运动学缓存刷新造成约 6.9×10⁻⁵ 的最大分量差而未通过相等断言；最终诊断对两侧统一刷新，且验证刷新没有改变 qpos/qvel。冻结的训练环境未修改。原始<a href="results/task_ladder/preflight/open_drawer_visual_inputs/inputs.json">诊断记录与图像</a>已归档，可用 <code>scripts/probe_drawer_visual_inputs.py</code> 复现。</p>
-<p><img alt="开抽屉任务实际相机输入，左右机器人状态相同" src="results/task_ladder/preflight/open_drawer_visual_inputs/camera_inputs.png" /></p></main></html>
+<p><img alt="开抽屉任务实际相机输入，左右机器人状态相同" src="results/task_ladder/preflight/open_drawer_visual_inputs/camera_inputs.png" /></p>
+<h3>D.5 长预算最终结果：进入视觉对照</h3>
+<p>三个 seed 均以退出码 0 完成 1,003,520 步，总计 3,010,560 个训练转移。实际最终模型均为 8 维输入、9,999 个参数，源码、配置、归一化、预算和全部验证覆盖审计通过。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">最终验证成功率</th>
+<th style="text-align: right;">平均剩余距离（m）</th>
+<th style="text-align: right;">完整训练回合</th>
+<th style="text-align: right;">成功训练回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>601</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.1400</td>
+<td style="text-align: right;">4,012</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>602</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.1400</td>
+<td style="text-align: right;">4,012</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>603</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.1400</td>
+<td style="text-align: right;">4,012</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>最终均值为 0% ± 0 个百分点。12,036 个完整训练回合没有成功奖励，全部 36 次预定验证（各十个固定状态，含初始、更新前检查点及最终更新后的验证）均为零。跨 seed 标准差为零只描述这三次观测结果，不表示已精确确定真实任务成功概率。短预算与长预算均从零训练，不将两者解释成同一条续训曲线。</p>
+<p><img alt="开抽屉长预算曲线" src="results/task_ladder/open_drawer_proprio_long/learning_curves.png" /></p>
+<p>固定 seed 601 最终模型回放验证状态 30、31、32，均在 250 步超时，抽屉关节全程保持 0，剩余距离均为 0.14 m；图像确认抽屉仍关闭。模型哈希、各状态成功判据和终点距离与最后一次验证逐项一致。完整<a href="results/task_ladder/open_drawer_proprio_long/summary.json">汇总</a>、<a href="results/task_ladder/open_drawer_proprio_long/evidence.zip">源码与日志证据</a>及<a href="results/task_ladder/open_drawer_proprio_long/behavior_seed601/replay.json">回放记录</a>已归档，79 个文件的 SHA256 与 ZIP CRC 独立复核通过。视频保留本地 <code>outputs/ladder_open_drawer_long_replay_seed601/</code>。</p>
+<p><img alt="长预算 seed 601，状态 30 的失败终点" src="results/task_ladder/open_drawer_proprio_long/behavior_seed601/state_30_final.png" /></p>
+<p>本任务满足 C.5/计划 11.1 规定的条件：长预算全部 seed、全部预定检查点仍未观察到可行策略。因此停止继续增加任务难度，进入开抽屉的匹配视觉对照，保留同一 8 维机器人状态，增加两路图像；seed、百万步预算、奖励和其余 PPO 参数保持预定设置。目前正式视觉成绩尚未产生，正在测量运行资源后启动。该结论是“本协议在有限预算内未学会”，不证明信息论上的不可解性；零成功奖励也使探索不足仍然成为可能原因，不能预先保证视觉会改善结果。</p>
+<h3>D.6 视觉作业并行度的工程测量</h3>
+<p>状态训练全部结束、正式视觉训练启动前，分别测试单/双/三作业。每个探测作业使用相同工程 seed 997、开抽屉任务、4 个环境和 4,096 步 PPO，环境及网络与视觉协议一致；这些短测不纳入研究成功率。多作业合计吞吐量按最早训练开始至最晚训练结束计算，双/三作业训练窗口的完全重叠比例分别约 99.75%/99.52%。</p>
+<table>
+<thead>
+<tr>
+<th>并行作业数</th>
+<th style="text-align: right;">合计训练步/秒</th>
+<th style="text-align: right;">最低可用 RAM（GiB）</th>
+<th style="text-align: right;">峰值 GPU 显存（GiB）</th>
+<th style="text-align: right;">三个百万步作业粗估耗时（小时）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">62.8</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">13.3</td>
+</tr>
+<tr>
+<td>2，之后单独运行第三个</td>
+<td style="text-align: right;">78.4</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">11.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">83.3</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+</tbody>
+</table>
+<p>因此在本机选用三个独立 seed 并行；每个 seed 的预算、超参数、输入和评估协议不变。协调器检查实际子进程退出码及完成预算，某个运行失败则停止仍在运行的相关进程组并保留全部产物，不静默重启或跳过 seed。并发执行、错误预算拒绝、失败时清理父子进程和视觉推进判据共九项针对性检查通过。</p>
+<p>耗时只是短窗口外推，排除启动和验证，也无法保证后期接触行为的速度。资源每五秒采样，表中 GPU 峰值是采样最大值；PyTorch 分配峰值另外保留在原始记录。相较此前“同时运行三个状态作业”的性能探测，本次状态作业已退出，不能把两个场景直接当成受控硬件比较。完整<a href="results/task_ladder/preflight/visual_concurrency/comparison.json">性能证据与资源采样</a>和各作业原始日志已归档。</p></main></html>

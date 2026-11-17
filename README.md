@@ -169,18 +169,20 @@ MUJOCO_GL=egl python scripts/replay_ladder.py --run outputs/ladder_microwave_pro
 
 视觉路径保留 8 维状态，另加 agentview/手腕相机各 84×84 RGB。改变门角度时图像会改变，而机器人状态不变；该输入检查已通过。视觉 CUDA 环境在 `.runtime/envs/rl-vision` 单独准备，尚未开始视觉研究训练；CPU 运行环境仍为 `rl-ppo`。
 
-本机 WSL 的默认 EGL 实测落到 llvmpipe 软件渲染。视觉训练应通过以下包装器启动，使用已验证的 WSLg D3D12/NVIDIA 渲染路径；包装器只设置当前进程环境变量。CUDA 训练仍须在独立视觉环境安装完成后验证。
+本机 WSL 的默认 EGL 实测落到 llvmpipe 软件渲染。视觉训练应通过以下包装器启动，使用已验证的 WSLg D3D12/NVIDIA 渲染路径；包装器只设置当前进程环境变量。独立视觉环境中的 CUDA 训练和相机渲染均已验证。
 
 ```bash
 bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_project.ladder_train \
   --config <frozen-visual-config.json> --seed <planned-seed> --output <new-output-directory>
 ```
 
-微波炉短预算最终验证为 30%、0%、0%，长预算为 100%、100%、0%，已确认 8 维可行性。开抽屉短预算最终验证为 0%、0%、0%，现进行百万步长预算，详见[报告附录 C–D](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign_v2/status.json`。旧 campaign 的视觉标记来自已替代的稳定性判据，不代表正在运行视觉实验。在调度器运行期间不要重复启动同一阶段。
+微波炉短预算最终验证为 30%、0%、0%，长预算为 100%、100%、0%，已确认 8 维可行性。开抽屉短/长预算最终验证均为 0%、0%、0%，现已满足匹配视觉对照条件，详见[报告附录 C–D](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign_v2/status.json`。旧 campaign 的视觉标记来自已替代的稳定性判据，不代表正在运行视觉实验。在调度器运行期间不要重复启动同一阶段。
 
 独立 GPU 环境已安装，CUDA 矩阵运算通过。重建可使用 `environment-vision.yml`，随后在仓库根目录执行 `python -m pip install -r requirements-vision-lock.txt`；先按前文获取固定版本 LIBERO。当前机器环境路径是 `.runtime/envs/rl-vision`。下面的三 seed 配置仅作短回合工程检查，不是研究成绩：
 
 ```bash
 bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python scripts/run_visual_pilots.py \
-  --config configs/ladder-visual-gpu-smoke.json --runs outputs/vision_gpu_smoke
+  --config configs/ladder-visual-gpu-smoke.json --runs outputs/vision_gpu_smoke --jobs 1
 ```
+
+正式视觉协调器当前默认 `--jobs 3`，依据本机三作业短测选择；可显式指定 1/2/3。独立 seed 的学习协议不变。完整性能测量和运行方式见 [配置说明](configs/README.md)。当前视觉接续状态保存在 `outputs/ladder_visual_continuation/status.json`，不要重复启动同一实验。

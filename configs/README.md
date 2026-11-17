@@ -12,16 +12,18 @@
 
 这些清单不是已运行的结果，也不意味着两个任务都要启动视觉。必须先完成对应任务的 8 维长预算并审计全部预定验证检查点；只有尚无任何 seed/检查点达到 80% 时才使用该任务的视觉清单，规则见 [计划 11.1](../doc/PROJECT_PLAN.md)。若已有可行策略，继续任务阶梯。
 
-满足条件后，本机单 GPU 顺序运行全部三个 seed，输出目录必须为新目录：
+满足条件后，本机单 GPU 并行运行全部三个 seed，输出目录必须为新目录。并行度 3 已在这台工作站完成短测；不同机器应先测资源余量，可使用 `--jobs 1` 或 `--jobs 2`：
 
 ```bash
 bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python \
   scripts/run_visual_pilots.py \
   --config configs/ladder-open-drawer-visual-long.json \
-  --runs outputs/ladder_open_drawer_visual_long
+  --runs outputs/ladder_open_drawer_visual_long --jobs 3
 ```
 
 放碗任务使用对应清单及独立输出目录。协调器会实际检查 CUDA 和 NVIDIA 渲染器；这里的命令仍需通过上述研究判据才执行。
+
+单/双/三作业的短测合计吞吐量分别为约 62.8/78.4/83.3 步/秒，三作业峰值显存约 5.7 GiB、最低可用 RAM 约 4.4 GiB。原始资源采样和各作业日志见 [性能证据](../doc/results/task_ladder/preflight/visual_concurrency/comparison.json)。这是短工程测量，不能保证长训练速度。并行度只影响独立 seed 的运行安排，不改变其训练参数、预算或评估协议。
 
 `scripts/continue_ladder_visual.py` 可等待一个正在运行的状态阶梯，并在满足上述条件后自动接续视觉实验。它固定配置哈希、核实状态调度器的进程身份，在调度器退出后重新审计实际状态检查点及全部验证，再调用单 GPU 协调器。若全部状态任务通过则停止并要求选择更难任务；异常只保留证据，不重启已有训练。视觉训练完成后自动审计，回放和报告仍需后续完成。当前工作站使用：
 

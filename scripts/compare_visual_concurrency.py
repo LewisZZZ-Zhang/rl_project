@@ -1,4 +1,4 @@
-"""Compare one versus two visual PPO jobs after the state ladder releases RAM.
+"""Compare selected visual PPO concurrency after the state ladder releases RAM.
 
 Only short engineering probes are launched; this never changes research runs.
 """
@@ -90,10 +90,13 @@ def main():
     parser.add_argument("--task", choices=["open_drawer", "place_bowl"], required=True)
     parser.add_argument("--vision-python", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=4096)
+    parser.add_argument("--jobs", type=int, nargs="+", choices=[1, 2, 3], default=[1, 2])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.steps <= 0 or args.steps % 1024:
         parser.error("Steps must be a positive multiple of 1024")
+    if len(set(args.jobs)) != len(args.jobs):
+        parser.error("Do not repeat a concurrency level")
     gate = json.loads((args.campaign / "status.json").read_text())
     if gate["phase"] != "visual_comparison_required" or gate["task"] != args.task:
         parser.error("Wait for the state ladder to finish and require this visual comparison")
@@ -101,14 +104,14 @@ def main():
     if status["active"] or len(status["exit_codes"]) != 3 or any(status["exit_codes"].values()):
         parser.error("State runs have not all completed successfully")
     args.output.mkdir(parents=True, exist_ok=False)
-    results = [measure(jobs, args) for jobs in (1, 2)]
+    results = [measure(jobs, args) for jobs in args.jobs]
     comparison = {"measurements": results,
-                  "aggregate_throughput_ratio": results[1]["aggregate_training_steps_per_second"] /
-                                                results[0]["aggregate_training_steps_per_second"],
+                  "ratios_relative_to_first": {str(r["jobs"]): r["aggregate_training_steps_per_second"] /
+                                                results[0]["aggregate_training_steps_per_second"] for r in results},
                   "limits": "Short same-seed engineering workload; timing excludes startup and validation. "
                             "Inspect overlap and memory headroom; not a research score or sustained-speed guarantee."}
     (args.output / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
-    print("Aggregate throughput ratio:", comparison["aggregate_throughput_ratio"], flush=True)
+    print("Ratios relative to first:", comparison["ratios_relative_to_first"], flush=True)
 
 
 if __name__ == "__main__":

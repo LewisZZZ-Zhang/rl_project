@@ -1,13 +1,15 @@
-"""Run matched visual PPO seeds sequentially on one GPU, retaining all results."""
+"""Run matched visual PPO seeds with bounded concurrency, retaining all results."""
 
 import argparse
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
+import time
 
-def probe_runtime(config, runs):
+def probe_runtime(config, runs, parallel_seeds):
     """Use a short-lived child so the coordinator retains no CUDA/GL context."""
     from rl_project.ladder_env import LadderEnv
     from rl_project.ladder_train import fingerprint
@@ -25,7 +27,7 @@ def probe_runtime(config, runs):
         assert float((tensor @ tensor)[0, 0]) == 64
         hardware = {"render_backend": os.environ["MUJOCO_GL"], "renderer": renderer,
                     "gpu": torch.cuda.get_device_name(), "torch": torch.__version__,
-                    "cuda": torch.version.cuda, "parallel_seeds": 1,
+                    "cuda": torch.version.cuda, "parallel_seeds": parallel_seeds,
                     "environment": {key: os.environ.get(key) for key in (
                         "MUJOCO_GL", "PYOPENGL_PLATFORM", "DISPLAY", "GALLIUM_DRIVER",
                         "MESA_D3D12_DEFAULT_ADAPTER_NAME", "LD_LIBRARY_PATH")}}
@@ -34,10 +36,80 @@ def probe_runtime(config, runs):
         probe.close()
 
 
+def run_seed_jobs(config, runs, jobs, command_for_seed):
+    """Keep each seed isolated; never retry, overwrite, or silently drop one."""
+    if not 1 <= jobs <= len(config["seeds"]):
+        raise ValueError("Concurrency must be between one and the number of seeds")
+    pending = list(config["seeds"])
+    running, exits = {}, {}
+
+    def record(phase, error=None):
+        content = {"coordinator_pid": os.getpid(), "phase": phase,
+                   "active": {name: process.pid for name, (process, _) in running.items()},
+                   "exit_codes": exits, "pending": [f"seed{s}" for s in pending],
+                   "parallel_seeds": jobs}
+        if error is not None:
+            content["error"] = error
+        temp = runs / "status.tmp"
+        temp.write_text(json.dumps(content, indent=2))
+        temp.replace(runs / "status.json")
+
+    record("training")
+    try:
+        while pending or running:
+            while pending and len(running) < jobs:
+                seed = pending.pop(0)
+                name = f"seed{seed}"
+                log = (runs / f"{name}.log").open("x")
+                try:
+                    process = subprocess.Popen(command_for_seed(seed), stdout=log, stderr=subprocess.STDOUT,
+                        start_new_session=True,
+                        env=dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1"))
+                except BaseException:
+                    log.close()
+                    raise
+                running[name] = (process, log)
+                record("training")
+            for name, (process, log) in list(running.items()):
+                code = process.poll()
+                if code is None:
+                    continue
+                exits[name] = code
+                if code:
+                    raise RuntimeError(f"{name} failed with exit {code}; outputs retained")
+                if json.loads((runs / name / "complete.json").read_text())["timesteps"] != config["steps"]:
+                    raise RuntimeError(f"{name} did not complete its budget")
+                log.close()
+                running.pop(name)
+                record("training")
+            if running:
+                time.sleep(0.5)
+        record("complete")
+    except BaseException as error:
+        for name, (process, log) in list(running.items()):
+            # Include a failed parent: its simulator workers may still be alive.
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+            exits[name] = process.returncode
+            log.close()
+            running.pop(name)
+        record("error", str(error))
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, choices=[1, 2, 3], default=3,
+                        help="Independent seeds on the GPU; default 3 measured on this workstation")
     parser.add_argument("--probe-only", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
@@ -48,48 +120,18 @@ def main():
     if os.environ.get("MUJOCO_GL") not in ("glx", "egl"):
         parser.error("Use verified GLX on WSL or native NVIDIA EGL; hardware probe must pass")
     if args.probe_only:
-        probe_runtime(config, args.runs)
+        probe_runtime(config, args.runs, args.jobs)
         return
     args.runs.mkdir(parents=True, exist_ok=False)
-    exits, active = {}, {}
-
-    def record():
-        content = {"coordinator_pid": os.getpid(), "active": active, "exit_codes": exits,
-                   "pending": [f"seed{s}" for s in config["seeds"]
-                               if f"seed{s}" not in exits and f"seed{s}" not in active],
-                   "parallel_seeds": 1}
-        temp = args.runs / "status.tmp"
-        temp.write_text(json.dumps(content, indent=2))
-        temp.replace(args.runs / "status.json")
-
-    record()
+    (args.runs / "status.json").write_text(json.dumps({"coordinator_pid": os.getpid(),
+        "phase": "hardware_probe", "active": {}, "exit_codes": {},
+        "pending": [f"seed{s}" for s in config["seeds"]], "parallel_seeds": args.jobs}, indent=2))
     with (args.runs / "hardware_probe.log").open("x") as log:
         subprocess.run([sys.executable, __file__, "--config", str(args.config),
-                        "--runs", str(args.runs), "--probe-only"], check=True,
+                        "--runs", str(args.runs), "--jobs", str(args.jobs), "--probe-only"], check=True,
                        stdout=log, stderr=subprocess.STDOUT)
-    for seed in config["seeds"]:
-        name = f"seed{seed}"
-        with (args.runs / f"{name}.log").open("x") as log:
-            process = subprocess.Popen([sys.executable, "-m", "rl_project.ladder_train",
-                "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / name)],
-                stdout=log, stderr=subprocess.STDOUT,
-                env=dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1"))
-            active[name] = process.pid
-            record()
-            try:
-                code = process.wait()
-            except BaseException:
-                process.terminate()
-                process.wait()
-                raise
-            finally:
-                active.pop(name, None)
-                exits[name] = process.returncode
-                record()
-        if code:
-            raise RuntimeError(f"{name} failed with exit {code}; run retained")
-        if json.loads((args.runs / name / "complete.json").read_text())["timesteps"] != config["steps"]:
-            raise RuntimeError(f"{name} did not complete its budget")
+    run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", "rl_project.ladder_train",
+        "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)
 
 
