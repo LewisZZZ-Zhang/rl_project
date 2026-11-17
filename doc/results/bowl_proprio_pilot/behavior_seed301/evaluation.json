@@ -1,0 +1,50 @@
+{
+  "scope": "First seed and fixed validation states 30,31,32; not test results",
+  "seed": 301,
+  "model_sha256": "5281347dffc74bdb5d79d013b2749821bc1c35000136518eb812be70090dbc43",
+  "policy_input": "8D robot-only; rendered images never passed to model",
+  "episodes": [
+    {
+      "length": 250,
+      "return": 0.0,
+      "is_success": false,
+      "initial_state_id": 30,
+      "bowl_target_distance": 0.3123988657465768,
+      "eef_bowl_distance": 0.49958053447020434,
+      "bowl_lift": 0.00018418850363211003,
+      "max_bowl_lift": 0.00018418850363211003,
+      "grasped": false,
+      "ever_grasped": false,
+      "min_bowl_target_distance": 0.28753661257740615,
+      "drawer_qpos": -0.1023796216626286
+    },
+    {
+      "length": 250,
+      "return": 0.0,
+      "is_success": false,
+      "initial_state_id": 31,
+      "bowl_target_distance": 0.3183223388599294,
+      "eef_bowl_distance": 0.5120792607942104,
+      "bowl_lift": 0.00018418850363211003,
+      "max_bowl_lift": 0.00018418850363211003,
+      "grasped": false,
+      "ever_grasped": false,
+      "min_bowl_target_distance": 0.28361157669810955,
+      "drawer_qpos": -0.09390660300812356
+    },
+    {
+      "length": 250,
+      "return": 0.0,
+      "is_success": false,
+      "initial_state_id": 32,
+      "bowl_target_distance": 0.28232556976563533,
+      "eef_bowl_distance": 0.5184399461182249,
+      "bowl_lift": 0.00018418850363211003,
+      "max_bowl_lift": 0.00018418850363211003,
+      "grasped": false,
+      "ever_grasped": false,
+      "min_bowl_target_distance": 0.2579063574616125,
+      "drawer_qpos": -0.11960808109286183
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "phase": "exploratory",
+  "task": "KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "steps": 51200,
+  "envs": 4,
+  "horizon": 250,
+  "learning_rate": 0.0003,
+  "eval_every": 25600,
+  "eval_state_ids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "reward": "original_sparse",
+  "observation_dim": 8,
+  "fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.5.1+cpu",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "bowl_env.py": "7dbd1bbd2d003c8759ebbd5176c807b8978fd268b084ef491a21dca0694caf2d",
+      "bowl_pilot.py": "41643233699fae79a21a102252780b7d6210f125eaf5c156589b16ae0d61aa3c",
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31"
+    }
+  },
+  "notes": "User-requested no-vision baseline: only eef position (3), axis-angle (3), finger qpos (2). Actor and critic both use 8D; no object/goal state or hidden command input. Three fresh fixed-budget validation-only pilots. No shaping, demonstrations, transfer or test selection. Partial observability; not pi0 training.",
+  "observation_mode": "proprio8"
+}

@@ -115,3 +115,15 @@ python scripts/run_bowl_pilots.py --config configs/bowl-proprio-pilot.json \
 ```
 
 运行目录必须不存在；调度器最多同时运行三个独立 seed，每次四个采样环境，实际进程退出码记入 `status.json`。新计划与解释边界见 [PROJECT_PLAN 第 9 节](doc/PROJECT_PLAN.md)。
+
+
+本轮 8 维 pilot 已完成：三个 seed 的最终验证成功率均为 0%；612 个完整训练回合中没有任务成功，5 个回合出现双指接触。结论限定为本预算内未学会，不认定视觉是唯一原因。结果见 [报告附录 A](doc/REPORT.md)、[曲线与逐 seed 数据](doc/results/bowl_proprio_pilot/)。
+
+```bash
+python scripts/summarize_bowl_pilots.py --runs outputs/bowl_proprio_pilot \
+  --output outputs/bowl_proprio_summary_rebuilt
+MUJOCO_GL=egl python scripts/replay_bowl_proprio.py \
+  --run outputs/bowl_proprio_pilot/seed301 --output outputs/bowl_proprio_replay_rebuilt
+```
+
+以上输出目录也必须不存在。第一个 seed 的固定验证状态 30、31、32 视频已保存到 `outputs/bowl_proprio_replay_seed301/`；图像仅用于回放，不输入策略。
