@@ -396,3 +396,5 @@ CUDA 安装主包已下载；从该官方 wheel 的 METADATA 核对剩余依赖�
 三个 manifest 均记录干净提交 2af5029、相同冻结视觉配置、8 维 state 加两路图像、1,003,520 步预算和从零训练的双 NatureCNN。实际硬件 probe 为 CUDA 12.4、torch 2.5.1+cu124、RTX 4070 Laptop、GLX/D3D12 NVIDIA，parallel_seeds=3。启动期间一次资源采样约 6,220 MiB 显存、4.3 GiB 可用 RAM。输出 outputs/ladder_visual_continuation/open-drawer-visual-long；正式视觉开始初始验证，最终研究成绩尚未产生。报告新增附录 E 启动记录，目标仍需完整训练、审计、回放和比较。
 
 三个初始验证均完成，0 步策略各 0/10，随后已进入采样和 PPO 更新。实际读取保存的三个初始模型与配对归一化对象，核对仅有 state/agentview/wrist 三个输入键，state 为 8 维，两路图像均 3×84×84 uint8，仅 state 归一化、奖励不归一化，图像在策略中归一化；actor/critic 特征输入均 264 维，参数均为 997,711。逐模型哈希和检查记录保存在 preflight/visual_research_initial_models.json，这不是最终模型审计或学习成绩。训练更新时一次资源采样约 6,982 MiB 显存、91% GPU 使用率、3.1 GiB 可用 RAM。旧工具观察句柄失效后直接核实宿主 PID 和日志，后台训练没有中断或重启。
+
+正式三作业视觉训练的 45 秒资源窗口：16 个逻辑 CPU 的平均忙碌比例约 23.6%，窗口末 GPU 利用率 91%、显存 6,982/8,188 MiB；可用 RAM 从 3,333 增至 3,600 MiB，swap 使用约 532 MiB。日志累计增加 5,120 步，对应约 113.7 步/秒；受 rollout 日志量化影响，不能当作稳定吞吐量或相对工程短测的受控加速结果。原始窗口数据归档于 results/resource_usage/visual_three_jobs.json。
