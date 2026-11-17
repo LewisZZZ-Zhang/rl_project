@@ -5,6 +5,7 @@
     "outputs/pilot_v2_lr3e3_seed0"
   ],
   "scope": "Exploratory validation pilots; no across-training confidence claim",
-  "tail_rule": "Last 20 distinct logged optimizer update counters; chosen before generating this table",
-  "limitations": "SB3 diagnostics summarize different minibatch/epoch sets; logged steps can follow the measured optimizer update. Associations do not establish failure causality."
+  "tail_rule": "Last 20 rollout optimization batches, including the final logger dump; same window length as the original analysis",
+  "step_alignment": "n_updates / fixed n_epochs * n_steps * envs; preserves original time column and includes the final row where logged time is blank",
+  "limitations": "SB3 diagnostics summarize different minibatch/epoch sets. Associations do not establish failure causality."
 }

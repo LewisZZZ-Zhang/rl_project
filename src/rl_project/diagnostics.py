@@ -18,6 +18,22 @@ METRICS = {
 }
 
 
+def optimizer_trace(frame, manifest, completed_steps):
+    """Align metrics to completed rollout updates, including the final dump."""
+    frame = frame[["time/total_timesteps", "train/n_updates", *METRICS]].dropna(subset=["train/n_updates"]).copy()
+    frame = frame.drop_duplicates("train/n_updates", keep="last")
+    epochs = manifest["ppo"]["n_epochs"]
+    rollout = manifest["ppo"]["n_steps"] * manifest["args"]["envs"]
+    if frame.empty or frame[list(METRICS)].isna().any().any() or not frame["train/n_updates"].mod(epochs).eq(0).all():
+        raise ValueError("Require complete diagnostics and fixed epochs per rollout")
+    # SB3 dumps ordinary logs before the next update. Its final dump contains
+    # optimization metrics but no repeated time/total_timesteps field.
+    frame["optimizer_environment_steps"] = (frame["train/n_updates"] / epochs * rollout).astype(int)
+    if frame.optimizer_environment_steps.iloc[-1] != completed_steps:
+        raise ValueError("Final optimizer counter does not match the completed budget")
+    return frame
+
+
 def main():
     """Export full traces and a fixed last-20-update descriptive summary."""
     parser = argparse.ArgumentParser()
@@ -30,11 +46,7 @@ def main():
         manifest = json.loads((run / "manifest.json").read_text())
         if manifest.get("environment_protocol") != "v2" or manifest["args"].get("eval_split", "validation") != "validation":
             raise ValueError("This exploratory comparison accepts only v2 validation pilots")
-        frame = pd.read_csv(run / "progress.csv")
-        frame = frame[["time/total_timesteps", "train/n_updates", *METRICS]].dropna()
-        frame = frame.drop_duplicates("train/n_updates", keep="last").copy()
-        if frame.empty:
-            raise ValueError(f"No optimizer diagnostics: {run}")
+        frame = optimizer_trace(pd.read_csv(run / "progress.csv"), manifest, done["timesteps"])
         frame["run"] = run.name
         frame["learning_rate"] = manifest["ppo"]["learning_rate"]
         frame["seed"] = manifest["args"]["seed"]
@@ -57,9 +69,9 @@ def main():
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     for ax, (metric, label) in zip(axes.flat, METRICS.items()):
         for trace in traces:
-            ax.plot(trace["time/total_timesteps"], trace[metric], linewidth=1,
+            ax.plot(trace["optimizer_environment_steps"], trace[metric], linewidth=1,
                     label=f"lr={trace.learning_rate.iloc[0]:g}, seed={trace.seed.iloc[0]}")
-        ax.set(xlabel="Logged environment steps", ylabel=label)
+        ax.set(xlabel="Environment steps used by optimizer", ylabel=label)
         ax.grid(alpha=0.25)
     axes.flat[0].legend()
     axes.flat[0].set_yscale("log")
@@ -70,8 +82,9 @@ def main():
     (args.output / "scope.json").write_text(json.dumps({
         "runs": [str(run) for run in args.runs],
         "scope": "Exploratory validation pilots; no across-training confidence claim",
-        "tail_rule": "Last 20 distinct logged optimizer update counters; chosen before generating this table",
-        "limitations": "SB3 diagnostics summarize different minibatch/epoch sets; logged steps can follow the measured optimizer update. Associations do not establish failure causality.",
+        "tail_rule": "Last 20 rollout optimization batches, including the final logger dump; same window length as the original analysis",
+        "step_alignment": "n_updates / fixed n_epochs * n_steps * envs; preserves original time column and includes the final row where logged time is blank",
+        "limitations": "SB3 diagnostics summarize different minibatch/epoch sets. Associations do not establish failure causality.",
     }, indent=2))
     print(pd.DataFrame(summaries).to_string(index=False))
 

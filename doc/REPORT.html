@@ -93,7 +93,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 </table>
 <p>所有数值来自完整验证状态 30–39。0.001 同样表现良好，因此不将其描述为失败配置。单 seed 结果不能给出一般性的学习率优劣排序；正式多 seed 实验将检验选定两组的差异。</p>
 <h3>5.1 更新诊断</h3>
-<p>对 seed 0 各候选最后 20 个不同的已记录更新计数取中位数，得到以下描述性统计。此窗口仅用于诊断，不是模型选择规则。</p>
+<p>对 seed 0 各候选最后 20 个 rollout 优化批次取中位数，包含最后一次优化后的日志，得到以下描述性统计。横轴通过更新轮数与固定 rollout 大小对齐，避免普通日志延后一批以及最终日志缺少重复时间字段造成遗漏。此窗口仅用于诊断，不是模型选择规则。</p>
 <table>
 <thead>
 <tr>
@@ -106,21 +106,21 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <tbody>
 <tr>
 <td>0.0003</td>
-<td style="text-align: right;">0.0161</td>
+<td style="text-align: right;">0.0164</td>
 <td style="text-align: right;">0.151</td>
-<td style="text-align: right;">0.783</td>
+<td style="text-align: right;">0.781</td>
 </tr>
 <tr>
 <td>0.001</td>
-<td style="text-align: right;">0.1097</td>
-<td style="text-align: right;">0.447</td>
-<td style="text-align: right;">0.526</td>
+<td style="text-align: right;">0.1111</td>
+<td style="text-align: right;">0.448</td>
+<td style="text-align: right;">0.521</td>
 </tr>
 <tr>
 <td>0.003</td>
 <td style="text-align: right;">5.2741</td>
 <td style="text-align: right;">0.834</td>
-<td style="text-align: right;">0.203</td>
+<td style="text-align: right;">0.202</td>
 </tr>
 </tbody>
 </table>
