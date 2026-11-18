@@ -1,0 +1,116 @@
+{
+  "config": {
+    "phase": "exploratory",
+    "task": "open_drawer",
+    "seeds": [
+      601,
+      602,
+      603
+    ],
+    "steps": 1003520,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 100352,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "drawer_reach_pull_potential_v1",
+    "observation_dim": 8,
+    "observation_mode": "proprio8_rgb",
+    "device": "cuda",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cu124",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "reward_source_sha256": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1"
+  },
+  "seeds": [
+    {
+      "seed": 601,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.13822447214655212,
+      "goal_gap_unit": "m",
+      "training_episodes": 4014,
+      "training_successes": 6,
+      "checkpoint_sha256": {
+        "final_model.zip": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657",
+        "final_vecnormalize.pkl": "b1d3f40f7e93addbd6d427694e4f7de8c3c77a15e8608cfaed534aeffba5454d"
+      }
+    },
+    {
+      "seed": 602,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.1414595651578242,
+      "goal_gap_unit": "m",
+      "training_episodes": 4012,
+      "training_successes": 2,
+      "checkpoint_sha256": {
+        "final_model.zip": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d",
+        "final_vecnormalize.pkl": "e30f2fd94abc85e79975c1a372c6e420cfe8d502ae0629b5d6d2f144c4b6514f"
+      }
+    },
+    {
+      "seed": 603,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.7,
+      "mean_goal_gap": 0.03155638002395296,
+      "goal_gap_unit": "m",
+      "training_episodes": 5623,
+      "training_successes": 2266,
+      "checkpoint_sha256": {
+        "final_model.zip": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2",
+        "final_vecnormalize.pkl": "35d4688ec163e3e2de0c27a7c4de0c6d75da514a7f902178473615461c0c8026"
+      }
+    }
+  ],
+  "mean_success_rate": 0.2333333333333333,
+  "sample_std_success_rate": 0.404145188432738,
+  "stable_pass": false,
+  "observed_feasible": true,
+  "feasibility_evidence": [
+    {
+      "seed": 603,
+      "evaluation": 10,
+      "step": 1003520,
+      "success_rate": 0.9
+    }
+  ],
+  "feasibility_note": "Exploratory task progression uses any scheduled checkpoint >=80%; primary results remain all final checkpoints.",
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false
+}
