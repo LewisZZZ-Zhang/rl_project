@@ -17,9 +17,13 @@ def sections(outputs):
     sparse = outputs / "ladder_open_drawer_visual_long_replay_seed601"
     proprio = outputs / "ladder_open_drawer_long_replay_seed601"
     final = study / "replay"
+    state_shaped = study / "state_replay"
     early = study / "rollouts/step100352"
     middle = study / "rollouts/step501760"
     result = {
+        "matrix": ("Four-group ablation  |  Final policies, 1,003,520 steps per seed", [
+            ("8D / sparse", proprio), ("8D + RGB / sparse", sparse),
+            ("8D / shaped", state_shaped), ("8D + RGB / shaped", final)]),
         "observation": ("Observation ablation  |  Sparse reward, final policies", [
             ("8D robot state", proprio), ("8D state + two RGB views", sparse)]),
         "reward": ("Training reward ablation  |  8D state + two RGB views, final policies", [

@@ -187,4 +187,4 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python script
 
 正式视觉协调器当前默认 `--jobs 3`，依据本机三作业短测选择；可显式指定 1/2/3。独立 seed 的学习协议不变。完整性能测量和运行方式见 [配置说明](configs/README.md)。当前视觉接续状态保存在 `outputs/ladder_visual_continuation/status.json`，不要重复启动同一实验。
 
-开抽屉视觉奖励塑形对照已完成，三个最终模型的原生验证成功率为 0%、0%、70%，稀疏视觉组为三个 0%。完整曲线、首次成功时间及局限见[报告附录 F](doc/REPORT.md)。纯状态奖励塑形组已接续启动，按[二维研究计划](doc/PROJECT_PLAN.md)补齐视觉与奖励的四组消融。
+开抽屉视觉奖励塑形对照已完成，三个最终模型的原生验证成功率为 0%、0%、70%，稀疏视觉组为三个 0%。完整曲线、首次成功时间及局限见[报告附录 F](doc/REPORT.md)。纯状态奖励塑形组也已完成，三个最终模型均为零成功。四组联合分析见[报告附录 G](doc/REPORT.md)，后续遵循[二维研究计划](doc/PROJECT_PLAN.md)自主迭代。

@@ -1,0 +1,54 @@
+{
+  "seeds": [
+    {
+      "seed": 601,
+      "sparse": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "shaped": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 602,
+      "sparse": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "shaped": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 603,
+      "sparse": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "shaped": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_native_success_rate": 0
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0
+}
