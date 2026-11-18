@@ -207,3 +207,5 @@
 随机回放在事后重载策略生成，画面标明“随机策略回放”。接近把手按末端距离描述，发生接触需要接触数据佐证，拉动量按抽屉关节测量。主动探索的解释以可观察到的动作及多次轨迹差异为限。真实训练首次成功步数和训练成功次数来自监控日志。若附加成功示例，单独标注挑选条件并保留连续全回合及选材分母。演示末尾以全部预定验证初态和 seed 的成绩回答成功率问题。
 
 本机素材目录为 `outputs/drawer_reward_study/rollouts/`（中途）与 `outputs/drawer_reward_study/replay/`（最终）。已有仅状态与稀疏视觉最终片段分别保存在 `outputs/ladder_open_drawer_long_replay_seed601/`、`outputs/ladder_open_drawer_visual_long_replay_seed601/`。本地保留 MP4、初末帧、逐步动作、原生奖励、抽屉关节位置、重置初态和模型哈希。Git 管理实验计划、生成脚本和结果索引，媒体保存在已忽略的 outputs 目录。报告用图可从同一回放按固定仿真步抽帧。
+
+并排版由 `scripts/build_drawer_demo.py` 生成。例如在仓库根目录运行 `python scripts/build_drawer_demo.py exploration_early`，可用 `observation`、`reward`、`progress` 或 `exploration_middle` 选择其余对照，默认初态为 30。脚本核对各侧初始画面的哈希、视频帧数和逐步轨迹；探索对照还核对两侧的策略权重哈希。成片与对应的素材索引保存在本机 `outputs/drawer_reward_study/demo/`。画面以厘米显示抽屉开度，同时标出步数和原生成功或超时，便于看出未达到 14 cm 阈值的动作进展。
