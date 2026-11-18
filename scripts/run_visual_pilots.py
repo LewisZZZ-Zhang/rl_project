@@ -130,7 +130,9 @@ def main():
         subprocess.run([sys.executable, __file__, "--config", str(args.config),
                         "--runs", str(args.runs), "--jobs", str(args.jobs), "--probe-only"], check=True,
                        stdout=log, stderr=subprocess.STDOUT)
-    run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", "rl_project.ladder_train",
+    module = {"original_sparse": "rl_project.ladder_train",
+              "drawer_reach_pull_potential_v1": "rl_project.reward_train"}[config["reward"]]
+    run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)
 
