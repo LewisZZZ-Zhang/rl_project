@@ -3,3 +3,4 @@
 *.py text eol=lf
 *.md text eol=lf
 *.pdf binary
+doc/results/task_ladder/open_drawer_visual_interim/**/*.csv -text
