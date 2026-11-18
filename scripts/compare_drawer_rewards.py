@@ -1,0 +1,99 @@
+"""Compare native successes in the two archived visual drawer experiments."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import statistics
+import zipfile
+
+
+def read_group(directory, shaped):
+    summary = json.loads((directory / "summary.json").read_text())
+    cfg = summary["config"]
+    expected_reward = "drawer_reach_pull_potential_v1" if shaped else "original_sparse"
+    if cfg["reward"] != expected_reward or cfg["task"] != "open_drawer" or cfg["observation_mode"] != "proprio8_rgb":
+        raise ValueError("Expected matched visual drawer experiment")
+    results = {}
+    with zipfile.ZipFile(directory / "evidence.zip") as z:
+        hashes = json.loads(z.read("sha256.json"))
+        for path, digest in hashes.items():
+            if hashlib.sha256(z.read(path)).hexdigest() != digest:
+                raise ValueError(f"Evidence hash mismatch: {path}")
+        for s in summary["seeds"]:
+            prefix = f"seed{s['seed']}/"
+            manifest = json.loads(z.read(prefix + "manifest.json"))
+            if manifest["config"] != cfg or manifest["test_evaluated"] or s["actual_model_steps"] != cfg["steps"]:
+                raise ValueError("Model evidence differs from experiment")
+            if shaped and hashes[prefix + "source/reward_train.py"] != cfg["reward_source_sha256"]:
+                raise ValueError("Reward code differs from frozen configuration")
+            successes = []
+            count = 0
+            for worker in range(cfg["envs"]):
+                local_steps = 0
+                lines = io.StringIO(z.read(prefix + f"train_{worker}.monitor.csv").decode())
+                next(lines)
+                for row in csv.DictReader(lines):
+                    count += 1
+                    local_steps += int(row["l"])
+                    if row["is_success"] not in ("True", "False"):
+                        raise ValueError("Invalid success predicate")
+                    win = row["is_success"] == "True"
+                    if float(row["native_return" if shaped else "r"]) != win:
+                        raise ValueError("Native reward and termination predicate disagree")
+                    if win:
+                        successes.append(local_steps * cfg["envs"])
+            if (count, len(successes)) != (s["training_episodes"], s["training_successes"]):
+                raise ValueError("Inconsistent training counts")
+            rows = list(csv.DictReader(io.StringIO(z.read(prefix + "validation.csv").decode())))
+            final_index = max(int(r["evaluation"]) for r in rows)
+            final = [r for r in rows if int(r["evaluation"]) == final_index]
+            if sorted(int(r["initial_state_id"]) for r in final) != cfg["eval_state_ids"]:
+                raise ValueError("Incomplete final validation")
+            if any(int(r["step"]) != cfg["steps"] or float(r["success"]) not in (0, 1)
+                   or float(r["return"]) != float(r["success"]) for r in final):
+                raise ValueError("Final validation must use native reward")
+            results[s["seed"]] = dict(ppo=manifest["ppo"], training_episodes=count,
+                training_successes=len(successes), first_native_success_step=min(successes, default=None),
+                final={int(r["initial_state_id"]): int(float(r["success"])) for r in final})
+    if sorted(results) != cfg["seeds"]:
+        raise ValueError("Missing seeds")
+    return cfg, results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--control", type=Path, required=True)
+    parser.add_argument("--treatment", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    control_cfg, control = read_group(args.control, False)
+    treat_cfg, treatment = read_group(args.treatment, True)
+    if {k: v for k, v in treat_cfg.items() if k not in ("reward", "reward_source_sha256")} != {
+            k: v for k, v in control_cfg.items() if k != "reward"}:
+        raise ValueError("Non-reward configuration differs")
+    pairs, seeds = [], []
+    for seed in control:
+        a, b = control[seed], treatment[seed]
+        if a.pop("ppo") != b.pop("ppo"):
+            raise ValueError("PPO parameters differ")
+        af, bf = a.pop("final"), b.pop("final")
+        for init in sorted(af):
+            pairs.append(dict(seed=seed, initial_state_id=init, sparse=af[init], shaped=bf[init]))
+        a["final_native_success_rate"] = statistics.mean(af.values())
+        b["final_native_success_rate"] = statistics.mean(bf.values())
+        seeds.append(dict(seed=seed, sparse=a, shaped=b, difference_pp=100*(
+            b["final_native_success_rate"]-a["final_native_success_rate"])))
+    args.output.mkdir(parents=True, exist_ok=False)
+    with (args.output / "paired.csv").open("w", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(pairs[0]))
+        writer.writeheader()
+        writer.writerows(pairs)
+    report = dict(seeds=seeds, mean_difference_pp=statistics.mean(s["difference_pp"] for s in seeds),
+                  sample_sd_difference_pp=statistics.stdev(s["difference_pp"] for s in seeds))
+    (args.output / "comparison.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
