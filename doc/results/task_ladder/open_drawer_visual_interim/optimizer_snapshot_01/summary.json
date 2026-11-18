@@ -1,0 +1,118 @@
+{
+  "kind": "post-hoc intermediate optimizer diagnostic; not final results",
+  "captured_at_unix": 1794969323.4358704,
+  "planned_final_steps_per_seed": 1003520,
+  "limitations": [
+    "Rows label the logging timestep; train metrics describe the preceding optimizer update.",
+    "Gaussian std is mean exp(log_std), not executed action displacement or task-space coverage.",
+    "Zero observed successes and these metrics do not identify a unique failure cause.",
+    "No training settings changed."
+  ],
+  "seeds": [
+    {
+      "seed": 601,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed601/progress.csv",
+      "archive_member": "seed601_progress.csv",
+      "sha256": "2060c3711b646ff6cb488beffa7a1b4da6ef4258c29b2856d6e4892f5c9f792e",
+      "logged_update_rows": 360,
+      "latest_logged_step": 369664,
+      "nonfinite_counts": {
+        "train/std": 0,
+        "train/entropy_loss": 0,
+        "train/approx_kl": 0,
+        "train/clip_fraction": 0,
+        "train/value_loss": 0,
+        "train/policy_gradient_loss": 0,
+        "train/explained_variance": 0
+      },
+      "first": {
+        "train/std": 1.000073790550232,
+        "train/entropy_loss": -9.930199360847473,
+        "train/approx_kl": 0.009150214,
+        "train/clip_fraction": 0.0861328125,
+        "train/value_loss": 0.210244371247245,
+        "train/policy_gradient_loss": -0.013096363376826048,
+        "train/explained_variance": 0.4597390294075012
+      },
+      "latest": {
+        "train/std": 0.4713028073310852,
+        "train/entropy_loss": -4.663029146194458,
+        "train/approx_kl": 0.6183855,
+        "train/clip_fraction": 0.62822265625,
+        "train/value_loss": 6.172742871513037e-07,
+        "train/policy_gradient_loss": -0.05643032020889223,
+        "train/explained_variance": -3.6998491287231445
+      }
+    },
+    {
+      "seed": 602,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed602/progress.csv",
+      "archive_member": "seed602_progress.csv",
+      "sha256": "da6beb0f8241c1fe3425984f8e2f6e71ddf677ed289a750e34fb020d10f67e47",
+      "logged_update_rows": 361,
+      "latest_logged_step": 370688,
+      "nonfinite_counts": {
+        "train/std": 0,
+        "train/entropy_loss": 0,
+        "train/approx_kl": 0,
+        "train/clip_fraction": 0,
+        "train/value_loss": 0,
+        "train/policy_gradient_loss": 0,
+        "train/explained_variance": 0
+      },
+      "first": {
+        "train/std": 0.9992976188659668,
+        "train/entropy_loss": -9.929910659790039,
+        "train/approx_kl": 0.008830085,
+        "train/clip_fraction": 0.12255859375,
+        "train/value_loss": 0.10033743603271432,
+        "train/policy_gradient_loss": -0.01654613239807077,
+        "train/explained_variance": 0.7053583264350891
+      },
+      "latest": {
+        "train/std": 0.5391296148300171,
+        "train/entropy_loss": -5.597014605998993,
+        "train/approx_kl": 0.6180656,
+        "train/clip_fraction": 0.65478515625,
+        "train/value_loss": 3.2022772264994617e-07,
+        "train/policy_gradient_loss": -0.048924165801145135,
+        "train/explained_variance": -10.722289085388184
+      }
+    },
+    {
+      "seed": 603,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed603/progress.csv",
+      "archive_member": "seed603_progress.csv",
+      "sha256": "4c22db4fd2a4260894da163d2fd5b1c5176e73cd687f96242138afec4cb14529",
+      "logged_update_rows": 363,
+      "latest_logged_step": 372736,
+      "nonfinite_counts": {
+        "train/std": 0,
+        "train/entropy_loss": 0,
+        "train/approx_kl": 0,
+        "train/clip_fraction": 0,
+        "train/value_loss": 0,
+        "train/policy_gradient_loss": 0,
+        "train/explained_variance": 0
+      },
+      "first": {
+        "train/std": 1.00053870677948,
+        "train/entropy_loss": -9.936503863334655,
+        "train/approx_kl": 0.010346836,
+        "train/clip_fraction": 0.10380859375,
+        "train/value_loss": 0.10220591737306677,
+        "train/policy_gradient_loss": -0.015877812285907567,
+        "train/explained_variance": -0.42382121086120605
+      },
+      "latest": {
+        "train/std": 0.536453366279602,
+        "train/entropy_loss": -5.536816012859345,
+        "train/approx_kl": 0.7079638,
+        "train/clip_fraction": 0.7099609375,
+        "train/value_loss": 0.00010947729169288322,
+        "train/policy_gradient_loss": -0.06953002832597122,
+        "train/explained_variance": -1.469864845275879
+      }
+    }
+  ]
+}
