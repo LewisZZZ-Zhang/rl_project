@@ -1,0 +1,36 @@
+{
+  "kind": "scheduled intermediate validation; not fixed-budget final results",
+  "step": 100352,
+  "planned_final_steps": 1003520,
+  "task": "open_drawer",
+  "observation_mode": "proprio8_rgb",
+  "runs": [
+    {
+      "seed": 601,
+      "validation_episodes": 10,
+      "successes": 0.0,
+      "mean_goal_gap_m": 0.1407079193905727,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed601/validation.csv",
+      "snapshot": "seed601_validation.csv",
+      "snapshot_sha256": "f99bbadaa1764eeb1a2f029f87d2c338c82a40db21f4a34be47267a1855bdd7a"
+    },
+    {
+      "seed": 602,
+      "validation_episodes": 10,
+      "successes": 0.0,
+      "mean_goal_gap_m": 0.14010770378667603,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed602/validation.csv",
+      "snapshot": "seed602_validation.csv",
+      "snapshot_sha256": "fe34f151ebbbc4f2e5e5cb8d4461c7baaeb7b78545acc0e26c4f17f8a3a35221"
+    },
+    {
+      "seed": 603,
+      "validation_episodes": 10,
+      "successes": 0.0,
+      "mean_goal_gap_m": 0.14014934041654784,
+      "source": "outputs/ladder_visual_continuation/open-drawer-visual-long/seed603/validation.csv",
+      "snapshot": "seed603_validation.csv",
+      "snapshot_sha256": "2c423e73029e2b671f5b4699900dffd5d328149653df06fe8752bac4779976c9"
+    }
+  ]
+}
