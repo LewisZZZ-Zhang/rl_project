@@ -18,11 +18,23 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--video", action="store_true")
+    parser.add_argument("--intermediate-step", type=int,
+                        help="Replay a copied scheduled checkpoint, loading latest_model and its matching statistics")
+    parser.add_argument("--action-seed", type=int,
+                        help="Sample actions for an exploration replay. Default uses the deterministic policy.")
     args = parser.parse_args()
     manifest = json.loads((args.run / "manifest.json").read_text())
     config = manifest["config"]
-    if json.loads((args.run / "complete.json").read_text())["timesteps"] != config["steps"]:
-        raise ValueError("Incomplete run")
+    step = config["steps"]
+    prefix = "final"
+    if args.intermediate_step is None:
+        if json.loads((args.run / "complete.json").read_text())["timesteps"] != step:
+            raise ValueError("Incomplete run")
+    else:
+        step = args.intermediate_step
+        if not 0 < step < config["steps"] or step % config["eval_every"]:
+            raise ValueError("Expected a scheduled intermediate checkpoint")
+        prefix = "latest"
     if config["fingerprint"] != fingerprint():
         raise ValueError("Replay source/runtime differs from training")
     if manifest["seed"] != config["seeds"][0]:
@@ -30,10 +42,15 @@ def main():
     vision = config["observation_mode"] == "proprio8_rgb"
     raw = DummyVecEnv([lambda: LadderEnv(config["task"], "validation", config["horizon"],
                                        vision, render_mode="rgb_array")])
-    env = VecNormalize.load(args.run / "final_vecnormalize.pkl", raw)
+    env = VecNormalize.load(args.run / f"{prefix}_vecnormalize.pkl", raw)
     env.training, env.norm_reward = False, False
-    model = PPO.load(args.run / "final_model.zip", device=config["device"])
-    if model.num_timesteps != config["steps"]:
+    device = config["device"] if prefix == "final" else "cpu"
+    model = PPO.load(args.run / f"{prefix}_model.zip", device=device)
+    if prefix == "latest":
+        state_rms = env.obs_rms["state"] if vision else env.obs_rms
+        if round(state_rms.count) != step + config["envs"]:
+            raise ValueError("Intermediate normalization and model steps differ")
+    if model.num_timesteps != step:
         raise ValueError("Checkpoint budget mismatch")
     if vision:
         assert model.observation_space["state"].shape == (8,)
@@ -49,6 +66,9 @@ def main():
             env.seed(10000 + state_id - 30)
             env.set_options({"initial_state_id": state_id})
             obs = env.reset()
+            if args.action_seed is not None:
+                import torch
+                torch.manual_seed(args.action_seed + state_id - 30)
             native_env = raw.envs[0]
             initial = native_env._info()
             frame = native_env.render()
@@ -60,7 +80,7 @@ def main():
                 if writer:
                     writer.append_data(frame)
                 for step in range(config["horizon"]):
-                    action, _ = model.predict(obs, deterministic=True)
+                    action, _ = model.predict(obs, deterministic=args.action_seed is None)
                     # Step raw env to preserve terminal frame before VecEnv auto-reset.
                     raw_obs, reward, done, truncated, info = native_env.step(action[0])
                     total += reward
@@ -80,7 +100,9 @@ def main():
                 if writer:
                     writer.close()
         report = {"seed": manifest["seed"], "observation_mode": config["observation_mode"],
-                  "model_sha256": hashlib.sha256((args.run / "final_model.zip").read_bytes()).hexdigest(),
+                  "action_mode": "sampled" if args.action_seed is not None else "deterministic",
+                  "action_seed_base": args.action_seed, "checkpoint_steps": model.num_timesteps, "inference_device": device, "checkpoint_kind": prefix,
+                  "model_sha256": hashlib.sha256((args.run / f"{prefix}_model.zip").read_bytes()).hexdigest(),
                   "episodes": results}
         (args.output / "replay.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
