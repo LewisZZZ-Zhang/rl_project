@@ -1,4 +1,4 @@
-"""Compare native successes in the two archived visual drawer experiments."""
+"""Compare native successes for matched sparse and shaped drawer experiments."""
 import argparse
 import csv
 import hashlib
@@ -13,8 +13,9 @@ def read_group(directory, shaped):
     summary = json.loads((directory / "summary.json").read_text())
     cfg = summary["config"]
     expected_reward = "drawer_reach_pull_potential_v1" if shaped else "original_sparse"
-    if cfg["reward"] != expected_reward or cfg["task"] != "open_drawer" or cfg["observation_mode"] != "proprio8_rgb":
-        raise ValueError("Expected matched visual drawer experiment")
+    if (cfg["reward"] != expected_reward or cfg["task"] != "open_drawer"
+            or cfg["observation_mode"] not in ("proprio8", "proprio8_rgb")):
+        raise ValueError("Expected matched drawer experiment")
     results = {}
     with zipfile.ZipFile(directory / "evidence.zip") as z:
         hashes = json.loads(z.read("sha256.json"))
@@ -28,6 +29,9 @@ def read_group(directory, shaped):
                 raise ValueError("Model evidence differs from experiment")
             if shaped and hashes[prefix + "source/reward_train.py"] != cfg["reward_source_sha256"]:
                 raise ValueError("Reward code differs from frozen configuration")
+            if shaped and cfg["observation_mode"] == "proprio8":
+                if hashes[prefix + "source/reward_state_train.py"] != cfg["trainer_source_sha256"]:
+                    raise ValueError("State trainer differs from frozen configuration")
             successes = []
             count = 0
             for worker in range(cfg["envs"]):
@@ -70,7 +74,7 @@ def main():
     args = parser.parse_args()
     control_cfg, control = read_group(args.control, False)
     treat_cfg, treatment = read_group(args.treatment, True)
-    if {k: v for k, v in treat_cfg.items() if k not in ("reward", "reward_source_sha256")} != {
+    if {k: v for k, v in treat_cfg.items() if k not in ("reward", "reward_source_sha256", "trainer_source_sha256")} != {
             k: v for k, v in control_cfg.items() if k != "reward"}:
         raise ValueError("Non-reward configuration differs")
     pairs, seeds = [], []
