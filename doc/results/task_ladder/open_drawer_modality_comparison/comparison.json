@@ -1,0 +1,29 @@
+{
+  "task": "open_drawer",
+  "steps_per_seed": 1003520,
+  "paired_seeds": [
+    {
+      "seed": 601,
+      "state_success_rate": 0.0,
+      "visual_success_rate": 0.0,
+      "difference_percentage_points": 0.0
+    },
+    {
+      "seed": 602,
+      "state_success_rate": 0.0,
+      "visual_success_rate": 0.0,
+      "difference_percentage_points": 0.0
+    },
+    {
+      "seed": 603,
+      "state_success_rate": 0.0,
+      "visual_success_rate": 0.0,
+      "difference_percentage_points": 0.0
+    }
+  ],
+  "mean_difference_percentage_points": 0.0,
+  "sample_std_difference_percentage_points": 0.0,
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false,
+  "limits": "Three exploratory matched seeds and ten validation states each. Images, encoder capacity and CPU/CUDA execution differ; this is not a proof of observability limits or a pure dimension ablation."
+}

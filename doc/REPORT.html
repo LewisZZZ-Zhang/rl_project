@@ -12,7 +12,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 @media(max-width:700px){main{padding:24px}table{font-size:12px}}
 </style><main><h1>学习率如何影响稀疏奖励机器人操作中的 PPO</h1>
 <h2>文稿状态</h2>
-<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 新增附录 A、B，分别记录机器人自身状态输入的黑碗放置与简单关抽屉探索。组员名单、个人分工及课程提交信息仍待补充。</p>
+<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 的附录 A–E 记录了 8 维机器人自身状态实验，以及开抽屉任务加入双相机后的最终对照。组员名单、个人分工及课程提交信息仍待补充。</p>
 <h2>摘要</h2>
 <p>我们研究 PPO 在 LIBERO 单个关抽屉任务上的从零学习，使用 87 维特权状态、原始稀疏奖励和 Panda 连续控制。验证预实验后冻结学习率 A=0.0003、B=0.003，其他参数相同，每组使用五个新的训练 seed，各训练 200,704 步。在十个固定预留测试状态上，最终成功率跨训练 seed 的均值 ± 样本标准差分别为 100% ± 0 和 68% ± 43.2 个百分点。较大学习率组的平均成功率低 32 个百分点，且 seed 间差异更大，但其中两个 seed 也达到 100%。结果支持该任务在原始稀疏奖励下可以学习，并显示学习率选择影响固定预算下的表现；没有据此宣称统计显著性或跨任务泛化。实验还发现并修正了夹爪控制器跨回合状态残留问题，旧协议结果不纳入正式统计。</p>
 <h2>1. 引言</h2>
@@ -528,7 +528,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="seed 601，验证状态 30 的终点" src="results/task_ladder/open_drawer_proprio/behavior_seed601/state_30_final.png" /></p>
 <p>本轮说明当前稀疏奖励 PPO 在短预算内未找到成功行为，不能区分探索、优化和观测限制，更不能证明 8 维输入理论上无法完成任务。图像仅用于事后回放，没有进入状态策略。完整<a href="results/task_ladder/open_drawer_proprio/summary.json">汇总</a>、<a href="results/task_ladder/open_drawer_proprio/evidence.zip">源码与日志证据</a>、<a href="results/task_ladder/open_drawer_proprio/behavior_seed601/replay.json">回放记录</a>均已归档；证据 ZIP 的 CRC 与 79 个文件的 SHA256 独立复核通过。视频保留于本地 <code>outputs/ladder_open_drawer_replay_seed601/</code>。</p>
 <h3>D.3 后续固定预算</h3>
-<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。长预算现已完成，最终结果见 D.5。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。后台接续进程会重新审计实际检查点后才决定是否启动视觉，正式视觉实验尚未运行。</p>
+<p>按已公布判据，seeds 601–603 已从零启动每次 1,003,520 步的长预算，训练代码、奖励和输入不变，启动时 Git 提交为干净的 <code>329264e</code>。长预算现已完成，最终结果见 D.5。只有该任务长预算全部 seed 的全部预定检查点仍未达到 80%，才进行同任务、同 seed、同预算的视觉对照；若观察到可行策略，则继续放碗任务。该阶段完成后的视觉对照见附录 E。</p>
 <h3>D.4 视觉输入的任务场景检查</h3>
 <p>在独立诊断环境中固定验证初态 30、重置 seed 10000，仅把顶层抽屉 qpos 从 0 改为 −0.10 m，不进行策略训练。两侧一致调用 <code>sim.forward()</code> 后，8 维机器人观测逐元素相同、所有速度不变，而实际 84×84 图像中 agentview 有 371 个像素变化、wrist 有 186 个像素变化。图像检查表明外部相机能显示抽屉打开，手腕相机中的抽屉位于画面边缘。两路均为 3×84×84 uint8，实际使用 NVIDIA/D3D12 渲染。</p>
 <p>这证明所选相机在这个初态能提供机器人状态之外的抽屉信息，不证明 CNN 已学会利用它，也不保证所有姿态下都可见。第一次诊断直接比较 reset 返回状态与干预后 forward 状态，因派生运动学缓存刷新造成约 6.9×10⁻⁵ 的最大分量差而未通过相等断言；最终诊断对两侧统一刷新，且验证刷新没有改变 qpos/qvel。冻结的训练环境未修改。原始<a href="results/task_ladder/preflight/open_drawer_visual_inputs/inputs.json">诊断记录与图像</a>已归档，可用 <code>scripts/probe_drawer_visual_inputs.py</code> 复现。</p>
@@ -573,7 +573,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p><img alt="开抽屉长预算曲线" src="results/task_ladder/open_drawer_proprio_long/learning_curves.png" /></p>
 <p>固定 seed 601 最终模型回放验证状态 30、31、32，均在 250 步超时，抽屉关节全程保持 0，剩余距离均为 0.14 m；图像确认抽屉仍关闭。模型哈希、各状态成功判据和终点距离与最后一次验证逐项一致。完整<a href="results/task_ladder/open_drawer_proprio_long/summary.json">汇总</a>、<a href="results/task_ladder/open_drawer_proprio_long/evidence.zip">源码与日志证据</a>及<a href="results/task_ladder/open_drawer_proprio_long/behavior_seed601/replay.json">回放记录</a>已归档，79 个文件的 SHA256 与 ZIP CRC 独立复核通过。视频保留本地 <code>outputs/ladder_open_drawer_long_replay_seed601/</code>。</p>
 <p><img alt="长预算 seed 601，状态 30 的失败终点" src="results/task_ladder/open_drawer_proprio_long/behavior_seed601/state_30_final.png" /></p>
-<p>本任务满足 C.5/计划 11.1 规定的条件：长预算全部 seed、全部预定检查点仍未观察到可行策略。因此停止继续增加任务难度，进入开抽屉的匹配视觉对照，保留同一 8 维机器人状态，增加两路图像；seed、百万步预算、奖励和其余 PPO 参数保持预定设置。正式视觉实验已启动，最终成绩尚未产生，启动记录见附录 E。该结论是“本协议在有限预算内未学会”，不证明信息论上的不可解性；零成功奖励也使探索不足仍然成为可能原因，不能预先保证视觉会改善结果。</p>
+<p>本任务满足 C.5/计划 11.1 规定的条件：长预算全部 seed、全部预定检查点仍未观察到可行策略。因此停止继续增加任务难度，进入开抽屉的匹配视觉对照，保留同一 8 维机器人状态，增加两路图像；seed、百万步预算、奖励和其余 PPO 参数保持预定设置。完整视觉结果见附录 E。该结论是“本协议在有限预算内未学会”，不证明信息论上的不可解性；零成功奖励也使探索不足仍然成为可能原因，不能预先保证视觉会改善结果。</p>
 <h3>D.6 视觉作业并行度的工程测量</h3>
 <p>状态训练全部结束、正式视觉训练启动前，分别测试单/双/三作业。每个探测作业使用相同工程 seed 997、开抽屉任务、4 个环境和 4,096 步 PPO，环境及网络与视觉协议一致；这些短测不纳入研究成功率。多作业合计吞吐量按最早训练开始至最晚训练结束计算，双/三作业训练窗口的完全重叠比例分别约 99.75%/99.52%。</p>
 <table>
@@ -612,9 +612,52 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 </table>
 <p>因此在本机选用三个独立 seed 并行；每个 seed 的预算、超参数、输入和评估协议不变。协调器检查实际子进程退出码及完成预算，某个运行失败则停止仍在运行的相关进程组并保留全部产物，不静默重启或跳过 seed。并发执行、错误预算拒绝、失败时清理父子进程和视觉推进判据共九项针对性检查通过。</p>
 <p>耗时只是短窗口外推，排除启动和验证，也无法保证后期接触行为的速度。资源每五秒采样，表中 GPU 峰值是采样最大值；PyTorch 分配峰值另外保留在原始记录。相较此前“同时运行三个状态作业”的性能探测，本次状态作业已退出，不能把两个场景直接当成受控硬件比较。完整<a href="results/task_ladder/preflight/visual_concurrency/comparison.json">性能证据与资源采样</a>和各作业原始日志已归档。</p>
-<h2>附录 E：开抽屉的匹配视觉对照（进行中）</h2>
+<h2>附录 E：开抽屉的匹配视觉对照</h2>
 <h3>E.1 启动与固定协议</h3>
 <p>性能测量和版本提交完成后，恢复原接续器 37660，重新审计状态实验全部检查点和验证记录，确认符合视觉比较条件。三个视觉 seed 601–603 均从干净提交 <code>2af5029</code> 启动；实际运行记录为 <code>proprio8_rgb</code>、原始稀疏奖励、每次 1,003,520 步。训练 0–29、验证 30–39、每回合 250 步、4 个采样环境、每 100,352 步验证及其余 PPO 参数与状态长预算对应，测试分区保持未使用。</p>
 <p>输入保留同一 8 维机器人状态，另加 agentview 和手腕相机各 3×84×84 uint8 图像；两路 NatureCNN 从零学习，每路 128 维特征，仅 state 做观测归一化。没有示范、预训练编码器、物体坐标输入或奖励塑形。视觉增加了可观测信息和编码网络，因此不将对照归因于单一输入维度变化。</p>
 <p>协调器实际记录三个独立进程并行，硬件探测确认 torch 2.5.1+cu124、CUDA 12.4、RTX 4070 Laptop、D3D12/NVIDIA 渲染。启动期间一次采样约 6.1 GiB 显存、4.3 GiB 可用 RAM；正式训练包含独立验证环境，其占用可以高于前面的纯训练短测。配置见 <a href="../configs/ladder-open-drawer-visual-long.json">视觉长预算清单</a>，本地运行目录 <code>outputs/ladder_visual_continuation/open-drawer-visual-long</code>。</p>
-<p>本节仅记录实验已实际启动，尚无最终模型成功率；工程短测不作为研究结果。全部 seed 完成固定预算后仍需审计、固定状态回放和配对结果比较。</p></main></html>
+<h3>E.2 固定预算结果</h3>
+<p>在“关抽屉 → 关微波炉门 → 拉开顶层抽屉”的顺序中，仅用 8 维状态的最终验证分别为 100%/100%/100%、100%/100%/0%、0%/0%/0%。关抽屉每次训练 200,704 步，此处微波炉与开抽屉均取百万步实验的最终模型。每项任务独立从零训练，使用三个独立 seed，每个模型在该任务的十个固定验证初态上评估。微波炉区分了可行性与训练稳定性。采用的推进判据及事后修正见 C.5。</p>
+<p>对拉开顶层抽屉，状态与双相机组各完成 3,010,560 个训练转移。以相同 seed 与初态逐对比较，30 对最终验证回合全部失败，各 seed 的成功率差值均为 0 个百分点。两组各 36 次预定评估（含初始及最终评估）也均为 0/10。<a href="results/task_ladder/open_drawer_modality_comparison/comparison.json">配对结果</a>与<a href="results/task_ladder/open_drawer_modality_comparison/paired_episodes.csv">逐回合记录</a>。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">仅状态训练成功 / 完整回合</th>
+<th style="text-align: right;">加视觉训练成功 / 完整回合</th>
+<th>两组最终验证（状态 / 视觉）</th>
+<th style="text-align: right;">视觉终点距打开阈值（平均，cm）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>601</td>
+<td style="text-align: right;">0 / 4,012</td>
+<td style="text-align: right;">4 / 4,015</td>
+<td>0/10、0/10</td>
+<td style="text-align: right;">14.02</td>
+</tr>
+<tr>
+<td>602</td>
+<td style="text-align: right;">0 / 4,012</td>
+<td style="text-align: right;">0 / 4,012</td>
+<td>0/10、0/10</td>
+<td style="text-align: right;">14.00</td>
+</tr>
+<tr>
+<td>603</td>
+<td style="text-align: right;">0 / 4,012</td>
+<td style="text-align: right;">2 / 4,012</td>
+<td>0/10、0/10</td>
+<td style="text-align: right;">14.04</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="开抽屉最终配对结果与验证曲线，两组曲线在零点重合" src="results/task_ladder/open_drawer_modality_comparison/comparison.png" /></p>
+<p>随机采样训练时，双相机组有 6/12,039 个完整回合达到原生成功条件，约 0.05%。seed 601、603 分别在约 73.7 万、79.3 万步首次成功（按成功回合所在采样环境累计回合长度乘四个同步环境折算）。仅状态组 12,036 个完整回合全部失败。因此视觉组曾探索到能打开抽屉的动作，最终确定性策略仍未在验证初态上重复成功。模型容量和 CPU/CUDA 执行也随视觉方案改变，三对训练 seed 所支持的结论限于本协议及验证初态。</p>
+<h3>E.3 最终回放与解释</h3>
+<p>预先指定 seed 601，重载最终视觉模型和归一化统计。初态 30、31、32 均用完 250 步，回报为零，最终抽屉关节位置分别为 0、−0.000925、+0.001382 m；成功阈值为低于 −0.14 m。三个终点均与最后一次验证记录一致。模型哈希、逐步动作和终点图像见<a href="results/task_ladder/open_drawer_visual_long/behavior_seed601/replay.json">回放记录</a>。</p>
+<p><img alt="初态 31 的视觉最终模型回放终点" src="results/task_ladder/open_drawer_visual_long/behavior_seed601/state_31_final.png" /></p>
+<p>正奖励极少与稀疏反馈限制探索和学习的假设相符。单靠这一对照无法区分奖励、视觉特征质量和策略优化的影响。后续可固定视觉编码器，仅改变训练奖励，用首次原生成功步数和最终原生成功率检验奖励假设。冻结预训练 SigLIP 是另一项候选视觉对照，先沿用原生奖励以检验预训练视觉方案。两项均为后续实验设想。<a href="PROJECT_PLAN.md">奖励假设与比较设计</a>。</p>
+<p>三个视觉最终模型的参数均为 997,711。已核对训练预算、归一化、退出码、模型哈希及初态覆盖，并复核两组来源文件哈希和视觉归档完整性。逐 seed 数据与可复核的原始日志见<a href="results/task_ladder/open_drawer_visual_long/summary.json">视觉结果汇总</a>、<a href="results/task_ladder/open_drawer_visual_long/evidence.zip">证据归档</a>及<a href="results/task_ladder/open_drawer_modality_comparison/provenance.json">配对分析文件来源</a>。</p></main></html>

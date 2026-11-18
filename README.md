@@ -149,7 +149,7 @@ MUJOCO_GL=egl python -m rl_project.evaluate outputs/drawer_proprio_pilot/seed401
 
 ## 当前扩展：8 维任务阶梯
 
-简单关抽屉的三个 8 维 seed 已全部通过。目前先做稍难的关微波炉门，之后按预定规则尝试开抽屉和放碗。每个任务先三个 seed 各 200,704 步；预算内未观察到可行策略才验证 1,003,520 步预算，再决定是否在同任务加入双相机。可行性与跨 seed 稳定性分开记录，修正后的决策标准见[计划第 11.1 节](doc/PROJECT_PLAN.md)。此处各任务从零训练，并非策略迁移的 curriculum learning。
+简单关抽屉的三个 8 维 seed 已全部通过。随后依次完成关微波炉门、拉开抽屉，并在拉开抽屉时加入双相机。每个任务先三个 seed 各 200,704 步；预算内未观察到可行策略才验证 1,003,520 步预算，再决定是否在同任务加入双相机。可行性与跨 seed 稳定性分开记录，修正后的决策标准见[计划第 11.1 节](doc/PROJECT_PLAN.md)。此处各任务从零训练，并非策略迁移的 curriculum learning。
 
 微波炉启动命令（要求全新的输出目录）：
 
@@ -176,7 +176,7 @@ bash scripts/with_wsl_gpu_rendering.sh .runtime/envs/rl-vision/bin/python -m rl_
   --config <frozen-visual-config.json> --seed <planned-seed> --output <new-output-directory>
 ```
 
-微波炉短预算最终验证为 30%、0%、0%，长预算为 100%、100%、0%，已确认 8 维可行性。开抽屉短/长预算最终验证均为 0%、0%、0%，匹配视觉对照现已从干净版本 2af5029 启动（三个 seed 并行，尚无最终成绩），详见[报告附录 C–E](doc/REPORT.md)。状态阶梯由 `scripts/run_ladder_states.py` 管理；当前任务及后续决策记录在 `outputs/ladder_state_campaign_v2/status.json`。旧 campaign 的视觉标记来自已替代的稳定性判据，不代表正在运行视觉实验。在调度器运行期间不要重复启动同一阶段。
+微波炉长预算最终验证为 100%、100%、0%。拉开抽屉的匹配百万步实验中，三个 seed 在仅用状态和加入双相机时最终均为 0/10。双相机组在训练中曾成功 6/12,039 次。完整任务阶梯、回放和配对数据见[报告附录 C–E](doc/REPORT.md)与[PDF](doc/REPORT.pdf)。
 
 独立 GPU 环境已安装，CUDA 矩阵运算通过。重建可使用 `environment-vision.yml`，随后在仓库根目录执行 `python -m pip install -r requirements-vision-lock.txt`；先按前文获取固定版本 LIBERO。当前机器环境路径是 `.runtime/envs/rl-vision`。下面的三 seed 配置仅作短回合工程检查，不是研究成绩：
 
