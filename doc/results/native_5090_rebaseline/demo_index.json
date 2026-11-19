@@ -1,0 +1,188 @@
+[
+  {
+    "title": "Exploration replay  |  Native 5090 at 100,352 steps",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "840ff9f339d5fab288e0b5dba23ead4dce4554a0192fce1ad34b5a320b3f15d7",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "840ff9f339d5fab288e0b5dba23ead4dce4554a0192fce1ad34b5a320b3f15d7",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/exploration_early_state30.mp4",
+    "bytes": 426758,
+    "sha256": "d9eabc09c101ab6a496c3d48c4fbe88c5cb0c91a91e7975d53648a89ad41ebda"
+  },
+  {
+    "title": "Exploration replay  |  Native 5090 at 501,760 steps",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "33cb51e6656cd19bb8150fa7677f4c7f197678d5cc392cf9440593eaaee530eb",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "33cb51e6656cd19bb8150fa7677f4c7f197678d5cc392cf9440593eaaee530eb",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/exploration_middle_state30.mp4",
+    "bytes": 329583,
+    "sha256": "7974152ee7324161583631ba7d2ddfb4f743ea26a240fba6ff8a52eca3a79e5f"
+  },
+  {
+    "title": "Four-group ablation  |  Native 5090 final policies",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "8D / sparse",
+        "video": "outputs/native_5090_rebaseline/drawer_open_state_long/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "9d0b979b91859a32f203ccb185267068450a57261885fcfa80e69eb45e43b18a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "8D + RGB / sparse",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_sparse/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f9291e570c58c7793fa45e2f9eefb23b0580836a745a1fd80c2ade57aa7562fe",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "8D / shaped",
+        "video": "outputs/native_5090_rebaseline/drawer_open_state_shaped/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "992230b38df9bf6a29f86535c8578b6d7fb66c5366f7e48afeae00e6d1b98507",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "8D + RGB / shaped",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "02ae458e77cc75fb68876959460df21d53c2810981dfc9e36c2eafc7cb7cd34f",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/matrix_state30.mp4",
+    "bytes": 482429,
+    "sha256": "bb675d9f5ce4104bd93fc32995827cee535a365ff81790069d7dc263bfcd80a9"
+  },
+  {
+    "title": "Observation ablation  |  Native 5090, sparse reward",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "8D robot state",
+        "video": "outputs/native_5090_rebaseline/drawer_open_state_long/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "9d0b979b91859a32f203ccb185267068450a57261885fcfa80e69eb45e43b18a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "8D state + two RGB views",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_sparse/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f9291e570c58c7793fa45e2f9eefb23b0580836a745a1fd80c2ade57aa7562fe",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/observation_state30.mp4",
+    "bytes": 225053,
+    "sha256": "305e2b247d3add32b0465edb1c016a0891707d69ca42644d5ca026acde05d57d"
+  },
+  {
+    "title": "Training progress  |  Native 5090 visual shaping",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "840ff9f339d5fab288e0b5dba23ead4dce4554a0192fce1ad34b5a320b3f15d7",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "33cb51e6656cd19bb8150fa7677f4c7f197678d5cc392cf9440593eaaee530eb",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "02ae458e77cc75fb68876959460df21d53c2810981dfc9e36c2eafc7cb7cd34f",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/progress_state30.mp4",
+    "bytes": 425260,
+    "sha256": "f32a406b427feda090934cb904d99b6e85d5eb5aad6cc4c5df045f328d3a8b07"
+  },
+  {
+    "title": "Training reward ablation  |  Native 5090 visual policies",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Native sparse reward",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_sparse/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f9291e570c58c7793fa45e2f9eefb23b0580836a745a1fd80c2ade57aa7562fe",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Reach and pull shaping",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "02ae458e77cc75fb68876959460df21d53c2810981dfc9e36c2eafc7cb7cd34f",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "video": "outputs/native_5090_rebaseline/demo/reward_state30.mp4",
+    "bytes": 294011,
+    "sha256": "1f0d569082af07f67cbd89ae1286fce157df52e6de9f3c8a17dfdcffd9dad07f"
+  }
+]

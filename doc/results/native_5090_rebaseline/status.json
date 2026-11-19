@@ -1,0 +1,33 @@
+{
+  "coordinator_pid": 1672699,
+  "plan_sha256": "a60824f7a8c789dc1d8854159cee5bdf185be1314ecc6f9ad990933cbd783c4f",
+  "parallel_seed_limit": 9,
+  "parallel_visual_seed_limit": 6,
+  "scheduling": "Independent frozen stages share a bounded process pool",
+  "pool_sha256": "b4eb460cb344bb39b76668edbffe0fab43fcda926e7457dd377e87eaa457afc8",
+  "started_at": 1795080189.191164,
+  "phase": "complete",
+  "updated_at": 1795084586.6837256,
+  "available_ram_gib": 55.66913604736328,
+  "completed": [
+    "pilot_lr3e4_seed0",
+    "pilot_lr3e4_seed1",
+    "pilot_lr1e3_seed0",
+    "pilot_lr3e3_seed0",
+    "course_ab",
+    "bowl_state_pilot",
+    "drawer_close_state",
+    "drawer_open_visual_sparse",
+    "drawer_open_visual_shaped",
+    "bowl_visual_shaped_short",
+    "bowl_visual_shaped_long",
+    "microwave_state_short",
+    "drawer_open_state_short",
+    "drawer_open_state_long",
+    "drawer_open_state_shaped",
+    "microwave_state_long"
+  ],
+  "errors": [],
+  "active": {},
+  "pending": []
+}

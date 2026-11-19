@@ -1,0 +1,195 @@
+{
+  "config": {
+    "phase": "exploratory",
+    "task": "close_microwave",
+    "seeds": [
+      501,
+      502,
+      503
+    ],
+    "steps": 200704,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 20480,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "original_sparse",
+    "observation_dim": 8,
+    "observation_mode": "proprio8",
+    "device": "cpu",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "source_config": "configs/ladder-microwave-proprio.json",
+    "source_config_sha256": "34137bd6c1430394810ac4173f9a2ba6ed12f1fd3bfeffd156bb6813f8bd2bb3",
+    "source_fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cpu",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "engineering_smoke": false,
+    "retained_steps": [
+      20480,
+      81920
+    ]
+  },
+  "seeds": [
+    {
+      "seed": 501,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 0.5,
+      "mean_goal_gap": 0.7325788949341324,
+      "goal_gap_unit": "rad",
+      "training_episodes": 857,
+      "training_successes": 71,
+      "checkpoint_sha256": {
+        "final_model.zip": "97ce16b5f5163764def471c23b440f59e2dd76ad3972abb3c2a74fe29a1a0ac2",
+        "final_vecnormalize.pkl": "3ff8e7d28a5975963fc6031b59bfc9a226de9103ea5ee36da3553a8813317f78"
+      }
+    },
+    {
+      "seed": 502,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 1.0,
+      "mean_goal_gap": 0.0,
+      "goal_gap_unit": "rad",
+      "training_episodes": 6568,
+      "training_successes": 6355,
+      "checkpoint_sha256": {
+        "final_model.zip": "aa478997a5a569a4da36b516f66fc74819cd67b8ddc6da9b48a27b90fc134465",
+        "final_vecnormalize.pkl": "797d4df4935061bef1568f339559881f325c8913d41881818697f956f98fbc01"
+      }
+    },
+    {
+      "seed": 503,
+      "steps": 200704,
+      "parameter_count": 9999,
+      "actual_model_steps": 200704,
+      "actual_observation_space": "Box(-inf, inf, (8,), float32)",
+      "success_rate": 1.0,
+      "mean_goal_gap": 0.0,
+      "goal_gap_unit": "rad",
+      "training_episodes": 1008,
+      "training_successes": 294,
+      "checkpoint_sha256": {
+        "final_model.zip": "2d0e44755eb6ef1815c9f52ca7da22a08f884292eeb6acadd24660d3567d71e6",
+        "final_vecnormalize.pkl": "957701edc32f2d6c13fa488481a2a02f27141bea6a44bf6f0d2792be8665b835"
+      }
+    }
+  ],
+  "mean_success_rate": 0.8333333333333334,
+  "sample_std_success_rate": 0.28867513459481287,
+  "stable_pass": false,
+  "observed_feasible": true,
+  "feasibility_evidence": [
+    {
+      "seed": 501,
+      "evaluation": 4,
+      "step": 81920,
+      "success_rate": 0.9
+    },
+    {
+      "seed": 502,
+      "evaluation": 3,
+      "step": 61440,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 4,
+      "step": 81920,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 5,
+      "step": 102400,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 6,
+      "step": 122880,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 7,
+      "step": 143360,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 8,
+      "step": 163840,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 9,
+      "step": 184320,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 502,
+      "evaluation": 10,
+      "step": 200704,
+      "success_rate": 1.0
+    },
+    {
+      "seed": 503,
+      "evaluation": 10,
+      "step": 200704,
+      "success_rate": 1.0
+    }
+  ],
+  "feasibility_note": "Exploratory task progression uses any scheduled checkpoint >=80%; primary results remain all final checkpoints.",
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false
+}

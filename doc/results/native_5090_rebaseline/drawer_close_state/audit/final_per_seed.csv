@@ -1,0 +1,4 @@
+success_rate,mean_return,closure_distance,seed,steps,training_episodes,training_successes,first_positive_training_log_step
+1.0,1.0,0.0,401,200704,6756,6608,10240
+1.0,1.0,0.0,402,200704,10689,10603,3072
+1.0,1.0,0.0,403,200704,9717,9621,2048

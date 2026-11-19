@@ -1,0 +1,4 @@
+success_rate,mean_return,mean_length,bowl_target_distance,max_bowl_lift,grasp_rate,seed,steps,training_episodes,training_successes,training_grasp_episodes,training_lift_over_2cm_episodes
+0.0,0.0,250.0,0.3368370887008999,0.00743499892111293,0.0,301,51200,204,0,1,28
+0.0,0.0,250.0,0.2764238837960386,0.00018841354582091002,0.0,302,51200,204,0,0,21
+0.0,0.0,250.0,0.3146803283607585,0.00024480472360515,0.0,303,51200,204,0,0,9

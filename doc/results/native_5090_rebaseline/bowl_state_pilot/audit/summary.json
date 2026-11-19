@@ -1,0 +1,28 @@
+{
+  "scope": "three training seeds; exploratory validation only; no test evaluation",
+  "steps_per_seed": 51200,
+  "observation_mode": "proprio8",
+  "final_across_seeds": {
+    "success_rate": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    "bowl_target_distance": {
+      "mean": 0.3093137669525656,
+      "sample_sd": 0.030562048650738676
+    },
+    "max_bowl_lift": {
+      "mean": 0.0026227390635129963,
+      "sample_sd": 0.004167634664175085
+    },
+    "grasp_rate": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "training_episodes": 612,
+  "training_successes": 0,
+  "training_grasp_episodes": 1,
+  "training_lift_over_2cm_episodes": 58,
+  "limitations": "Short budget, sparse rewards and partial observability are confounded; no causal claim that vision alone fixes failure. Diagnostics use completed episodes only."
+}

@@ -1,0 +1,49 @@
+{
+  "seeds": [
+    {
+      "seed": 601,
+      "state_sparse": 0,
+      "visual_sparse": 0,
+      "state_shaped": 0,
+      "visual_shaped": 0,
+      "interaction_pp": 0
+    },
+    {
+      "seed": 602,
+      "state_sparse": 0,
+      "visual_sparse": 0,
+      "state_shaped": 0,
+      "visual_shaped": 0,
+      "interaction_pp": 0
+    },
+    {
+      "seed": 603,
+      "state_sparse": 0,
+      "visual_sparse": 0,
+      "state_shaped": 0,
+      "visual_shaped": 0,
+      "interaction_pp": 0
+    }
+  ],
+  "mean_interaction_pp": 0,
+  "sample_sd_interaction_pp": 0.0,
+  "provenance": {
+    "state_sparse": {
+      "summary.json": "eed0ade3689fc3306a0c37494776579b1136993ac550d588d8bd5bcd2b12a687",
+      "evidence.zip": "9d9e3db7b3ab2352bb8f42fb7f36ca243dd680e0741995179477c7b9d27004c5"
+    },
+    "visual_sparse": {
+      "summary.json": "02eed0f3493b1c8d27532145a6a7e144a13e56d5bad836d7f75887b5edff6cbf",
+      "evidence.zip": "bbce0bd3fbbf4b345045960cb09713765a1e5317b781c570ad2407e277458bd3"
+    },
+    "state_shaped": {
+      "summary.json": "b16be836cbfeaa79fa5f0f27e00e6540748027db30a9a8a50ad16f6b070dbf03",
+      "evidence.zip": "c618fd7a273890d7ac1ce7d195fb038003e44654ab31354a9187afc368830312"
+    },
+    "visual_shaped": {
+      "summary.json": "68d8be0a3fe7449529330d0797ca48789dbf310c0fd942292cf2cc384e439b61",
+      "evidence.zip": "de5963b8756674edd9373a6891a81c8168367acf9ee156b1076935157dfc848e"
+    }
+  },
+  "limits": "Exploratory three-seed validation comparison. Visual arms also change encoder capacity and CPU/CUDA execution. Shaping supplies geometry and denser feedback."
+}

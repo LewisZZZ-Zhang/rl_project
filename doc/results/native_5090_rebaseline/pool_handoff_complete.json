@@ -1,0 +1,59 @@
+{
+  "handoff": {
+    "status": {
+      "coordinator_pid": 1579117,
+      "plan_sha256": "a60824f7a8c789dc1d8854159cee5bdf185be1314ecc6f9ad990933cbd783c4f",
+      "parallel_seed_limit": 6,
+      "scheduling": "Independent frozen stages share a bounded process pool",
+      "pool_sha256": "364464a0e7ea1ff202732ddddb6e5b773d7b75e3bb0c450416ea66be3c29ce45",
+      "started_at": 1795069070.1421664,
+      "phase": "running",
+      "updated_at": 1795079973.5770783,
+      "available_ram_gib": 29.943775177001953,
+      "completed": [
+        "pilot_lr3e4_seed0",
+        "pilot_lr3e4_seed1",
+        "pilot_lr3e3_seed0",
+        "pilot_lr1e3_seed0",
+        "drawer_open_visual_sparse",
+        "drawer_open_visual_shaped",
+        "bowl_visual_shaped_short",
+        "course_ab",
+        "bowl_state_pilot",
+        "drawer_close_state",
+        "bowl_visual_shaped_long"
+      ],
+      "errors": [],
+      "active": {
+        "microwave_state_short": {
+          "pid": 1665469,
+          "command_index": 0,
+          "seed_slots": 3,
+          "adopted": false,
+          "start_ticks": 40102790
+        },
+        "microwave_state_long": {
+          "pid": 1668147,
+          "command_index": 0,
+          "seed_slots": 3,
+          "adopted": false,
+          "start_ticks": 40124423
+        }
+      },
+      "pending": [
+        "drawer_open_state_short",
+        "drawer_open_state_long",
+        "drawer_open_state_shaped"
+      ]
+    },
+    "parent_pid": 1579117,
+    "parent_start_ticks": 39069714,
+    "time": 1795079973.8307543,
+    "reason": "Increase CPU-only replication concurrency with recovered RAM headroom"
+  },
+  "child_exit_codes": {
+    "microwave_state_short": 0,
+    "microwave_state_long": 0
+  },
+  "captured_at": 1795084542.5428681
+}

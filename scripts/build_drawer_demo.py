@@ -12,7 +12,31 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-def sections(outputs):
+def sections(outputs, native=False):
+    if native:
+        root = outputs / "native_5090_rebaseline"
+        state = root / "drawer_open_state_long/replay"
+        sparse = root / "drawer_open_visual_sparse/replay"
+        shaped_state = root / "drawer_open_state_shaped/replay"
+        final = root / "drawer_open_visual_shaped/replay"
+        rollouts = root / "drawer_open_visual_shaped/rollouts"
+        early, middle = (rollouts / f"step{s}_deterministic" for s in (100352, 501760))
+        result = {
+            "matrix": ("Four-group ablation  |  Native 5090 final policies", [
+                ("8D / sparse", state), ("8D + RGB / sparse", sparse),
+                ("8D / shaped", shaped_state), ("8D + RGB / shaped", final)]),
+            "observation": ("Observation ablation  |  Native 5090, sparse reward", [
+                ("8D robot state", state), ("8D state + two RGB views", sparse)]),
+            "reward": ("Training reward ablation  |  Native 5090 visual policies", [
+                ("Native sparse reward", sparse), ("Reach and pull shaping", final)]),
+            "progress": ("Training progress  |  Native 5090 visual shaping", [
+                ("100,352 steps", early), ("501,760 steps", middle), ("1,003,520 steps", final)]),
+        }
+        for name, step in (("early", 100352), ("middle", 501760)):
+            result[f"exploration_{name}"] = (f"Exploration replay  |  Native 5090 at {step:,} steps", [
+                ("Deterministic action", rollouts / f"step{step}_deterministic"),
+                ("Sampled action", rollouts / f"step{step}_sampled")])
+        return result
     study = outputs / "drawer_reward_study"
     sparse = outputs / "ladder_open_drawer_visual_long_replay_seed601"
     proprio = outputs / "ladder_open_drawer_long_replay_seed601"
@@ -106,10 +130,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("section", choices=sections(Path()))
     parser.add_argument("--outputs", type=Path, default=Path("outputs"))
+    parser.add_argument("--native", action="store_true", help="Use the completed native 5090 replication")
     parser.add_argument("--state", type=int, default=30, choices=(30, 31, 32))
     args = parser.parse_args()
-    title, sources = sections(args.outputs)[args.section]
-    destination = args.outputs / "drawer_reward_study/demo" / f"{args.section}_state{args.state}.mp4"
+    title, sources = sections(args.outputs, args.native)[args.section]
+    root = "native_5090_rebaseline" if args.native else "drawer_reward_study"
+    destination = args.outputs / root / "demo" / f"{args.section}_state{args.state}.mp4"
     compose(title, sources, args.state, destination)
 
 

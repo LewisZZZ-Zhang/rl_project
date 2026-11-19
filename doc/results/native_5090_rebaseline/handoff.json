@@ -1,0 +1,38 @@
+{
+  "status": {
+    "coordinator_pid": 1571136,
+    "plan_sha256": "a60824f7a8c789dc1d8854159cee5bdf185be1314ecc6f9ad990933cbd783c4f",
+    "phase": "running",
+    "completed": [
+      "pilot_lr3e4_seed0"
+    ],
+    "stage": "pilot_lr3e4_seed1",
+    "command_index": 0,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "-m",
+      "rl_project.train",
+      "--output",
+      "outputs/native_5090_rebaseline/pilot_lr3e4_seed1/runs",
+      "--protocol",
+      "v2",
+      "--steps",
+      "200704",
+      "--envs",
+      "4",
+      "--horizon",
+      "250",
+      "--eval-every",
+      "20480",
+      "--seed",
+      "1",
+      "--learning-rate",
+      "0.0003"
+    ],
+    "active_pid": 1575822
+  },
+  "parent_pid": 1571136,
+  "child_pid": 1575822,
+  "time": 1795068835.8017023,
+  "reason": "User requested higher resource utilization; pause coordinator only, preserve active training"
+}

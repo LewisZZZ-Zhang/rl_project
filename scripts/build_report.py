@@ -18,7 +18,7 @@ def main():
     content = markdown.markdown(source.read_text(), extensions=["tables", "fenced_code"])
     template = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PPO 学习率与 LIBERO 关抽屉研究报告</title>
+<title>PPO 具身智能：5090 复现与任务阶梯研究报告</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9eded;color:#1b2b38;font:17px/1.8 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
 main{max-width:960px;margin:30px auto;padding:45px 60px;background:white}

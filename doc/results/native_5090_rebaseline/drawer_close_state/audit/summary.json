@@ -1,0 +1,16 @@
+{
+  "scope": "exploratory robot-only drawer pilots; validation only; no test selection",
+  "seeds": [
+    401,
+    402,
+    403
+  ],
+  "steps_per_seed": 200704,
+  "final_success_mean": 1.0,
+  "final_success_sample_sd": 0.0,
+  "final_closure_distance_mean": 0.0,
+  "final_closure_distance_sample_sd": 0.0,
+  "training_episodes": 27162,
+  "training_successes": 26832,
+  "limitations": "Three seeds, fixed scene, partial observability; no visual perception or generalization claim. First positive log step is an upper bound, not the exact first successful transition."
+}

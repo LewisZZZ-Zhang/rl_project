@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def formal_content():
     """Use complete matching seed tables, or display an explicit pending panel."""
-    study_path = ROOT / "configs/study-v2-lr-confirmatory.json"
+    study_path = ROOT / "configs/native-5090/rebaseline/study-v2-lr-confirmatory.json"
     study = json.loads(study_path.read_text())
-    results = ROOT / "doc/results/study_v2_lr"
+    results = ROOT / "doc/results/native_5090_rebaseline/course_ab/audit"
     table = results / "final_per_seed.csv"
     if not table.exists():
         pending = '<div class="pending">正式五 seed 实验正在运行<br><small>此处不使用验证预实验代替最终测试结果。</small></div>'
@@ -45,9 +45,9 @@ def formal_content():
                 filename = f"{name}_{metric}.png"
                 if not (results / filename).is_file():
                     raise FileNotFoundError(filename)
-                parts.append(f'<img src="results/study_v2_lr/{filename}" alt="{name} {metric}">')
+                parts.append(f'<img src="results/native_5090_rebaseline/course_ab/audit/{filename}" alt="{name} {metric}">')
         return '<div class="figures">' + "".join(parts) + '</div>'
-    return {"STATUS": "正式数值已汇总 · 讲者与提交信息待确认",
+    return {"STATUS": "5090 复现完成 · 讲者信息待补充",
             "FORMAL_REWARD": figures(["reward"]),
             "FORMAL_SUCCESS": figures(["success_rate"]),
             "FORMAL_DISTANCE": figures(["closure_distance"]),
