@@ -19,6 +19,18 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1':
+        from rl_project.gsde_train import check_protocol
+        from rl_project.gsde import exploration_parameters
+        check_protocol(control_config,treatment_config)
+        if sorted(control) != control_config['seeds'] or sorted(treatment) != sorted(control):
+            raise ValueError('Unpaired exploration experiment seeds')
+        for seed in control:
+            if treatment[seed]['ppo'] != exploration_parameters(control[seed]['ppo']):
+                raise ValueError('More than declared exploration package changed')
+            if sorted(control[seed]['final']) != sorted(treatment[seed]['final']):
+                raise ValueError('Unpaired validation states')
+        return
     if treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1':
         from rl_project.siglip_train import check_protocol, projection_parameters
         check_protocol(control_config,treatment_config)
@@ -70,6 +82,7 @@ def main():
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
     vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
+    exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', True, task,
         reward_variant='bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
@@ -77,17 +90,22 @@ def main():
         trainer = 'grasp_clearance_train.py'
     if vision_change:
         trainer = 'siglip_train.py'
+    if exploration_change:
+        trainer = 'gsde_train.py'
     check_pair(ca, cb, control, treatment)
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
                        if reward_change else {'target_kl': [None, .02]})
     if vision_change:
         expected_change = {'visual_representation': ['scratch_naturecnn_84','frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if exploration_change:
+        expected_change = {'exploration': ['independent_gaussian_std_init1',cb['exploration']['kind']]}
     if (paired['engineering_smoke'] or paired['algorithm_change'] != expected_change
             or [r['seed'] for r in paired['controls']] != ca['seeds']
             or [r['seed'] for r in paired['treatment']] != ca['seeds']):
         raise ValueError('Missing actual model parameter audit')
     seeds, episodes, curves, diagnostics, snapshots = [], [], {}, {}, {}
+    marginal_noise = {} if exploration_change else None
     for group, directory, cfg in [('control', args.control, ca), ('treatment', args.treatment, cb)]:
         curves[group] = list(csv.DictReader((directory / 'audit/curves.csv').open()))
         diagnostics[group] = {}
@@ -114,6 +132,13 @@ def main():
                 diagnostics[group][seed] = rows
                 if group == 'treatment':
                     snapshots[f'{group}/seed{seed}/optimizer_steps.json'] = (run / 'optimizer_steps.json').read_bytes()
+                    if exploration_change:
+                        noise_path = run/'action_noise.csv'
+                        raw_noise = noise_path.read_bytes()
+                        if raw_noise != archive.read(f'seed{seed}/action_noise.csv'):
+                            raise ValueError('Marginal-noise trace changed after audit')
+                        snapshots[f'{group}/seed{seed}/action_noise.csv'] = raw_noise
+                        marginal_noise[seed] = list(csv.DictReader(noise_path.open()))
     for seed in ca['seeds']:
         a, b = control[seed], treatment[seed]
         record = dict(seed=seed)
@@ -123,6 +148,10 @@ def main():
             record[group]['final_success_rate'] = statistics.mean(result['final'].values())
             record[group]['median_last_100_approx_kl'] = statistics.median(float(r['train/approx_kl']) for r in rows[-100:])
             record[group]['last_logged_action_std'] = float(rows[-1]['train/std'])
+            if group == 'treatment' and exploration_change:
+                record[group]['last_logged_sde_weight_std'] = record[group].pop('last_logged_action_std')
+                record[group]['last_observed_marginal_action_std'] = float(marginal_noise[seed][-1]['marginal_std_mean'])
+                record[group]['last_observed_expected_outside_bounds_fraction'] = float(marginal_noise[seed][-1]['expected_outside_bounds_fraction'])
             record[group]['last_logged_clip_fraction'] = float(rows[-1]['train/clip_fraction'])
         record['treatment']['optimizer_steps'] = json.loads(snapshots[f'treatment/seed{seed}/optimizer_steps.json'])
         record['difference_pp'] = 100 * (record['treatment']['final_success_rate'] - record['control']['final_success_rate'])
@@ -135,6 +164,10 @@ def main():
                   diagnostic_note='Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.',
                   control_summary_sha256=hashlib.sha256((args.control / 'audit/summary.json').read_bytes()).hexdigest(),
                   treatment_summary_sha256=hashlib.sha256((args.treatment / 'audit/summary.json').read_bytes()).hexdigest())
+    if exploration_change:
+        result['exploration_note'] = ('gSDE train/std is a noise-weight statistic, not marginal action std. '
+            'The action-std plot uses analytical marginals on four current training observations at rollout starts and the final endpoint. '
+            'Control Gaussian std is state independent. No equal-distribution or isolated temporal-correlation claim.')
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'comparison.json').write_text(json.dumps(result, indent=2)+'\n')
     with (args.output / 'paired.csv').open('w', newline='') as stream:
@@ -148,12 +181,14 @@ def main():
             hashes[path] = hashlib.sha256(content).hexdigest()
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
-         labels=(('Scratch NatureCNN', 'Frozen SigLIP') if vision_change else
+         marginal_noise=marginal_noise,
+         labels=(('Independent Gaussian', 'gSDE refresh=8') if exploration_change else
+                 ('Scratch NatureCNN', 'Frozen SigLIP') if vision_change else
                  ('Reach/place reward', 'Grasp/clearance reward') if reward_change else None))
     print(json.dumps(result, indent=2))
 
 
-def plot(seeds, curves, diagnostics, output, *, labels=None):
+def plot(seeds, curves, diagnostics, output, *, labels=None, marginal_noise=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -166,8 +201,12 @@ def plot(seeds, curves, diagnostics, output, *, labels=None):
             axes[row, 0].plot(steps, [100*values[s] for s in steps], color=color, label=label)
             logs = diagnostics[group][seed]
             for col, key in enumerate(('train/approx_kl', 'train/clip_fraction', 'train/std'), start=1):
-                axes[row, col].plot([r['optimizer_environment_steps'] for r in logs], [float(r[key]) for r in logs],
-                                    color=color, label=label, linewidth=.8)
+                if col == 3 and group == 'treatment' and marginal_noise is not None:
+                    rows = marginal_noise[seed]
+                    x,y = [int(r['step']) for r in rows], [float(r['marginal_std_mean']) for r in rows]
+                else:
+                    x,y = [r['optimizer_environment_steps'] for r in logs], [float(r[key]) for r in logs]
+                axes[row, col].plot(x,y,color=color,label=label,linewidth=.8)
         axes[row, 0].set_ylabel(f'Seed {seed}')
         axes[row, 0].set_ylim(-3, 103)
         axes[row, 1].set_yscale('log')
@@ -176,7 +215,8 @@ def plot(seeds, curves, diagnostics, output, *, labels=None):
             axes[row, col].grid(alpha=.2)
             if row == len(seeds)-1:
                 axes[row, col].set_xlabel('Training transitions')
-    for col, title in enumerate(('Validation success (%)', 'Logged approximate KL', 'Logged clip fraction', 'Logged action std')):
+    std_title = 'Action std (observed marginals)' if marginal_noise is not None else 'Logged action std'
+    for col, title in enumerate(('Validation success (%)', 'Logged approximate KL', 'Logged clip fraction', std_title)):
         axes[0, col].set_title(title)
     axes[0, 0].legend(fontsize=8)
     fig.tight_layout()

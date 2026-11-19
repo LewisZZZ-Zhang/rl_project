@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import statistics
 import zipfile
@@ -47,6 +48,13 @@ def inspect_checkpoint(run, config):
                 or model.policy.mlp_extractor.value_net[0].in_features != 264
                 or sum(p.numel() for p in model.policy.parameters()) != config['visual_representation']['trainable_policy_parameter_count']):
             raise ValueError('Unexpected encoded visual policy architecture')
+    if 'exploration' in config:
+        from rl_project.gsde import validate_replay_exploration
+        validate_replay_exploration(model,config)
+        if (tuple(model.policy.log_std.shape) != (64,7)
+                or model.policy.mlp_extractor.policy_net[0].in_features != 264
+                or sum(p.numel() for p in model.policy.parameters()) != config['exploration']['parameter_count']):
+            raise ValueError('Unexpected gSDE policy architecture')
     return {"parameter_count": sum(p.numel() for p in model.policy.parameters()),
             "actual_model_steps": model.num_timesteps,
             "actual_observation_space": str(model.observation_space)}
@@ -95,7 +103,8 @@ def audit(runs, config_path):
             trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
-                       "bowl_frozen_siglip_target_kl_v1": "siglip_train.py"}[config["experiment"]]
+                       "bowl_frozen_siglip_target_kl_v1": "siglip_train.py",
+                       "bowl_gsde_target_kl_v1": "gsde_train.py"}[config["experiment"]]
             if hashlib.sha256((run / "source" / trainer).read_bytes()).hexdigest() != config["experiment_source_sha256"]:
                 raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
@@ -122,6 +131,22 @@ def audit(runs, config_path):
                 raise ValueError('Visual encoder was not kept frozen')
             artifacts.append(run/'encoder_checks.json')
         rows = list(csv.DictReader((run / "validation.csv").open()))
+        if 'exploration' in config:
+            for name,expected in [('gsde.py',config['exploration']['source_sha256']),
+                                  ('kl_bowl_train.py',config['parent_experiment_source_sha256'])]:
+                if hashlib.sha256((run/'source'/name).read_bytes()).hexdigest() != expected:
+                    raise ValueError('Exploration source differs from frozen protocol')
+            noise_path = run/'action_noise.csv'
+            noise = list(csv.DictReader(noise_path.open()))
+            stride = config['envs']*config['ppo_parameters']['n_steps']
+            if [int(r['step']) for r in noise] != list(range(0,config['steps']+1,stride)):
+                raise ValueError('Missing actual marginal action-noise diagnostics')
+            for r in noise:
+                values = [float(r[k]) for k in ('marginal_std_min','marginal_std_mean','marginal_std_max')]
+                if (not all(math.isfinite(v) and v>0 for v in values) or values != sorted(values)
+                        or not 0 <= float(r['expected_outside_bounds_fraction']) <= 1):
+                    raise ValueError('Invalid marginal-noise measurement')
+            artifacts.append(noise_path)
         groups = {}
         for row in rows:
             groups.setdefault(int(row["evaluation"]), []).append(row)

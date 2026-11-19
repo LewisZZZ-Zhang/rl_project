@@ -73,6 +73,11 @@ def main():
                 trajectory = []
                 total = 0.
                 for step in range(config['horizon']):
+                    if model.use_sde:
+                        from rl_project.gsde import refresh_replay_noise, validate_replay_exploration
+                        if step == 0:
+                            validate_replay_exploration(model,config)
+                        refresh_replay_noise(model,step,args.sampled)
                     action, _ = model.predict(obs, deterministic=not args.sampled)
                     observation, reward, terminated, truncated, info = raw.step(action[0])
                     total += reward
@@ -106,6 +111,8 @@ def main():
         action_seed_base=20261119 if args.sampled else None, model_sha256=models, config=config,
         diagnostic_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), episodes=records,
         note='grasp_contact is the upstream two-finger contact predicate, not a proof of secure grasp or force closure')
+    if 'exploration' in config:
+        result['sampled_noise_refresh'] = 'episode step 0, then every 8 steps; fixed per-episode action RNG'
     (args.output / 'summary.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(dict(episodes=len(records), successes=sum(r['success'] for r in records),
         ever_grasp_contact=sum(r['ever_grasp_contact'] for r in records),

@@ -25,7 +25,8 @@ def check_model(run, config, params, seed, target):
             actual = actual(1.0)
         if actual != expected:
             raise ValueError(f'Actual checkpoint parameter mismatch: {key}')
-    if model.clip_range_vf is not None or not model.normalize_advantage or model.use_sde:
+    if (model.clip_range_vf is not None or not model.normalize_advantage
+            or model.use_sde != params.get('use_sde',False)):
         raise ValueError('Unplanned PPO option')
     with (run / 'final_vecnormalize.pkl').open('rb') as stream:
         norm = pickle.load(stream)
@@ -61,6 +62,11 @@ def main():
         trainer = 'siglip_train.py'
         control_target = .02
         change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if config.get('experiment') == 'bowl_gsde_target_kl_v1':
+        from rl_project.gsde_train import validate_config as validate
+        trainer = 'gsde_train.py'
+        control_target = .02
+        change = {'exploration': ['independent_gaussian_std_init1', config['exploration']['kind']]}
     validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
@@ -94,6 +100,10 @@ def main():
                 raise ValueError('Frozen encoder or projection differs from protocol')
             item['encoder_checks_sha256'] = digest(run/'encoder_checks.json')
         item['updates'] = updates
+        if 'exploration' in config:
+            if (digest(run/'source/gsde.py') != config['exploration']['source_sha256']
+                    or digest(run/'source/kl_bowl_train.py') != config['parent_experiment_source_sha256']):
+                raise ValueError('Exploration helper or parent trainer changed')
         treatment.append(item)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(dict(controls=controls, treatment=treatment,

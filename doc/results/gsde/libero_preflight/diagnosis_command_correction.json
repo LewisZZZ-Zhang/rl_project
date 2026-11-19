@@ -1,0 +1,3 @@
+{
+  "note": "Initial command targeting diagnosis_sampled omitted --sampled; its actual deterministic evidence was retained as diagnosis_deterministic_repeat. Actual sampled output moved from diagnosis_sampled_repeat to diagnosis_sampled before a fresh sampled repeat. No evidence overwritten."
+}

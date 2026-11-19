@@ -49,6 +49,10 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                 if (hashes[prefix+'source/siglip_features.py'] != cfg['visual_representation']['source_sha256']
                         or hashes[prefix+'source/kl_bowl_train.py'] != cfg['parent_experiment_source_sha256']):
                     raise ValueError('Visual encoder or parent trainer differs from protocol')
+            if 'exploration' in cfg:
+                if (hashes[prefix+'source/gsde.py'] != cfg['exploration']['source_sha256']
+                        or hashes[prefix+'source/kl_bowl_train.py'] != cfg['parent_experiment_source_sha256']):
+                    raise ValueError('Exploration helper or parent trainer differs from protocol')
             if shaped and cfg["observation_mode"] == "proprio8":
                 if hashes[prefix + "source/reward_state_train.py"] != cfg["trainer_source_sha256"]:
                     raise ValueError("State trainer differs from frozen configuration")

@@ -1,0 +1,16 @@
+{
+  "engineering_only": true,
+  "files": 330,
+  "bytes": 99041757,
+  "verified_sha256": true,
+  "stage_phases": 6,
+  "all_phase_exit_codes_zero": true,
+  "seed_steps": 2048,
+  "raw_videos": 9,
+  "repeated_deterministic_episodes": 30,
+  "repeated_sampled_episodes": 30,
+  "independent_reload_trajectories_byte_identical": true,
+  "protocol_regression_tests_passed": 21,
+  "training_main_ast_matches_control_except_diagnostic_callback": true,
+  "previous_siglip_comparison_reproduced_exactly": true
+}

@@ -1,0 +1,10 @@
+{
+  "deterministic": {
+    "episodes": 30,
+    "summary_and_all_trajectories_byte_identical": true
+  },
+  "sampled": {
+    "episodes": 30,
+    "summary_and_all_trajectories_byte_identical": true
+  }
+}

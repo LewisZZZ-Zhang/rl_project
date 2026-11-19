@@ -144,6 +144,8 @@ def main():
         module = "rl_project.grasp_clearance_train"
     elif config.get("experiment") == "bowl_frozen_siglip_target_kl_v1":
         module = "rl_project.siglip_train"
+    elif config.get("experiment") == "bowl_gsde_target_kl_v1":
+        module = "rl_project.gsde_train"
     run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)

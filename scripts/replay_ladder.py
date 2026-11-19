@@ -98,6 +98,11 @@ def main():
                 if writer:
                     writer.append_data(frame)
                 for step in range(config["horizon"]):
+                    if model.use_sde:
+                        from rl_project.gsde import refresh_replay_noise, validate_replay_exploration
+                        if step == 0:
+                            validate_replay_exploration(model,config)
+                        refresh_replay_noise(model,step,args.action_seed is not None)
                     action, _ = model.predict(obs, deterministic=args.action_seed is None)
                     # Step raw env to preserve terminal frame before VecEnv auto-reset.
                     raw_obs, reward, done, truncated, info = native_env.step(action[0])
@@ -130,6 +135,9 @@ def main():
         if encoder is not None:
             report['visual_representation'] = config['visual_representation']
             report['encoder_device'] = 'cuda'
+        if 'exploration' in config:
+            report['exploration'] = config['exploration']
+            report['sampled_noise_refresh'] = 'episode step 0, then every 8 steps; fixed per-episode action RNG'
         (args.output / "replay.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
     finally:
