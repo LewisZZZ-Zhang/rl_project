@@ -9,11 +9,14 @@ def main():
     parser.add_argument('--budget', choices=['short', 'long'], required=True)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--treatment', type=Path, required=True)
+    parser.add_argument('--reward-comparison', action='store_true',
+                        help='Label the KL-controlled reach/place versus grasp/clearance reward comparison')
     args = parser.parse_args()
     steps = (20480, 102400, 200704) if args.budget == 'short' else (100352, 501760, 1003520)
     output = args.treatment / 'demo'
+    labels = ('Reach/place reward', 'Grasp/clearance reward') if args.reward_comparison else ('No KL target', 'target_kl=0.02')
     compose(f'Bowl placement  |  {args.budget} budget, fixed seed and state', [
-        ('No KL target', args.control / 'replay'), ('target_kl=0.02', args.treatment / 'replay')],
+        (labels[0], args.control / 'replay'), (labels[1], args.treatment / 'replay')],
         30, output / 'paired_state30.mp4', seed=701, task='place_bowl')
     compose(f'Bowl placement progress  |  {args.budget} budget', [
         (f'{steps[0]:,} steps', args.treatment / 'rollouts' / f'step{steps[0]}_deterministic'),

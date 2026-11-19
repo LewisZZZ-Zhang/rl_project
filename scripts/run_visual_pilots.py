@@ -132,13 +132,16 @@ def main():
                        stdout=log, stderr=subprocess.STDOUT)
     module = {"original_sparse": "rl_project.ladder_train",
               "drawer_reach_pull_potential_v1": "rl_project.reward_train",
-              "bowl_reach_place_potential_v1": "rl_project.bowl_reward_train"}[config["reward"]]
+              "bowl_reach_place_potential_v1": "rl_project.bowl_reward_train",
+              "bowl_grasp_clearance_potential_v2": "rl_project.grasp_clearance_train"}[config["reward"]]
     if "native_source_sha256" in config:
         module = "rl_project.native_train"
     if config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
         module = "rl_project.kl_train"
     elif config.get("experiment") == "bowl_visual_shaped_target_kl_v1":
         module = "rl_project.kl_bowl_train"
+    elif config.get("experiment") == "bowl_grasp_clearance_target_kl_v1":
+        module = "rl_project.grasp_clearance_train"
     run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)

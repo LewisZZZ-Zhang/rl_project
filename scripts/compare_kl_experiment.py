@@ -19,6 +19,17 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
+        from rl_project.grasp_clearance_train import check_protocol
+        check_protocol(control_config, treatment_config)
+        if sorted(control) != control_config['seeds'] or sorted(treatment) != sorted(control):
+            raise ValueError('Unpaired reward experiment seeds')
+        for seed in control:
+            if treatment[seed]['ppo'] != control[seed]['ppo']:
+                raise ValueError('PPO changed in reward comparison')
+            if sorted(treatment[seed]['final']) != sorted(control[seed]['final']):
+                raise ValueError('Unpaired validation states')
+        return
     expected_experiment = {'open_drawer': 'drawer_visual_shaped_target_kl_v1',
                            'place_bowl': 'bowl_visual_shaped_target_kl_v1'}[control_config.get('task', 'open_drawer')]
     if (treatment_config.get('engineering_smoke') or treatment_config.get('target_kl') != .02
@@ -45,11 +56,18 @@ def main():
         raise ValueError('Wait for all training, audits and videos to finish')
     task = json.loads((args.control / 'audit/summary.json').read_text())['config']['task']
     ca, control = read_group(args.control / 'audit', True, task)
-    cb, treatment = read_group(args.treatment / 'audit', True, task)
+    treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
+    reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
+    cb, treatment = read_group(args.treatment / 'audit', True, task,
+        reward_variant='bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
+    if reward_change:
+        trainer = 'grasp_clearance_train.py'
     check_pair(ca, cb, control, treatment)
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
-    if (paired['engineering_smoke'] or paired['algorithm_change'] != {'target_kl': [None, .02]}
+    expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
+                       if reward_change else {'target_kl': [None, .02]})
+    if (paired['engineering_smoke'] or paired['algorithm_change'] != expected_change
             or [r['seed'] for r in paired['controls']] != ca['seeds']
             or [r['seed'] for r in paired['treatment']] != ca['seeds']):
         raise ValueError('Missing actual model parameter audit')
@@ -113,17 +131,19 @@ def main():
             archive.writestr(path, content)
             hashes[path] = hashlib.sha256(content).hexdigest()
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
-    plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png')
+    plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
+         labels=('Reach/place reward', 'Grasp/clearance reward') if reward_change else None)
     print(json.dumps(result, indent=2))
 
 
-def plot(seeds, curves, diagnostics, output):
+def plot(seeds, curves, diagnostics, output, *, labels=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(len(seeds), 4, figsize=(14, 8), sharex=True)
+    labels = labels or ('No KL target', 'target_kl=0.02')
     for row, seed in enumerate(seeds):
-        for group, color, label in [('control', '#667781', 'No KL target'), ('treatment', '#137d80', 'target_kl=0.02')]:
+        for group, color, label in [('control', '#667781', labels[0]), ('treatment', '#137d80', labels[1])]:
             values = {int(p['step']): float(p['success_rate']) for p in curves[group] if int(p['seed']) == seed}
             steps = sorted(values)
             axes[row, 0].plot(steps, [100*values[s] for s in steps], color=color, label=label)

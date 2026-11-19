@@ -78,13 +78,15 @@ def audit(runs, config_path):
         reward_sources = {
             "drawer_reach_pull_potential_v1": "reward_train.py",
             "bowl_reach_place_potential_v1": "bowl_reward_train.py",
+            "bowl_grasp_clearance_potential_v2": "grasp_clearance_reward.py",
         }
         if "native_source_sha256" in config:
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
                 raise ValueError("Native training source differs from the hardware profile")
         if "experiment_source_sha256" in config:
             trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
-                       "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py"}[config["experiment"]]
+                       "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
+                       "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py"}[config["experiment"]]
             if hashlib.sha256((run / "source" / trainer).read_bytes()).hexdigest() != config["experiment_source_sha256"]:
                 raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
@@ -94,6 +96,9 @@ def audit(runs, config_path):
                 source_checks["reward_state_train.py"] = config["trainer_source_sha256"]
             if "terminal_reward_source_sha256" in config:
                 source_checks["reward_train.py"] = config["terminal_reward_source_sha256"]
+            if "base_reward_source_sha256" in config:
+                source_checks["bowl_reward_train.py"] = config["base_reward_source_sha256"]
+                source_checks["kl_bowl_train.py"] = config["parent_experiment_source_sha256"]
             for source, expected in source_checks.items():
                 if hashlib.sha256((run / "source" / source).read_bytes()).hexdigest() != expected:
                     raise ValueError("Reward implementation differs from frozen protocol")

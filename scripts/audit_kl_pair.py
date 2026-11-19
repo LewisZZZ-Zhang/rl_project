@@ -46,13 +46,20 @@ def main():
     if config.get('experiment') == 'bowl_visual_shaped_target_kl_v1':
         from rl_project.kl_bowl_train import validate_config as validate
         trainer = 'kl_bowl_train.py'
+    control_target = None
+    change = {'target_kl': [None, .02]}
+    if config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
+        from rl_project.grasp_clearance_train import validate_config as validate
+        trainer = 'grasp_clearance_train.py'
+        control_target = .02
+        change = {'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
     validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
     for seed in control['seeds']:
         run = ROOT / config['control_runs'] / f'seed{seed}'
         params = json.loads((run / 'manifest.json').read_text())['ppo']
-        controls.append(check_model(run, control, params, seed, None))
+        controls.append(check_model(run, control, params, seed, control_target))
     for seed in config['seeds']:
         run = args.runs / f'seed{seed}'
         manifest = json.loads((run / 'manifest.json').read_text())
@@ -71,7 +78,7 @@ def main():
         treatment.append(item)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(dict(controls=controls, treatment=treatment,
-        engineering_smoke=config['engineering_smoke'], algorithm_change={'target_kl': [None, .02]}), indent=2)+'\n')
+        engineering_smoke=config['engineering_smoke'], algorithm_change=change), indent=2)+'\n')
 
 
 if __name__ == '__main__':

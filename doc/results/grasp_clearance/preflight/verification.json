@@ -1,0 +1,10 @@
+{
+  "eligible_as_research": false,
+  "files": 189,
+  "bytes": 97851397,
+  "all_sha256_matched": true,
+  "machine": "galaxea-5090",
+  "protocol_tests_passed": 15,
+  "training_loop_ast_identical_to_control": true,
+  "note": "3 independent engineering seeds, 2048 steps each; all six train/audit/replay phases exited 0. Prior physical reward tests are archived under kl_bowl/method6_preparation_checks.json."
+}
