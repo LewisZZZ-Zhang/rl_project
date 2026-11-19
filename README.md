@@ -4,7 +4,7 @@
 
 ## 当前结果
 
-已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加十八次自主研究训练，累计 **65 次研究训练、39,090,176 个训练转移**。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
+已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加二十一次自主研究训练，累计 **68 次研究训练、42,100,736 个训练转移**。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
 
 | 实验 | 5090 最终结果 |
 |---|---|
@@ -17,10 +17,12 @@
 | 放碗：视觉塑形 + KL 控制，短/长预算 | 最终验证仍全部为零；完整预算均已完成 |
 | 放碗：KL 控制 + 抓取/抬升奖励，百万步 | 0% / 0% / 0%；训练原生成功 0/12,036 |
 | 放碗：KL 控制 + 原奖励 + 冻结 SigLIP，百万步 | 0% / 0% / 0%；训练原生成功 1/12,037 |
+| 放碗：CNN + 原奖励 + KL + gSDE，百万步 | 0% / 0% / 0%；训练原生成功 1/12,036 |
+| 放碗：gSDE + tanh 动作映射，百万步 | 0% / 0% / 0%；训练原生成功 0/12,036 |
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；新增抓取/抬升反馈和冻结 SigLIP 也没有改善最终成功。确定性双指接触分别为原 CNN 17/30、新奖励 12/30、SigLIP 8/30；接触不等于安全夹持。
 
-**最新进展：** 方法 8 gSDE 已于 2026-11-20 04:39（上海）完成全部训练与诊断。三 seed 各 1,003,520 步，最终成功率均为 0%，训练中共 1/12,036 回合成功；没有预定验证达到可行性门槛。[最终证据](doc/results/gsde/final/audit/summary.json)与[报告第 16 节](doc/REPORT.md)保留负结果。方法 9 的 tanh 动作映射已通过原型与真实三 seed 工程检查，于 2026-11-20 04:56（上海）从干净提交 `94fca9d` 启动三个百万步正式配对；见[计划第 22 节](doc/PROJECT_PLAN.md)。
+**最新进展：** 方法 9 已于 2026-11-20 06:01（上海）完成。三个百万步模型最终验证均为零；采样回放动作饱和比例从 gSDE 的 79.4% 降为 7.6%，但双指接触仅 5/30 回合，未建立任务能力。Seed 702 存在明显的 tanh 逆变换尾部截断风险，详见[报告第 17 节](doc/REPORT.md)。下一工程候选只改变 SigLIP 相机原生分辨率：84×84→224×224，尚未启动新训练，见[计划第 23 节](doc/PROJECT_PLAN.md)。
 
 ## 报告与证据
 
@@ -32,7 +34,7 @@
 
 所有原始模型、归一化统计、日志和视频存放在两台机器的 `outputs/native_5090_rebaseline/`，不上传 Git。2,830 个完整运行文件已做服务器到本机的大小及 SHA256 校验。
 
-新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。累计 273 段原始研究回放、30 段并排 demo。
+新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。累计 288 段原始研究回放、34 段并排 demo。
 
 ## 模型与实验约定
 

@@ -133,7 +133,13 @@ def append_squashed_gsde_results(text):
 '''
     for seed,row in data['diagnostic_maxima'].items():
         section += (f"| {seed} | {row['expected_saturation_fraction']:.1%} | "
-                    f"{row['expected_inverse_clamp_fraction']:.3g} | {row['quadrature_128_256_max_abs_difference']:.3g} |\n")
+                    f"{row['expected_inverse_clamp_fraction']:.3%} | {row['quadrature_128_256_max_abs_difference']:.3g} |\n")
+    worst = max(data['diagnostic_maxima'],key=lambda seed:data['diagnostic_maxima'][seed]['expected_inverse_clamp_fraction'])
+    tail = data['diagnostic_maxima'][worst]['expected_inverse_clamp_fraction']
+    if tail>=.01:
+        section += (f"\n**数值限制：seed {worst} 的记录中，逆变换截断尾概率最高为 {tail:.1%}。** "
+                    "该估计来自当时四个训练观察，说明存在不可忽略的尾部截断风险；"
+                    "不能把本次运行当成对理想、精确可逆 tanh 分布的充分检验。\n")
     section += '''
 这些概率来自潜在高斯分布，未直接计数全部执行动作的数值舍入；两个积分阶数相近也不是严格误差上界。诊断记录不改变 RNG、归一化或模型。原始动作分布日志与优化器证据全部保留，近似 KL 不是训练后重新计算的最终策略 KL。
 

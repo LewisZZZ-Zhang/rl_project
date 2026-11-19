@@ -1,0 +1,116 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.030599691,
+        "last_logged_sde_weight_std": 0.2248903512954712,
+        "last_observed_latent_action_std": 1.5087987184524536,
+        "last_observed_expected_hard_clip_fraction": 0.8605607748031616,
+        "last_logged_clip_fraction": 0.07763671875
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.029618236,
+        "last_logged_sde_weight_std": 0.22801253199577332,
+        "last_observed_latent_action_std": 1.4900218972137995,
+        "last_observed_marginal_std_mean": 0.5094129700893425,
+        "last_observed_expected_saturation_fraction": 0.00282000805194582,
+        "last_observed_expected_inverse_clamp_fraction": 0.00039825491033553613,
+        "last_observed_quadrature_128_256_max_abs_difference": 1.959516848781817e-08,
+        "last_logged_clip_fraction": 0.10625,
+        "optimizer_steps": {
+          "optimizer_steps": 5441,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 1975
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.01815183,
+        "last_logged_sde_weight_std": 0.18655039370059967,
+        "last_observed_latent_action_std": 1.4790329933166504,
+        "last_observed_expected_hard_clip_fraction": 0.8786388635635376,
+        "last_logged_clip_fraction": 0.26962890625
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0203541375,
+        "last_logged_sde_weight_std": 0.17506474256515503,
+        "last_observed_latent_action_std": 1.3661828296525138,
+        "last_observed_marginal_std_mean": 0.11311235236269217,
+        "last_observed_expected_saturation_fraction": 0.2395844575219777,
+        "last_observed_expected_inverse_clamp_fraction": 0.1179682960531352,
+        "last_observed_quadrature_128_256_max_abs_difference": 6.5921159086990144e-09,
+        "last_logged_clip_fraction": 0.19921875,
+        "optimizer_steps": {
+          "optimizer_steps": 27680,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 7235
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 958964,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.029910648,
+        "last_logged_sde_weight_std": 0.23124924302101135,
+        "last_observed_latent_action_std": 1.4514939785003662,
+        "last_observed_expected_hard_clip_fraction": 0.6617779731750488,
+        "last_logged_clip_fraction": 0.10611979166666667
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027489673,
+        "last_logged_sde_weight_std": 0.221766397356987,
+        "last_observed_latent_action_std": 1.4158506861754825,
+        "last_observed_marginal_std_mean": 0.4555745183869874,
+        "last_observed_expected_saturation_fraction": 0.0051490344290180895,
+        "last_observed_expected_inverse_clamp_fraction": 0.00100176879908061,
+        "last_observed_quadrature_128_256_max_abs_difference": 2.578195990032839e-09,
+        "last_logged_clip_fraction": 0.1484375,
+        "optimizer_steps": {
+          "optimizer_steps": 6195,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2148
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "2a1a048ac2e71fac05dcaf27506fc122e09a968424776800052012de94c52ec9",
+  "treatment_summary_sha256": "ad2e489ebc9587a42beef66dcba77a90b9b36b87f5602dc6b76115c63456c6c1",
+  "action_mapping_note": "Only squash_output changes in PPO parameters. Both curves show latent Gaussian std on current observations. Treatment bounded-action std is separately estimated by deterministic Gauss-Hermite quadrature, not the latent std. This changes action amplitudes and densities as well as the boundary map; it is not equal-variance exploration. FP32 tanh may saturate; inverse-clamp tail probability and quadrature convergence are retained diagnostics, not guarantees."
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Exploration replay  |  Bowl placement at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/squashed_gsde/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "958664247063790e887f84fb67c835d2cfa98313b419b43289daf10e7fdd0b1b",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/squashed_gsde/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "958664247063790e887f84fb67c835d2cfa98313b419b43289daf10e7fdd0b1b",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/squashed_gsde/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "e7115cb9392ba903a05979bc8017643aaf066b28da86758bb786cbe313707ad1"
+  },
+  {
+    "title": "Exploration replay  |  Bowl placement at 501,760 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/squashed_gsde/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "90898f3e106368bf93024e4ebfead405c095dbb8a65053b8511f580442e13b8a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/squashed_gsde/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "90898f3e106368bf93024e4ebfead405c095dbb8a65053b8511f580442e13b8a",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/squashed_gsde/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "22b52a6322a63ac10061d9466321128585802854ac589009e125d3dbe6bf910a"
+  },
+  {
+    "title": "Bowl placement  |  long budget, fixed seed and state",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "gSDE hard clip",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/gsde/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "6be61722b81f63f94b178e5e5c2c9be03ad50c0853bfd6d873851476f229d7b2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "gSDE tanh",
+        "video": "outputs/squashed_gsde/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "33f7c34032c5b3ed9c805982725ffd72fba15cb2a1b88f41549ff615fc37193e",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/squashed_gsde/formal/demo/paired_state30.mp4",
+    "sha256": "10b4f5fc3b4f18d2b8ebbf3afde02a4847990eb549b066410dda98e1a457cc5a"
+  },
+  {
+    "title": "Bowl placement progress  |  long budget",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/squashed_gsde/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "958664247063790e887f84fb67c835d2cfa98313b419b43289daf10e7fdd0b1b",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/squashed_gsde/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "90898f3e106368bf93024e4ebfead405c095dbb8a65053b8511f580442e13b8a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/squashed_gsde/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "33f7c34032c5b3ed9c805982725ffd72fba15cb2a1b88f41549ff615fc37193e",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/squashed_gsde/formal/demo/progress_state30.mp4",
+    "sha256": "fd26e1446309910fdeef7eeef5b7d12ad0e5e475cc2723b5835e4e0751d98398"
+  }
+]
