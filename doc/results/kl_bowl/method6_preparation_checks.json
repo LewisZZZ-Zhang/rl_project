@@ -1,0 +1,15 @@
+{
+  "scope": "Candidate reward engineering checks only; no new PPO training result",
+  "environment": "galaxea-5090 / rl-ppo-5090",
+  "command": "MUJOCO_GL=egl PYOPENGL_PLATFORM=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -p test_grasp_clearance_reward.py -v",
+  "passed_tests": [
+    "test_clearance_credit_requires_current_contact",
+    "test_native_success_and_no_object_state_leak",
+    "test_transitions_observations_and_timeout_telescoping"
+  ],
+  "elapsed_seconds": 3.209,
+  "sha256": {
+    "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+    "tests/test_grasp_clearance_reward.py": "8476e936013e291c1d0eea856eddd3c3802d098d22e683ad77a6086395bc1fd9"
+  }
+}

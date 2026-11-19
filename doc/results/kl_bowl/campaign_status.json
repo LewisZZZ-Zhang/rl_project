@@ -1,0 +1,34 @@
+{
+  "coordinator_pid": 1788247,
+  "phase": "complete",
+  "started_at": 1795093139.6737413,
+  "completed": [
+    {
+      "budget": "short",
+      "observed_feasible": false,
+      "stable_pass": false,
+      "summary_sha256": "c33443909ad7191eccf81c6db04323068bb319d2017813f27bd048a8517f078e"
+    },
+    {
+      "budget": "long",
+      "observed_feasible": false,
+      "stable_pass": false,
+      "summary_sha256": "24afe6c1560776f486dcb09cdb09268125d0b67a95e30040d236fc4d912ab589"
+    }
+  ],
+  "gate": "After complete short budget: any scheduled validation >=80% permits task progression; otherwise run long from scratch",
+  "runner_sha256": "e207db19e1ba585dd26833403cd4394b2a8e7cad6c7f891208e6f51510f9ad6f",
+  "budget": "long",
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/compare_kl_experiment.py",
+    "--control",
+    "outputs/native_5090_rebaseline/bowl_visual_shaped_long",
+    "--treatment",
+    "outputs/kl_bowl/long",
+    "--output",
+    "outputs/kl_bowl/long/comparison"
+  ],
+  "ended_at": 1795098308.2613645
+}

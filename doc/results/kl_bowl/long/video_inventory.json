@@ -1,0 +1,137 @@
+[
+  {
+    "path": "outputs/kl_bowl/long/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "06ca6b180971222a24c2d542fe9ca27d022591cf8f078a54a8c4f875c0174b84"
+  },
+  {
+    "path": "outputs/kl_bowl/long/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "4fbf8d1b7ca3425639b18fa2a6c0d20d63217b7b7e1b0eccf4f768be21b2b82a"
+  },
+  {
+    "path": "outputs/kl_bowl/long/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "97fc5840f919f7076f31eebac2138cb97ff56805c4568be4e83f6e4ee0464933"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "0c036bce1039cce39b06cfaebae9eb07845fdd1a97474e293ff8fb3a81050911"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "a9d259f9c9afcceaae3e033dd639615970e122319f21e3b2ac669492d818c403"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "6955f73154e000bf8e4edfc8c951f50eec874cdd85f8f38caa805d367c09c944"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "474d02d9cc1059775c3b75deff7670e5075f5ced53213fad0fe6dd1a69b4d2f1"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "393cb124ca08763a50ce50071ba2991a1371e15b496eafedc07ee74a75a2b137"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step100352_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "cc68cf7e805ffc8c1de3851ac6b123f892f829e2f770f286a2caa8581ac7c71f"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "b09c83769c48216e42cfac6698e3c8b5fe7c4cd7f088567ff232fa167826e964"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "9a99610e5aa820d913ff33be73e5e108721c49c346d6c486cfc3072d94ebe691"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "d2d509509e7f340a08b7ae540d3194cd74690bc2567837ff8d250dc5ef23493d"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "0fcbec0b1e853d891e2d01ac97938b7ecaf311f27c9f94d647392a664fcfb9f8"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "66de38880c454230a7d914ec86b5e3fb83bdfe0943b8ca129522a8530bd7a86e"
+  },
+  {
+    "path": "outputs/kl_bowl/long/rollouts/step501760_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "f8b63d68fc2501226ab9a371a43f0dc9e7d7e717a02da92e9456d2f442771b7f"
+  }
+]

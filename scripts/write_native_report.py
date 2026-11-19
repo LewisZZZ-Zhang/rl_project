@@ -5,6 +5,7 @@ from pathlib import Path
 import statistics
 
 from rl_project.paths import ROOT
+from write_bowl_report import append_bowl_results
 
 
 def append_kl_results(text):
@@ -353,7 +354,7 @@ PPO 来自 Stable-Baselines3；环境来自 LIBERO、robosuite 和 MuJoCo。项�
 - [本项目方法、环境参数与控制器说明](METHODS.md)。
 - [全部已冻结研究计划与执行记录](PROJECT_PLAN.md)。
 '''
-    (ROOT / 'doc/REPORT.md').write_text(append_kl_results(text))
+    (ROOT / 'doc/REPORT.md').write_text(append_bowl_results(append_kl_results(text)))
     print(ROOT / 'doc/REPORT.md')
 
 

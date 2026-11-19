@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Exploration replay  |  Bowl placement at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/kl_bowl/long/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "82bce22147e47ba1140ffaf4336d8457f613b1c4948cf178c559c9145974dc21",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/kl_bowl/long/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "82bce22147e47ba1140ffaf4336d8457f613b1c4948cf178c559c9145974dc21",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/kl_bowl/long/demo/exploration_step100352_state30.mp4",
+    "sha256": "0bd586644b1d1873b34113e916e89bab23ed6ba6df96f66e936d2bbe819ab250"
+  },
+  {
+    "title": "Exploration replay  |  Bowl placement at 501,760 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/kl_bowl/long/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "c2669a9301ddae315d3c691a22e546117f2ec457feb8e29599d15743a0b4c954",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/kl_bowl/long/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "c2669a9301ddae315d3c691a22e546117f2ec457feb8e29599d15743a0b4c954",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/kl_bowl/long/demo/exploration_step501760_state30.mp4",
+    "sha256": "8b94ee0da223913924c57fc703cb1e782936e10e0b5627af77ba69da66a0f03b"
+  },
+  {
+    "title": "Bowl placement  |  long budget, fixed seed and state",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "No KL target",
+        "video": "outputs/native_5090_rebaseline/bowl_visual_shaped_long/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "0ae0197289f0ab652f1ad99164b65cf3efb5f9684573c14837c1a0e7eb0122a1",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "target_kl=0.02",
+        "video": "outputs/kl_bowl/long/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "0380bc17094c52724f5f2ce5ef9b819ae82530370cdfa8c39bebbf0d74d9b148",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/kl_bowl/long/demo/paired_state30.mp4",
+    "sha256": "c9a0ae4f80b8fca4b614c9498a183145ce993f9e1d113c362307245d1f19fb31"
+  },
+  {
+    "title": "Bowl placement progress  |  long budget",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/kl_bowl/long/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "82bce22147e47ba1140ffaf4336d8457f613b1c4948cf178c559c9145974dc21",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/kl_bowl/long/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "c2669a9301ddae315d3c691a22e546117f2ec457feb8e29599d15743a0b4c954",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/kl_bowl/long/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "0380bc17094c52724f5f2ce5ef9b819ae82530370cdfa8c39bebbf0d74d9b148",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/kl_bowl/long/demo/progress_state30.mp4",
+    "sha256": "c1ec38dbeebd178855b1c178d09720aa76a9b350b4893c6778e5382708666b66"
+  }
+]

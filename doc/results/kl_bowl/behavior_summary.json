@@ -1,0 +1,746 @@
+{
+  "short_deterministic": {
+    "episodes": [
+      {
+        "file": "seed701_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1525396184256309,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state31_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 3,
+        "max_height_minus_target": -0.1792299912357831,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state32_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1727579070192934,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state33_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.14419353137006374,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.17155267375868033,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 1,
+        "max_height_minus_target": -0.17775712111998698,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state36_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1810306302283129,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15777382314209054,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 7,
+        "max_height_minus_target": -0.09887392868911038,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 12,
+        "max_height_minus_target": -0.13979427030946423,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15304470593613906,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state31_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 97,
+        "max_height_minus_target": -0.1357756125055104,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state32_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 109,
+        "max_height_minus_target": -0.14994445580970373,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state33_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.14919156973460224,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15290910482281628,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state35_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1632493464521857,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state36_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 18,
+        "max_height_minus_target": -0.1770213821467257,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15128126221191118,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state38_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15196713313311694,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 6,
+        "max_height_minus_target": -0.08559816973756096,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15328810355848166,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state31_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.17004820852714098,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state32_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.17557940823124973,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state33_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15063523430843007,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.07015929625468398,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state35_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.09872315977950341,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state36_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1738690011993722,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.13626662148308377,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state38_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.12863780504851896,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state39_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.16681817393657905,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      }
+    ],
+    "ever_grasp": 8,
+    "ever_target_height": 0,
+    "contact_at_target_height": 0,
+    "lift_above_2cm": 23
+  },
+  "long_deterministic": {
+    "episodes": [
+      {
+        "file": "seed701_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1448786235533539,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state31_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 6,
+        "max_height_minus_target": -0.14342198321943345,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state32_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 11,
+        "max_height_minus_target": -0.09368109097323485,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state33_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.14410880068712095,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.17022195397238415,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 15,
+        "max_height_minus_target": -0.17507580455110783,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state36_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 20,
+        "max_height_minus_target": -0.12050209533240319,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.10521798636770874,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 20,
+        "max_height_minus_target": -0.09831090082026761,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 23,
+        "max_height_minus_target": -0.14642162288493754,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15479537794623532,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state31_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 69,
+        "max_height_minus_target": -0.1074908812144173,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state32_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 13,
+        "max_height_minus_target": -0.0865340582987979,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state33_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.13300828687082766,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state34_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 25,
+        "max_height_minus_target": -0.07820456941270004,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 10,
+        "max_height_minus_target": -0.06997499977191146,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state36_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15123330240748323,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.17319875614542435,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 98,
+        "max_height_minus_target": -0.05501816222898537,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 12,
+        "max_height_minus_target": -0.07922366330150576,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state30_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 12,
+        "max_height_minus_target": -0.13206472948666936,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state31_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.16491003441907592,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state32_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1708911559924805,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state33_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 44,
+        "max_height_minus_target": -0.15389216996041055,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1503541131019236,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 199,
+        "max_height_minus_target": -0.08304119661216691,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state36_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.15625700451649494,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1435945845269927,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 200,
+        "max_height_minus_target": -0.0862233321272714,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 26,
+        "max_height_minus_target": -0.00809527125845011,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      }
+    ],
+    "ever_grasp": 17,
+    "ever_target_height": 0,
+    "contact_at_target_height": 0,
+    "lift_above_2cm": 28
+  },
+  "long_sampled": {
+    "episodes": [
+      {
+        "file": "seed701_state30_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 3,
+        "max_height_minus_target": -0.07899968051848982,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state31_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 24,
+        "max_height_minus_target": -0.07320770481168082,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state32_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 45,
+        "max_height_minus_target": -0.16558699335652427,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state33_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 6,
+        "max_height_minus_target": -0.09442128295367591,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state34_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 1,
+        "max_height_minus_target": -0.14585310391109307,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 12,
+        "max_height_minus_target": -0.10098103390704727,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state36_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 7,
+        "max_height_minus_target": -0.07229883852045194,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state37_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.11149744955627061,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed701_state38_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": 0.003315027293498529,
+        "contact_at_target_height": false,
+        "ever_target_height": true
+      },
+      {
+        "file": "seed701_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 28,
+        "max_height_minus_target": -0.12814249759280572,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state30_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 31,
+        "max_height_minus_target": -0.13972847174672587,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state31_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.07632750102378072,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state32_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 68,
+        "max_height_minus_target": -0.08743422700288717,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state33_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 8,
+        "max_height_minus_target": -0.17235925104418925,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state34_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.13429626862014998,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state35_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 25,
+        "max_height_minus_target": -0.16253986693744482,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state36_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1757037542497868,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state37_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 26,
+        "max_height_minus_target": -0.07941303603327343,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 19,
+        "max_height_minus_target": -0.06963210355514526,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed702_state39_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1877674297024854,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state30_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.1396380737989492,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state31_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.034680132875158254,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state32_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.16261065740029934,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state33_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 15,
+        "max_height_minus_target": -0.1187574795419668,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state34_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 17,
+        "max_height_minus_target": 0.08782916333869162,
+        "contact_at_target_height": false,
+        "ever_target_height": true
+      },
+      {
+        "file": "seed703_state35_trajectory.json",
+        "ever_grasp": false,
+        "max_contact_streak": 0,
+        "max_height_minus_target": -0.16245682898506042,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state36_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 4,
+        "max_height_minus_target": -0.16619731107985658,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state37_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 52,
+        "max_height_minus_target": -0.1570451638353152,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state38_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 13,
+        "max_height_minus_target": -0.05484388341435986,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      },
+      {
+        "file": "seed703_state39_trajectory.json",
+        "ever_grasp": true,
+        "max_contact_streak": 1,
+        "max_height_minus_target": -0.14591107859951935,
+        "contact_at_target_height": false,
+        "ever_target_height": false
+      }
+    ],
+    "ever_grasp": 20,
+    "ever_target_height": 2,
+    "contact_at_target_height": 0,
+    "lift_above_2cm": 28
+  }
+}
