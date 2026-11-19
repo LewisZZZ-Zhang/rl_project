@@ -1,0 +1,11 @@
+archive,mode,episodes,success,ever_contact,ever_within_5cm,ever_closed,final_closed,final_open,closed_motion_over_5cm,mean_final_target_displacement_m
+doc/results/kl_bowl/long,deterministic,30,0,17,22,4,4,1,24,0.08608089774900077
+doc/results/kl_bowl/long,sampled,30,0,20,17,15,15,0,28,0.12576125606916758
+doc/results/grasp_clearance/final,deterministic,30,0,12,11,13,13,1,26,0.11508872597780842
+doc/results/grasp_clearance/final,sampled,30,0,10,12,18,18,1,27,0.12304641432046252
+doc/results/siglip/final,deterministic,30,0,8,20,10,10,3,25,0.105752741061848
+doc/results/siglip/final,sampled,30,0,12,17,9,8,2,24,0.10079179302136267
+doc/results/gsde/final,deterministic,30,0,0,0,4,3,12,15,0.05835439485874932
+doc/results/gsde/final,sampled,30,0,3,2,8,7,8,18,0.07688187988935156
+doc/results/squashed_gsde/final,deterministic,30,0,2,0,3,3,9,13,0.055363551079686844
+doc/results/squashed_gsde/final,sampled,30,0,5,5,8,8,9,17,0.07302413546467092
