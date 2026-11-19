@@ -1,0 +1,154 @@
+"""Compare all final KL-intervention seeds with their audited native controls."""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import zipfile
+
+from compare_drawer_rewards import read_group
+
+
+EXPERIMENT_FIELDS = {
+    'experiment', 'target_kl', 'control_config', 'control_config_sha256',
+    'control_runs', 'control_manifest_sha256', 'ppo_parameters', 'experiment_source_sha256',
+}
+
+
+def check_pair(control_config, treatment_config, control, treatment):
+    """Compare every remaining protocol field and every explicit PPO parameter."""
+    if (treatment_config.get('engineering_smoke') or treatment_config.get('target_kl') != .02
+            or treatment_config.get('experiment') != 'drawer_visual_shaped_target_kl_v1'
+            or control_config != {k: v for k, v in treatment_config.items() if k not in EXPERIMENT_FIELDS}
+            or sorted(control) != sorted(treatment)):
+        raise ValueError('Unmatched or engineering protocols')
+    for seed in control:
+        expected = dict(control[seed]['ppo'], target_kl=.02)
+        if treatment[seed]['ppo'] != expected:
+            raise ValueError('More than target_kl changed in PPO')
+        if sorted(control[seed]['final']) != sorted(treatment[seed]['final']):
+            raise ValueError('Unpaired validation states')
+
+
+def read_updates(path):
+    with path.open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r.get('train/approx_kl') and r.get('time/total_timesteps')]
+    if not rows:
+        raise ValueError('Missing optimizer diagnostics')
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--control', type=Path, required=True, help='Completed baseline stage directory')
+    parser.add_argument('--treatment', type=Path, required=True, help='Completed intervention directory')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    status = json.loads((args.treatment / 'status.json').read_text())
+    if status['phase'] != 'complete' or status['active_pid'] is not None:
+        raise ValueError('Wait for all training, audits and videos to finish')
+    ca, control = read_group(args.control / 'audit', True)
+    cb, treatment = read_group(args.treatment / 'audit', True)
+    check_pair(ca, cb, control, treatment)
+    paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
+    if (paired['engineering_smoke'] or paired['algorithm_change'] != {'target_kl': [None, .02]}
+            or [r['seed'] for r in paired['controls']] != ca['seeds']
+            or [r['seed'] for r in paired['treatment']] != ca['seeds']):
+        raise ValueError('Missing actual model parameter audit')
+    seeds, episodes, curves, diagnostics, snapshots = [], [], {}, {}, {}
+    for group, directory, cfg in [('control', args.control, ca), ('treatment', args.treatment, cb)]:
+        curves[group] = list(csv.DictReader((directory / 'audit/curves.csv').open()))
+        diagnostics[group] = {}
+        with zipfile.ZipFile(directory / 'audit/evidence.zip') as archive:
+            for seed in ca['seeds']:
+                run = directory / 'runs' / f'seed{seed}'
+                manifest = archive.read(f'seed{seed}/manifest.json')
+                m = json.loads(manifest)
+                if m['project_dirty'] or (run / 'manifest.json').read_bytes() != manifest:
+                    raise ValueError('Dirty source or live manifest differs from audited evidence')
+                if group == 'control':
+                    if (hashlib.sha256(manifest).hexdigest() != cb['control_manifest_sha256'][str(seed)]
+                            or m['config_sha256'] != cb['control_config_sha256']):
+                        raise ValueError('Not the prespecified control')
+                elif hashlib.sha256(archive.read(f'seed{seed}/source/kl_train.py')).hexdigest() != cb['experiment_source_sha256']:
+                    raise ValueError('Intervention source mismatch')
+                audited = next(r for r in paired['controls' if group == 'control' else 'treatment'] if r['seed'] == seed)
+                for name, key in [('final_model.zip', 'model_sha256'), ('final_vecnormalize.pkl', 'normalization_sha256')]:
+                    if hashlib.sha256((run / name).read_bytes()).hexdigest() != audited[key]:
+                        raise ValueError('Model differs from actual parameter audit')
+                progress = run / 'progress.csv'
+                rows = read_updates(progress)
+                snapshots[f'{group}/seed{seed}/progress.csv'] = progress.read_bytes()
+                diagnostics[group][seed] = rows
+                if group == 'treatment':
+                    snapshots[f'{group}/seed{seed}/optimizer_steps.json'] = (run / 'optimizer_steps.json').read_bytes()
+    for seed in ca['seeds']:
+        a, b = control[seed], treatment[seed]
+        record = dict(seed=seed)
+        for group, result in [('control', a), ('treatment', b)]:
+            rows = diagnostics[group][seed]
+            record[group] = {k: v for k, v in result.items() if k not in ('ppo', 'final')}
+            record[group]['final_success_rate'] = statistics.mean(result['final'].values())
+            record[group]['median_last_100_approx_kl'] = statistics.median(float(r['train/approx_kl']) for r in rows[-100:])
+            record[group]['last_logged_action_std'] = float(rows[-1]['train/std'])
+            record[group]['last_logged_clip_fraction'] = float(rows[-1]['train/clip_fraction'])
+        record['treatment']['optimizer_steps'] = json.loads(snapshots[f'treatment/seed{seed}/optimizer_steps.json'])
+        record['difference_pp'] = 100 * (record['treatment']['final_success_rate'] - record['control']['final_success_rate'])
+        seeds.append(record)
+        for initial in sorted(a['final']):
+            episodes.append(dict(seed=seed, initial_state_id=initial, control=a['final'][initial], treatment=b['final'][initial]))
+    result = dict(seeds=seeds, mean_difference_pp=statistics.mean(r['difference_pp'] for r in seeds),
+                  sample_sd_difference_pp=statistics.stdev(r['difference_pp'] for r in seeds),
+                  primary='All fixed-budget final checkpoints; native validation states 30–39',
+                  diagnostic_note='SB3 logs optimizer statistics before the next update; these are last logged values, not recomputed final-policy KL. Early stopping changes how many minibatches contribute to approximate KL. It is a soft update control, not a hard KL bound.',
+                  control_summary_sha256=hashlib.sha256((args.control / 'audit/summary.json').read_bytes()).hexdigest(),
+                  treatment_summary_sha256=hashlib.sha256((args.treatment / 'audit/summary.json').read_bytes()).hexdigest())
+    args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / 'comparison.json').write_text(json.dumps(result, indent=2)+'\n')
+    with (args.output / 'paired.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(episodes[0]))
+        writer.writeheader()
+        writer.writerows(episodes)
+    with zipfile.ZipFile(args.output / 'optimizer_evidence.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        hashes = {}
+        for path, content in snapshots.items():
+            archive.writestr(path, content)
+            hashes[path] = hashlib.sha256(content).hexdigest()
+        archive.writestr('sha256.json', json.dumps(hashes, indent=2))
+    plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png')
+    print(json.dumps(result, indent=2))
+
+
+def plot(seeds, curves, diagnostics, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(len(seeds), 4, figsize=(14, 8), sharex=True)
+    for row, seed in enumerate(seeds):
+        for group, color, label in [('control', '#667781', 'No KL target'), ('treatment', '#137d80', 'target_kl=0.02')]:
+            values = {int(p['step']): float(p['success_rate']) for p in curves[group] if int(p['seed']) == seed}
+            steps = sorted(values)
+            axes[row, 0].plot(steps, [100*values[s] for s in steps], color=color, label=label)
+            logs = diagnostics[group][seed]
+            for col, key in enumerate(('train/approx_kl', 'train/clip_fraction', 'train/std'), start=1):
+                axes[row, col].plot([int(r['time/total_timesteps']) for r in logs], [float(r[key]) for r in logs],
+                                    color=color, label=label, linewidth=.8)
+        axes[row, 0].set_ylabel(f'Seed {seed}')
+        axes[row, 0].set_ylim(-3, 103)
+        axes[row, 1].set_yscale('log')
+        axes[row, 2].set_ylim(0, 1)
+        for col in range(4):
+            axes[row, col].grid(alpha=.2)
+            if row == len(seeds)-1:
+                axes[row, col].set_xlabel('Training transitions')
+    for col, title in enumerate(('Validation success (%)', 'Logged approximate KL', 'Logged clip fraction', 'Logged action std')):
+        axes[0, col].set_title(title)
+    axes[0, 0].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    main()
