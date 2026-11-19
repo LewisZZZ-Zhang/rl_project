@@ -1,0 +1,31 @@
+{
+  "status": {
+    "coordinator_pid": 1578181,
+    "plan_sha256": "a5f3f2004d7df0dbf091bfdb9d86337889cb0cf1c43cf62211a66e0a1c71bb3f",
+    "parallel_seed_limit": 3,
+    "scheduling": "Independent frozen stages share a bounded process pool",
+    "pool_sha256": "364464a0e7ea1ff202732ddddb6e5b773d7b75e3bb0c450416ea66be3c29ce45",
+    "started_at": 1795068979.4300532,
+    "phase": "complete",
+    "updated_at": 1795069019.48564,
+    "available_ram_gib": 51.04264831542969,
+    "completed": [
+      "pool_probe_997",
+      "pool_probe_998"
+    ],
+    "errors": [],
+    "active": {},
+    "pending": []
+  },
+  "training_windows": [
+    [
+      1795068982.6538453,
+      1795069014.8869708
+    ],
+    [
+      1795068982.6332567,
+      1795069014.9249716
+    ]
+  ],
+  "overlap_seconds": 32.23312544822693
+}

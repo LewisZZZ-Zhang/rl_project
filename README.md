@@ -8,11 +8,11 @@
 
 ```bash
 conda activate rl-ppo-5090
-bash scripts/with_native_gpu_rendering.sh python scripts/run_rebaseline_5090.py \
-  --output outputs/native_5090_rebaseline
+bash scripts/with_native_gpu_rendering.sh python scripts/run_rebaseline_pool.py \
+  --output outputs/native_5090_rebaseline --slots 6
 ```
 
-调度器锁定配置及源码哈希、从零训练、记录真实退出状态，逐阶段审计并保存固定回放。运行中的同目录有锁；未完成训练不会被静默覆盖重试。原始训练、权重和视频留在 outputs，不纳入 Git。
+并发调度器锁定配置及源码哈希、从零训练、记录真实退出状态，并在各阶段训练完成后审计和保存固定回放。默认同时安排最多 6 个独立 seed，允许 CPU 与视觉实验交叠；每个实验仍为 4 环境，阶段内部最多 3 个 seed 同时训练。低内存时不再启动新作业。运行中的同目录有锁；未完成训练不会被静默覆盖重试。原始训练、权重和视频留在 outputs，不纳入 Git。
 
 [当前主报告](doc/REPORT.md)标注复现进度，旧结果已移至 [历史报告](doc/REPORT_4070_HISTORY.md)。下方旧环境、旧路径和旧成绩属于可追溯的历史说明，不进入当前统计。[展示稿](doc/SLIDES.html)仍为旧平台历史版本，待复现报告完成后同步更新。
 
