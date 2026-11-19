@@ -57,7 +57,14 @@ def formal_content():
 def main():
     """Render an offline HTML deck with repository-local figure references."""
     template = (ROOT / "doc/SLIDES.template.html").read_text()
-    for key, value in formal_content().items():
+    content = formal_content()
+    kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
+    if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
+        raise ValueError('KL presentation requires the completed matched experiment')
+    content.update(KL_FINAL=' / '.join(f"{100*r['success_rate']:.0f}" for r in kl['seeds'])+'%',
+                   KL_TRAINING_SUCCESSES=f"{sum(r['training_successes'] for r in kl['seeds']):,}",
+                   KL_SUMMARY=f"仅加入 target_kl=0.02：最终均值 {100*kl['mean_success_rate']:.1f}%，达到跨 seed 稳定通过标准。")
+    for key, value in content.items():
         template = template.replace("{{" + key + "}}", value)
     if "{{" in template:
         raise ValueError("Unfilled presentation template field")

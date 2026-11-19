@@ -8,6 +8,7 @@ import shutil
 import statistics
 
 from rl_project.paths import ROOT
+from optimizer_logs import read_updates
 
 
 def rows(path):
@@ -118,8 +119,9 @@ def plot_diagnostics(runs, output):
     fig, axes = plt.subplots(3, 4, figsize=(13, 8), sharex=True)
     for col, (stage, label) in enumerate(groups):
         for p in sorted((runs / stage / 'runs').glob('seed*/progress.csv')):
-            data = [x for x in rows(p) if x.get('train/approx_kl') and x.get('time/total_timesteps')]
-            steps = [int(x['time/total_timesteps']) for x in data]
+            completed = json.loads((p.parent / 'complete.json').read_text())['timesteps']
+            data = read_updates(p, completed)
+            steps = [x['optimizer_environment_steps'] for x in data]
             for row, key in enumerate(('train/approx_kl', 'train/clip_fraction', 'train/std')):
                 axes[row, col].plot(steps, [float(x[key]) for x in data], label=p.parent.name, linewidth=.8, alpha=.8)
         axes[0, col].set_title(label)

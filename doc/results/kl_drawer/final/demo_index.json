@@ -1,0 +1,188 @@
+[
+  {
+    "title": "PPO update control  |  Prespecified seed",
+    "seed": 601,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "No KL target",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "02ae458e77cc75fb68876959460df21d53c2810981dfc9e36c2eafc7cb7cd34f",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "target_kl=0.02",
+        "video": "outputs/kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "2855695f42507b9df854399baa6f3a7048c8c1c07cf46b80b8ee5e02a5ddada5",
+        "steps": 24,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/paired_seed601_state30.mp4",
+    "sha256": "ec06ff581272717c18a4394b4423ab28666f1b9fe222b0f6d3250a2a07e0da5d"
+  },
+  {
+    "title": "PPO update control  |  Supplementary seed coverage",
+    "seed": 602,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "No KL target",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/additional_replay/seed602/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "4c2cfd0a8719d6744bcf4c65305d8740c5004efbcbeff2580633a2c13a80e574",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "target_kl=0.02",
+        "video": "outputs/kl_drawer/formal/additional_replay/seed602/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "01fe91170c1ab5a4f2cbfb75715ea886d6c4fea66b4a2b4ee9947c7cc9e2c13e",
+        "steps": 18,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/paired_seed602_state30.mp4",
+    "sha256": "3a15361371fabffa6873344d7a4233c4b60898b39a806b7804792a5294cb20d4"
+  },
+  {
+    "title": "PPO update control  |  Supplementary seed coverage",
+    "seed": 603,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "No KL target",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_shaped/additional_replay/seed603/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "db58a8b167dee032804308299fafc01ca92574a995aa2746c5a78f1b315c1a80",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "target_kl=0.02",
+        "video": "outputs/kl_drawer/formal/additional_replay/seed603/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "deff1eaa2160657e3794b9ed09ae82453147b55f62db71f6cc2367f467321935",
+        "steps": 21,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/paired_seed603_state30.mp4",
+    "sha256": "93c622ec0c5a725923219934487341f1f7e2cd560f6994cecd2cebc0f69e4a84"
+  },
+  {
+    "title": "KL-controlled PPO progress  |  Prespecified seed",
+    "seed": 601,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/kl_drawer/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "0e2463bd13a33e19c78798bc752441eecbe69e44ea09315719526b0433b4b2b6",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/kl_drawer/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f74d7cedd107424360b2b9da4358ee662766bbc2591290025c9390d59b5aa4af",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "2855695f42507b9df854399baa6f3a7048c8c1c07cf46b80b8ee5e02a5ddada5",
+        "steps": 24,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/progress_seed601_state30.mp4",
+    "sha256": "460c9d8302b542815f1b18e87a95ff97f21dcb225bf6271afa20ef602ddfdc2a"
+  },
+  {
+    "title": "KL-controlled PPO progress  |  Supplementary seed coverage",
+    "seed": 602,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/kl_drawer/formal/additional_rollouts/seed602/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "9292c991633877cd5a813f67e8ffaeee09477e96f5c9106eb8bf5ef7b3ca3fa8",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/kl_drawer/formal/additional_rollouts/seed602/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "9e6614ec6f2872021f13fbe1c92b48a42341bf7a7461988f8adc1f3f23bf89c3",
+        "steps": 31,
+        "native_success": true
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/kl_drawer/formal/additional_replay/seed602/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "01fe91170c1ab5a4f2cbfb75715ea886d6c4fea66b4a2b4ee9947c7cc9e2c13e",
+        "steps": 18,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/progress_seed602_state30.mp4",
+    "sha256": "a448a8a7a762b1a5504b86e3b968443629f27e1b88142c7490e67c7556691a57"
+  },
+  {
+    "title": "KL-controlled PPO progress  |  Supplementary seed coverage",
+    "seed": 603,
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/kl_drawer/formal/additional_rollouts/seed603/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "fc5b1624328e1a78c5ea7f6370f2ecb8959565ea2a5801def28115e1e56caa91",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/kl_drawer/formal/additional_rollouts/seed603/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "6298ad8cee197792607c2a51aa959db71bef0c03690b82f8155491c59469978a",
+        "steps": 31,
+        "native_success": true
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/kl_drawer/formal/additional_replay/seed603/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "deff1eaa2160657e3794b9ed09ae82453147b55f62db71f6cc2367f467321935",
+        "steps": 21,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/kl_drawer/formal/demo/progress_seed603_state30.mp4",
+    "sha256": "bc40365952cde4645dbd6223f13ba61a41d5f2ed3f9c16237fde4c78aaa159c2"
+  }
+]

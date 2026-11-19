@@ -137,6 +137,8 @@ def main():
         module = "rl_project.native_train"
     if config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
         module = "rl_project.kl_train"
+    elif config.get("experiment") == "bowl_visual_shaped_target_kl_v1":
+        module = "rl_project.kl_bowl_train"
     run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)

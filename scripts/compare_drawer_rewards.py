@@ -9,11 +9,13 @@ import statistics
 import zipfile
 
 
-def read_group(directory, shaped):
+def read_group(directory, shaped, task="open_drawer"):
     summary = json.loads((directory / "summary.json").read_text())
     cfg = summary["config"]
-    expected_reward = "drawer_reach_pull_potential_v1" if shaped else "original_sparse"
-    if (cfg["reward"] != expected_reward or cfg["task"] != "open_drawer"
+    reward_map = {"open_drawer": ("drawer_reach_pull_potential_v1", "reward_train.py"),
+                  "place_bowl": ("bowl_reach_place_potential_v1", "bowl_reward_train.py")}
+    expected_reward = reward_map[task][0] if shaped else "original_sparse"
+    if (cfg["reward"] != expected_reward or cfg["task"] != task
             or cfg["observation_mode"] not in ("proprio8", "proprio8_rgb")):
         raise ValueError("Expected matched drawer experiment")
     results = {}
@@ -30,8 +32,10 @@ def read_group(directory, shaped):
             if "native_source_sha256" in cfg:
                 if hashes[prefix + "source/native_train.py"] != cfg["native_source_sha256"]:
                     raise ValueError("Native trainer differs from frozen configuration")
-            if shaped and hashes[prefix + "source/reward_train.py"] != cfg["reward_source_sha256"]:
+            if shaped and hashes[prefix + "source/" + reward_map[task][1]] != cfg["reward_source_sha256"]:
                 raise ValueError("Reward code differs from frozen configuration")
+            if "terminal_reward_source_sha256" in cfg and hashes[prefix + "source/reward_train.py"] != cfg["terminal_reward_source_sha256"]:
+                raise ValueError("Terminal reward handling differs from frozen configuration")
             if shaped and cfg["observation_mode"] == "proprio8":
                 if hashes[prefix + "source/reward_state_train.py"] != cfg["trainer_source_sha256"]:
                     raise ValueError("State trainer differs from frozen configuration")

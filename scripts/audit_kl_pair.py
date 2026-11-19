@@ -41,7 +41,12 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
-    validate_config(config)
+    validate = validate_config
+    trainer = 'kl_train.py'
+    if config.get('experiment') == 'bowl_visual_shaped_target_kl_v1':
+        from rl_project.kl_bowl_train import validate_config as validate
+        trainer = 'kl_bowl_train.py'
+    validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
     for seed in control['seeds']:
@@ -53,7 +58,7 @@ def main():
         manifest = json.loads((run / 'manifest.json').read_text())
         if (manifest['ppo'] != dict(config['ppo_parameters'], seed=seed)
                 or manifest['config'] != config or manifest['config_sha256'] != digest(args.config)
-                or digest(run / 'source/kl_train.py') != config['experiment_source_sha256']
+                or digest(run / 'source' / trainer) != config['experiment_source_sha256']
                 or (manifest['project_dirty'] and not config['engineering_smoke'])):
             raise ValueError('Intervention manifest/source mismatch')
         item = check_model(run, config, manifest['ppo'], seed, 0.02)

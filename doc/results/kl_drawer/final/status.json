@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 1741971,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "configs/native-5090/kl-drawer/formal.json",
+        "--runs",
+        "outputs/kl_drawer/formal/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "configs/native-5090/kl-drawer/formal.json",
+        "--runs",
+        "outputs/kl_drawer/formal/runs",
+        "--output",
+        "outputs/kl_drawer/formal/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "configs/native-5090/kl-drawer/formal.json",
+        "--runs",
+        "outputs/kl_drawer/formal/runs",
+        "--output",
+        "outputs/kl_drawer/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed601",
+        "--output",
+        "outputs/kl_drawer/formal/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed601/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/kl_drawer/formal/rollouts/step100352_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed601/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/kl_drawer/formal/rollouts/step100352_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed601/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/kl_drawer/formal/rollouts/step501760_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed601/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/kl_drawer/formal/rollouts/step501760_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795088199.08248,
+  "config_sha256": "687664d1a2faa0d061b611ee513016fd299a6514955e07084e5c6932ee581483",
+  "runner_sha256": "76e017c43c05919a1269cda579a6befb90b23946ee511a21f64ddf96b84a2c1f",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/kl_drawer/formal/runs/seed601/checkpoints/step501760",
+    "--intermediate-step",
+    "501760",
+    "--output",
+    "outputs/kl_drawer/formal/rollouts/step501760_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795091602.9090889
+}

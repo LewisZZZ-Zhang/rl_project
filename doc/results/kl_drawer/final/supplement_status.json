@@ -1,0 +1,199 @@
+{
+  "selection": "All remaining seeds, decided after interim results; fixed states 30\u201332",
+  "coordinator_pid": 1775865,
+  "phase": "complete",
+  "completed": [
+    {
+      "name": "treatment_seed602_final",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed602",
+        "--output",
+        "outputs/kl_drawer/formal/additional_replay/seed602",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed602_step100352_deterministic",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed602/checkpoints/step100352",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed602/step100352_deterministic",
+        "--intermediate-step",
+        "100352",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "control_seed602_final",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs/seed602",
+        "--output",
+        "outputs/native_5090_rebaseline/drawer_open_visual_shaped/additional_replay/seed602",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed602_step100352_sampled",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed602/checkpoints/step100352",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed602/step100352_sampled",
+        "--intermediate-step",
+        "100352",
+        "--video",
+        "--additional-seed",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed602_step501760_deterministic",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed602/checkpoints/step501760",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed602/step501760_deterministic",
+        "--intermediate-step",
+        "501760",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed602_step501760_sampled",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed602/checkpoints/step501760",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed602/step501760_sampled",
+        "--intermediate-step",
+        "501760",
+        "--video",
+        "--additional-seed",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed603_final",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed603",
+        "--output",
+        "outputs/kl_drawer/formal/additional_replay/seed603",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "control_seed603_final",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs/seed603",
+        "--output",
+        "outputs/native_5090_rebaseline/drawer_open_visual_shaped/additional_replay/seed603",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed603_step100352_deterministic",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed603/checkpoints/step100352",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed603/step100352_deterministic",
+        "--intermediate-step",
+        "100352",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed603_step100352_sampled",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed603/checkpoints/step100352",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed603/step100352_sampled",
+        "--intermediate-step",
+        "100352",
+        "--video",
+        "--additional-seed",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed603_step501760_deterministic",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed603/checkpoints/step501760",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed603/step501760_deterministic",
+        "--intermediate-step",
+        "501760",
+        "--video",
+        "--additional-seed"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "treatment_seed603_step501760_sampled",
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/formal/runs/seed603/checkpoints/step501760",
+        "--output",
+        "outputs/kl_drawer/formal/additional_rollouts/seed603/step501760_sampled",
+        "--intermediate-step",
+        "501760",
+        "--video",
+        "--additional-seed",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "phase": "exploratory",
+  "task": "place_bowl",
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "steps": 1003520,
+  "envs": 4,
+  "horizon": 250,
+  "learning_rate": 0.0003,
+  "eval_every": 100352,
+  "eval_state_ids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "reward": "bowl_reach_place_potential_v1",
+  "observation_dim": 8,
+  "observation_mode": "proprio8_rgb",
+  "device": "cuda",
+  "fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "retained_steps": [
+    100352,
+    501760
+  ],
+  "reward_source_sha256": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+  "terminal_reward_source_sha256": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+  "source_config": "configs/reward-place-bowl-visual-long.json",
+  "source_config_sha256": "ca50e231581f66bf6ff546225e7bd701967d0e4ed3aa54318b5a0d60c10e0228",
+  "source_fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.5.1+cu124",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+  "engineering_smoke": false,
+  "experiment": "bowl_visual_shaped_target_kl_v1",
+  "target_kl": 0.02,
+  "control_config": "configs/native-5090/rebaseline/reward-place-bowl-visual-long.json",
+  "control_config_sha256": "b8a8453d73cf6d6e1e64906739fc20ee6e4b5059d39baad3dce60d84f32bed51",
+  "control_runs": "outputs/native_5090_rebaseline/bowl_visual_shaped_long/runs",
+  "control_manifest_sha256": {
+    "701": "bfda92e59f4e60cb00ee41ad4849da6445795029f8e4561dff05009e0bb660c9",
+    "702": "34a3fe88feff0847bd10826e01dd3c98cb8a77eb5e28fe49ba7e54d2f35a0c59",
+    "703": "bb88dc488f887bf9100af74dce586dee7715eb8af39f33d7c857a31646ae2ad5"
+  },
+  "ppo_parameters": {
+    "learning_rate": 0.0003,
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          64,
+          64
+        ],
+        "vf": [
+          64,
+          64
+        ]
+      },
+      "features_extractor_kwargs": {
+        "cnn_output_dim": 128
+      }
+    },
+    "device": "cuda",
+    "target_kl": 0.02
+  },
+  "experiment_source_sha256": "f72b4cfc949ddcc491eefd04873e6126c561de009f2ad6d42183e9516296c3d6"
+}

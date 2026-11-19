@@ -83,7 +83,9 @@ def audit(runs, config_path):
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
                 raise ValueError("Native training source differs from the hardware profile")
         if "experiment_source_sha256" in config:
-            if hashlib.sha256((run / "source/kl_train.py").read_bytes()).hexdigest() != config["experiment_source_sha256"]:
+            trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
+                       "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py"}[config["experiment"]]
+            if hashlib.sha256((run / "source" / trainer).read_bytes()).hexdigest() != config["experiment_source_sha256"]:
                 raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
             reward_file = reward_sources[config["reward"]]

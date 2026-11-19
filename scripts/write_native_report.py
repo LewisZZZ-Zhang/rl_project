@@ -7,6 +7,82 @@ import statistics
 from rl_project.paths import ROOT
 
 
+def append_kl_results(text):
+    """Keep the frozen replication separate from its completed next iteration."""
+    archive = ROOT / 'doc/results/kl_drawer/final'
+    if not archive.exists():
+        return text
+    summary = json.loads((archive / 'audit/summary.json').read_text())
+    comparison = json.loads((archive / 'comparison/comparison.json').read_text())
+    assert [r['success_rate'] for r in summary['seeds']] == [.8, 1, 1]
+    assert summary['stable_pass'] and all(r['steps'] == 1003520 for r in summary['seeds'])
+    text = text.replace('# PPO 在机器人操作中的学习边界：5090 平台复现',
+                        '# PPO 在机器人操作中的学习边界：5090 复现与自主迭代', 1)
+    text = text.replace('## 摘要', '复现之后完成方法迭代 5 的三次训练，累计 **50 次研究训练、26,445,824 个训练转移**。以下第 1–9 节保留原始复现对照，第 12 节独立报告仅加入 KL 提前停止的新结果。新增原始录像 51 段（45 段新方法、6 段补充基线），另有六段新并排 demo；工程短测不计入研究次数。\n\n## 摘要', 1)
+    text = text.replace('## 1. 研究问题与选择', '随后仅加入 `target_kl=0.02`，开抽屉三个最终模型的验证成功率达到 80%、100%、100%，平均 93.3% ± 11.5 个百分点；配对基线均为零。这次有控制的自主迭代在不更换视觉网络或奖励的条件下跨过了开抽屉边界，下一步将同一方法推进到放碗。\n\n## 1. 研究问题与选择', 1)
+    text = text.replace('下一轮用仅改变 target_kl 的配对实验检验更新稳定性。',
+                        '据此进行了第 12 节仅改变 target_kl 的配对实验。')
+    start = text.index('新主结论是：')
+    end = text.index('## 11. 代码与工具使用', start)
+    text = text[:start] + '''原始四组在开抽屉上均未成功，随后方法迭代 5 在相同视觉架构和奖励下达到了跨 seed 稳定通过标准。这个结果说明更换或增加视觉模块并非本次跨越边界的必要条件，但不证明小型视觉网络在所有更难任务上都足够。
+
+后续按“任务难度 × 方法配置”路线，将相同 KL 控制方法推进到放碗；任务、奖励和预算采用该任务已有 5090 基线，重新训练全部预定 seed。若再次遇到边界，再选择探索、奖励、SigLIP 及不同分辨率、记忆等候选。所有新结果独立追加，保留失败运行，不能回写成预先得到的结论。
+
+''' + text[end:]
+    section = '''## 12. AutoResearch 方法迭代 5：控制 PPO 更新幅度
+
+### 12.1 事先冻结的干预
+
+根据第 7 节的优化日志和冻结概率检查，预先将 target_kl 从 None 改为 0.02。开抽屉任务、8 维状态加两路 84×84 NatureCNN、塑形奖励、学习率和其他 PPO 参数、四环境、601–603 三个 seed、每次 1,003,520 步全部与 5090 控制组一致；策略和归一化均从零初始化。使用同一验证初态 30–39，未打开测试分区。独立三 seed 工程短测、模型重载及参数审计通过后，在干净提交 3f283f7 启动正式训练。
+
+主指标固定为最后一次更新后的模型，不选最佳中间检查点。所有三个运行正常完成，实际保存模型的 PPO 参数、预算、输入、归一化计数及源码哈希均通过配对审计。[冻结配置](../configs/native-5090/kl-drawer/formal.json)和[实际模型审计](results/kl_drawer/final/paired_protocol.json)可供复核。
+
+### 12.2 配对结果
+
+| Seed | 基线最终成功率 | KL 控制最终成功率 | 差值（百分点） | 基线训练成功/回合 | KL 控制训练成功/回合 |
+|---|---:|---:|---:|---:|---:|
+'''
+    for r in comparison['seeds']:
+        a, b = r['control'], r['treatment']
+        section += f"| {r['seed']} | {100*a['final_success_rate']:.0f}% | {100*b['final_success_rate']:.0f}% | +{r['difference_pp']:.0f} | {a['training_successes']:,}/{a['training_episodes']:,} | {b['training_successes']:,}/{b['training_episodes']:,} |\n"
+    section += '''
+平均提升 93.3 ± 11.5 个百分点（训练 seed 间样本标准差）。新方法平均 93.3%、最差 seed 80%，达到预定“平均至少 80%、每个 seed 至少 60%”的稳定通过标准。训练原生成功合计 39,690/46,532 回合；分母因成功提前终止而改变，因此不直接把成功次数倍率当作等量回合的成功概率提升。
+
+seed 601 在预算最后一次更新前的验证为 90%，更新后的最终模型为 80%，主成绩采用后者。全部曲线与两个记录均保留。
+
+![三 seed 最终能力与优化轨迹](results/kl_drawer/final/comparison/paired_curves.png)
+
+| Seed | 基线末 100 次更新 KL 中位数 | KL 控制末 100 次更新 KL 中位数 | 基线最后动作 std | KL 控制最后动作 std | 实际优化器步数 |
+|---|---:|---:|---:|---:|---:|
+'''
+    for r in comparison['seeds']:
+        a, b = r['control'], r['treatment']
+        section += f"| {r['seed']} | {a['median_last_100_approx_kl']:.4f} | {b['median_last_100_approx_kl']:.4f} | {a['last_logged_action_std']:.4f} | {b['last_logged_action_std']:.4f} | {b['optimizer_steps']['optimizer_steps']:,} |\n"
+    section += '''
+未提前停止的固定配置每次对应 39,200 个优化器步；新方法实际只执行约 19%–21%。SB3 的 KL 提前停止是软限制：在阈值 1.5 倍附近检查停止，不保证最终策略与旧策略的 KL 小于 0.02。该日志指标汇总小批量上的近似 KL，且两组贡献的小批量数量不同，不能把表中数值当作完全相同估计流程下的最终分布距离。
+
+诊断图按完整 rollout 更新顺序对齐环境步数，纳入最后一条没有重复时间字段的日志；各次实际优化器步数由只记录次数的 post-step 钩子获得。原始 CSV 和计数保留在[优化证据](results/kl_drawer/final/comparison/optimizer_evidence.zip)。
+
+### 12.3 解释与限制
+
+该配对实验支持“当前 PPO 更新方式是重要瓶颈”：没有更换视觉网络、奖励或增加交互预算，最终能力显著改善。但干预同时减少每批数据的优化次数，并改变后续动作分布和探索轨迹，不能将作用分解为纯数值稳定性、纯正则化或纯探索收益。
+
+三个 KL seed 的首次训练原生成功约发生在 751,516、165,928、183,444 个转移；对应基线约为 340,324、250,336、134,900。因此不是每个 seed 都更早探索成功，主要变化是偶然成功之后能否持续学习并形成最终确定性策略。只有三个训练 seed 和固定十个初态，不将本结果推广为 PPO、KL 阈值或视觉编码器的一般排名。
+
+### 12.4 行为材料与下一步
+
+预先选定的 seed 601、状态 30–32 最终回放为成功、失败、成功，分别 24、250、24 步；两个补充 seed 的三个固定回放均成功，分别为 18/19/18 与 21/19/19 步。补充 seed 的选材在中途结果出现后决定，覆盖全部其余 seed，不选最优片段替代总体成绩。早/中期确定性与采样片段均保存，采样片段为事后随机策略回放。
+
+六段新 demo 包含三个 seed 各自的基线/KL 并排对照与早中晚对照，位于 `outputs/kl_drawer/formal/demo/`。原始素材、模型和日志两机备份共 591 文件、301,904,420 字节核验通过；其中工程与旧分析草稿单独保留，不进入研究成绩。[视频清单](results/kl_drawer/final/video_inventory.json)、[demo 索引](results/kl_drawer/final/demo_index.json)、[配对原始结果](results/kl_drawer/final/comparison/comparison.json)和[备份记录](results/kl_drawer/final/backup_verified.json)提供来源。
+
+![seed 602 在固定验证状态 30 的最终行为](results/kl_drawer/final/stills/seed602/state_30_final.png)
+
+开抽屉通过后，下一步保持此方法向放碗推进，先用已有 200,704 步档位，再按预定规则决定是否从零执行 1,003,520 步档位；与放碗自身的 5090 基线匹配比较。
+
+'''
+    return text.replace('## 参考资料', section + '## 参考资料', 1)
+
+
 def main():
     """Keep primary scores tied to the complete native archive, never old results."""
     base = ROOT / 'doc/results/native_5090_rebaseline'
@@ -277,7 +353,7 @@ PPO 来自 Stable-Baselines3；环境来自 LIBERO、robosuite 和 MuJoCo。项�
 - [本项目方法、环境参数与控制器说明](METHODS.md)。
 - [全部已冻结研究计划与执行记录](PROJECT_PLAN.md)。
 '''
-    (ROOT / 'doc/REPORT.md').write_text(text)
+    (ROOT / 'doc/REPORT.md').write_text(append_kl_results(text))
     print(ROOT / 'doc/REPORT.md')
 
 
