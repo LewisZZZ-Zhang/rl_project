@@ -1,0 +1,63 @@
+{
+  "status": {
+    "coordinator_pid": 1671616,
+    "plan_sha256": "6620f10f0e9cc72e033d9cd07c8f6bb7a92b9280a85114ccc4252e30d02de7b7",
+    "parallel_seed_limit": 9,
+    "parallel_visual_seed_limit": 6,
+    "scheduling": "Independent frozen stages share a bounded process pool",
+    "pool_sha256": "4a3900e6e0476b2d3757e7f758df2300cccdef3ed2b1d7071b0c16ea917f3c7d",
+    "started_at": 1795080080.6368246,
+    "phase": "complete",
+    "updated_at": 1795080134.745511,
+    "available_ram_gib": 38.52798843383789,
+    "completed": [
+      "pool_probe_997",
+      "pool_probe_998"
+    ],
+    "errors": [],
+    "active": {},
+    "pending": []
+  },
+  "handoff": {
+    "handoff": {
+      "status": {
+        "coordinator_pid": 1671612,
+        "plan_sha256": "6620f10f0e9cc72e033d9cd07c8f6bb7a92b9280a85114ccc4252e30d02de7b7",
+        "parallel_seed_limit": 3,
+        "scheduling": "Independent frozen stages share a bounded process pool",
+        "pool_sha256": "364464a0e7ea1ff202732ddddb6e5b773d7b75e3bb0c450416ea66be3c29ce45",
+        "started_at": 1795080080.5855496,
+        "phase": "running",
+        "updated_at": 1795080080.5865157,
+        "available_ram_gib": 38.553916931152344,
+        "completed": [],
+        "errors": [],
+        "active": {
+          "pool_probe_997": {
+            "pid": 1671613,
+            "command_index": 0,
+            "seed_slots": 1,
+            "adopted": false,
+            "start_ticks": 40170761
+          },
+          "pool_probe_998": {
+            "pid": 1671614,
+            "command_index": 0,
+            "seed_slots": 1,
+            "adopted": false,
+            "start_ticks": 40170761
+          }
+        },
+        "pending": []
+      },
+      "parent_pid": 1671612,
+      "parent_start_ticks": 40170757
+    },
+    "child_exit_codes": {
+      "pool_probe_997": 0,
+      "pool_probe_998": 0
+    },
+    "captured_at": 1795080132.692159
+  },
+  "old_coordinator_exit": 0
+}
