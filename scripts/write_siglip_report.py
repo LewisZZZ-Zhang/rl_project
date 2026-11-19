@@ -46,6 +46,10 @@ def append_siglip_results(text):
 
     text = text.replace('累计 **59 次研究训练、33,069,056 个训练转移**。',
                         '再加入方法 7 三次视觉对照后，累计 **62 次研究训练、36,079,616 个训练转移**。')
+    text = text.replace('加入方法 6 三次奖励对照后，再加入方法 7 三次视觉对照后，',
+                        '随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，')
+    text = text.replace('新增原始录像 51 段（45 段新方法、6 段补充基线），另有六段新并排 demo；',
+                        '全部研究现有 258 段原始回放和 26 段并排 demo；')
     text = text.replace('第 14 节报告抓取/抬升奖励对照。',
                         '第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照。')
     text = text.replace('研究累计 243 段原始回放、22 段并排 demo，',
@@ -87,12 +91,20 @@ def append_siglip_results(text):
                 f"{100*summary['sample_std_success_rate']:.1f} 个百分点**；"
                 f"相对配对 CNN 对照的平均差为 {comparison['mean_difference_pp']:.1f} 个百分点。"
                 "误差为三个独立训练 seed 的样本标准差，不是置信区间。主成绩固定取最终模型，不能用中间峰值替代。\n\n")
+    section += (f"三 seed 训练原生成功合计 **{sum(r['training_successes'] for r in summary['seeds']):,} / "
+                f"{sum(r['training_episodes'] for r in summary['seeds']):,} 个完整回合**。\n\n")
     if summary['stable_pass']:
         section += '本组达到预定稳定标准：最终均值至少 80%，最差 seed 至少 60%。这支持将当前方案推进到下一任务；结果仅适用于当前场景、初态及预算，不证明分布外或真实机器人泛化。\n\n'
     elif summary['observed_feasible']:
         section += '至少一个预定验证检查点达到 80%，但最终组未达到跨 seed 稳定标准。下一轮应先定位不稳定原因，不能按峰值宣布任务已经解决。\n\n'
     else:
         section += '没有预定验证检查点达到 80% 的可行性门槛，最终组也未达到稳定标准。本候选没有跨过放碗边界；这不能推导出所有预训练视觉表示均无效。\n\n'
+    for row in comparison['seeds']:
+        trial = row['treatment']
+        if trial['training_successes']:
+            section += (f"Seed {row['seed']} 在第 {trial['first_native_success_step']:,} 个环境转移首次出现训练原生成功，"
+                        f"全程共 {trial['training_successes']} 次。偶发训练命中没有转化为最终验证能力；"
+                        "原训练过程没有逐回合录像，不能将最终权重的事后采样回放冒充该成功回合的视频。\n\n")
     section += '''![冻结视觉与从零 CNN 的配对曲线](results/siglip/final/comparison/paired_curves.png)
 
 ### 15.3 全 seed 行为诊断
@@ -123,6 +135,31 @@ def append_siglip_results(text):
     section += '''PPO checkpoint 不包含外置视觉编码器。复现必须同时准备[固定资产 manifest](results/siglip/preflight/assets.json)中的模型与预处理文件，以及[隔离依赖锁定](../requirements-siglip-5090-lock.txt)。资产已在两机核对哈希；不得静默改用模型仓库最新 revision。
 
 本轮只检验 84×84 原图、224 预处理、BF16 冻结编码和 2×2 读出的组合。分辨率、空间读出、微调、记忆、探索及动作时序都仍是可独立记录的后续候选。下一步根据最终成功和行为证据选择；更多参数或更高 GPU 利用率本身不是研究改进。
+
+'''
+    actions = json.loads((base / 'action_continuity.json').read_text())
+    for name in ('control', 'treatment'):
+        for mode in ('deterministic', 'sampled'):
+            if actions[f'{name}_{mode}']['model_sha256'] != behavior[f'{name}_{mode}']['model_sha256']:
+                raise ValueError('Action diagnostics use different final models')
+    section += '''### 15.5 后续候选：探索动作的时间连续性
+
+对相同最终模型的全部固定回放补充动作诊断。下表按回合先求指标，再对 30 回合平均；无接触回合也计入最长接触均值。动作变化是前六维归一化、裁剪后命令的相邻步平均绝对差，不是物理加加速度；夹爪变号不包含任一端恰好为零的相邻对。
+
+| 方案与方式 | 最长双指接触步数均值 | 臂命令相邻变化 | 夹爪命令变号比例 |
+|---|---:|---:|---:|
+'''
+    for key,label in [('control_deterministic','CNN / 确定性'),('control_sampled','CNN / 采样'),
+                      ('treatment_deterministic','SigLIP / 确定性'),('treatment_sampled','SigLIP / 采样')]:
+        row = actions[key]['mean_over_episodes']
+        section += (f"| {label} | {row['max_contact_streak_steps']:.2f} | "
+                    f"{row['mean_arm_action_delta_l1_per_axis']:.3f} | {row['gripper_sign_flip_fraction']:.1%} |\n")
+    section += '''
+采样后的命令变化更大是预期现象，两种回放也会进入不同物理状态，因此这不是探索噪声导致失败的因果证明。确定性回放同样失败，视觉定位、反馈和时序仍可能共同限制学习。完整模型与轨迹哈希见[动作诊断](results/siglip/final/action_continuity.json)。
+
+下一候选回到方法 5 的 CNN 与原 reach/place 奖励，优先工程检查 gSDE 探索。[原论文](https://arxiv.org/abs/2005.05719)通过状态相关噪声和周期性重采样研究连续动作探索；[SB3 2.4.1 PPO 文档](https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/ppo.html)提供对应配置。它改变的是探索分布及时间相关性，不是把已有动作简单重复多次。
+
+正式运行前须核对初始实际动作方差、裁剪饱和、噪声刷新频率、冻结 log-prob 重算及保存重载。gSDE 的 log_std 是潜在特征到动作的矩阵，不能把其元素均值当作与原高斯动作 std 等价的指标。若初始化尺度也改变，应披露为完整探索方案对照。采样回放须显式实现固定 RNG 和噪声刷新；最终确定性原生验证标准保持不变。当前只是下一工程候选，尚无方法 8 正式成绩。
 
 '''
     return text.replace('## 参考资料', section + '## 参考资料', 1)

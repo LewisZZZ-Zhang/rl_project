@@ -1,0 +1,137 @@
+[
+  {
+    "path": "outputs/siglip/formal/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "385c079cb8080ead1452412f2610826591e31214d47874dfb0ecbbe9d3288ff0"
+  },
+  {
+    "path": "outputs/siglip/formal/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "13b8083821138033b195c651d3f26fe580f88747c5faaac52eb67ced42e7fc53"
+  },
+  {
+    "path": "outputs/siglip/formal/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "712414d38bdbf0f7b8bb1896ecb33dc984923ffab565a27c648fb4024ca49232"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "2f907315711953bacc71804825349d0059317e52d1c8a226f8e7ce00ed4d6a82"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "9696be42976841d213074e83c391748f72eaedfd1a7f4b5ee157c8cc3c936159"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "025f5885c795e097db738057646f1342269d182aad9ecc262b65847ad5e3cba4"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "a9ab7cc2fd3f18a1317eb53f4d5dc0d23883e4cc87a9aaeb5c9b704059961d64"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "1681a26fd2f06f9ec0332421e9d9a026c33e06c768df51b055e83f8b000b0679"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step100352_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "5a6459d8bd091c2a7d3e2e84937de64241c3f0891e270e067cd1e63fb7105ae8"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "d597f20486790891ac95bf8377f9e6686ed1eba96ca79365830af5be7d8c2ffe"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "c60a56bc7e3a2fffce8099e7ca00be699fa8d41f035723707f3b0edacd31ac6d"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "6f6cd8fe63a6d78da544458d8841713d8cd0184ad5b55962fbe7fcbaa3a8d2d1"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "38bbed4e953d848efc1d38001cdc6d1ae5b0e5d4856d2cfa2a0b43ba4ae03f1a"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "d33d2b3cf5e28b8d2cf54f11e1628c28c16969e23fe0a24ac9b22d63b2ff479e"
+  },
+  {
+    "path": "outputs/siglip/formal/rollouts/step501760_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "e5b710cbbf9d42b09481defd2a11430a43f6d1687a2ad2b556f758741926e292"
+  }
+]

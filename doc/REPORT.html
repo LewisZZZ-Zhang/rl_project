@@ -14,9 +14,9 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <h2>文稿状态</h2>
 <p>2026-11-19，完整复现结果版。全部 <strong>47 次独立训练、23,435,264 个训练环境转移</strong>已完成，逐阶段审计、四组配对检查和录像流程通过。原始运行生成 <strong>147 段视频</strong>。本文的效果表和图只使用 galaxea-5090 的重新训练结果，旧工作站结果保存在 <a href="REPORT_4070_HISTORY.md">历史报告</a>，不合并入当前统计。</p>
 <p>这是既有研究方案的平台复现。原 87 维学习率对照的测试状态和旧成绩已被检查，因此不能把本轮称为首次使用未见测试集的确认性研究。组员名单、个人分工及课程提交信息仍待补充。</p>
-<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，加入方法 6 三次奖励对照后，累计 <strong>59 次研究训练、33,069,056 个训练转移</strong>。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照。新增原始录像 51 段（45 段新方法、6 段补充基线），另有六段新并排 demo；工程短测不计入研究次数。</p>
+<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，累计 <strong>62 次研究训练、36,079,616 个训练转移</strong>。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照。全部研究现有 258 段原始回放和 26 段并排 demo；工程短测不计入研究次数。</p>
 <h2>摘要</h2>
-<p>我们使用 PPO，在固定 LIBERO 操作任务上从零训练策略，研究任务难度、观测和训练奖励对学习表现的影响。课程主实验保留一个关抽屉环境、两种学习率和每组五个独立训练 seed：A=0.0003 的最终测试成功率为 100% ± 0，B=0.003 为 56% ± 47.2 个百分点。8 维机器人自身状态可在关抽屉和长预算关微波炉任务上达到三个 seed 全部成功，但开抽屉的状态、视觉、塑形奖励四组均未得到成功的最终确定性验证策略；视觉塑形训练中出现 51 个成功回合，仍未转化为最终验证能力。放碗在本次预算下也未学会。视觉组同时呈现逐渐增大的近似 KL、较高的裁剪比例及下降的动作标准差，提示探索与更新稳定性需要进一步受控检验。零成功不构成任务不可解或视觉无效的证明。</p>
+<p>我们使用 PPO，在固定 LIBERO 操作任务上研究任务难度、观测和训练奖励对学习表现的影响。各任务独立初始化 PPO；方法 7 采用冻结预训练视觉编码器，其余视觉组从零训练。课程主实验保留一个关抽屉环境、两种学习率和每组五个独立训练 seed：A=0.0003 的最终测试成功率为 100% ± 0，B=0.003 为 56% ± 47.2 个百分点。8 维机器人自身状态可在关抽屉和长预算关微波炉任务上达到三个 seed 全部成功，但开抽屉的状态、视觉、塑形奖励四组均未得到成功的最终确定性验证策略；视觉塑形训练中出现 51 个成功回合，仍未转化为最终验证能力。放碗在本次预算下也未学会。视觉组同时呈现逐渐增大的近似 KL、较高的裁剪比例及下降的动作标准差，提示探索与更新稳定性需要进一步受控检验。零成功不构成任务不可解或视觉无效的证明。</p>
 <p>随后仅加入 <code>target_kl=0.02</code>，开抽屉三个最终模型的验证成功率达到 80%、100%、100%，平均 93.3% ± 11.5 个百分点；配对基线均为零。这次有控制的自主迭代在不更换视觉网络或奖励的条件下跨过了开抽屉边界，同一方法随后推进放碗，短、长预算均未成功。</p>
 <h2>1. 研究问题与选择</h2>
 <p>PPO 适用于连续动作，能以明确的采样、优势估计和多轮更新流程研究策略学习。任务采用 LIBERO 的 Panda 操作场景，其成功谓词和关节/物体几何便于检查实际行为。课程主对照固定为关闭顶层抽屉；扩展研究按照关抽屉、关微波炉门、开抽屉、放碗的顺序增加动作链复杂度。这个顺序是研究安排，不是已被普遍证实的任务难度排名。</p>
@@ -65,7 +65,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 </tr>
 <tr>
 <td>初始化</td>
-<td>策略从零训练，无示范动作、预训练策略或语言输入</td>
+<td>各任务独立初始化 PPO；第 15 节使用冻结预训练视觉编码器，其余视觉从零训练；无示范动作或语言输入</td>
 </tr>
 </tbody>
 </table>
@@ -689,11 +689,153 @@ agentview RGB → NatureCNN → 128 维 ─────┼→ 264 维特征 → 
 <p>这些是最终权重的事后回放，不是原训练轨迹；接触、高度与距离的改变只用于定位瓶颈，不能替代成功率。逐 seed 计数、最长连续接触、完整轨迹哈希见<a href="results/grasp_clearance/final/behavior_summary.json">行为比较</a>。</p>
 <h3>14.3 视频与备份</h3>
 <p>预定 seed 701、初态 30–32 的 15 段原始录像覆盖最终确定性、早/中期确定性与采样动作；四段 demo 覆盖奖励对照、训练阶段与两阶段动作采样对比。早/中期固定为 100,352 和 501,760 步。所有 seed 的模型及归一化统计均保留，视频不作为全组成绩替代。</p>
-<p>本组 303 文件、192,165,957 字节完成两机 SHA256 校验。研究累计 243 段原始回放、22 段并排 demo，全部存于忽略目录 outputs；Git 仅保留小型审计与索引。见<a href="results/grasp_clearance/final/backup_verified.json">备份核验</a>、<a href="results/grasp_clearance/final/video_inventory.json">录像索引</a>及<a href="results/grasp_clearance/final/demo_index.json">demo 索引</a>。</p>
+<p>本组 303 文件、192,165,957 字节完成两机 SHA256 校验。截至方法 6 完成累计 243 段原始回放、22 段并排 demo，全部存于忽略目录 outputs；Git 仅保留小型审计与索引。见<a href="results/grasp_clearance/final/backup_verified.json">备份核验</a>、<a href="results/grasp_clearance/final/video_inventory.json">录像索引</a>及<a href="results/grasp_clearance/final/demo_index.json">demo 索引</a>。</p>
 <h3>14.4 下一步：检验预训练视觉表示</h3>
 <p>本次新奖励没有提高原生成功，确定性接触回合从 17/30 降为 12/30、抬升 &gt;2 cm 从 28/30 降为 21/30。末期动作标准差仍约 0.90–0.94、近似 KL 中位数约 0.028–0.030，因而没有证据把当前失败简单归为此前的大 KL 和动作分布塌缩。奖励、视觉定位和时序控制仍可能共同限制学习。</p>
 <p>下一候选回到方法 5 的 reach/place 奖励，以冻结的预训练视觉编码器替换从零学习的 NatureCNN。优先工程检查 <a href="https://huggingface.co/google/siglip-base-patch16-224">SigLIP base/16 224</a>；<a href="https://huggingface.co/docs/transformers/model_doc/siglip">官方实现文档</a>提供独立视觉编码器接口。先固定现有相机图像，再明确记录模型预处理、特征读出和可训练参数；不是增加物体真值或改变成功标准。</p>
-<p>这是尚未得到正式成绩的视觉表示方案，不是已经验证的改进，也不能仅靠该对照把预训练、网络结构和冻结方式的影响全部分离。先测实际吞吐和保存/重载一致性，再冻结训练预算、模型 revision 与文件哈希；其他分辨率和编码器训练方式可作为后续独立迭代。</p>
+<p>该视觉方案随后通过工程检查并完成正式三 seed 对照，见第 15 节。该对照同时涉及预训练、网络结构、特征读出和冻结方式，不能分离这些因素的独立影响；其他分辨率和编码器训练方式仍可作为后续独立迭代。</p>
+<h2>15. 方法 7：冻结 SigLIP 视觉表示对照</h2>
+<h3>15.1 配对协议与输入输出</h3>
+<p>对照为第 13 节已完成的 KL 放碗长档。两组都使用 reach/place v1 奖励、target_kl=0.02、机器人自身 8 维状态、两路 84×84 RGB、每 seed 四环境和 1,003,520 步。三个 seed 为 701–703，最终原生验证仍覆盖 30–39。方法 6 的抓取/抬升奖励不进入本组。</p>
+<p>视觉干预将从零学习的两路 NatureCNN 替换为共享的冻结 SigLIP base/16。原始 84×84 图像按官方处理到 224×224，上采样不增加原始信息；编码采用 BF16、固定八图像批次，不足补零。196 个 patch token 的 768 维特征池化为 2×2 空间网格，每相机 3,072 维，再经独立可训练线性投影与 ReLU 到 128 维。两相机与状态拼接为 264 维，actor/critic 保留各两层 64 单元 Tanh，输出 7 维高斯动作与状态价值。</p>
+<p>冻结编码器放在 PPO 初始化与优化之外，新观察只编码一次，缓存特征供多轮 PPO 更新复用；超时终止观察也执行相同转换。PPO 为 FP32。机器人自身状态按原协议归一化，物体几何仅用于训练奖励。投影与 actor/critic 从零学习，没有 LIBERO 示范动作或行为克隆。</p>
+<p>编码器固定 revision <code>7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed</code>，加载的视觉模块共 92,884,224 个冻结参数，PPO 共 829,455 个可训练参数。冻结参数计数包含官方未用于本次 patch 读出的池化头。正式运行提交为 <code>11202f1</code>。这是完整视觉表示方案的比较，不能将结果单独归因于预训练或模型大小。</p>
+<h3>15.2 固定预算最终结果</h3>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">从零 NatureCNN 最终成功率</th>
+<th style="text-align: right;">冻结 SigLIP 最终成功率</th>
+<th style="text-align: right;">SigLIP 训练原生成功 / 完整回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0/4,012</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">1/4,013</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0/4,012</td>
+</tr>
+</tbody>
+</table>
+<p>最终成功率均值为 <strong>0.0% ± 0.0 个百分点</strong>；相对配对 CNN 对照的平均差为 0.0 个百分点。误差为三个独立训练 seed 的样本标准差，不是置信区间。主成绩固定取最终模型，不能用中间峰值替代。</p>
+<p>三 seed 训练原生成功合计 <strong>1 / 12,037 个完整回合</strong>。</p>
+<p>没有预定验证检查点达到 80% 的可行性门槛，最终组也未达到稳定标准。本候选没有跨过放碗边界；这不能推导出所有预训练视觉表示均无效。</p>
+<p>Seed 702 在第 974,484 个环境转移首次出现训练原生成功，全程共 1 次。偶发训练命中没有转化为最终验证能力；原训练过程没有逐回合录像，不能将最终权重的事后采样回放冒充该成功回合的视频。</p>
+<p><img alt="冻结视觉与从零 CNN 的配对曲线" src="results/siglip/final/comparison/paired_curves.png" /></p>
+<h3>15.3 全 seed 行为诊断</h3>
+<p>两个方案各覆盖三 seed、十个验证初态。确定性回放匹配最终原生评估；采样回放使用固定动作 RNG。双指接触不等于持续安全夹持，目标中心高度不替代原生 In 成功谓词。</p>
+<table>
+<thead>
+<tr>
+<th>方案与动作方式</th>
+<th style="text-align: right;">回合数</th>
+<th style="text-align: right;">原生成功</th>
+<th style="text-align: right;">曾双指接触</th>
+<th style="text-align: right;">抬升 &gt;2 cm</th>
+<th style="text-align: right;">曾达目标中心高度</th>
+<th style="text-align: right;">同时接触并达该高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNN / 确定性</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SigLIP / 确定性</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CNN / 采样</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SigLIP / 采样</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>这些是最终模型的事后回放，不是原训练轨迹。行为指标用于解释接触、抬升和搬运的缺口，不能代替任务成功。逐 seed 计数、持续接触与轨迹来源见<a href="results/siglip/final/behavior_summary.json">行为汇总</a>。</p>
+<h3>15.4 复现、视频与后续迭代</h3>
+<p>固定 seed 701、初态 30–32 的 15 段原始录像覆盖最终确定性、100,352 步早期与 501,760 步中期的确定性和采样动作。另有四段对照、阶段与动作方式 demo。全部 seed 的模型和归一化统计都保留，不用预选视频代替全组验证。</p>
+<p>本组 312 文件、164,289,948 字节完成两机 SHA256 核对；研究累计 258 段原始回放与 26 段 demo。视频与模型保存在 outputs，不上传 Git。<a href="results/siglip/final/backup_verified.json">备份核验</a>、<a href="results/siglip/final/video_inventory.json">录像索引</a>和<a href="results/siglip/final/demo_index.json">demo 索引</a>保留来源。</p>
+<p>PPO checkpoint 不包含外置视觉编码器。复现必须同时准备<a href="results/siglip/preflight/assets.json">固定资产 manifest</a>中的模型与预处理文件，以及<a href="../requirements-siglip-5090-lock.txt">隔离依赖锁定</a>。资产已在两机核对哈希；不得静默改用模型仓库最新 revision。</p>
+<p>本轮只检验 84×84 原图、224 预处理、BF16 冻结编码和 2×2 读出的组合。分辨率、空间读出、微调、记忆、探索及动作时序都仍是可独立记录的后续候选。下一步根据最终成功和行为证据选择；更多参数或更高 GPU 利用率本身不是研究改进。</p>
+<h3>15.5 后续候选：探索动作的时间连续性</h3>
+<p>对相同最终模型的全部固定回放补充动作诊断。下表按回合先求指标，再对 30 回合平均；无接触回合也计入最长接触均值。动作变化是前六维归一化、裁剪后命令的相邻步平均绝对差，不是物理加加速度；夹爪变号不包含任一端恰好为零的相邻对。</p>
+<table>
+<thead>
+<tr>
+<th>方案与方式</th>
+<th style="text-align: right;">最长双指接触步数均值</th>
+<th style="text-align: right;">臂命令相邻变化</th>
+<th style="text-align: right;">夹爪命令变号比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNN / 确定性</td>
+<td style="text-align: right;">26.77</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">5.4%</td>
+</tr>
+<tr>
+<td>CNN / 采样</td>
+<td style="text-align: right;">13.50</td>
+<td style="text-align: right;">0.522</td>
+<td style="text-align: right;">27.7%</td>
+</tr>
+<tr>
+<td>SigLIP / 确定性</td>
+<td style="text-align: right;">4.20</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.9%</td>
+</tr>
+<tr>
+<td>SigLIP / 采样</td>
+<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">25.9%</td>
+</tr>
+</tbody>
+</table>
+<p>采样后的命令变化更大是预期现象，两种回放也会进入不同物理状态，因此这不是探索噪声导致失败的因果证明。确定性回放同样失败，视觉定位、反馈和时序仍可能共同限制学习。完整模型与轨迹哈希见<a href="results/siglip/final/action_continuity.json">动作诊断</a>。</p>
+<p>下一候选回到方法 5 的 CNN 与原 reach/place 奖励，优先工程检查 gSDE 探索。<a href="https://arxiv.org/abs/2005.05719">原论文</a>通过状态相关噪声和周期性重采样研究连续动作探索；<a href="https://stable-baselines3.readthedocs.io/en/v2.4.1/modules/ppo.html">SB3 2.4.1 PPO 文档</a>提供对应配置。它改变的是探索分布及时间相关性，不是把已有动作简单重复多次。</p>
+<p>正式运行前须核对初始实际动作方差、裁剪饱和、噪声刷新频率、冻结 log-prob 重算及保存重载。gSDE 的 log_std 是潜在特征到动作的矩阵，不能把其元素均值当作与原高斯动作 std 等价的指标。若初始化尺度也改变，应披露为完整探索方案对照。采样回放须显式实现固定 RNG 和噪声刷新；最终确定性原生验证标准保持不变。当前只是下一工程候选，尚无方法 8 正式成绩。</p>
 <h2>参考资料</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1707.06347">Schulman 等：Proximal Policy Optimization Algorithms</a>。</li>
