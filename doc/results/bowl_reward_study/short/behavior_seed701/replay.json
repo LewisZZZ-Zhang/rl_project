@@ -1,0 +1,69 @@
+{
+  "seed": 701,
+  "observation_mode": "proprio8_rgb",
+  "action_mode": "deterministic",
+  "action_seed_base": null,
+  "checkpoint_steps": 200704,
+  "inference_device": "cuda",
+  "checkpoint_kind": "final",
+  "model_sha256": "2235f08e6b22d97ed98d7924fe8060035ae5cea570bfa7468eb25f22884835f0",
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 30,
+        "joint_qpos": -0.14164104698911684,
+        "goal_gap": 0.2785886373895117,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 30,
+        "joint_qpos": -0.0013682803888184721,
+        "goal_gap": 0.24741669214606848,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "steps": 250,
+      "return": 0.0
+    },
+    {
+      "initial_state_id": 31,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 31,
+        "joint_qpos": -0.1463556254714391,
+        "goal_gap": 0.2821425378711996,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 31,
+        "joint_qpos": -0.08470892066693858,
+        "goal_gap": 0.2569417963887489,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "steps": 250,
+      "return": 0.0
+    },
+    {
+      "initial_state_id": 32,
+      "initial": {
+        "is_success": false,
+        "initial_state_id": 32,
+        "joint_qpos": -0.15838223614220184,
+        "goal_gap": 0.25070701835508796,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "final": {
+        "is_success": false,
+        "initial_state_id": 32,
+        "joint_qpos": 0.0016592972628057113,
+        "goal_gap": 0.27794094441408795,
+        "goal_gap_unit": "m_to_region_center"
+      },
+      "steps": 250,
+      "return": 0.0
+    }
+  ]
+}

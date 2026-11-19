@@ -12,7 +12,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 @media(max-width:700px){main{padding:24px}table{font-size:12px}}
 </style><main><h1>学习率如何影响稀疏奖励机器人操作中的 PPO</h1>
 <h2>文稿状态</h2>
-<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 的附录 A–E 记录了 8 维机器人自身状态实验，以及开抽屉任务加入双相机后的最终对照。2026-11-19 的附录 F–G 补充奖励塑形与视觉的四组消融。组员名单、个人分工及课程提交信息仍待补充。</p>
+<p>研究结果版，2026-11-17。两组各五个独立训练 seed 已全部完成，原始证据归档与统计检查通过。本文包含完整正式结果；2026-11-18 的附录 A–E 记录了 8 维机器人自身状态实验，以及开抽屉任务加入双相机后的最终对照。2026-11-19 的附录 F–G 补充奖励塑形与视觉的四组消融，附录 H 记录黑碗任务首档结果。组员名单、个人分工及课程提交信息仍待补充。</p>
 <h2>摘要</h2>
 <p>我们研究 PPO 在 LIBERO 单个关抽屉任务上的从零学习，使用 87 维特权状态、原始稀疏奖励和 Panda 连续控制。验证预实验后冻结学习率 A=0.0003、B=0.003，其他参数相同，每组使用五个新的训练 seed，各训练 200,704 步。在十个固定预留测试状态上，最终成功率跨训练 seed 的均值 ± 样本标准差分别为 100% ± 0 和 68% ± 43.2 个百分点。较大学习率组的平均成功率低 32 个百分点，且 seed 间差异更大，但其中两个 seed 也达到 100%。结果支持该任务在原始稀疏奖励下可以学习，并显示学习率选择影响固定预算下的表现；没有据此宣称统计显著性或跨任务泛化。实验还发现并修正了夹爪控制器跨回合状态残留问题，旧协议结果不纳入正式统计。</p>
 <h2>1. 引言</h2>
@@ -776,4 +776,42 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <h3>G.2 核验、录像与研究推进</h3>
 <p>独立核验了纯状态组证据压缩包、逐文件哈希、最终模型与归一化哈希，以及回放与验证对应记录。三个正式运行从干净版本 5cce610 启动；训练函数的独立短测与奖励回归检查均通过。中途模型和对应归一化统计在 100,352、501,760 步按计划留存。</p>
 <p>完整<a href="results/drawer_reward_study/state_audit/summary.json">状态塑形汇总</a>、<a href="results/drawer_reward_study/state_audit/evidence.zip">原始证据</a>、<a href="results/drawer_reward_study/state_comparison/comparison.json">状态奖励配对结果</a>、<a href="results/drawer_reward_study/matrix/matrix.json">四组配对分析</a>与<a href="results/drawer_reward_study/matrix/paired.csv">逐初态结果</a>已归档。四组行为视频以 seed 601、初态 30 同步并排，保存于本机 outputs/drawer_reward_study/demo/matrix_state30.mp4；其他固定初态的完整视频保存在各回放目录。</p>
-<p>根据第 11.1 节的预定推进规则，视觉塑形组最后更新前的 90% 检查点已达到可行性标准，最终跨 seed 稳定性仍有限。下一步可将该方法推进至黑碗放入抽屉，并为该任务冻结对应的进度奖励及对照预算；开抽屉的稳定性问题继续作为后续方法迭代的依据。每个新任务和配置都独立记录，已有四组数据完整保留。</p></main></html>
+<p>根据第 11.1 节的预定推进规则，视觉塑形组最后更新前的 90% 检查点已达到可行性标准，最终跨 seed 稳定性仍有限。下一步可将该方法推进至黑碗放入抽屉，并为该任务冻结对应的进度奖励及对照预算；开抽屉的稳定性问题继续作为后续方法迭代的依据。每个新任务和配置都独立记录，已有四组数据完整保留。</p>
+<h2>附录 H：黑碗放入抽屉的视觉塑形首档实验</h2>
+<p>依照任务推进规则，将视觉与塑形组合推进至黑碗放入顶层抽屉。每个 seed 701–703 从零训练 200,704 步，其他 PPO、双相机编码器和 8 维输入设置沿用已有视觉实验。新任务势函数为 Φ = −0.35 tanh(d_reach/0.18) − 0.65 tanh(d_place/0.30)，两项距离分别为末端到碗体中心、碗体中心到顶层目标区域中心，单位为米。使用同样的折扣差分与真实终止处理，几何量只服务训练奖励与诊断。原生成功沿用 In(bowl, top_region)，其定义没有另行要求释放夹爪或稳定保持。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">最终原生验证成功</th>
+<th style="text-align: right;">训练成功/完整回合</th>
+<th style="text-align: right;">最终碗到目标中心平均距离</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">0/800</td>
+<td style="text-align: right;">0.2730 m</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">0/800</td>
+<td style="text-align: right;">0.4406 m</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">0/800</td>
+<td style="text-align: right;">0.3519 m</td>
+</tr>
+</tbody>
+</table>
+<p>全部预定验证均为零，三个 seed 的初始策略验证平均距离均为 0.2744 m。距离反映碗与目标区域的相对位置，原生成功还需满足区域包含判据。首档结果尚未出现完成放置的策略，两个 seed 的最终平均距离还高于初始值。此前纯状态黑碗 pilot 使用 51,200 步和不同 seed，作为历史背景单独保留。</p>
+<p><img alt="黑碗视觉塑形首档曲线" src="results/bowl_reward_study/short/audit/learning_curves.png" /></p>
+<p>固定 seed 701 的三个最终回放均在 250 步超时。初态 30 与 32 的顶层抽屉从约 −0.14 m、−0.16 m 移动至接近关闭的位置，仍未完成放置。为检查关闭抽屉是否在不移动碗时直接改善当前势函数，另在全部 30 个训练初态做人工关节干预，固定碗的位置、只把抽屉关节设为零并重新计算势。结果为 0/30 势函数增加、0/30 原生成功。这项局部诊断未支持该初始状态下的奖励捷径假设，其他交互状态仍需通过轨迹检查。人工干预仅用于诊断，记录保存在<a href="results/bowl_reward_study/short/closure_diagnostic.json">诊断文件</a>。</p>
+<p><img alt="黑碗首档 seed 701，初态 30 的超时终点" src="results/bowl_reward_study/short/behavior_seed701/state_30_final.png" /></p>
+<p>首档 88 个证据来源文件的 SHA256 与 ZIP CRC、最终权重和归一化哈希、全部原生验证回报和训练成功字段已经复核。<a href="results/bowl_reward_study/short/audit/summary.json">完整汇总</a>、<a href="results/bowl_reward_study/short/audit/evidence.zip">审计证据</a>与<a href="results/bowl_reward_study/short/behavior_seed701/replay.json">回放索引</a>已归档。本地首档最终视频位于 outputs/bowl_reward_study/short/replay，20,480 和 102,400 步的模型与归一化快照也已保存，配套确定性和随机回放写入 short/rollouts。</p>
+<p>首档全部检查点未达到可行性门槛，已按预先记录的规则从零启动三个 1,003,520 步作业。长预算与首档分别保存，待其固定预算完成后决定下一项方法迭代。</p></main></html>
