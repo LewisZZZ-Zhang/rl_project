@@ -36,6 +36,8 @@ def append_grasp_results(text):
                         '该方案随后完成独立工程检查与完整三 seed 训练，最终结果见第 14 节。')
     text = text.replace('下一轮优先检验抓取/抬升反馈，见第 13 节。',
                         '随后完成抓取/抬升反馈的配对实验，见第 14 节。')
+    text = text.replace('连同之前实验，现有 228 段原始研究回放和 18 段并排 demo；',
+                        '截至方法 5 完成，累计 228 段原始研究回放和 18 段并排 demo；')
     section = '''## 14. 方法 6：抓取与抬升奖励方案对照
 
 ### 14.1 冻结方案和最终成绩
@@ -84,4 +86,13 @@ def append_grasp_results(text):
     section += (f"本组 {backup['files']:,} 文件、{backup['bytes']:,} 字节完成两机 SHA256 校验。"
                 "研究累计 243 段原始回放、22 段并排 demo，全部存于忽略目录 outputs；Git 仅保留小型审计与索引。"
                 "见[备份核验](results/grasp_clearance/final/backup_verified.json)、[录像索引](results/grasp_clearance/final/video_inventory.json)及[demo 索引](results/grasp_clearance/final/demo_index.json)。\n\n")
+    section += """### 14.4 下一步：检验预训练视觉表示
+
+本次新奖励没有提高原生成功，确定性接触回合从 17/30 降为 12/30、抬升 >2 cm 从 28/30 降为 21/30。末期动作标准差仍约 0.90–0.94、近似 KL 中位数约 0.028–0.030，因而没有证据把当前失败简单归为此前的大 KL 和动作分布塌缩。奖励、视觉定位和时序控制仍可能共同限制学习。
+
+下一候选回到方法 5 的 reach/place 奖励，以冻结的预训练视觉编码器替换从零学习的 NatureCNN。优先工程检查 [SigLIP base/16 224](https://huggingface.co/google/siglip-base-patch16-224)；[官方实现文档](https://huggingface.co/docs/transformers/model_doc/siglip)提供独立视觉编码器接口。先固定现有相机图像，再明确记录模型预处理、特征读出和可训练参数；不是增加物体真值或改变成功标准。
+
+这是尚未得到正式成绩的视觉表示方案，不是已经验证的改进，也不能仅靠该对照把预训练、网络结构和冻结方式的影响全部分离。先测实际吞吐和保存/重载一致性，再冻结训练预算、模型 revision 与文件哈希；其他分辨率和编码器训练方式可作为后续独立迭代。
+
+"""
     return text.replace('## 参考资料',section+'## 参考资料',1)
