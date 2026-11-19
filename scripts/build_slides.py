@@ -8,9 +8,47 @@ import statistics
 
 from write_siglip_report import append_siglip_results
 from write_gsde_report import append_gsde_results
+from write_squashed_gsde_report import load_final_evidence, conclusion
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_squashed_gsde_slide(template):
+    data = load_final_evidence()
+    if data is None:
+        return template
+    summary = data['summary']
+    rows = ''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                   f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in data['comparison']['seeds'])
+    result = (f'最终均值 {100*summary["mean_success_rate"]:.1f}% ± {100*summary["sample_std_success_rate"]:.1f} 个百分点；'
+              f'训练成功 {sum(r["training_successes"] for r in summary["seeds"]):,}/'
+              f'{sum(r["training_episodes"] for r in summary["seeds"]):,} 回合。')
+    message = conclusion(summary)
+    slide = '''<section id="s15"><span class="kicker">ACTION MAPPING</span>
+<h2>方法 9：gSDE 硬裁剪与 tanh 对照</h2>
+<div class="columns"><div class="card"><p>直接对照方法 8 的 gSDE。</p>
+<p>同 CNN、奖励、KL 与百万步预算。</p><p>仅 squash_output 改为 True。</p>
+<p>潜在 std 与执行动作 std 分开记录。</p><p>同时监测边界与数值饱和。</p></div>
+<div><table><tr><th>Seed</th><th>硬裁剪</th><th>tanh</th></tr>''' + rows + '''</table>
+<p class="caption">三个种子的固定预算最终原生验证。</p></div></div>
+<p>''' + result + '''</p><p class="caption">动作映射也改变探索幅度和密度；不声称等方差或单独证明硬裁剪导致失败。</p>
+<details><summary>讲稿 · 50 秒</summary>''' + message + ''' FP32 tanh 在极端输入仍可能饱和，因此工程概率检查、实际动作统计和任务成功率需分别呈现。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>15 / 16</span></footer></section>
+
+'''
+    template = template.replace('65 次研究训练 · 3,909 万训练步 · 273 段原始回放',
+                                '68 次研究训练 · 4,210 万训练步 · 288 段原始回放')
+    template = template.replace('<span>15 / 15</span>','<span>16 / 16</span>')
+    template = template.replace(' / 15</span>',' / 16</span>')
+    before,separator,after = template.partition('<section id="s15">')
+    if not separator:
+        raise ValueError('Expected conclusion slide after gSDE comparison')
+    for old in ('gSDE 放碗达到跨 seed 稳定标准，可继续推进任务难度。',
+                'gSDE 出现可行检查点，但最终放碗能力尚未稳定。',
+                'gSDE 仍未跨越放碗边界，保留负结果并继续迭代。'):
+        after = after.replace(old,message)
+    return before+slide+'<section id="s16">'+after
 
 
 def append_gsde_slide(template):
@@ -144,7 +182,7 @@ def formal_content():
 
 def main():
     """Render an offline HTML deck with repository-local figure references."""
-    template = append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text()))
+    template = append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
