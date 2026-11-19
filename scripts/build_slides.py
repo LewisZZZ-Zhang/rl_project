@@ -7,9 +7,52 @@ from pathlib import Path
 import statistics
 
 from write_siglip_report import append_siglip_results
+from write_gsde_report import append_gsde_results
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_gsde_slide(template):
+    """Append the exploration comparison after all final evidence is verified."""
+    path = ROOT/'doc/results/gsde/final/audit/summary.json'
+    if not path.exists():
+        return template
+    append_gsde_results('## 参考资料')
+    data = json.loads(path.read_text())
+    comparison = json.loads((path.parent.parent/'comparison/comparison.json').read_text())
+    rows = ''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                   f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in comparison['seeds'])
+    if data['stable_pass']:
+        conclusion = 'gSDE 放碗达到跨 seed 稳定标准，可继续推进任务难度。'
+    elif data['observed_feasible']:
+        conclusion = 'gSDE 出现可行检查点，但最终放碗能力尚未稳定。'
+    else:
+        conclusion = 'gSDE 仍未跨越放碗边界，保留负结果并继续迭代。'
+    result = (f'最终均值 {100*data["mean_success_rate"]:.1f}% ± {100*data["sample_std_success_rate"]:.1f} 个百分点；'
+              f'训练成功 {sum(r["training_successes"] for r in data["seeds"]):,}/'
+              f'{sum(r["training_episodes"] for r in data["seeds"]):,} 回合。')
+    slide = '''<section id="s14"><span class="kicker">EXPLORATION</span>
+<h2>方法 8：独立高斯与 gSDE 探索</h2>
+<div class="columns"><div class="card"><p>回到 CNN、原 reach/place 奖励。</p>
+<p>保持 KL=0.02 与百万步预算。</p><p>状态相关噪声，每 8 步刷新。</p>
+<p>log_std_init=-1.4；不重复动作。</p><p>实际动作方差另行记录。</p></div>
+<div><table><tr><th>Seed</th><th>高斯</th><th>gSDE</th></tr>''' + rows + '''</table>
+<p class="caption">固定预算最终原生验证，全部初态 30–39。</p></div></div>
+<p>''' + result + '''</p><p class="caption">完整探索方案对照；初始化尺度在有限工程样本上接近，不能声称全状态分布等方差。</p>
+<details><summary>讲稿 · 50 秒</summary>''' + conclusion + ''' gSDE 的噪声权重 std 不是动作 std。图表使用当前训练观察上的解析边缘标准差；采样回放显式固定 RNG 与噪声刷新，不替代确定性验证。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>14 / 15</span></footer></section>
+
+'''
+    template = template.replace('62 次研究训练 · 3,608 万训练步 · 258 段原始回放',
+                                '65 次研究训练 · 3,909 万训练步 · 273 段原始回放')
+    template = template.replace('<span>14 / 14</span>','<span>15 / 15</span>')
+    template = template.replace(' / 14</span>',' / 15</span>')
+    before,separator,after = template.partition('<section id="s14">')
+    if not separator:
+        raise ValueError('Expected conclusion slide after completed SigLIP comparison')
+    after = after.replace('</div><p class="caption">',f'<p>{conclusion}</p></div><p class="caption">',1)
+    return before + slide + '<section id="s15">' + after
 
 
 def append_siglip_slide(template):
@@ -101,7 +144,7 @@ def formal_content():
 
 def main():
     """Render an offline HTML deck with repository-local figure references."""
-    template = append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())
+    template = append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text()))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:

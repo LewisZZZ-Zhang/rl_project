@@ -20,7 +20,7 @@
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；新增抓取/抬升反馈和冻结 SigLIP 也没有改善最终成功。确定性双指接触分别为原 CNN 17/30、新奖励 12/30、SigLIP 8/30；接触不等于安全夹持。
 
-**最新进展：** 方法 7 已完整结束，[最终证据](doc/results/siglip/final/audit/summary.json)保留负结果；seed 702 的一次训练成功没有转化为验证能力。方法 8 的 gSDE 原型与真实三 seed 短测已通过，模型重载与噪声刷新检查见[工程归档](doc/results/gsde/libero_preflight/verification.json)。正式百万步配置已冻结，待干净提交后启动，见[计划第 21 节](doc/PROJECT_PLAN.md)。
+**最新进展：** 方法 7 已完整结束，[最终证据](doc/results/siglip/final/audit/summary.json)保留负结果；seed 702 的一次训练成功没有转化为验证能力。方法 8 的 gSDE 原型与真实三 seed 短测已通过，模型重载与噪声刷新检查见[工程归档](doc/results/gsde/libero_preflight/verification.json)。正式组三 seed 各 1,003,520 步已于 2026-11-20 03:36（上海）从干净提交 `64e6e9f` 启动，尚不计入上面的 62 次已完成成绩，见[计划第 21 节](doc/PROJECT_PLAN.md)。
 
 ## 报告与证据
 
