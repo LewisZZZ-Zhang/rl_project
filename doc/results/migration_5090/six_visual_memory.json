@@ -1,0 +1,310 @@
+{
+  "cpu_busy_percent": 40.735873850197116,
+  "processes": [
+    {
+      "pid": 1579121,
+      "ppid": 1579117,
+      "rss_mib": 11.8515625,
+      "pss_mib": 6.119140625,
+      "private_dirty_mib": 6.01171875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_visual_pilots.py --config configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json --runs outputs/native_5090_rebaseline/drawer_open_visual_sparse/runs "
+    },
+    {
+      "pid": 1579159,
+      "ppid": 1579121,
+      "rss_mib": 3032.59765625,
+      "pss_mib": 2523.95703125,
+      "private_dirty_mib": 2423.2734375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json --seed 601 --output outputs/native_5090_rebaseline/drawer_open_visual_sparse/runs/seed601 "
+    },
+    {
+      "pid": 1579160,
+      "ppid": 1579121,
+      "rss_mib": 3047.8515625,
+      "pss_mib": 2541.5556640625,
+      "private_dirty_mib": 2441.12890625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json --seed 602 --output outputs/native_5090_rebaseline/drawer_open_visual_sparse/runs/seed602 "
+    },
+    {
+      "pid": 1579161,
+      "ppid": 1579121,
+      "rss_mib": 2900.5234375,
+      "pss_mib": 2393.935546875,
+      "private_dirty_mib": 2293.61328125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json --seed 603 --output outputs/native_5090_rebaseline/drawer_open_visual_sparse/runs/seed603 "
+    },
+    {
+      "pid": 1579217,
+      "ppid": 1579160,
+      "rss_mib": 11.30078125,
+      "pss_mib": 5.578125,
+      "private_dirty_mib": 5.47265625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1579218,
+      "ppid": 1579160,
+      "rss_mib": 1536.07421875,
+      "pss_mib": 1194.5654296875,
+      "private_dirty_mib": 1175.9375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579219,
+      "ppid": 1579160,
+      "rss_mib": 1520.30859375,
+      "pss_mib": 1182.55078125,
+      "private_dirty_mib": 1164.265625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579220,
+      "ppid": 1579160,
+      "rss_mib": 1544.0234375,
+      "pss_mib": 1206.359375,
+      "private_dirty_mib": 1187.65234375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579221,
+      "ppid": 1579160,
+      "rss_mib": 1556.09765625,
+      "pss_mib": 1210.8935546875,
+      "private_dirty_mib": 1191.82421875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579224,
+      "ppid": 1579161,
+      "rss_mib": 11.3515625,
+      "pss_mib": 5.57421875,
+      "private_dirty_mib": 5.46484375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1579225,
+      "ppid": 1579161,
+      "rss_mib": 1534.671875,
+      "pss_mib": 1193.5478515625,
+      "private_dirty_mib": 1175.078125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579226,
+      "ppid": 1579161,
+      "rss_mib": 1551.03125,
+      "pss_mib": 1209.916015625,
+      "private_dirty_mib": 1191.171875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579227,
+      "ppid": 1579161,
+      "rss_mib": 1536.58984375,
+      "pss_mib": 1190.91796875,
+      "private_dirty_mib": 1172.13671875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579228,
+      "ppid": 1579161,
+      "rss_mib": 1542.453125,
+      "pss_mib": 1202.208984375,
+      "private_dirty_mib": 1183.453125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579234,
+      "ppid": 1579159,
+      "rss_mib": 11.19140625,
+      "pss_mib": 5.5732421875,
+      "private_dirty_mib": 5.47265625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1579235,
+      "ppid": 1579159,
+      "rss_mib": 1529.859375,
+      "pss_mib": 1190.37109375,
+      "private_dirty_mib": 1172.07421875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579236,
+      "ppid": 1579159,
+      "rss_mib": 1528.8125,
+      "pss_mib": 1190.3125,
+      "private_dirty_mib": 1172.08984375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579237,
+      "ppid": 1579159,
+      "rss_mib": 1537.76953125,
+      "pss_mib": 1198.41015625,
+      "private_dirty_mib": 1179.80859375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1579238,
+      "ppid": 1579159,
+      "rss_mib": 1529.66796875,
+      "pss_mib": 1190.345703125,
+      "private_dirty_mib": 1171.94140625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585722,
+      "ppid": 1579117,
+      "rss_mib": 11.87890625,
+      "pss_mib": 6.115234375,
+      "private_dirty_mib": 6.0078125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_visual_pilots.py --config configs/native-5090/rebaseline/reward-open-drawer-visual-long.json --runs outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs "
+    },
+    {
+      "pid": 1585750,
+      "ppid": 1585722,
+      "rss_mib": 3085.25390625,
+      "pss_mib": 2570.66015625,
+      "private_dirty_mib": 2469.37890625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/reward-open-drawer-visual-long.json --seed 601 --output outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs/seed601 "
+    },
+    {
+      "pid": 1585751,
+      "ppid": 1585722,
+      "rss_mib": 3079.06640625,
+      "pss_mib": 2562.599609375,
+      "private_dirty_mib": 2461.31640625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/reward-open-drawer-visual-long.json --seed 602 --output outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs/seed602 "
+    },
+    {
+      "pid": 1585752,
+      "ppid": 1585722,
+      "rss_mib": 3013.53125,
+      "pss_mib": 2498.8974609375,
+      "private_dirty_mib": 2397.92578125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.native_train --config configs/native-5090/rebaseline/reward-open-drawer-visual-long.json --seed 603 --output outputs/native_5090_rebaseline/drawer_open_visual_shaped/runs/seed603 "
+    },
+    {
+      "pid": 1585763,
+      "ppid": 1585752,
+      "rss_mib": 11.3671875,
+      "pss_mib": 5.5791015625,
+      "private_dirty_mib": 5.47265625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1585764,
+      "ppid": 1585752,
+      "rss_mib": 1567.0078125,
+      "pss_mib": 1222.3662109375,
+      "private_dirty_mib": 1203.125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585765,
+      "ppid": 1585752,
+      "rss_mib": 1580.69921875,
+      "pss_mib": 1231.4130859375,
+      "private_dirty_mib": 1211.8984375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585766,
+      "ppid": 1585752,
+      "rss_mib": 1579.55859375,
+      "pss_mib": 1234.42578125,
+      "private_dirty_mib": 1214.75390625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585767,
+      "ppid": 1585752,
+      "rss_mib": 1532.53515625,
+      "pss_mib": 1186.6650390625,
+      "private_dirty_mib": 1168.12109375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585770,
+      "ppid": 1585750,
+      "rss_mib": 11.34375,
+      "pss_mib": 5.57421875,
+      "private_dirty_mib": 5.46875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1585771,
+      "ppid": 1585750,
+      "rss_mib": 1574.8828125,
+      "pss_mib": 1227.22265625,
+      "private_dirty_mib": 1207.75,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585772,
+      "ppid": 1585750,
+      "rss_mib": 1560.3125,
+      "pss_mib": 1207.3076171875,
+      "private_dirty_mib": 1187.9609375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585773,
+      "ppid": 1585750,
+      "rss_mib": 1562.16796875,
+      "pss_mib": 1210.7451171875,
+      "private_dirty_mib": 1191.515625,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585774,
+      "ppid": 1585750,
+      "rss_mib": 1588.24609375,
+      "pss_mib": 1234.5107421875,
+      "private_dirty_mib": 1214.546875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585778,
+      "ppid": 1585751,
+      "rss_mib": 11.23828125,
+      "pss_mib": 5.572265625,
+      "private_dirty_mib": 5.46875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.resource_tracker import main;main(24) "
+    },
+    {
+      "pid": 1585779,
+      "ppid": 1585751,
+      "rss_mib": 1580.390625,
+      "pss_mib": 1230.66796875,
+      "private_dirty_mib": 1211.2109375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585780,
+      "ppid": 1585751,
+      "rss_mib": 1554.7265625,
+      "pss_mib": 1206.8056640625,
+      "private_dirty_mib": 1187.73046875,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585781,
+      "ppid": 1585751,
+      "rss_mib": 1556.828125,
+      "pss_mib": 1203.328125,
+      "private_dirty_mib": 1184.0703125,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    },
+    {
+      "pid": 1585782,
+      "ppid": 1585751,
+      "rss_mib": 1567.1875,
+      "pss_mib": 1214.5732421875,
+      "private_dirty_mib": 1195.109375,
+      "cmd": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=25, pipe_handle=27) --multiprocessing-fork "
+    }
+  ],
+  "total_pss_mib": 44107.7216796875
+}

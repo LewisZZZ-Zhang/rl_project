@@ -1,0 +1,10 @@
+{
+  "stack": 1048576,
+  "actual_stack": 39452672,
+  "max_stack": 3062,
+  "pss_before_mib": 1169.916015625,
+  "pss_after_mib": 1169.931640625,
+  "trajectory_sha256": "1fd6ea3af497f6767cde5c870d8fcc253af9262d14e405586066625617fac52c",
+  "steps": 250,
+  "seconds": 1.9342240329715423
+}
