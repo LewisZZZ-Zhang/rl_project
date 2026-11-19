@@ -6,8 +6,53 @@ import json
 from pathlib import Path
 import statistics
 
+from write_siglip_report import append_siglip_results
+
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_siglip_slide(template):
+    """Show a final visual-comparison slide only after the report's evidence gate."""
+    summary_path = ROOT / 'doc/results/siglip/final/audit/summary.json'
+    if not summary_path.exists():
+        return template
+    append_siglip_results('## 参考资料')
+    data = json.loads(summary_path.read_text())
+    comparison = json.loads((summary_path.parent.parent / 'comparison/comparison.json').read_text())
+    rows = ''.join(
+        f'<tr><td>{row["seed"]}</td><td>{row["control"]["final_success_rate"]:.0%}</td>'
+        f'<td>{row["treatment"]["final_success_rate"]:.0%}</td></tr>'
+        for row in comparison['seeds'])
+    result = (f'最终均值 {100*data["mean_success_rate"]:.1f}% ± '
+              f'{100*data["sample_std_success_rate"]:.1f} 个百分点；'
+              f'训练成功 {sum(r["training_successes"] for r in data["seeds"]):,}/'
+              f'{sum(r["training_episodes"] for r in data["seeds"]):,} 回合。')
+    if data['stable_pass']:
+        conclusion = '冻结 SigLIP 达到跨 seed 稳定标准，支持继续向下一任务推进。'
+    elif data['observed_feasible']:
+        conclusion = '冻结 SigLIP 出现可行检查点，但最终组尚未稳定通过。'
+    else:
+        conclusion = '冻结 SigLIP 未跨过放碗边界，继续依据行为证据选择方法。'
+    slide = '''<section id="s13"><span class="kicker">VISUAL REPRESENTATION</span>
+<h2>方法 7：冻结 SigLIP 与从零 CNN 对照</h2>
+<div class="columns"><div class="card"><p>同任务、奖励、KL 与百万步预算。</p>
+<p>双路 84×84 → 官方 224 预处理。</p><p>共享冻结 SigLIP，BF16 编码。</p>
+<p>2×2 空间读出 → 每相机 128 维。</p><p>8 维自身状态，原 actor/critic。</p></div>
+<div><table><tr><th>Seed</th><th>CNN</th><th>SigLIP</th></tr>''' + rows + '''</table>
+<p class="caption">固定预算最终原生验证，全部初态 30–39。</p></div></div>
+<p>''' + result + '''</p><p class="caption">整体视觉方案干预；不分离预训练、网络结构与冻结方式。原图上采样不增加信息。</p>
+<details><summary>讲稿 · 50 秒</summary>''' + conclusion + ''' 主成绩不用中间峰值替代。编码器外置于 PPO checkpoint，固定 revision 和资产哈希是重载必要依赖。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>13 / 14</span></footer></section>
+
+'''
+    template = template.replace('59 次研究训练 · 3,307 万训练步 · 243 段原始回放',
+                                '62 次研究训练 · 3,608 万训练步 · 258 段原始回放')
+    template = template.replace('抓取/抬升新奖励仍为 0/0/0%；下一步检验 SigLIP 视觉表示。',
+                                '抓取/抬升新奖励仍为 0/0/0%；' + conclusion)
+    template = template.replace('<span>13 / 13</span>', '<span>14 / 14</span>')
+    template = template.replace(' / 13</span>', ' / 14</span>')
+    return template.replace('<section id="s13">', slide + '<section id="s14">', 1)
 
 
 def formal_content():
@@ -56,7 +101,7 @@ def formal_content():
 
 def main():
     """Render an offline HTML deck with repository-local figure references."""
-    template = (ROOT / "doc/SLIDES.template.html").read_text()
+    template = append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
