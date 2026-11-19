@@ -21,6 +21,8 @@ def main():
         expected_slides = 15
     if (ROOT/'doc/results/squashed_gsde/final/audit/summary.json').exists():
         expected_slides = 16
+    if (ROOT/'doc/results/siglip_resolution/final/audit/summary.json').exists():
+        expected_slides = 17
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)

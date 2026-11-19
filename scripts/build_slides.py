@@ -9,9 +9,47 @@ import statistics
 from write_siglip_report import append_siglip_results
 from write_gsde_report import append_gsde_results
 from write_squashed_gsde_report import load_final_evidence, conclusion
+from write_siglip_resolution_report import load_final_evidence as resolution_evidence, conclusion as resolution_conclusion
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_siglip_resolution_slide(template):
+    data = resolution_evidence()
+    if data is None:
+        return template
+    summary = data['summary']
+    rows = ''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                   f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in data['comparison']['seeds'])
+    message = resolution_conclusion(summary)
+    result = (f'最终均值 {100*summary["mean_success_rate"]:.1f}% ± {100*summary["sample_std_success_rate"]:.1f} 个百分点；'
+              f'训练成功 {sum(r["training_successes"] for r in summary["seeds"]):,}/'
+              f'{sum(r["training_episodes"] for r in summary["seeds"]):,} 回合。')
+    slide = '''<section id="s16"><span class="kicker">CAMERA RESOLUTION</span>
+<h2>方法 10：SigLIP 的原生相机分辨率</h2>
+<div class="columns"><div class="card"><p>直接对照方法 7 的冻结 SigLIP。</p>
+<p>原生渲染 84×84 → 224×224。</p><p>两组编码器输入均为 224×224。</p>
+<p>同权重、读出、奖励和 PPO 参数。</p><p>8 维自身状态；每 seed 百万步。</p></div>
+<div><table><tr><th>Seed</th><th>84 原图</th><th>原生 224</th></tr>''' + rows + '''</table>
+<p class="caption">三个独立训练种子的最终原生验证。</p></div></div>
+<p>''' + result + '''</p><p class="caption">只提高原始视觉采样尺寸；模型容量不变，清晰度不等于任务能力。</p>
+<details><summary>讲稿 · 50 秒</summary>''' + message + ''' 分辨率变化不排除空间读出、奖励或探索瓶颈。仍使用固定预算最终验证，保留所有失败和中间录像。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>16 / 17</span></footer></section>
+
+'''
+    template = template.replace('68 次研究训练 · 4,210 万训练步 · 288 段原始回放',
+                                '71 次研究训练 · 4,511 万训练步 · 303 段原始回放')
+    template = template.replace('<span>16 / 16</span>','<span>17 / 17</span>')
+    template = template.replace(' / 16</span>',' / 17</span>')
+    before,separator,after = template.partition('<section id="s16">')
+    if not separator:
+        raise ValueError('Expected conclusion slide after tanh comparison')
+    for old in ('tanh 组满足最终跨 seed 稳定标准，支持继续推进任务难度。',
+                'tanh 组出现预定可行检查点，但最终组尚未稳定通过。',
+                'tanh 组没有预定检查点达到可行性门槛，放碗边界仍未突破。'):
+        after = after.replace(old,message)
+    return before+slide+'<section id="s17">'+after
 
 
 def append_squashed_gsde_slide(template):
@@ -182,7 +220,7 @@ def formal_content():
 
 def main():
     """Render an offline HTML deck with repository-local figure references."""
-    template = append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))
+    template = append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text()))))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
