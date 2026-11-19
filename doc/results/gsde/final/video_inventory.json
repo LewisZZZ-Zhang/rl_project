@@ -1,0 +1,137 @@
+[
+  {
+    "path": "outputs/gsde/formal/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "db0c88f2dff83a684b1fde509bec9ab2abf344efa5b9801150407ef98837e829"
+  },
+  {
+    "path": "outputs/gsde/formal/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "b7bfe89bc76ae3229680541b61a9a8dea2ae679e9dfff867307ade2cd9ab1a1a"
+  },
+  {
+    "path": "outputs/gsde/formal/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "3f73267edc7f7b4eaa749a1c5ed0c8ebd1bd87d7ffdf48a513d4bfdacc9727c1"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "b9abce6be9336f1bcb12824c1d158c085b4ea33606eef6cf5ab909b9103e132b"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "e2b2b25807aa3244d12db1235aeab8cc13eb7ff4185aeacf683c7a6fcdbf53f9"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "4757c2558c63a679bb209daf2c4819165d324013f3c2bc55ee8c694385d7b678"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "47d79b99911bff5d40e28fc5066bba5b7fa6f89dd26caff3f4c771eb5290bf60"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "b518598a2a1be592b34949da5eb2bd11cc2e98db2987bcf4dd7ec2b60dff1ee4"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step100352_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "66965f6c7ec2c015e3c51a8fc203ee198c33af65264de504b3cddcfd21bf102d"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "f9bf39f95ef8181b69dc306319423c10d230ed4606c2c9afbf9d840ec1b62aab"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "10a099efe50ad68fb57ac850a514253dbff33d3a8add71ef0f246b6cd97be16f"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "8197002a992613e8a88cd3b852ec4ce5aefcea16eee730d38b47b8cbf5e3de62"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "56e1a1eb7095ffb31e04373f0e527d937fe7bb1a0f1cfe2dcd782fbb4ff65bf0"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "68291b17e6bf30b65ba069da1cbf57a0e763dddf9608b3ea586785da60cf53f1"
+  },
+  {
+    "path": "outputs/gsde/formal/rollouts/step501760_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "ed774883caea0a7fd4545b98317f463679066cf9135bdf840434c7717343e6d8"
+  }
+]

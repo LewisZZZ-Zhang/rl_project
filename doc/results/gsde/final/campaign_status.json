@@ -1,0 +1,88 @@
+{
+  "coordinator_pid": 1985203,
+  "phase": "complete",
+  "started_at": 1795116998.2330308,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/gsde/formal.json",
+        "--output",
+        "outputs/gsde/formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_kl_experiment.py",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/kl_bowl/long",
+        "--treatment",
+        "outputs/gsde/formal",
+        "--output",
+        "outputs/gsde/formal/comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/gsde/formal",
+        "--output",
+        "outputs/gsde/formal/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/gsde/formal",
+        "--output",
+        "outputs/gsde/formal/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/build_kl_bowl_demo.py",
+        "--budget",
+        "long",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/kl_bowl/long",
+        "--treatment",
+        "outputs/gsde/formal",
+        "--exploration-comparison"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "config_sha256": "9e05888bdca879bdb6baf64e2eed35be726e6c09f8192191ce3a9849609b167e",
+  "project_commit": "64e6e9f1829a3a45d201121738a9dced6d6b2274",
+  "runner_sha256": "d7306708636226302dec5e68a27aa1a13215809c42b153f5a622954c078f9a53",
+  "command_index": 4,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/build_kl_bowl_demo.py",
+    "--budget",
+    "long",
+    "--control",
+    "/home/lewis/projects/RL/rl_project/outputs/kl_bowl/long",
+    "--treatment",
+    "outputs/gsde/formal",
+    "--exploration-comparison"
+  ],
+  "ended_at": 1795120793.938099,
+  "observed_feasible": false,
+  "stable_pass": false,
+  "summary_sha256": "2a1a048ac2e71fac05dcaf27506fc122e09a968424776800052012de94c52ec9"
+}

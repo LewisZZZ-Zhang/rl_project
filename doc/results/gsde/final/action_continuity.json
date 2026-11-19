@@ -1,0 +1,1411 @@
+{
+  "control_deterministic": {
+    "summary_sha256": "7aa084836cab0a69e959c45334aba31d48bdf30c9d1e072e5d93e9869907bdab",
+    "model_sha256": {
+      "701": "0380bc17094c52724f5f2ce5ef9b819ae82530370cdfa8c39bebbf0d74d9b148",
+      "702": "a484137666da011564bbc7e00b6598f07a484525c94854f20a75071f9a4e8161",
+      "703": "5117792a4d33700a47e2f5971280ea7a2c7a4ba4110a57cbc37ae612810d5aff"
+    },
+    "episodes": [
+      {
+        "seed": 701,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.08375210823912617,
+        "gripper_sign_flip_fraction": 0.028112449799196786,
+        "action_saturation_fraction": 0.40285714285714286,
+        "source_sha256": "cd401f45678fe0018ca59e8f9e1f77a02dbd1f4b40cb0701ad6483981b10c004"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 6,
+        "mean_arm_action_delta_l1_per_axis": 0.09985786294651877,
+        "gripper_sign_flip_fraction": 0.05220883534136546,
+        "action_saturation_fraction": 0.37714285714285717,
+        "source_sha256": "5b38b107c18b2dcf74e0c04930d9d1723acc2011c87c0b5cfa5754d0b2dd2fbe"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 11,
+        "mean_arm_action_delta_l1_per_axis": 0.11539754094468702,
+        "gripper_sign_flip_fraction": 0.10040160642570281,
+        "action_saturation_fraction": 0.336,
+        "source_sha256": "1f7fdbd641961e1b78a7506189b2abae8c520e2b0674778c61432bc55eeda4eb"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.059968950473759546,
+        "gripper_sign_flip_fraction": 0.028112449799196786,
+        "action_saturation_fraction": 0.4177142857142857,
+        "source_sha256": "71e788e29a94baceaf33007db71562a7290898beb6c3c6a9a94cf97b5af17c66"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06730202505916077,
+        "gripper_sign_flip_fraction": 0.0642570281124498,
+        "action_saturation_fraction": 0.3211428571428571,
+        "source_sha256": "e07e4bccfc9db718bb80c3c329944d629355743a5d74daca5bb405a2e5aa20f1"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 15,
+        "mean_arm_action_delta_l1_per_axis": 0.07961763943255028,
+        "gripper_sign_flip_fraction": 0.04417670682730924,
+        "action_saturation_fraction": 0.3617142857142857,
+        "source_sha256": "69e41ce160ec3153db29a43095bfef63fbbc0cdebde298bd270dd5b670f4b12f"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 20,
+        "mean_arm_action_delta_l1_per_axis": 0.11178464054004096,
+        "gripper_sign_flip_fraction": 0.06827309236947791,
+        "action_saturation_fraction": 0.3657142857142857,
+        "source_sha256": "3d570db0228c183841c7821c16eed275b6a18989d313de80d98a646c4c93a32c"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0958754438981713,
+        "gripper_sign_flip_fraction": 0.03614457831325301,
+        "action_saturation_fraction": 0.41714285714285715,
+        "source_sha256": "68e4c2a4b603fa0d66b9e16590c0dc392527c33c6520ab3a8b859aa05f8e9b4b"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 20,
+        "mean_arm_action_delta_l1_per_axis": 0.1165202641572898,
+        "gripper_sign_flip_fraction": 0.05220883534136546,
+        "action_saturation_fraction": 0.336,
+        "source_sha256": "a390c44892e6518927492fbfb6546fb006c319c3c68b360183a0144398eff2c4"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 23,
+        "mean_arm_action_delta_l1_per_axis": 0.13204328275947685,
+        "gripper_sign_flip_fraction": 0.06827309236947791,
+        "action_saturation_fraction": 0.404,
+        "source_sha256": "cfa0c647d86975ac105f0a00fc70cb2bb85657c94cdf6127bb8e61222bbd18dd"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.04759259612101269,
+        "gripper_sign_flip_fraction": 0.004016064257028112,
+        "action_saturation_fraction": 0.43485714285714283,
+        "source_sha256": "479a9299ef968288a998194ed4f5d890f543c78f28efae7271054667d1ca11f8"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 69,
+        "mean_arm_action_delta_l1_per_axis": 0.043516702162054485,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.436,
+        "source_sha256": "bf5354b8f048b1826396862ee749e953de96393eff2430d09729dd92c26c16f8"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 13,
+        "mean_arm_action_delta_l1_per_axis": 0.05445666753199485,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.47485714285714287,
+        "source_sha256": "774a5fb8739b7e2533f8881ba477954beaac2e1351b0a589118e6ab156859049"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.09160225913975852,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.4725714285714286,
+        "source_sha256": "fe44803cb9e091764d02a431d3d5d42fb1cb6ec2425dcdc43dc0415689aca3bd"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 25,
+        "mean_arm_action_delta_l1_per_axis": 0.11836059268194948,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.4634285714285714,
+        "source_sha256": "8a363d06d395c5e09f321695ce86febebf14290afdd69070fbf1ea135c5fe686"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 10,
+        "mean_arm_action_delta_l1_per_axis": 0.07353760583333702,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.49142857142857144,
+        "source_sha256": "5fe4f31fcd541b468e4375cc85226d29c181ed5756862176e4b27193766454e8"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.05616616422916392,
+        "gripper_sign_flip_fraction": 0.012048192771084338,
+        "action_saturation_fraction": 0.42857142857142855,
+        "source_sha256": "584852bda43bed1207abc67b48719a40d8ceabdab3f94d4eb53e74fc066e45d2"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06240041881121466,
+        "gripper_sign_flip_fraction": 0.028112449799196786,
+        "action_saturation_fraction": 0.5085714285714286,
+        "source_sha256": "1c347d213e28cef2b005c85f846245018b56deaedf6928b634c1ee31a16d02ab"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 98,
+        "mean_arm_action_delta_l1_per_axis": 0.052818448310206774,
+        "gripper_sign_flip_fraction": 0.004016064257028112,
+        "action_saturation_fraction": 0.5062857142857143,
+        "source_sha256": "4952d28bb3346502b17dff92911740356671c3a616178612b3b0e5c41e58466c"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 12,
+        "mean_arm_action_delta_l1_per_axis": 0.07086819007873056,
+        "gripper_sign_flip_fraction": 0.020080321285140562,
+        "action_saturation_fraction": 0.43942857142857145,
+        "source_sha256": "7cc5db1ed8ead4eb667997a765c85eeeb71a78bf3fb6b0aa97d7d5ae5c52ac9a"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 12,
+        "mean_arm_action_delta_l1_per_axis": 0.06860162645274177,
+        "gripper_sign_flip_fraction": 0.14457831325301204,
+        "action_saturation_fraction": 0.3977142857142857,
+        "source_sha256": "a4af8630b30e24e867cb33d958a1a2a2d25af9a4590c80cefb27728300126da5"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06636745356886063,
+        "gripper_sign_flip_fraction": 0.05220883534136546,
+        "action_saturation_fraction": 0.2102857142857143,
+        "source_sha256": "7bf453c899b1277832f506acd3156637da1cf11f984894a9b10b7022c4c12793"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.03129967418343447,
+        "gripper_sign_flip_fraction": 0.04417670682730924,
+        "action_saturation_fraction": 0.43942857142857145,
+        "source_sha256": "cdde0f1b1d67992459eb70ec76d437a272e715b8d9429785261dfe6d565771d3"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 44,
+        "mean_arm_action_delta_l1_per_axis": 0.11189406950131478,
+        "gripper_sign_flip_fraction": 0.10843373493975904,
+        "action_saturation_fraction": 0.3588571428571429,
+        "source_sha256": "88b575d356fc98a90f735205cbeef21e436417c68841a00892c0e63bd10923b5"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06579377266442481,
+        "gripper_sign_flip_fraction": 0.18473895582329317,
+        "action_saturation_fraction": 0.43257142857142855,
+        "source_sha256": "eb3ddf41910ed6a188f673c53e02c34d35e3381282b7c6625fd417fa08ce0a7d"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 199,
+        "mean_arm_action_delta_l1_per_axis": 0.03673743164363795,
+        "gripper_sign_flip_fraction": 0.03614457831325301,
+        "action_saturation_fraction": 0.3137142857142857,
+        "source_sha256": "9d1fe02a3828b12847e4b2f962787cf583b7d03cc1ff875f4906060b7df11070"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0597085063227289,
+        "gripper_sign_flip_fraction": 0.060240963855421686,
+        "action_saturation_fraction": 0.332,
+        "source_sha256": "908f66bc8c3b9fa1a4d69241fab03c4e917f7939721fa5211f1d8a2c676e5898"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0582597424566666,
+        "gripper_sign_flip_fraction": 0.2248995983935743,
+        "action_saturation_fraction": 0.43028571428571427,
+        "source_sha256": "422359db9505f72541814821ff96c113233ce85a465b62012e74f0622304a284"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 200,
+        "mean_arm_action_delta_l1_per_axis": 0.048426806115092765,
+        "gripper_sign_flip_fraction": 0.05220883534136546,
+        "action_saturation_fraction": 0.32971428571428574,
+        "source_sha256": "7e937b5f3aafae56ac9c4bcdc18f8b564cf494095ad20fcae22f830f12bb7cba"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 26,
+        "mean_arm_action_delta_l1_per_axis": 0.06987112860907234,
+        "gripper_sign_flip_fraction": 0.04819277108433735,
+        "action_saturation_fraction": 0.48857142857142855,
+        "source_sha256": "2a682fcfdc6b1f2cbcf9e8a21629fcac674a7ec99edf3e05e6e8f15a91ba97e3"
+      }
+    ],
+    "mean_over_episodes": {
+      "max_contact_streak_steps": 26.766666666666666,
+      "mean_arm_action_delta_l1_per_axis": 0.07501332049560598,
+      "gripper_sign_flip_fraction": 0.05421686746987952,
+      "action_saturation_fraction": 0.4042857142857143
+    },
+    "median_over_episodes": {
+      "max_contact_streak_steps": 10.5,
+      "mean_arm_action_delta_l1_per_axis": 0.06795182575595127,
+      "gripper_sign_flip_fraction": 0.04417670682730924,
+      "action_saturation_fraction": 0.4174285714285714
+    }
+  },
+  "control_sampled": {
+    "summary_sha256": "14f56db785a3c1799188874d8446b87c74b61dc388057a30094fadf8644da5e7",
+    "model_sha256": {
+      "701": "0380bc17094c52724f5f2ce5ef9b819ae82530370cdfa8c39bebbf0d74d9b148",
+      "702": "a484137666da011564bbc7e00b6598f07a484525c94854f20a75071f9a4e8161",
+      "703": "5117792a4d33700a47e2f5971280ea7a2c7a4ba4110a57cbc37ae612810d5aff"
+    },
+    "episodes": [
+      {
+        "seed": 701,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 3,
+        "mean_arm_action_delta_l1_per_axis": 0.5140452248703843,
+        "gripper_sign_flip_fraction": 0.3253012048192771,
+        "action_saturation_fraction": 0.4948571428571429,
+        "source_sha256": "5ba473c1e5cf824e793d35858638096dac9922b2d8017f5455951920e1d4168f"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 24,
+        "mean_arm_action_delta_l1_per_axis": 0.5613728962748884,
+        "gripper_sign_flip_fraction": 0.30522088353413657,
+        "action_saturation_fraction": 0.4685714285714286,
+        "source_sha256": "8c138417cf7a85d307dcbf0149ed14ba63bd1a2b99fa75ef705dc90c13c747d0"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 45,
+        "mean_arm_action_delta_l1_per_axis": 0.5972578369051098,
+        "gripper_sign_flip_fraction": 0.2931726907630522,
+        "action_saturation_fraction": 0.47714285714285715,
+        "source_sha256": "46df846a5524d60d51e31616d10a8b6d21aee6ae227f2f8fbbc4f6fc79c2747e"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 6,
+        "mean_arm_action_delta_l1_per_axis": 0.5362908138209078,
+        "gripper_sign_flip_fraction": 0.24096385542168675,
+        "action_saturation_fraction": 0.504,
+        "source_sha256": "69f5261ef284c033ce02cb77ad58ade7d3e7eb1c59da2542cd7c3e52a0f102da"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 1,
+        "mean_arm_action_delta_l1_per_axis": 0.5364047073406308,
+        "gripper_sign_flip_fraction": 0.2971887550200803,
+        "action_saturation_fraction": 0.5017142857142857,
+        "source_sha256": "b350a5db7a5b2f2352822b059bf2cd46d754f40002141047b355749c4c29334d"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 12,
+        "mean_arm_action_delta_l1_per_axis": 0.5807612808732942,
+        "gripper_sign_flip_fraction": 0.30120481927710846,
+        "action_saturation_fraction": 0.4817142857142857,
+        "source_sha256": "4ca3904b1362101941f5135b9bbe23fce03e778422f996b1091a3d576a03e4cc"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 7,
+        "mean_arm_action_delta_l1_per_axis": 0.5086436744385375,
+        "gripper_sign_flip_fraction": 0.3534136546184739,
+        "action_saturation_fraction": 0.49657142857142855,
+        "source_sha256": "866ca22325799c4452eac0225607ffc50b4a34c0d235f8a7b0805826a7737649"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5428004463189537,
+        "gripper_sign_flip_fraction": 0.39759036144578314,
+        "action_saturation_fraction": 0.47828571428571426,
+        "source_sha256": "d212d83dd5245d18f1f8a3c7574bb93a1ace40adc85c6056b07d9711b3dae65e"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5351541290780307,
+        "gripper_sign_flip_fraction": 0.3132530120481928,
+        "action_saturation_fraction": 0.48114285714285715,
+        "source_sha256": "02a75a84e66131953ed46994a2ce4a5f3c3d912ae8d113935c459f807f03ae5b"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 28,
+        "mean_arm_action_delta_l1_per_axis": 0.5400495926638843,
+        "gripper_sign_flip_fraction": 0.24497991967871485,
+        "action_saturation_fraction": 0.5285714285714286,
+        "source_sha256": "d862efba176978d2260ea0d67069f6a0eb891a5927da4f19765a9a882a7016cc"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 31,
+        "mean_arm_action_delta_l1_per_axis": 0.4793681528474113,
+        "gripper_sign_flip_fraction": 0.12449799196787148,
+        "action_saturation_fraction": 0.5451428571428572,
+        "source_sha256": "ab10709e90c3ae0ce325190d1a597b2dc09a8ec64f946d0e77adaa23c4857b26"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.4948088560886731,
+        "gripper_sign_flip_fraction": 0.08032128514056225,
+        "action_saturation_fraction": 0.5617142857142857,
+        "source_sha256": "151fb8d100e34c14734fa1e5c912119403020d8c76e71e8a88ceee2b4486f1f1"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 68,
+        "mean_arm_action_delta_l1_per_axis": 0.517811257447025,
+        "gripper_sign_flip_fraction": 0.13253012048192772,
+        "action_saturation_fraction": 0.564,
+        "source_sha256": "0b0a3b3070be293c012355b8f66574fd9bc249365d920245c0b3bdf0b7c8bc87"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 8,
+        "mean_arm_action_delta_l1_per_axis": 0.5169261968538783,
+        "gripper_sign_flip_fraction": 0.13654618473895583,
+        "action_saturation_fraction": 0.5394285714285715,
+        "source_sha256": "406cf0e1616fea61d2f6ae1d23cbc90818031a0025c5f333cd31ebb88182c26e"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.474008912841479,
+        "gripper_sign_flip_fraction": 0.17269076305220885,
+        "action_saturation_fraction": 0.5417142857142857,
+        "source_sha256": "8c5b2cdd9cdd25a33e4b064fd62dcf0153ca846690f5cde220c24f49cb166b30"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 25,
+        "mean_arm_action_delta_l1_per_axis": 0.5384123828187286,
+        "gripper_sign_flip_fraction": 0.18072289156626506,
+        "action_saturation_fraction": 0.5337142857142857,
+        "source_sha256": "67b0f01de14564b5f360b2151afa05901e8b057f28abfcab1b89606e4abb348e"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.46705237139699607,
+        "gripper_sign_flip_fraction": 0.08835341365461848,
+        "action_saturation_fraction": 0.5788571428571428,
+        "source_sha256": "93e8a409e416eea679600e5b0b87b9aa4ea07c76994e74d8758dc01918c49351"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 26,
+        "mean_arm_action_delta_l1_per_axis": 0.5011335807930992,
+        "gripper_sign_flip_fraction": 0.11646586345381527,
+        "action_saturation_fraction": 0.5714285714285714,
+        "source_sha256": "ec0d41b91f62565851607fe63be31e72cac85db5beba971a827b5473aa7ceda7"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 19,
+        "mean_arm_action_delta_l1_per_axis": 0.4643630116998431,
+        "gripper_sign_flip_fraction": 0.10040160642570281,
+        "action_saturation_fraction": 0.58,
+        "source_sha256": "5d26bbaaf887a8bd55011b0d32168162cec79b8fd8c303ec8882284e442b0bb7"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5272718019499237,
+        "gripper_sign_flip_fraction": 0.10843373493975904,
+        "action_saturation_fraction": 0.5514285714285714,
+        "source_sha256": "c58b242a68c8bac93a5d9732121ac6c28a8e479564099e9a5eaa84f6c401206d"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5179954686487614,
+        "gripper_sign_flip_fraction": 0.41365461847389556,
+        "action_saturation_fraction": 0.5137142857142857,
+        "source_sha256": "02c178128cd1763ef74a6954550303f51603a60a72ef2a16a784b70c1ccb1173"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5014733281659792,
+        "gripper_sign_flip_fraction": 0.42570281124497994,
+        "action_saturation_fraction": 0.5268571428571428,
+        "source_sha256": "42b997d9b8f0757a9a33449561041b50edeb81526ad292b7095b28321b48f858"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5054797231402981,
+        "gripper_sign_flip_fraction": 0.41365461847389556,
+        "action_saturation_fraction": 0.5508571428571428,
+        "source_sha256": "b7cb3c605c6771d98b52b9ec59f893913ebc85f74f74d0465cb2e93778eb4da9"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 15,
+        "mean_arm_action_delta_l1_per_axis": 0.5114202740511182,
+        "gripper_sign_flip_fraction": 0.3453815261044177,
+        "action_saturation_fraction": 0.5205714285714286,
+        "source_sha256": "1969f472eb208fa7180c994d3d510269bd7dc4aaad1e2605c1c833ce33d1ebd5"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 17,
+        "mean_arm_action_delta_l1_per_axis": 0.46930575368793775,
+        "gripper_sign_flip_fraction": 0.4578313253012048,
+        "action_saturation_fraction": 0.5274285714285715,
+        "source_sha256": "874110a1995fcfbb3d1d2f7f0b7f0c6c91b5cd539524b5d16b79d2541d91dd55"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.5417895289948347,
+        "gripper_sign_flip_fraction": 0.3815261044176707,
+        "action_saturation_fraction": 0.5268571428571428,
+        "source_sha256": "a217a7b4dd80b1778daf1e05c31ba68046322dbeb0012b2ab3055e8cf58b5f03"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 4,
+        "mean_arm_action_delta_l1_per_axis": 0.5366910970963069,
+        "gripper_sign_flip_fraction": 0.30120481927710846,
+        "action_saturation_fraction": 0.5097142857142857,
+        "source_sha256": "7e3bd0c619be26a32766d7193ebd3387d019fc068a506b5b86940f9f2cf237ad"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 52,
+        "mean_arm_action_delta_l1_per_axis": 0.5460971322164957,
+        "gripper_sign_flip_fraction": 0.357429718875502,
+        "action_saturation_fraction": 0.5137142857142857,
+        "source_sha256": "b683a3d4990152d9acdbeb5f662adbb62a43743871cf406385d3615dcd5545f6"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 13,
+        "mean_arm_action_delta_l1_per_axis": 0.5236355029146276,
+        "gripper_sign_flip_fraction": 0.4497991967871486,
+        "action_saturation_fraction": 0.5211428571428571,
+        "source_sha256": "2aee91aba7185120ef317a1c7ac216b92722a37f61e7bc39133fff1a6e436e0b"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 1,
+        "mean_arm_action_delta_l1_per_axis": 0.5651578060793908,
+        "gripper_sign_flip_fraction": 0.46184738955823296,
+        "action_saturation_fraction": 0.49657142857142855,
+        "source_sha256": "f4499581c4d60b47afd3d171f2103e84251141eacb4cf525c6349c44d3a88445"
+      }
+    ],
+    "mean_over_episodes": {
+      "max_contact_streak_steps": 13.5,
+      "mean_arm_action_delta_l1_per_axis": 0.521766091410581,
+      "gripper_sign_flip_fraction": 0.277376171352075,
+      "action_saturation_fraction": 0.5229142857142857
+    },
+    "median_over_episodes": {
+      "max_contact_streak_steps": 6.5,
+      "mean_arm_action_delta_l1_per_axis": 0.5208154857816945,
+      "gripper_sign_flip_fraction": 0.30120481927710846,
+      "action_saturation_fraction": 0.524
+    }
+  },
+  "treatment_deterministic": {
+    "summary_sha256": "94048b19adb9571db5b174c5e5f0bcd0f60310a27088dc65872cb6a0f397a8bc",
+    "model_sha256": {
+      "701": "6be61722b81f63f94b178e5e5c2c9be03ad50c0853bfd6d873851476f229d7b2",
+      "702": "f1370338e574e267f62ee081b247248c6eacb297c2514e68d77146fc1057c0de",
+      "703": "93d3193e5efa3ea88be632e8ac01daf6ec08448b3d93febca82493f06172dcb0"
+    },
+    "episodes": [
+      {
+        "seed": 701,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.03842207644798031,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.7994285714285714,
+        "source_sha256": "6a9003b673cd7e498f7f8ff9d8d10d1303daeb636b3e00c7f5885f9d50fad91a"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.05915131368530962,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.7645714285714286,
+        "source_sha256": "29eeb5be75e403e4cbd57d2453606bfb30953f1a6e1272cbe48f793ab202f35e"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.08272787008978118,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.6942857142857143,
+        "source_sha256": "b677e2ca6db46b1526e76049f969fd87533a41abb504db2be9c3620becced39d"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.02851870088991391,
+        "gripper_sign_flip_fraction": 0.008032128514056224,
+        "action_saturation_fraction": 0.4268571428571429,
+        "source_sha256": "ff96ebb259e638a869d057fae6ef6b947a33c487e6487737d378c5d57664c8bb"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.05555352038508119,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.7525714285714286,
+        "source_sha256": "b5efb6edbac181a0873898827f083b754122608a2817c6a90d28e15758ad3cad"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0741368264977233,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.7794285714285715,
+        "source_sha256": "e3277245565b9947fe2bebff01e8ed11fd4a99af80a2dba0a3d6fb099d0c5018"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.040081361166564335,
+        "gripper_sign_flip_fraction": 0.008032128514056224,
+        "action_saturation_fraction": 0.7531428571428571,
+        "source_sha256": "566e52a2be0ecd704dbcc83ba60a6bac3b2dcc783cf48a91eb4892a010a73c15"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.029193689650201415,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.4022857142857143,
+        "source_sha256": "f7b806540969d0fc93f49b9a603c917561f4a2ccfa6cd6890e9aac93aaed5a8d"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0820157616791955,
+        "gripper_sign_flip_fraction": 0.008032128514056224,
+        "action_saturation_fraction": 0.7828571428571428,
+        "source_sha256": "576037cd75f9340d9c44fa26c2fe8e5371807a0bc4219e0985173843e37bb752"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.03994380491205966,
+        "gripper_sign_flip_fraction": 0.01606425702811245,
+        "action_saturation_fraction": 0.43314285714285716,
+        "source_sha256": "218fbc6b7bd2e110bce88001766740b5b9921e222fd0e1eb81784dd882448848"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "a96b27bb49b27bda1affdeb92167d94362e4e29942f279c8dbfe9b78a6c5cd34"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "28610306b9d683f57b5d82689a65670bf20b88702e638d87354910e1cdf19333"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 1.9948006952941975e-11,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "21e122a6c8ab117875b9f79cf23bf566a8d9f35b0ab7f763043cf77e2066ef04"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "a22c8e1385561d03edb304d1f6847a8d5fb04aab1445d9f770e5bc57bade68cb"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "bfda75d1893474b69f383150ddd556cfd3a40608321f65f91963ee578a19ed47"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "b4a9a0640f8d72cb8d960ba4ce3d5ae2e42d62115873930827935f14751c0028"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 1.9948006952941975e-11,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "3eb975dee6823e56a11503fd3ebf783f36861f1fd64868e13a6002a575b500e4"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "7a197b03ee85b1328878a035577b1107af2bd0b31a919a529d36a462a868e42b"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "092044ed1391a6f73deb31e0e65dc163bd01863fb9578db50361ffa8b4ba203b"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.0,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "633549a24373a38d81ff79a38fc04b20218e45ef58ed452a09c3290c39254022"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.08050562581982479,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.42914285714285716,
+        "source_sha256": "874cafffea54b53fac9c88e4c58d94f60676b63a2dcb61526f9c066283830e05"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.3680866698583605,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.5885714285714285,
+        "source_sha256": "4bfa56ceb63d3420d3f88642be2185796a7ee1f89911697db202aefb053b78fc"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.4241181119722894,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.692,
+        "source_sha256": "956f3194d1d7b6ee66582a05c5069735c160586d64f78f029c8a3e04042b5eae"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.1934580342143455,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.5085714285714286,
+        "source_sha256": "90268b215a0f9aeaf0c26236a62527668422c7f2f20ae48f4b0737c8d19c1bc7"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.47141119476203297,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.6177142857142857,
+        "source_sha256": "bfc2eb3a949178678b2a2dba285bb2fc59ba7a68b637dbbf3166ae1933fd5cd5"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.39261196277427224,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.5742857142857143,
+        "source_sha256": "a5133b54cd425ff421fbaf4b3bfeaea2d382de68c09462618da473c084ce64da"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.34820524355773147,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.5377142857142857,
+        "source_sha256": "f9d06c754190d2c8d4da747a747101c8b4cf6b6be01992aa1f2d4c25ed1e7bd0"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.26958185672470764,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.6548571428571428,
+        "source_sha256": "5a62083c1f52b5f5e0f484ee02ad7d68815e4158dba564b59b90adaaa44943fe"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.3083991407699773,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.5234285714285715,
+        "source_sha256": "b757a7ceafa436488cac58890223a34011cf20485aa27cfa1153139ce8a5ead4"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.27781200689703744,
+        "gripper_sign_flip_fraction": 0.008032128514056224,
+        "action_saturation_fraction": 0.6062857142857143,
+        "source_sha256": "6b3dfa9edca489bcf141c15d03fb2b333bb7f7a13c9f00d60ddbf6e17ff88bd5"
+      }
+    ],
+    "mean_over_episodes": {
+      "max_contact_streak_steps": 0,
+      "mean_arm_action_delta_l1_per_axis": 0.12213115909314286,
+      "gripper_sign_flip_fraction": 0.004283801874163319,
+      "action_saturation_fraction": 0.6964190476190476
+    },
+    "median_over_episodes": {
+      "max_contact_streak_steps": 0.0,
+      "mean_arm_action_delta_l1_per_axis": 0.04781744077582276,
+      "gripper_sign_flip_fraction": 0.0,
+      "action_saturation_fraction": 0.7528571428571429
+    }
+  },
+  "treatment_sampled": {
+    "summary_sha256": "b8073398d48223d0bf65a25497a130dd395d1d2e31a908a747a69dba4395b6f5",
+    "model_sha256": {
+      "701": "6be61722b81f63f94b178e5e5c2c9be03ad50c0853bfd6d873851476f229d7b2",
+      "702": "f1370338e574e267f62ee081b247248c6eacb297c2514e68d77146fc1057c0de",
+      "703": "93d3193e5efa3ea88be632e8ac01daf6ec08448b3d93febca82493f06172dcb0"
+    },
+    "episodes": [
+      {
+        "seed": 701,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.09780086853218525,
+        "gripper_sign_flip_fraction": 0.040160642570281124,
+        "action_saturation_fraction": 0.78,
+        "source_sha256": "42b495208a59e2c5025f6625546ec7ba58e9ec19004715640ce97c38b97fce39"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.058525732562564305,
+        "gripper_sign_flip_fraction": 0.040160642570281124,
+        "action_saturation_fraction": 0.8405714285714285,
+        "source_sha256": "c39961238224d38cd072116e2786db13926e39dc7a1d7d6f7f39bf187e0fba6e"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06974970570290424,
+        "gripper_sign_flip_fraction": 0.040160642570281124,
+        "action_saturation_fraction": 0.8451428571428572,
+        "source_sha256": "36b5abaa031f2ded7495908e1e8827101190f0b486568f4c6f508fc8080bc76c"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 15,
+        "mean_arm_action_delta_l1_per_axis": 0.09829767317657011,
+        "gripper_sign_flip_fraction": 0.08032128514056225,
+        "action_saturation_fraction": 0.7874285714285715,
+        "source_sha256": "a3b69ff6bc7bf799d87ffa54a6414849f505b14bee0c69a148b97e209fd0d5fb"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.10205302873209937,
+        "gripper_sign_flip_fraction": 0.040160642570281124,
+        "action_saturation_fraction": 0.7451428571428571,
+        "source_sha256": "d0e2f1908a0f32c8a5b20ef536061fb1fc468bf1698bd0f05948b2c0a339043b"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.11989393074269913,
+        "gripper_sign_flip_fraction": 0.09236947791164658,
+        "action_saturation_fraction": 0.7617142857142857,
+        "source_sha256": "3a7756065396dd927b198abf0a5a1fac1785fb06a00ccc68a6fd90395551a4a2"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.08554960212793696,
+        "gripper_sign_flip_fraction": 0.0321285140562249,
+        "action_saturation_fraction": 0.7377142857142858,
+        "source_sha256": "04b88b9b7529f0512c2ab98bb36aa77bbaa504cdd0715b9882bdd3314d287857"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.11309299746670397,
+        "gripper_sign_flip_fraction": 0.05622489959839357,
+        "action_saturation_fraction": 0.7422857142857143,
+        "source_sha256": "5754271ff7d1fcb9f4b148de9e02affc182a5b4c1bae0cf9f5d032763670fddd"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.13264400269113072,
+        "gripper_sign_flip_fraction": 0.08032128514056225,
+        "action_saturation_fraction": 0.6731428571428572,
+        "source_sha256": "72d4c297938a17f11705efc513431a20fb3c95667bed64a57cb1eb62d58012ce"
+      },
+      {
+        "seed": 701,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.06417977343122643,
+        "gripper_sign_flip_fraction": 0.0321285140562249,
+        "action_saturation_fraction": 0.8571428571428571,
+        "source_sha256": "1a95ffd24a44d50f325fa08e797a01f50257e492386fb86f3b99dd6d81355bd3"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.025417624507722766,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8891428571428571,
+        "source_sha256": "20c6b9810d3792074d6662bbbe04a3ad3d604be244d264a0d0e97755db64729c"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.020641100673950023,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8651428571428571,
+        "source_sha256": "54f151fb1ec01d462543c35353804d81fdae5a60e8f3de8b4ed2eeb4c668afe7"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.02422672430355067,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.88,
+        "source_sha256": "7c160e0750ad6fb2d22b4c7351e1ae5762d666305267871a032e5d5ca35bd999"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.03600185531050645,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8582857142857143,
+        "source_sha256": "84744811423574d2a61f41f3f1c15a6c9458761a631dbbb7824d5a63fc63588e"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.026158254189663624,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.904,
+        "source_sha256": "7e802267f12df4ca954a5f94594a4901fc73e14a34050a6fd9384b2b04dca204"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.034899875421919815,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8765714285714286,
+        "source_sha256": "5b2ddd898e46a129b7b14b6e8b4c134647e679eea25bd90c0dd3bfb52bdda753"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.022852166290264053,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8754285714285714,
+        "source_sha256": "d18f0ea992cf7197ff754963405d3ce01472f7bcfbe215f1473a915959a8913d"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.02895425848533191,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8845714285714286,
+        "source_sha256": "87f3d59b79c11c10aae0feffcf3f9f80baffdc683c1099188d4ecbfc9c1cd795"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.028878772593885063,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.9108571428571428,
+        "source_sha256": "9e0b50ba3478deb95028632c32e11c89674ebdd6944069bfc211405b871ca817"
+      },
+      {
+        "seed": 702,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.02513444934344515,
+        "gripper_sign_flip_fraction": 0.0,
+        "action_saturation_fraction": 0.8914285714285715,
+        "source_sha256": "efa5e313d174d993dc66d01d3e22d7e0e17e2b31fb6673bf6c9cb82329050aea"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 30,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.17724385841623685,
+        "gripper_sign_flip_fraction": 0.024096385542168676,
+        "action_saturation_fraction": 0.7857142857142857,
+        "source_sha256": "d0fc78c37a5af40f513ff0586c6e160205f7f99ef1de99d8722cd0e3ea888b58"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 31,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.2169370280611148,
+        "gripper_sign_flip_fraction": 0.04819277108433735,
+        "action_saturation_fraction": 0.7205714285714285,
+        "source_sha256": "ee98db404d64c04e98593a46bdab4f46c05d26351a8932af9736e97aae57670e"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 32,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.21563674378865855,
+        "gripper_sign_flip_fraction": 0.07228915662650602,
+        "action_saturation_fraction": 0.7005714285714286,
+        "source_sha256": "60e8965f337cf535c19930415b3956c2074a1a53f8eb319cda399da491890eda"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 33,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.12694750904757654,
+        "gripper_sign_flip_fraction": 0.060240963855421686,
+        "action_saturation_fraction": 0.7131428571428572,
+        "source_sha256": "5c05e9d923ccd0f2c5f5e8f624d9b9c1dfa57bc460b321091a22e2349a16ebc3"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 34,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 1,
+        "mean_arm_action_delta_l1_per_axis": 0.30623680229487027,
+        "gripper_sign_flip_fraction": 0.1285140562248996,
+        "action_saturation_fraction": 0.7125714285714285,
+        "source_sha256": "96195f0b1f99eef6a46e9a3d5c8bade088a78d48b07c583cb693986532321d52"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 35,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.1571229588355086,
+        "gripper_sign_flip_fraction": 0.060240963855421686,
+        "action_saturation_fraction": 0.7845714285714286,
+        "source_sha256": "e38323052b79d79573912d212a566d4bce85d36ee54971887d3368369c5e775d"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 36,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.3398481352501605,
+        "gripper_sign_flip_fraction": 0.12048192771084337,
+        "action_saturation_fraction": 0.6754285714285714,
+        "source_sha256": "7761e5250ec83656ecd62dce5d5d5b36d612d97623acb2fd9eadeda198abeb75"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 37,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 2,
+        "mean_arm_action_delta_l1_per_axis": 0.26909955994910506,
+        "gripper_sign_flip_fraction": 0.06827309236947791,
+        "action_saturation_fraction": 0.7142857142857143,
+        "source_sha256": "7f5f2f9f6ec405b5354deb66646d8e0ee2a727f07bab259c5aea3ff91ec79ec6"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 38,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.2499340393217692,
+        "gripper_sign_flip_fraction": 0.10843373493975904,
+        "action_saturation_fraction": 0.6925714285714286,
+        "source_sha256": "a1f773ccf6284b17f08936c96714cbf91d3ceeae2137d6f2d2b33e99ae62e5e4"
+      },
+      {
+        "seed": 703,
+        "initial_state_id": 39,
+        "steps": 250,
+        "success": false,
+        "max_contact_streak_steps": 0,
+        "mean_arm_action_delta_l1_per_axis": 0.15230915570753806,
+        "gripper_sign_flip_fraction": 0.040160642570281124,
+        "action_saturation_fraction": 0.7045714285714286,
+        "source_sha256": "537ae9982e01cdc098ab78d59dfeee044628ccd0e88764008e54453e3b87fac8"
+      }
+    ],
+    "mean_over_episodes": {
+      "max_contact_streak_steps": 0.6,
+      "mean_arm_action_delta_l1_per_axis": 0.11420893956529328,
+      "gripper_sign_flip_fraction": 0.04216867469879518,
+      "action_saturation_fraction": 0.7936571428571428
+    },
+    "median_over_episodes": {
+      "max_contact_streak_steps": 0.0,
+      "mean_arm_action_delta_l1_per_axis": 0.09804927085437767,
+      "gripper_sign_flip_fraction": 0.040160642570281124,
+      "action_saturation_fraction": 0.7851428571428571
+    }
+  },
+  "note": "Post-training diagnostics, not training trajectories or causal evidence. Action deltas are normalized clipped command changes, not physical jerk. Gripper sign changes ignore pairs containing exactly zero; contact is not secure grasp. Episode means include episodes without contact. Sampling modes follow different physical trajectories."
+}

@@ -1,0 +1,101 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028723436999999997,
+        "last_logged_action_std": 0.8712984323501587,
+        "last_logged_clip_fraction": 0.09375
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.030599691,
+        "last_logged_sde_weight_std": 0.2248903512954712,
+        "last_observed_marginal_action_std": 1.5087987184524536,
+        "last_observed_expected_outside_bounds_fraction": 0.8605607748031616,
+        "last_logged_clip_fraction": 0.07763671875,
+        "optimizer_steps": {
+          "optimizer_steps": 8484,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2710
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0274871605,
+        "last_logged_action_std": 0.8716778755187988,
+        "last_logged_clip_fraction": 0.10677083333333333
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.01815183,
+        "last_logged_sde_weight_std": 0.18655039370059967,
+        "last_observed_marginal_action_std": 1.4790329933166504,
+        "last_observed_expected_outside_bounds_fraction": 0.8786388635635376,
+        "last_logged_clip_fraction": 0.26962890625,
+        "optimizer_steps": {
+          "optimizer_steps": 31053,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 7999
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027236418999999998,
+        "last_logged_action_std": 0.9222770929336548,
+        "last_logged_clip_fraction": 0.11767578125
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 958964,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.029910648,
+        "last_logged_sde_weight_std": 0.23124924302101135,
+        "last_observed_marginal_action_std": 1.4514939785003662,
+        "last_observed_expected_outside_bounds_fraction": 0.6617779731750488,
+        "last_logged_clip_fraction": 0.10611979166666667,
+        "optimizer_steps": {
+          "optimizer_steps": 8477,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2720
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "24afe6c1560776f486dcb09cdb09268125d0b67a95e30040d236fc4d912ab589",
+  "treatment_summary_sha256": "2a1a048ac2e71fac05dcaf27506fc122e09a968424776800052012de94c52ec9",
+  "exploration_note": "gSDE train/std is a noise-weight statistic, not marginal action std. The action-std plot uses analytical marginals on four current training observations at rollout starts and the final endpoint. Control Gaussian std is state independent. No equal-distribution or isolated temporal-correlation claim."
+}
