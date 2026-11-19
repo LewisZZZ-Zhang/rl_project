@@ -40,8 +40,14 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     encoder = None
+    env_class = LadderEnv
     if 'visual_representation' in config:
-        from rl_project.siglip_train import load_encoder
+        if config.get('experiment') == 'bowl_native224_siglip_target_kl_v1':
+            from rl_project.siglip_resolution_train import load_encoder
+            from rl_project.siglip_resolution import Native224LadderEnv
+            env_class = Native224LadderEnv
+        else:
+            from rl_project.siglip_train import load_encoder
         encoder = load_encoder(config)
     records, models = [], {}
     for seed in config['seeds']:
@@ -52,7 +58,7 @@ def main():
         models[str(seed)] = hashlib.sha256((run / 'final_model.zip').read_bytes()).hexdigest()
         if models[str(seed)] != next(r['checkpoint_sha256']['final_model.zip'] for r in summary['seeds'] if r['seed']==seed):
             raise ValueError('Model differs from audited final checkpoint')
-        raw = LadderEnv('place_bowl', 'validation', config['horizon'], vision=True)
+        raw = env_class('place_bowl', 'validation', config['horizon'], vision=True)
         env = VecNormalize.load(run / 'final_vecnormalize.pkl', DummyVecEnv([lambda: raw]))
         env.training, env.norm_reward = False, False
         model = PPO.load(run / 'final_model.zip', device=config['device'])

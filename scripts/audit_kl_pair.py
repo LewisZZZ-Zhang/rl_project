@@ -10,7 +10,7 @@ from rl_project.paths import ROOT
 
 
 def check_model(run, config, params, seed, target):
-    if config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1':
+    if config.get('experiment') in ('bowl_frozen_siglip_target_kl_v1','bowl_native224_siglip_target_kl_v1'):
         from rl_project.siglip_train import resolve_parameters
         params = resolve_parameters(params)
     model = PPO.load(run / 'final_model.zip', device='cpu')
@@ -33,6 +33,10 @@ def check_model(run, config, params, seed, target):
     if (set(norm.obs_rms) != {'state'} or round(norm.obs_rms['state'].count) != config['steps'] + config['envs']
             or norm.norm_reward or not norm.norm_obs):
         raise ValueError('Observation normalization or checkpoint pairing differs')
+    if 'visual_representation' in config:
+        shape = tuple(config['visual_representation']['camera_render_shape'])
+        if any(norm.observation_space[c].shape!=shape for c in ('agentview','wrist')):
+            raise ValueError('Saved raw camera normalization space differs from planned render size')
     return dict(seed=seed, target_kl=model.target_kl, steps=model.num_timesteps,
                 model_sha256=digest(run / 'final_model.zip'),
                 normalization_sha256=digest(run / 'final_vecnormalize.pkl'))
@@ -72,6 +76,11 @@ def main():
         trainer = 'squashed_gsde_train.py'
         control_target = .02
         change = {'squash_output': [False, True]}
+    if config.get('experiment') == 'bowl_native224_siglip_target_kl_v1':
+        from rl_project.siglip_resolution_train import validate_config as validate
+        trainer = 'siglip_resolution_train.py'
+        control_target = .02
+        change = {'camera_render_shape': [[3,84,84],[3,224,224]]}
     validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
@@ -101,8 +110,13 @@ def main():
                     or checks['frozen_parameters'] != spec['frozen_parameter_count']
                     or checks['trainable_encoder_parameters'] != 0
                     or checks['trainable_policy_parameters'] != spec['trainable_policy_parameter_count']
-                    or digest(run/'source/siglip_features.py') != spec['source_sha256']):
+                    or digest(run/'source'/('siglip_resolution.py' if config.get('experiment')=='bowl_native224_siglip_target_kl_v1' else 'siglip_features.py')) != spec['source_sha256']):
                 raise ValueError('Frozen encoder or projection differs from protocol')
+            if config.get('experiment')=='bowl_native224_siglip_target_kl_v1':
+                if (digest(run/'source/siglip_features.py')!=spec['parent_source_sha256']
+                        or digest(run/'source/siglip_train.py')!=config['parent_experiment_source_sha256']
+                        or manifest['image_shape']!=[3,224,224]):
+                    raise ValueError('Inherited encoder or raw camera provenance differs')
             item['encoder_checks_sha256'] = digest(run/'encoder_checks.json')
         item['updates'] = updates
         if 'exploration' in config:

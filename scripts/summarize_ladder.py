@@ -43,6 +43,9 @@ def inspect_checkpoint(run, config):
                 raise ValueError("Image observation differs from protocol")
     if 'visual_representation' in config:
         from rl_project.siglip_features import SiglipProjection
+        if any(normalization.observation_space[c].shape!=tuple(config['visual_representation']['camera_render_shape'])
+               for c in ('agentview','wrist')):
+            raise ValueError('Saved normalization has incorrect raw image shape')
         if (not isinstance(model.policy.features_extractor,SiglipProjection)
                 or model.policy.mlp_extractor.policy_net[0].in_features != 264
                 or model.policy.mlp_extractor.value_net[0].in_features != 264
@@ -108,7 +111,8 @@ def audit(runs, config_path):
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
                        "bowl_frozen_siglip_target_kl_v1": "siglip_train.py",
                        "bowl_gsde_target_kl_v1": "gsde_train.py",
-                       "bowl_squashed_gsde_target_kl_v1": "squashed_gsde_train.py"}[config["experiment"]]
+                       "bowl_squashed_gsde_target_kl_v1": "squashed_gsde_train.py",
+                       "bowl_native224_siglip_target_kl_v1": "siglip_resolution_train.py"}[config["experiment"]]
             if hashlib.sha256((run / "source" / trainer).read_bytes()).hexdigest() != config["experiment_source_sha256"]:
                 raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
@@ -126,8 +130,15 @@ def audit(runs, config_path):
                     raise ValueError("Reward implementation differs from frozen protocol")
         if 'visual_representation' in config:
             spec = config['visual_representation']
-            for name,expected in [('siglip_features.py',spec['source_sha256']),
-                                  ('kl_bowl_train.py',config['parent_experiment_source_sha256'])]:
+            sources = [('siglip_features.py',spec['source_sha256']),
+                       ('kl_bowl_train.py',config['parent_experiment_source_sha256'])]
+            if config.get('experiment')=='bowl_native224_siglip_target_kl_v1':
+                sources = [('siglip_resolution.py',spec['source_sha256']),
+                           ('siglip_features.py',spec['parent_source_sha256']),
+                           ('siglip_train.py',config['parent_experiment_source_sha256'])]
+                if manifest['image_shape']!=[3,224,224]:
+                    raise ValueError('Camera manifest differs from native 224 protocol')
+            for name,expected in sources:
                 if hashlib.sha256((run/'source'/name).read_bytes()).hexdigest() != expected:
                     raise ValueError('Encoder or parent trainer source differs')
             checks = json.loads((run/'encoder_checks.json').read_text())

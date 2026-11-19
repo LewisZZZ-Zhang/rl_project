@@ -46,8 +46,14 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                     if hashes[prefix + 'source/' + source] != cfg[key]:
                         raise ValueError('Inherited reward or parent trainer changed')
             if 'visual_representation' in cfg:
-                if (hashes[prefix+'source/siglip_features.py'] != cfg['visual_representation']['source_sha256']
-                        or hashes[prefix+'source/kl_bowl_train.py'] != cfg['parent_experiment_source_sha256']):
+                spec = cfg['visual_representation']
+                sources = [('siglip_features.py',spec['source_sha256']),
+                           ('kl_bowl_train.py',cfg['parent_experiment_source_sha256'])]
+                if cfg.get('experiment')=='bowl_native224_siglip_target_kl_v1':
+                    sources = [('siglip_resolution.py',spec['source_sha256']),
+                               ('siglip_features.py',spec['parent_source_sha256']),
+                               ('siglip_train.py',cfg['parent_experiment_source_sha256'])]
+                if any(hashes[prefix+'source/'+name]!=expected for name,expected in sources):
                     raise ValueError('Visual encoder or parent trainer differs from protocol')
             if 'exploration' in cfg:
                 squashed = cfg.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'

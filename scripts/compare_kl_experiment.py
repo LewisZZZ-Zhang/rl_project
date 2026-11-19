@@ -19,6 +19,17 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1':
+        from rl_project.siglip_resolution_train import check_protocol
+        check_protocol(control_config,treatment_config)
+        if sorted(control)!=control_config['seeds'] or sorted(treatment)!=sorted(control):
+            raise ValueError('Unpaired resolution experiment seeds')
+        for seed in control:
+            if treatment[seed]['ppo']!=control[seed]['ppo']:
+                raise ValueError('PPO changed in native-resolution comparison')
+            if sorted(control[seed]['final'])!=sorted(treatment[seed]['final']):
+                raise ValueError('Unpaired resolution validation states')
+        return
     if treatment_config.get('experiment') in ('bowl_gsde_target_kl_v1','bowl_squashed_gsde_target_kl_v1'):
         if treatment_config['experiment'] == 'bowl_squashed_gsde_target_kl_v1':
             from rl_project.squashed_gsde_train import check_protocol
@@ -86,6 +97,7 @@ def main():
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
     vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
+    resolution_change = treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1'
     exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     mapping_change = treatment_config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', True, task,
@@ -99,6 +111,8 @@ def main():
         trainer = 'gsde_train.py'
     if mapping_change:
         trainer = 'squashed_gsde_train.py'
+    if resolution_change:
+        trainer = 'siglip_resolution_train.py'
     check_pair(ca, cb, control, treatment)
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
@@ -109,6 +123,8 @@ def main():
         expected_change = {'exploration': ['independent_gaussian_std_init1',cb['exploration']['kind']]}
     if mapping_change:
         expected_change = {'squash_output': [False, True]}
+    if resolution_change:
+        expected_change = {'camera_render_shape': [[3,84,84],[3,224,224]]}
     if (paired['engineering_smoke'] or paired['algorithm_change'] != expected_change
             or [r['seed'] for r in paired['controls']] != ca['seeds']
             or [r['seed'] for r in paired['treatment']] != ca['seeds']):
@@ -201,6 +217,10 @@ def main():
             'Treatment bounded-action std is separately estimated by deterministic Gauss-Hermite quadrature, not the latent std. '
             'This changes action amplitudes and densities as well as the boundary map; it is not equal-variance exploration. '
             'FP32 tanh may saturate; inverse-clamp tail probability and quadrature convergence are retained diagnostics, not guarantees.')
+    if resolution_change:
+        result['camera_resolution_note'] = ('Only native camera resolution changes from 84 to 224; SigLIP still receives 224 pixels in both groups. '
+            'Frozen weights, fixed image batch, precision, 2x2 readout, trainable projections and all PPO parameters remain matched. '
+            'This is a native image resolution comparison, not a separate estimate of pretraining benefit.')
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'comparison.json').write_text(json.dumps(result, indent=2)+'\n')
     with (args.output / 'paired.csv').open('w', newline='') as stream:
@@ -215,7 +235,8 @@ def main():
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
          marginal_noise=marginal_noise, mapping_noise=mapping_noise,
-         labels=(('gSDE hard clip', 'gSDE tanh') if mapping_change else
+         labels=(('SigLIP from 84', 'SigLIP native 224') if resolution_change else
+                 ('gSDE hard clip', 'gSDE tanh') if mapping_change else
                  ('Independent Gaussian', 'gSDE refresh=8') if exploration_change else
                  ('Scratch NatureCNN', 'Frozen SigLIP') if vision_change else
                  ('Reach/place reward', 'Grasp/clearance reward') if reward_change else None))

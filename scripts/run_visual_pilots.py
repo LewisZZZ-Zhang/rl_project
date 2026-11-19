@@ -12,6 +12,8 @@ import time
 def probe_runtime(config, runs, parallel_seeds):
     """Use a short-lived child so the coordinator retains no CUDA/GL context."""
     from rl_project.ladder_env import LadderEnv
+    if config.get("experiment") == "bowl_native224_siglip_target_kl_v1":
+        from rl_project.siglip_resolution import Native224LadderEnv as LadderEnv
     from rl_project.ladder_train import fingerprint
     import torch
     if config["fingerprint"] != fingerprint() or not torch.cuda.is_available():
@@ -142,6 +144,8 @@ def main():
         module = "rl_project.kl_bowl_train"
     elif config.get("experiment") == "bowl_grasp_clearance_target_kl_v1":
         module = "rl_project.grasp_clearance_train"
+    elif config.get("experiment") == "bowl_native224_siglip_target_kl_v1":
+        module = "rl_project.siglip_resolution_train"
     elif config.get("experiment") == "bowl_frozen_siglip_target_kl_v1":
         module = "rl_project.siglip_train"
     elif config.get("experiment") == "bowl_squashed_gsde_target_kl_v1":

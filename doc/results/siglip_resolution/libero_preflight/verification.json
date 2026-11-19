@@ -1,0 +1,49 @@
+{
+  "engineering_only": true,
+  "models": [
+    {
+      "seed": 997,
+      "model_sha256": "37ef00707521caf48d7b4776645271bb7bb901c1320dc07c7ede99177be9e2c1",
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoder_unchanged": true,
+      "encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+      "frozen_logprob_approx_kl_4_to_256": 1.1368683772161603e-13,
+      "max_abs_logprob_difference": 9.5367431640625e-07
+    },
+    {
+      "seed": 998,
+      "model_sha256": "159be714143ab56e1f557c35f42a6dbbe3f9d3ab2e5517ae81223e82c73e7679",
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoder_unchanged": true,
+      "encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+      "frozen_logprob_approx_kl_4_to_256": 0.0,
+      "max_abs_logprob_difference": 0.0
+    },
+    {
+      "seed": 999,
+      "model_sha256": "202f9172187016080fd688f387ec12cdd6e773cbbe5710a9c36544a9246c7409",
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoder_unchanged": true,
+      "encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+      "frozen_logprob_approx_kl_4_to_256": 0.0,
+      "max_abs_logprob_difference": 0.0
+    }
+  ],
+  "verification_source_sha256": "ac30747a4ada6b76b6cde2b5590cf8fb123bdb3b59f1250ead65876caf97247f",
+  "deterministic_repeat_exact": true,
+  "sampled_repeat_exact": true,
+  "training_capture_sha256": "3211a9521e3d8c3b3be4992cac025d1c11688c4544a56da4fa72dcc34d6d9aef",
+  "passed": true
+}

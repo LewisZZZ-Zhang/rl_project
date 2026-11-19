@@ -53,10 +53,16 @@ def main():
         raise ValueError("The first seed already belongs to the predetermined replay set")
     vision = config["observation_mode"] == "proprio8_rgb"
     encoder = None
+    env_class = LadderEnv
     if 'visual_representation' in config:
-        from rl_project.siglip_train import load_encoder
+        if config.get('experiment') == 'bowl_native224_siglip_target_kl_v1':
+            from rl_project.siglip_resolution_train import load_encoder
+            from rl_project.siglip_resolution import Native224LadderEnv
+            env_class = Native224LadderEnv
+        else:
+            from rl_project.siglip_train import load_encoder
         encoder = load_encoder(config)
-    raw = DummyVecEnv([lambda: LadderEnv(config["task"], "validation", config["horizon"],
+    raw = DummyVecEnv([lambda: env_class(config["task"], "validation", config["horizon"],
                                        vision, render_mode="rgb_array")])
     env = VecNormalize.load(args.run / f"{prefix}_vecnormalize.pkl", raw)
     env.training, env.norm_reward = False, False

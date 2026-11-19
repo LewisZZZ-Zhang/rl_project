@@ -1,0 +1,84 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "230a0803e0d49b29a953745ff55383141c73e23dafb9eec6e55ef5929781a0b1",
+      "normalization_sha256": "953642ba8ff9490c9be9a7625cccae632204c0bd6aaf3c2d95764bc845196e3c"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "1537cde918ccbd171c84c9fed6757dd46a43122ee5e29ae44edde4b482752467",
+      "normalization_sha256": "ffcd476bb802848c801dde363eca87560c381087a1f3d6d92cf230e43cfd0684"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "2b2570b93b3ea0a0eab7c2fd4c41dbe29d51728c49eefcb741a6283e541abf97",
+      "normalization_sha256": "38c2cedd0dfe03722a3ce42315510d7fd7fdf276dfe403bcdfaf16d6c66cbd3f"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 997,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "37ef00707521caf48d7b4776645271bb7bb901c1320dc07c7ede99177be9e2c1",
+      "normalization_sha256": "17f191d4e9adbbb8bfe22353d2407c3047c4b298015c2231eeda825a9b66f7e1",
+      "encoder_checks_sha256": "7dcdfcbf8cb17a127c4a4510a861dd24bb431671b771f20c4390cbe9e66733b9",
+      "updates": {
+        "optimizer_steps": 51,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 13
+      }
+    },
+    {
+      "seed": 998,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "159be714143ab56e1f557c35f42a6dbbe3f9d3ab2e5517ae81223e82c73e7679",
+      "normalization_sha256": "a66941d36689d3c843981e418a20e14c24d2afd84bb15f9f008b8b4bfb28b320",
+      "encoder_checks_sha256": "68effb8a88a3817476189130ed588c310f531ba83d81a0be1f0af5b1285c7d22",
+      "updates": {
+        "optimizer_steps": 52,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 14
+      }
+    },
+    {
+      "seed": 999,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "202f9172187016080fd688f387ec12cdd6e773cbbe5710a9c36544a9246c7409",
+      "normalization_sha256": "af9b72d61c24ca7f9a0cf32cccb833bc378454a0b2963d601d4994cf79c89b37",
+      "encoder_checks_sha256": "4d93c93733c8604b1a51f7a0a9e664914d4d9dc1f854527093dfc4fcd7d4d916",
+      "updates": {
+        "optimizer_steps": 80,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 20
+      }
+    }
+  ],
+  "engineering_smoke": true,
+  "algorithm_change": {
+    "camera_render_shape": [
+      [
+        3,
+        84,
+        84
+      ],
+      [
+        3,
+        224,
+        224
+      ]
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "optimizer_steps": 52,
+  "target_kl": 0.02,
+  "maximum_without_early_stop": 80,
+  "sb3_epoch_counter": 14
+}

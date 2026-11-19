@@ -14,8 +14,9 @@ def main():
     parser.add_argument('--vision-comparison', action='store_true',help='Label scratch CNN versus frozen SigLIP')
     parser.add_argument('--exploration-comparison', action='store_true',help='Label independent Gaussian versus gSDE')
     parser.add_argument('--action-mapping-comparison', action='store_true',help='Label hard-clip gSDE versus tanh gSDE')
+    parser.add_argument('--resolution-comparison',action='store_true',help='Label SigLIP from 84 versus native 224 cameras')
     args = parser.parse_args()
-    if sum([args.reward_comparison,args.vision_comparison,args.exploration_comparison,args.action_mapping_comparison]) > 1:
+    if sum([args.reward_comparison,args.vision_comparison,args.exploration_comparison,args.action_mapping_comparison,args.resolution_comparison]) > 1:
         parser.error('Choose one intervention label')
     steps = (20480, 102400, 200704) if args.budget == 'short' else (100352, 501760, 1003520)
     output = args.treatment / 'demo'
@@ -26,6 +27,8 @@ def main():
         labels = ('Independent Gaussian', 'gSDE refresh=8')
     if args.action_mapping_comparison:
         labels = ('gSDE hard clip', 'gSDE tanh')
+    if args.resolution_comparison:
+        labels = ('SigLIP from 84', 'SigLIP native 224')
     compose(f'Bowl placement  |  {args.budget} budget, fixed seed and state', [
         (labels[0], args.control / 'replay'), (labels[1], args.treatment / 'replay')],
         30, output / 'paired_state30.mp4', seed=701, task='place_bowl')
