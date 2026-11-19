@@ -1,0 +1,73 @@
+{
+  "status": "cancelled_historical",
+  "time": "2026-11-19 15:12:16 +0800",
+  "reason": "Research baseline moved entirely to native 5090; stop obsolete 4070 work and preserve artifacts",
+  "signal": "SIGTERM",
+  "processes": {
+    "75166": {
+      "command": ".runtime/envs/rl-vision/bin/python outputs/bowl_reward_study/campaign.py ",
+      "process_group": 75166
+    },
+    "77531": {
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-vision/bin/python -m rl_project.bowl_reward_train --config configs/reward-place-bowl-visual-long.json --seed 701 --output outputs/bowl_reward_study/long/runs/seed701 ",
+      "process_group": 77531
+    },
+    "77532": {
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-vision/bin/python -m rl_project.bowl_reward_train --config configs/reward-place-bowl-visual-long.json --seed 702 --output outputs/bowl_reward_study/long/runs/seed702 ",
+      "process_group": 77532
+    },
+    "77533": {
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-vision/bin/python -m rl_project.bowl_reward_train --config configs/reward-place-bowl-visual-long.json --seed 703 --output outputs/bowl_reward_study/long/runs/seed703 ",
+      "process_group": 77533
+    }
+  },
+  "last_logged_training_steps": {
+    "seed701": 461824,
+    "seed702": 450560,
+    "seed703": 453632
+  },
+  "planned_steps_per_seed": 1003520,
+  "previous_coordinator_status": {
+    "coordinator_pid": 77493,
+    "phase": "training",
+    "active": {
+      "seed701": 77531,
+      "seed702": 77532,
+      "seed703": 77533
+    },
+    "exit_codes": {},
+    "pending": [],
+    "parallel_seeds": 3
+  },
+  "all_target_processes_stopped": true,
+  "eligible_as_completed_research": false,
+  "preserved_checkpoints": [
+    {
+      "seed": "seed701",
+      "latest_saved_steps": 401408,
+      "normalization_count": 401412.0001,
+      "sha256": {
+        "latest_model.zip": "945679b033fe4b1a266698d5312c42ff5df43567f51891d988f4a5a4cac75418",
+        "latest_vecnormalize.pkl": "bb2776975dd8d131803a3474bb1733292f51036e8425c2ae8bd7c6c0169752b9"
+      }
+    },
+    {
+      "seed": "seed702",
+      "latest_saved_steps": 401408,
+      "normalization_count": 401412.0001,
+      "sha256": {
+        "latest_model.zip": "4c20e3f9500d5ff79cf1486af2eb285d89581887afb6479d9bca205af6effd20",
+        "latest_vecnormalize.pkl": "ba959764c2a902b5b2eb103fffe197a2095c76e54884fe2fe2b5b13d48eda389"
+      }
+    },
+    {
+      "seed": "seed703",
+      "latest_saved_steps": 401408,
+      "normalization_count": 401412.0001,
+      "sha256": {
+        "latest_model.zip": "0b4e6608bc34aa5cb61f93ef49abd4f7a2b9c74ec611687ae7d358da0e4e8900",
+        "latest_vecnormalize.pkl": "b6f69b1245244377a7182ec1d1fe377f7d3030b3c576fdb8178bac7f94c2f3bb"
+      }
+    }
+  ]
+}
