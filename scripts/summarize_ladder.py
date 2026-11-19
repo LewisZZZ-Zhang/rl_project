@@ -73,6 +73,20 @@ def audit(runs, config_path):
         for source, expected in config["fingerprint"]["extension_sha256"].items():
             if hashlib.sha256((run / "source" / source).read_bytes()).hexdigest() != expected:
                 raise ValueError("Extension source mismatch")
+        reward_sources = {
+            "drawer_reach_pull_potential_v1": "reward_train.py",
+            "bowl_reach_place_potential_v1": "bowl_reward_train.py",
+        }
+        if config["reward"] != "original_sparse":
+            reward_file = reward_sources[config["reward"]]
+            source_checks = {reward_file: config["reward_source_sha256"]}
+            if "trainer_source_sha256" in config:
+                source_checks["reward_state_train.py"] = config["trainer_source_sha256"]
+            if "terminal_reward_source_sha256" in config:
+                source_checks["reward_train.py"] = config["terminal_reward_source_sha256"]
+            for source, expected in source_checks.items():
+                if hashlib.sha256((run / "source" / source).read_bytes()).hexdigest() != expected:
+                    raise ValueError("Reward implementation differs from frozen protocol")
         rows = list(csv.DictReader((run / "validation.csv").open()))
         groups = {}
         for row in rows:

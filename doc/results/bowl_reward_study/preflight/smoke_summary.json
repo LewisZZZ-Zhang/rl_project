@@ -1,0 +1,12 @@
+{
+  "scope": "engineering only",
+  "steps": 1024,
+  "seed": 997,
+  "horizon": 8,
+  "actual_observation": "8D state + two uint8 RGB (3,84,84)",
+  "parameters": 997711,
+  "training_device": "cuda",
+  "source_commit": "bb009d718f6684508e026c04d298611cea4b93d8",
+  "source_dirty": true,
+  "native_validation_verified": true
+}

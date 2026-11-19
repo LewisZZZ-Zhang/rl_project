@@ -1,0 +1,487 @@
+{
+  "task": "place_bowl",
+  "initial_states": [
+    {
+      "is_success": false,
+      "initial_state_id": 0,
+      "joint_qpos": -0.1459622227576269,
+      "goal_gap": 0.2772916789783515,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 1,
+      "joint_qpos": -0.15688164451711328,
+      "goal_gap": 0.257660510912228,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 2,
+      "joint_qpos": -0.1443051243337108,
+      "goal_gap": 0.2726864765548266,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 3,
+      "joint_qpos": -0.15259775746759982,
+      "goal_gap": 0.280856073063893,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 4,
+      "joint_qpos": -0.1566365996581256,
+      "goal_gap": 0.2753990518917615,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 5,
+      "joint_qpos": -0.15568506093667317,
+      "goal_gap": 0.2817265351776315,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 6,
+      "joint_qpos": -0.1589796990875765,
+      "goal_gap": 0.24445714042807287,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 7,
+      "joint_qpos": -0.1577580855071718,
+      "goal_gap": 0.2629844677353088,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 8,
+      "joint_qpos": -0.1421411215235031,
+      "goal_gap": 0.28373144556237545,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 9,
+      "joint_qpos": -0.1592642434269193,
+      "goal_gap": 0.25652202965096954,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 10,
+      "joint_qpos": -0.15506544473103132,
+      "goal_gap": 0.2689903899923694,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 11,
+      "joint_qpos": -0.15736177490651085,
+      "goal_gap": 0.25143568490831014,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 12,
+      "joint_qpos": -0.15323320587639164,
+      "goal_gap": 0.2758160235201721,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 13,
+      "joint_qpos": -0.14675818640450536,
+      "goal_gap": 0.2843704796195877,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 14,
+      "joint_qpos": -0.15541356749486138,
+      "goal_gap": 0.24739312219490145,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 15,
+      "joint_qpos": -0.15098693745253025,
+      "goal_gap": 0.28763682923980594,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 16,
+      "joint_qpos": -0.14926339864979593,
+      "goal_gap": 0.2766170332639447,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 17,
+      "joint_qpos": -0.14966194922856674,
+      "goal_gap": 0.2697653816081118,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 18,
+      "joint_qpos": -0.14434499012054766,
+      "goal_gap": 0.27761445738265295,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 19,
+      "joint_qpos": -0.1427142820225945,
+      "goal_gap": 0.26296368814418314,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 20,
+      "joint_qpos": -0.15572624643844094,
+      "goal_gap": 0.2732443946230208,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 21,
+      "joint_qpos": -0.15577604659268654,
+      "goal_gap": 0.27452947471358247,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 22,
+      "joint_qpos": -0.15603278177758176,
+      "goal_gap": 0.25622539894934393,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 23,
+      "joint_qpos": -0.1472378578755602,
+      "goal_gap": 0.2859538001564182,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 24,
+      "joint_qpos": -0.15301001246297027,
+      "goal_gap": 0.258501029385724,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 25,
+      "joint_qpos": -0.1497661002247958,
+      "goal_gap": 0.25949433811473654,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 26,
+      "joint_qpos": -0.14456601742273645,
+      "goal_gap": 0.2793122115860631,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 27,
+      "joint_qpos": -0.1493778589035558,
+      "goal_gap": 0.2557461985265125,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 28,
+      "joint_qpos": -0.15678327114563173,
+      "goal_gap": 0.28469966427836957,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 29,
+      "joint_qpos": -0.15542111219570376,
+      "goal_gap": 0.26842782385864444,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -0.14164104698911684,
+      "goal_gap": 0.2876597811929216,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -0.1463556254714391,
+      "goal_gap": 0.2837364489218963,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -0.15838223614220184,
+      "goal_gap": 0.2580436687500752,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -0.1431161254407111,
+      "goal_gap": 0.2940830475110833,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -0.15203154594534452,
+      "goal_gap": 0.2791485958625101,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -0.15814452676579188,
+      "goal_gap": 0.27958737037309733,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -0.14691271259002534,
+      "goal_gap": 0.2653287835214669,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -0.14770242462659702,
+      "goal_gap": 0.2765541886425245,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -0.14015560062569832,
+      "goal_gap": 0.28004155613914167,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -0.15862073385484218,
+      "goal_gap": 0.2610922919180543,
+      "goal_gap_unit": "m_to_region_center"
+    }
+  ],
+  "baselines": [
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -0.14164104698911684,
+      "goal_gap": 0.2784614568076652,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -0.1463556254714391,
+      "goal_gap": 0.2820169599855645,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -0.15838223614220184,
+      "goal_gap": 0.2505656867643054,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -0.1431161254407111,
+      "goal_gap": 0.30020515491613675,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -0.15203154594534452,
+      "goal_gap": 0.2728468269195732,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -0.15814452676579188,
+      "goal_gap": 0.2732276330811163,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -0.14691271259002534,
+      "goal_gap": 0.2602463220473242,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -0.14770242462659702,
+      "goal_gap": 0.27804976039083246,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -0.14015560062569832,
+      "goal_gap": 0.28684315612842354,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "zero",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -0.15862073385484218,
+      "goal_gap": 0.2615593025929152,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 30,
+      "joint_qpos": -0.15949758566859754,
+      "goal_gap": 0.26798980897645847,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 31,
+      "joint_qpos": -0.1463556254714391,
+      "goal_gap": 0.28201695998556453,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 32,
+      "joint_qpos": -0.1470341712453396,
+      "goal_gap": 0.257270799005972,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 33,
+      "joint_qpos": -0.10948861561274376,
+      "goal_gap": 0.3233346141107467,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 34,
+      "joint_qpos": -0.14174717028791853,
+      "goal_gap": 0.27911119558769354,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 35,
+      "joint_qpos": -0.15814452676579188,
+      "goal_gap": 0.2732276330811163,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 36,
+      "joint_qpos": -0.14691271259002534,
+      "goal_gap": 0.26024632204732406,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 37,
+      "joint_qpos": -0.14770242462659702,
+      "goal_gap": 0.2780501713946622,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 38,
+      "joint_qpos": -0.09293621517595882,
+      "goal_gap": 0.3185988446140438,
+      "goal_gap_unit": "m_to_region_center"
+    },
+    {
+      "mode": "random",
+      "steps": 250,
+      "total_return": 0.0,
+      "is_success": false,
+      "initial_state_id": 39,
+      "joint_qpos": -0.15862073385484218,
+      "goal_gap": 0.2615593025929152,
+      "goal_gap_unit": "m_to_region_center"
+    }
+  ]
+}
