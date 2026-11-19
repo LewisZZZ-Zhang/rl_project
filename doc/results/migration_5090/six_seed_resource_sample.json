@@ -1,0 +1,373 @@
+{
+  "seconds": 120.34857439994812,
+  "cpu_busy_percent": 50.74285714285715,
+  "min_available_ram_gib": 21.066669464111328,
+  "new_training_steps": 191488,
+  "gpu_last": "29, 129.31, 9214",
+  "status": {
+    "coordinator_pid": 1579117,
+    "plan_sha256": "a60824f7a8c789dc1d8854159cee5bdf185be1314ecc6f9ad990933cbd783c4f",
+    "parallel_seed_limit": 6,
+    "scheduling": "Independent frozen stages share a bounded process pool",
+    "pool_sha256": "364464a0e7ea1ff202732ddddb6e5b773d7b75e3bb0c450416ea66be3c29ce45",
+    "started_at": 1795069070.1421664,
+    "phase": "running",
+    "updated_at": 1795069220.3198457,
+    "available_ram_gib": 21.073638916015625,
+    "completed": [
+      "pilot_lr3e4_seed0"
+    ],
+    "errors": [],
+    "active": {
+      "pilot_lr3e4_seed1": {
+        "pid": 1575822,
+        "command_index": 0,
+        "seed_slots": 1,
+        "adopted": true
+      },
+      "drawer_open_visual_sparse": {
+        "pid": 1579121,
+        "command_index": 0,
+        "seed_slots": 3,
+        "adopted": false
+      },
+      "pilot_lr1e3_seed0": {
+        "pid": 1579122,
+        "command_index": 0,
+        "seed_slots": 1,
+        "adopted": false
+      },
+      "pilot_lr3e3_seed0": {
+        "pid": 1579123,
+        "command_index": 0,
+        "seed_slots": 1,
+        "adopted": false
+      }
+    },
+    "pending": [
+      "course_ab",
+      "bowl_state_pilot",
+      "drawer_close_state",
+      "microwave_state_short",
+      "microwave_state_long",
+      "drawer_open_state_short",
+      "drawer_open_state_long",
+      "drawer_open_state_shaped",
+      "drawer_open_visual_shaped",
+      "bowl_visual_shaped_short",
+      "bowl_visual_shaped_long"
+    ]
+  },
+  "samples": [
+    {
+      "time": 1795069100.034869,
+      "cpu": [
+        8168310,
+        21193,
+        2127683,
+        1238164398,
+        294798,
+        0,
+        182219,
+        0
+      ],
+      "available_ram_gib": 22.76315689086914,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 152576,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 3072,
+        "pilot_lr1e3_seed0/runs/progress.csv": 3072
+      },
+      "gpu": "30, 117.33, 8428"
+    },
+    {
+      "time": 1795069110.0621953,
+      "cpu": [
+        8185133,
+        21193,
+        2127943,
+        1238179314,
+        294807,
+        0,
+        182230,
+        0
+      ],
+      "available_ram_gib": 21.324745178222656,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 155648,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 7168,
+        "pilot_lr1e3_seed0/runs/progress.csv": 7168,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 3072,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 2048,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 2048
+      },
+      "gpu": "30, 131.65, 9214"
+    },
+    {
+      "time": 1795069120.0888329,
+      "cpu": [
+        8201850,
+        21193,
+        2128132,
+        1238194394,
+        294809,
+        0,
+        182242,
+        0
+      ],
+      "available_ram_gib": 21.243091583251953,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 157696,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 10240,
+        "pilot_lr1e3_seed0/runs/progress.csv": 10240,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 5120,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 5120,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 5120
+      },
+      "gpu": "55, 155.65, 9214"
+    },
+    {
+      "time": 1795069130.1191957,
+      "cpu": [
+        8218460,
+        21193,
+        2128334,
+        1238209565,
+        294814,
+        0,
+        182255,
+        0
+      ],
+      "available_ram_gib": 21.110450744628906,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 159744,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 14336,
+        "pilot_lr1e3_seed0/runs/progress.csv": 13312,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 8192,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 7168,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 8192
+      },
+      "gpu": "29, 149.69, 9214"
+    },
+    {
+      "time": 1795069140.1492712,
+      "cpu": [
+        8235227,
+        21193,
+        2128528,
+        1238224601,
+        294817,
+        0,
+        182265,
+        0
+      ],
+      "available_ram_gib": 21.19949722290039,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 161792,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 17408,
+        "pilot_lr1e3_seed0/runs/progress.csv": 17408,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 10240,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 10240,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 10240
+      },
+      "gpu": "54, 149.93, 9214"
+    },
+    {
+      "time": 1795069150.175714,
+      "cpu": [
+        8250636,
+        21193,
+        2128714,
+        1238241012,
+        294820,
+        0,
+        182276,
+        0
+      ],
+      "available_ram_gib": 21.19183349609375,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 163840,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 19456,
+        "pilot_lr1e3_seed0/runs/progress.csv": 19456,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 13312,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 12288,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 13312
+      },
+      "gpu": "37, 153.48, 9214"
+    },
+    {
+      "time": 1795069160.2027714,
+      "cpu": [
+        8263011,
+        21193,
+        2128888,
+        1238260463,
+        294823,
+        0,
+        182286,
+        0
+      ],
+      "available_ram_gib": 21.28305435180664,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 165888,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 19456,
+        "pilot_lr1e3_seed0/runs/progress.csv": 19456,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 16384,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 15360,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 16384
+      },
+      "gpu": "48, 164.23, 9214"
+    },
+    {
+      "time": 1795069170.236802,
+      "cpu": [
+        8277919,
+        21193,
+        2129077,
+        1238277335,
+        294830,
+        0,
+        182307,
+        0
+      ],
+      "available_ram_gib": 21.213096618652344,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 168960,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 22528,
+        "pilot_lr1e3_seed0/runs/progress.csv": 21504,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 19456,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 18432,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 18432
+      },
+      "gpu": "52, 147.04, 9214"
+    },
+    {
+      "time": 1795069180.264128,
+      "cpu": [
+        8294528,
+        21193,
+        2129271,
+        1238292531,
+        294832,
+        0,
+        182319,
+        0
+      ],
+      "available_ram_gib": 21.32931900024414,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 171008,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 25600,
+        "pilot_lr1e3_seed0/runs/progress.csv": 24576,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 21504,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 20480,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 21504
+      },
+      "gpu": "26, 129.69, 9214"
+    },
+    {
+      "time": 1795069190.2931037,
+      "cpu": [
+        8311072,
+        21193,
+        2129465,
+        1238307783,
+        294836,
+        0,
+        182337,
+        0
+      ],
+      "available_ram_gib": 21.280670166015625,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 173056,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 28672,
+        "pilot_lr1e3_seed0/runs/progress.csv": 28672,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 24576,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 23552,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 23552
+      },
+      "gpu": "31, 159.05, 9214"
+    },
+    {
+      "time": 1795069200.3228245,
+      "cpu": [
+        8327781,
+        21193,
+        2129677,
+        1238322857,
+        294840,
+        0,
+        182356,
+        0
+      ],
+      "available_ram_gib": 21.18545913696289,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 175104,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 32768,
+        "pilot_lr1e3_seed0/runs/progress.csv": 31744,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 26624,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 25600,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 26624
+      },
+      "gpu": "28, 130.05, 9214"
+    },
+    {
+      "time": 1795069210.354058,
+      "cpu": [
+        8344156,
+        21193,
+        2129880,
+        1238338274,
+        294844,
+        0,
+        182367,
+        0
+      ],
+      "available_ram_gib": 21.290679931640625,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 177152,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 35840,
+        "pilot_lr1e3_seed0/runs/progress.csv": 34816,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 29696,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 28672,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 29696
+      },
+      "gpu": "53, 161.77, 9214"
+    },
+    {
+      "time": 1795069220.3834434,
+      "cpu": [
+        8360681,
+        21193,
+        2130068,
+        1238353557,
+        294848,
+        0,
+        182379,
+        0
+      ],
+      "available_ram_gib": 21.066669464111328,
+      "steps": {
+        "pilot_lr3e4_seed1/runs/progress.csv": 179200,
+        "pilot_lr3e4_seed0/runs/progress.csv": 0,
+        "pilot_lr3e3_seed0/runs/progress.csv": 38912,
+        "pilot_lr1e3_seed0/runs/progress.csv": 37888,
+        "drawer_open_visual_sparse/runs/seed603/progress.csv": 31744,
+        "drawer_open_visual_sparse/runs/seed602/progress.csv": 30720,
+        "drawer_open_visual_sparse/runs/seed601/progress.csv": 31744
+      },
+      "gpu": "29, 129.31, 9214"
+    }
+  ],
+  "aggregate_training_steps_per_second": 1591.1114938814144
+}
