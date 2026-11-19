@@ -1,0 +1,23 @@
+[
+  {
+    "time": 1795066159.1672957,
+    "available_ram_mib": 57051.4921875,
+    "gpu_memory_mib": 16.0,
+    "gpu_utilization_percent": 0.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066164.1849632,
+    "available_ram_mib": 51110.2734375,
+    "gpu_memory_mib": 2387.0,
+    "gpu_utilization_percent": 5.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066169.2039793,
+    "available_ram_mib": 50359.0078125,
+    "gpu_memory_mib": 2649.0,
+    "gpu_utilization_percent": 15.0,
+    "gpu_total_mib": 32607.0
+  }
+]

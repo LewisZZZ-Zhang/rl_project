@@ -1,0 +1,75 @@
+{
+  "phase": "exploratory",
+  "task": "open_drawer",
+  "seeds": [
+    601,
+    602,
+    603
+  ],
+  "steps": 1003520,
+  "envs": 4,
+  "horizon": 250,
+  "learning_rate": 0.0003,
+  "eval_every": 100352,
+  "eval_state_ids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "reward": "drawer_reach_pull_potential_v1",
+  "observation_dim": 8,
+  "observation_mode": "proprio8_rgb",
+  "device": "cuda",
+  "fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "reward_source_sha256": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+  "source_config": "configs/reward-open-drawer-visual-long.json",
+  "source_config_sha256": "4f553e875f2ac62982500fa04c9fb19d8c85d10cf7242dc1c83adc65c8bc9a2d",
+  "source_fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.5.1+cu124",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+  "engineering_smoke": false,
+  "retained_steps": [
+    100352,
+    501760
+  ]
+}

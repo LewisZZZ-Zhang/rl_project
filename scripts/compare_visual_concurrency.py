@@ -8,18 +8,21 @@ import json
 import os
 from pathlib import Path
 import signal
+import shutil
 import subprocess
 import time
 
 
-def resources():
+def resources(native=False):
     memory = {line.split(":")[0]: int(line.split()[1])
               for line in Path("/proc/meminfo").read_text().splitlines()}
     gpu = subprocess.check_output([
-        "/usr/lib/wsl/lib/nvidia-smi", "--query-gpu=memory.used,utilization.gpu",
+        shutil.which("nvidia-smi") if native else "/usr/lib/wsl/lib/nvidia-smi",
+        "--query-gpu=memory.used,utilization.gpu,memory.total",
         "--format=csv,noheader,nounits"], text=True).strip().split(",")
     return {"time": time.time(), "available_ram_mib": memory["MemAvailable"] / 1024,
-            "gpu_memory_mib": float(gpu[0]), "gpu_utilization_percent": float(gpu[1])}
+            "gpu_memory_mib": float(gpu[0]), "gpu_utilization_percent": float(gpu[1]),
+            "gpu_total_mib": float(gpu[2])}
 
 
 def measure(jobs, args):
@@ -33,17 +36,20 @@ def measure(jobs, args):
             logs.append(log)
             # Use the same engineering seed in each independent process to
             # compare the same rollout workload, not different policies.
-            command = ["bash", "scripts/with_wsl_gpu_rendering.sh", str(args.vision_python),
+            rendering = "scripts/with_native_gpu_rendering.sh" if args.native else "scripts/with_wsl_gpu_rendering.sh"
+            context = "native migration benchmark" if args.native else "state ladder finished; visual research held"
+            command = ["bash", rendering, str(args.vision_python),
                        "scripts/benchmark_visual_ppo.py", "--task", args.task,
                        "--steps", str(args.steps), "--seed", "997",
                        "--output", str(root / f"worker{index}.json"), "--context",
-                       f"{jobs} concurrent engineering jobs; state ladder finished; visual research held"]
+                       f"{jobs} concurrent engineering jobs; {context}"]
             processes.append(subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                                start_new_session=True))
         while any(p.poll() is None for p in processes):
-            sample = resources()
+            sample = resources(args.native)
             samples.append(sample)
-            if sample["available_ram_mib"] < 1536 or sample["gpu_memory_mib"] > 7680:
+            gpu_limit = sample["gpu_total_mib"] * 0.9 if args.native else 7680
+            if sample["available_ram_mib"] < 1536 or sample["gpu_memory_mib"] > gpu_limit:
                 raise RuntimeError("Insufficient resource headroom; stop only these engineering probes")
             if any(p.poll() not in (None, 0) for p in processes):
                 raise RuntimeError("A benchmark process failed; retain logs")
@@ -86,7 +92,8 @@ def measure(jobs, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--campaign", type=Path, required=True)
+    parser.add_argument("--campaign", type=Path)
+    parser.add_argument("--native", action="store_true", help="Native EGL migration benchmark")
     parser.add_argument("--task", choices=["open_drawer", "place_bowl"], required=True)
     parser.add_argument("--vision-python", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=4096)
@@ -97,12 +104,15 @@ def main():
         parser.error("Steps must be a positive multiple of 1024")
     if len(set(args.jobs)) != len(args.jobs):
         parser.error("Do not repeat a concurrency level")
-    gate = json.loads((args.campaign / "status.json").read_text())
-    if gate["phase"] != "visual_comparison_required" or gate["task"] != args.task:
-        parser.error("Wait for the state ladder to finish and require this visual comparison")
-    status = json.loads((Path(gate["state_runs"]) / "status.json").read_text())
-    if status["active"] or len(status["exit_codes"]) != 3 or any(status["exit_codes"].values()):
-        parser.error("State runs have not all completed successfully")
+    if not args.native:
+        if args.campaign is None:
+            parser.error("WSL benchmark requires the state campaign")
+        gate = json.loads((args.campaign / "status.json").read_text())
+        if gate["phase"] != "visual_comparison_required" or gate["task"] != args.task:
+            parser.error("Wait for the state ladder to finish and require this visual comparison")
+        status = json.loads((Path(gate["state_runs"]) / "status.json").read_text())
+        if status["active"] or len(status["exit_codes"]) != 3 or any(status["exit_codes"].values()):
+            parser.error("State runs have not all completed successfully")
     args.output.mkdir(parents=True, exist_ok=False)
     results = [measure(jobs, args) for jobs in args.jobs]
     comparison = {"measurements": results,

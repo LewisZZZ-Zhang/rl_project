@@ -1,0 +1,36 @@
+{
+  "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657",
+  "episodes": [
+    {
+      "state": 30,
+      "old_steps": 250,
+      "new_steps": 250,
+      "old_success": false,
+      "new_success": false,
+      "final_gap_delta": -0.0007552211641588258,
+      "max_action_delta": 2.0,
+      "initial_frame_mean_absolute_delta": 0.34048828125
+    },
+    {
+      "state": 31,
+      "old_steps": 250,
+      "new_steps": 250,
+      "old_success": false,
+      "new_success": false,
+      "final_gap_delta": -0.01095238069305085,
+      "max_action_delta": 2.0,
+      "initial_frame_mean_absolute_delta": 0.33544596354166667
+    },
+    {
+      "state": 32,
+      "old_steps": 250,
+      "new_steps": 250,
+      "old_success": false,
+      "new_success": false,
+      "final_gap_delta": -0.0004562057080430282,
+      "max_action_delta": 2.0,
+      "initial_frame_mean_absolute_delta": 0.3481575520833333
+    }
+  ],
+  "smoke_model_verified": true
+}

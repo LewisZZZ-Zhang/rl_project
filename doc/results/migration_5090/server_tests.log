@@ -1,0 +1,42 @@
+...........                                                              [100%]
+=============================== warnings summary ===============================
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../../miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_mathtext.py:45
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+tests/test_reward_shaping.py::DrawerRewardTest::test_matched_transition_and_timeout
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+tests/test_reward_shaping.py::DrawerRewardTest::test_matched_transition_and_timeout
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:8: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+tests/test_reward_shaping.py::DrawerRewardTest::test_matched_transition_and_timeout
+  /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:9: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 17 warnings in 11.90s

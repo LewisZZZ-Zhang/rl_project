@@ -1,6 +1,20 @@
 # PPO 具身智能课程项目
 
-使用 PPO 研究一个固定具身任务的学习表现与局限。首个任务选定为 LIBERO `libero_90` 中的 `KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet`（关闭柜子最上层抽屉），已完成状态输入下的两组、各五个 seed 正式对照。
+使用 PPO 研究一个固定具身任务的学习表现与局限。首个任务为 LIBERO 关闭顶层抽屉，随后研究 8 维自身状态、视觉和奖励的任务阶梯。当前按用户决定，在 galaxea-5090 从零重跑全部有效实验，新的主结论只使用这轮结果。
+
+## 当前主实验：5090 全量复现
+
+固定 [47 次训练清单](configs/native-5090/rebaseline.json)，共 23,435,264 个训练转移；阶段与判据见 [计划第 16 节](doc/PROJECT_PLAN.md)。独立环境 `rl-ppo-5090` 使用 PyTorch 2.7.1+cu128 和 NVIDIA EGL，环境清单为 [requirements-native-5090-lock.txt](requirements-native-5090-lock.txt)。无视觉模型按原方案在服务器 CPU 上训练，视觉模型使用 RTX 5090。
+
+```bash
+conda activate rl-ppo-5090
+bash scripts/with_native_gpu_rendering.sh python scripts/run_rebaseline_5090.py \
+  --output outputs/native_5090_rebaseline
+```
+
+调度器锁定配置及源码哈希、从零训练、记录真实退出状态，逐阶段审计并保存固定回放。运行中的同目录有锁；未完成训练不会被静默覆盖重试。原始训练、权重和视频留在 outputs，不纳入 Git。
+
+[当前主报告](doc/REPORT.md)标注复现进度，旧结果已移至 [历史报告](doc/REPORT_4070_HISTORY.md)。下方旧环境、旧路径和旧成绩属于可追溯的历史说明，不进入当前统计。[展示稿](doc/SLIDES.html)仍为旧平台历史版本，待复现报告完成后同步更新。
 
 ## 目录
 
@@ -38,7 +52,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.train \
 
 实验目录保存配置清单、实际源码快照、逐回合训练日志、验证结果和模型及归一化统计。每次运行要求新的输出目录，以免覆盖已有结果。
 
-## 当前状态
+## 旧工作站状态（历史）
 
 Conda 环境与 LIBERO 已就绪。v2 协议通过接口、确定性 reset、跨回合相同动作轨迹重现和目标抽屉成功判据检查。早期 85 维 v1 预实验发现了软重置未清空夹爪累积命令的问题，其曲线仅保留为诊断历史，不能作为正式效果结论。v2 的 seed 0 预实验已完成：学习率 0.0003、0.001、0.003 的最终验证成功率分别为 100%、100%、30%。这些预实验用于选参。正式两组各五个新 seed 已全部完成：A=0.0003 的测试成功率为 100% ± 0 个百分点，B=0.003 为 68% ± 43.2 个百分点（跨训练 seed 的均值 ± 样本标准差）。B 的五个结果为 100%、0%、50%、100%、90%，不能解释为必然失败。六张正式图及审计证据见 [结果目录](doc/results/study_v2_lr/)。详见[实验记录](doc/RESEARCH_LOG.md)和[方法说明](doc/METHODS.md)。
 
@@ -67,7 +81,7 @@ MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m rl_project.eval
 
 项目安排见 [PROJECT_PLAN](doc/PROJECT_PLAN.md)。
 
-## 正式对照实验
+## 原学习率对照复现说明（历史）
 
 学习率 A=0.0003、B=0.003，其他设置相同；两组各五个独立训练 seed，预算各 200,704 步。运行前冻结源码和依赖指纹，测试分区不用于调参或选择最佳模型。
 
@@ -96,7 +110,7 @@ python scripts/build_slides.py
 
 - [研究报告](doc/REPORT.md)与 [PDF](doc/REPORT.pdf)：方法、预实验、完整正式结果和局限。
 - [报告浏览版](doc/REPORT.html)：从 Markdown 原文生成，适合阅读和打印；使用独立工具环境中的 `requirements-presentation.txt` 依赖运行 `python scripts/build_report.py --pdf doc/REPORT.pdf` 可重新导出。
-- [13 页展示稿](doc/SLIDES.html)与 [PDF](doc/SLIDES.pdf)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
+- [历史版 13 页展示稿](doc/SLIDES.html)与 [PDF](doc/SLIDES.pdf)：用浏览器打开，支持方向键翻页、演示模式和打印；每页含可展开讲稿，建议时间共 10 分钟。保留仓库相对目录以加载图片。
 - 展示稿模板为 `doc/SLIDES.template.html`，修改后运行 `scripts/build_slides.py`。正式结果缺失时显示“待完成”，不会用预实验替代。
 - 可选排版检查：在独立工具环境安装 Playwright 1.56.0 及匹配 Chromium 后运行 `python scripts/check_slides.py`。它检查本地图片、导航和横向溢出，并导出截图与 PDF 到 `.runtime/slide-review/`。Linux 还需浏览器依赖及可用中文字体；这些工具不属于冻结的训练环境。
 

@@ -1,0 +1,179 @@
+{
+  "platform": "galaxea-5090",
+  "runtime": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+  },
+  "stages": [
+    {
+      "name": "pilot_lr3e4_seed0",
+      "kind": "pilot",
+      "seed": 0,
+      "learning_rate": 0.0003,
+      "steps": 200704,
+      "training_runs": 1
+    },
+    {
+      "name": "pilot_lr3e4_seed1",
+      "kind": "pilot",
+      "seed": 1,
+      "learning_rate": 0.0003,
+      "steps": 200704,
+      "training_runs": 1
+    },
+    {
+      "name": "pilot_lr1e3_seed0",
+      "kind": "pilot",
+      "seed": 0,
+      "learning_rate": 0.001,
+      "steps": 200704,
+      "training_runs": 1
+    },
+    {
+      "name": "pilot_lr3e3_seed0",
+      "kind": "pilot",
+      "seed": 0,
+      "learning_rate": 0.003,
+      "steps": 200704,
+      "training_runs": 1
+    },
+    {
+      "name": "course_ab",
+      "kind": "study",
+      "config": "configs/native-5090/rebaseline/study-v2-lr-confirmatory.json",
+      "steps": 200704,
+      "training_runs": 10,
+      "config_sha256": "9289dd3cfd0f7290f72dc0a913a3091ba792302b57b6b30ae98bb5ab8a3de005"
+    },
+    {
+      "name": "bowl_state_pilot",
+      "kind": "bowl",
+      "config": "configs/native-5090/rebaseline/bowl-proprio-pilot.json",
+      "steps": 51200,
+      "training_runs": 3,
+      "config_sha256": "a4ff8c8cd63e8bffda08253fe03276d8eb41d7d459e082ea5ae18686cd4d66c8"
+    },
+    {
+      "name": "drawer_close_state",
+      "kind": "drawer",
+      "config": "configs/native-5090/rebaseline/drawer-proprio-pilot.json",
+      "steps": 200704,
+      "training_runs": 3,
+      "config_sha256": "a30a5d248db990b36e947fedebc62736464fefb2f3ec42bce83a00134c4f19be"
+    },
+    {
+      "name": "microwave_state_short",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/ladder-microwave-proprio.json",
+      "steps": 200704,
+      "training_runs": 3,
+      "config_sha256": "417c214943b0eeabdab1de8e346a07953cf46493a9cabbc4a8abc91e956fe834"
+    },
+    {
+      "name": "microwave_state_long",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/ladder-microwave-proprio-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "656102fa28eaeab88ae386adc6de86013e7df5dc027e19216f4011faa46ad178"
+    },
+    {
+      "name": "drawer_open_state_short",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/ladder-open-drawer-proprio.json",
+      "steps": 200704,
+      "training_runs": 3,
+      "config_sha256": "768f54faf326aed5132c186817dd1989d5502f5b5af811fc66bf1a64879dc5d4"
+    },
+    {
+      "name": "drawer_open_state_long",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/ladder-open-drawer-proprio-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "fcbfff88b154a0c9cd848b3d63df83c3dd2c3c90300941eef5948d77a3c70fbd"
+    },
+    {
+      "name": "drawer_open_visual_sparse",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "43e3bd3f873a05e6e6b434c31255e70b037bec042f26bc4c5825d0f59a219ada"
+    },
+    {
+      "name": "drawer_open_state_shaped",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/reward-open-drawer-state-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "eced6e890bb86788f191e305c8eb793aa2c5d7d8c3564047bd1847466b1063fd"
+    },
+    {
+      "name": "drawer_open_visual_shaped",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/reward-open-drawer-visual-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "fdf4dc1b84e4c208013a792bdd02099226154c68d2b6bc7f07f5ccf6b180303e"
+    },
+    {
+      "name": "bowl_visual_shaped_short",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/reward-place-bowl-visual-short.json",
+      "steps": 200704,
+      "training_runs": 3,
+      "config_sha256": "368f609cf1496ffc8e04f41bd600347042b211769a27d276d8d9903593090e23"
+    },
+    {
+      "name": "bowl_visual_shaped_long",
+      "kind": "native",
+      "config": "configs/native-5090/rebaseline/reward-place-bowl-visual-long.json",
+      "steps": 1003520,
+      "training_runs": 3,
+      "config_sha256": "b8a8453d73cf6d6e1e64906739fc20ee6e4b5059d39baad3dce60d84f32bed51"
+    }
+  ],
+  "total_training_runs": 47,
+  "total_training_transitions": 23435264,
+  "references": {
+    "configs/native-5090/rebaseline/study-v2-lr-confirmatory.json": "configs/study-v2-lr-confirmatory.json",
+    "configs/native-5090/rebaseline/bowl-proprio-pilot.json": "configs/bowl-proprio-pilot.json",
+    "configs/native-5090/rebaseline/drawer-proprio-pilot.json": "configs/drawer-proprio-pilot.json",
+    "configs/native-5090/rebaseline/ladder-microwave-proprio.json": "configs/ladder-microwave-proprio.json",
+    "configs/native-5090/rebaseline/ladder-microwave-proprio-long.json": "configs/ladder-microwave-proprio-long.json",
+    "configs/native-5090/rebaseline/ladder-open-drawer-proprio.json": "configs/ladder-open-drawer-proprio.json",
+    "configs/native-5090/rebaseline/ladder-open-drawer-proprio-long.json": "configs/ladder-open-drawer-proprio-long.json",
+    "configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json": "configs/ladder-open-drawer-visual-long.json",
+    "configs/native-5090/rebaseline/reward-open-drawer-state-long.json": "configs/reward-open-drawer-state-long.json",
+    "configs/native-5090/rebaseline/reward-open-drawer-visual-long.json": "configs/reward-open-drawer-visual-long.json",
+    "configs/native-5090/rebaseline/reward-place-bowl-visual-short.json": "configs/reward-place-bowl-visual-short.json",
+    "configs/native-5090/rebaseline/reward-place-bowl-visual-long.json": "configs/reward-place-bowl-visual-long.json"
+  },
+  "source_config_sha256": {
+    "configs/study-v2-lr-confirmatory.json": "7dfd539f39244021a8886f7632fb3dc5e13bed9b0d8a09dbf772e4b44076309b",
+    "configs/bowl-proprio-pilot.json": "aee9ea35553fc1e04b2af65537edd9b6f0f93011697b9245c97c58bf88d2acf0",
+    "configs/drawer-proprio-pilot.json": "c7685f621e31d76cdf630a00ccee328bd34fd7062109325742d8250c9ff7280a",
+    "configs/ladder-microwave-proprio.json": "34137bd6c1430394810ac4173f9a2ba6ed12f1fd3bfeffd156bb6813f8bd2bb3",
+    "configs/ladder-microwave-proprio-long.json": "bcf7b4fda953715e491d5358d57f22d9d870d838f89408251f1ba7c8498b36d6",
+    "configs/ladder-open-drawer-proprio.json": "efdb610f7379670f130d81cb30f0805411b9bfcdaa3f6c97dd1333c3882aa660",
+    "configs/ladder-open-drawer-proprio-long.json": "409ac2dc44bb2c57068653536419e7098ef71fb85a15a131a066218a4aa03f26",
+    "configs/ladder-open-drawer-visual-long.json": "632ec1e409a31e3dbf9326b51b84b4078799e46f197e691428c935c5ded0005d",
+    "configs/reward-open-drawer-state-long.json": "0a1117b0f321a7485f4c75634334bfd7c8a4e041cfc9ac661641ebd71c9f1b68",
+    "configs/reward-open-drawer-visual-long.json": "4f553e875f2ac62982500fa04c9fb19d8c85d10cf7242dc1c83adc65c8bc9a2d",
+    "configs/reward-place-bowl-visual-short.json": "9bc9e38919545bea2f21f310d206f27e81d80665ea09e712817b29009692d5b5",
+    "configs/reward-place-bowl-visual-long.json": "ca50e231581f66bf6ff546225e7bd701967d0e4ed3aa54318b5a0d60c10e0228"
+  },
+  "generator_sha256": "943418d53377df5ee31d93e33317c58d1ae53003db1efe6a9c4de700064c6954",
+  "scheduler_sha256": "4ee2d77ba77d8da242be77c64f30d00666f52ae8091df13c322cf2b90b1a14ff",
+  "scope": "All valid report-bearing experiments, fixed historical seeds and budgets. Old faulty v1 runs and engineering probes remain historical diagnostics. All listed stages run regardless of intermediate success."
+}

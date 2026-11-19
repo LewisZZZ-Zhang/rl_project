@@ -35,6 +35,17 @@ def test_code_changes_are_not_hidden_by_modality_difference():
         module["validate_pair"](state, visual)
 
 
+def test_native_lineage_can_differ_but_actual_trainer_must_match():
+    state, visual = configs()
+    for index, config in enumerate((state, visual)):
+        config.update(source_config=f"source{index}.json", source_config_sha256=str(index),
+                      source_fingerprint={"historical": index}, native_source_sha256="same")
+    module["validate_pair"](state, visual)
+    visual["native_source_sha256"] = "different"
+    with pytest.raises(ValueError, match="matched"):
+        module["validate_pair"](state, visual)
+
+
 def test_end_of_budget_uses_last_update_even_if_score_is_worse():
     early = {"seed": 601, "step": 1003520, "evaluation": 10, "success_rate": 1.0}
     final = dict(early, evaluation=11, success_rate=0.2)

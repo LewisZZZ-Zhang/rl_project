@@ -1,0 +1,323 @@
+{
+  "runtime": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "episodes": [
+    {
+      "seed": 601,
+      "state": 30,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14158431668873517,
+      "native_gap": 0.14082909552457634,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 31,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1410936208479262,
+      "native_gap": 0.13014124015487535,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 32,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14143681659686744,
+      "native_gap": 0.1409806108888244,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 33,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14159566728323406,
+      "native_gap": 0.12191768263605679,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 34,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14,
+      "native_gap": 0.1414658014318851,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 35,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1414322976548655,
+      "native_gap": 0.13890279962769703,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 36,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14156236873173245,
+      "native_gap": 0.14165903489601855,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 37,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14165876237622677,
+      "native_gap": 0.14148924412389738,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 38,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.11069678711396796,
+      "native_gap": 0.14,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 601,
+      "state": 39,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1411840841719656,
+      "native_gap": 0.1416021952736822,
+      "model_sha256": "1d6bf57a3e9fe08c998abe8630b68a3b987548e6a21f4d10711e26da37b06657"
+    },
+    {
+      "seed": 602,
+      "state": 30,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1416592494174275,
+      "native_gap": 0.14165967265945886,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 31,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1410767962153526,
+      "native_gap": 0.13578924675672724,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 32,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14148066742419646,
+      "native_gap": 0.14,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 33,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14165984909000726,
+      "native_gap": 0.1416600904190439,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 34,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1416580619917121,
+      "native_gap": 0.14103050661820485,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 35,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1416286092971045,
+      "native_gap": 0.14119388592312218,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 36,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.1404547414617384,
+      "native_gap": 0.14166003002177754,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 37,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14165892190839446,
+      "native_gap": 0.14165873327036646,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 38,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14165891593156726,
+      "native_gap": 0.14165885177193038,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 602,
+      "state": 39,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14165983884074154,
+      "native_gap": 0.14165977969743837,
+      "model_sha256": "cce799ba3a91f84980ca5387327c7b725e6189cd52c3dcc1b5918b0975976d4d"
+    },
+    {
+      "seed": 603,
+      "state": 30,
+      "steps": 250,
+      "original_success": 0.0,
+      "native_success": 0,
+      "original_gap": 0.14065614140857657,
+      "native_gap": 0.1414482669495427,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 31,
+      "steps": 42,
+      "original_success": 1.0,
+      "native_success": 1,
+      "original_gap": 0.0,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 32,
+      "steps": 250,
+      "original_success": 1.0,
+      "native_success": 0,
+      "original_gap": 0.0,
+      "native_gap": 0.14,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 33,
+      "steps": 68,
+      "original_success": 1.0,
+      "native_success": 1,
+      "original_gap": 0.0,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 34,
+      "steps": 49,
+      "original_success": 0.0,
+      "native_success": 1,
+      "original_gap": 0.03324897681162421,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 35,
+      "steps": 250,
+      "original_success": 1.0,
+      "native_success": 0,
+      "original_gap": 0.0,
+      "native_gap": 0.1416585931264394,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 36,
+      "steps": 55,
+      "original_success": 1.0,
+      "native_success": 1,
+      "original_gap": 0.0,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 37,
+      "steps": 40,
+      "original_success": 1.0,
+      "native_success": 1,
+      "original_gap": 0.0,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 38,
+      "steps": 45,
+      "original_success": 1.0,
+      "native_success": 1,
+      "original_gap": 0.0,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    },
+    {
+      "seed": 603,
+      "state": 39,
+      "steps": 42,
+      "original_success": 0.0,
+      "native_success": 1,
+      "original_gap": 0.1416586820193288,
+      "native_gap": 0.0,
+      "model_sha256": "c5ca7877ff07791c160b3f980fe5f36afab680fa638ba5915c810be7e23818c2"
+    }
+  ],
+  "scope": "migration validation of fixed original final policies"
+}

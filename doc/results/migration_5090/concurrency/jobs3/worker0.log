@@ -1,0 +1,153 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Using cuda device
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 250      |
+|    ep_rew_mean     | 0        |
+|    success_rate    | 0        |
+| time/              |          |
+|    fps             | 343      |
+|    iterations      | 1        |
+|    time_elapsed    | 2        |
+|    total_timesteps | 1024     |
+---------------------------------
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 250          |
+|    ep_rew_mean          | 0            |
+|    success_rate         | 0            |
+| time/                   |              |
+|    fps                  | 314          |
+|    iterations           | 2            |
+|    time_elapsed         | 6            |
+|    total_timesteps      | 2048         |
+| train/                  |              |
+|    approx_kl            | 0.0114849415 |
+|    clip_fraction        | 0.152        |
+|    clip_range           | 0.2          |
+|    entropy_loss         | -9.93        |
+|    explained_variance   | 0.529        |
+|    learning_rate        | 0.0003       |
+|    loss                 | -0.0293      |
+|    n_updates            | 10           |
+|    policy_gradient_loss | -0.023       |
+|    std                  | 0.999        |
+|    value_loss           | 0.102        |
+------------------------------------------
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 250         |
+|    ep_rew_mean          | 0           |
+|    success_rate         | 0           |
+| time/                   |             |
+|    fps                  | 311         |
+|    iterations           | 3           |
+|    time_elapsed         | 9           |
+|    total_timesteps      | 3072        |
+| train/                  |             |
+|    approx_kl            | 0.013502396 |
+|    clip_fraction        | 0.174       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -9.92       |
+|    explained_variance   | 0.632       |
+|    learning_rate        | 0.0003      |
+|    loss                 | -0.0328     |
+|    n_updates            | 20          |
+|    policy_gradient_loss | -0.0241     |
+|    std                  | 0.996       |
+|    value_loss           | 0.00337     |
+-----------------------------------------
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 250         |
+|    ep_rew_mean          | 0           |
+|    success_rate         | 0           |
+| time/                   |             |
+|    fps                  | 309         |
+|    iterations           | 4           |
+|    time_elapsed         | 13          |
+|    total_timesteps      | 4096        |
+| train/                  |             |
+|    approx_kl            | 0.009538536 |
+|    clip_fraction        | 0.119       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -9.89       |
+|    explained_variance   | 0.706       |
+|    learning_rate        | 0.0003      |
+|    loss                 | -0.0357     |
+|    n_updates            | 30          |
+|    policy_gradient_loss | -0.0205     |
+|    std                  | 0.994       |
+|    value_loss           | 0.00169     |
+-----------------------------------------
+{
+  "kind": "engineering throughput probe, not a research score",
+  "task": "open_drawer",
+  "seed": 997,
+  "envs": 4,
+  "horizon": 250,
+  "steps": 4096,
+  "rollouts": 4,
+  "rollout_seconds": 11.155297908000648,
+  "optimizer_seconds": 2.4081635970505886,
+  "training_seconds": 13.563461505051237,
+  "training_wall_start": 1795066199.7126245,
+  "training_wall_end": 1795066213.2760866,
+  "steps_per_second_including_optimizer": 301.9878073509914,
+  "torch_peak_allocated_mib": 203.1044921875,
+  "runtime": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "benchmark_sha256": "d71e5385d54d62ad86c7d3b84694fa7dcd1a3156c4dea4645961f62e1bc7e022",
+  "context": "3 concurrent engineering jobs; native migration benchmark",
+  "limits": "Short throughput sample, excludes startup and validation; compare concurrent windows and resource conditions before drawing conclusions."
+}

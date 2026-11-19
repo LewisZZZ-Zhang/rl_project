@@ -27,7 +27,8 @@ def main():
                             for file in ("summary.json", "evidence.zip")}
     for mode in ("state", "visual"):
         sparse, shaped = configs[mode + "_sparse"], configs[mode + "_shaped"]
-        ignored = {"reward", "reward_source_sha256", "trainer_source_sha256"}
+        ignored = {"reward", "reward_source_sha256", "trainer_source_sha256",
+                   "source_config", "source_config_sha256", "source_fingerprint"}
         if {k: v for k, v in sparse.items() if k not in ignored} != {
                 k: v for k, v in shaped.items() if k not in ignored}:
             raise ValueError("Reward arms differ in other settings")

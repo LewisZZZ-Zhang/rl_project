@@ -14,7 +14,8 @@ def validate_pair(state, visual):
     if (state["observation_mode"] != "proprio8" or visual["observation_mode"] != "proprio8_rgb"
             or state["observation_dim"] != 8 or visual["observation_dim"] != 8):
         raise ValueError("Require eight robot sensors in both modalities")
-    exceptions = {"observation_mode", "device", "fingerprint"}
+    exceptions = {"observation_mode", "device", "fingerprint",
+                  "source_config", "source_config_sha256", "source_fingerprint"}
     if {k: v for k, v in state.items() if k not in exceptions} != {
             k: v for k, v in visual.items() if k not in exceptions}:
         raise ValueError("Task, seeds, budget, reward or other protocol fields are not matched")

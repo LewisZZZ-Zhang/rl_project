@@ -133,6 +133,8 @@ def main():
     module = {"original_sparse": "rl_project.ladder_train",
               "drawer_reach_pull_potential_v1": "rl_project.reward_train",
               "bowl_reach_place_potential_v1": "rl_project.bowl_reward_train"}[config["reward"]]
+    if "native_source_sha256" in config:
+        module = "rl_project.native_train"
     run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)

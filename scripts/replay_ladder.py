@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--video", action="store_true")
+    parser.add_argument("--allow-torch-version-change", action="store_true",
+                        help="Migration check only: permit a different torch build and record both runtimes")
     parser.add_argument("--intermediate-step", type=int,
                         help="Replay a copied scheduled checkpoint, loading latest_model and its matching statistics")
     parser.add_argument("--action-seed", type=int,
@@ -35,8 +37,12 @@ def main():
         if not 0 < step < config["steps"] or step % config["eval_every"]:
             raise ValueError("Expected a scheduled intermediate checkpoint")
         prefix = "latest"
-    if config["fingerprint"] != fingerprint():
-        raise ValueError("Replay source/runtime differs from training")
+    actual_runtime = fingerprint()
+    if config["fingerprint"] != actual_runtime:
+        if not args.allow_torch_version_change:
+            raise ValueError("Replay source/runtime differs from training")
+        from rl_project.native_train import check_runtime_change
+        check_runtime_change(config["fingerprint"], actual_runtime)
     if manifest["seed"] != config["seeds"][0]:
         raise ValueError("Replay must use predetermined first seed")
     vision = config["observation_mode"] == "proprio8_rgb"
@@ -100,6 +106,8 @@ def main():
                 if writer:
                     writer.close()
         report = {"seed": manifest["seed"], "observation_mode": config["observation_mode"],
+                  "training_fingerprint": config["fingerprint"], "replay_fingerprint": actual_runtime,
+                  "torch_version_change_authorized": args.allow_torch_version_change,
                   "action_mode": "sampled" if args.action_seed is not None else "deterministic",
                   "action_seed_base": args.action_seed, "checkpoint_steps": model.num_timesteps, "inference_device": device, "checkpoint_kind": prefix,
                   "model_sha256": hashlib.sha256((args.run / f"{prefix}_model.zip").read_bytes()).hexdigest(),

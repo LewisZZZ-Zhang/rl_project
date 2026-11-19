@@ -1,0 +1,37 @@
+[
+  {
+    "time": 1795066194.3036003,
+    "available_ram_mib": 57034.4140625,
+    "gpu_memory_mib": 16.0,
+    "gpu_utilization_percent": 0.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066199.3227327,
+    "available_ram_mib": 41584.20703125,
+    "gpu_memory_mib": 4915.0,
+    "gpu_utilization_percent": 74.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066204.342158,
+    "available_ram_mib": 37764.234375,
+    "gpu_memory_mib": 7909.0,
+    "gpu_utilization_percent": 67.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066209.364677,
+    "available_ram_mib": 37676.75,
+    "gpu_memory_mib": 7909.0,
+    "gpu_utilization_percent": 33.0,
+    "gpu_total_mib": 32607.0
+  },
+  {
+    "time": 1795066214.385963,
+    "available_ram_mib": 52577.05078125,
+    "gpu_memory_mib": 2693.0,
+    "gpu_utilization_percent": 31.0,
+    "gpu_total_mib": 32607.0
+  }
+]

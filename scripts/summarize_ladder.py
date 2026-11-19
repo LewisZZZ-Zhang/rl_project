@@ -77,6 +77,9 @@ def audit(runs, config_path):
             "drawer_reach_pull_potential_v1": "reward_train.py",
             "bowl_reach_place_potential_v1": "bowl_reward_train.py",
         }
+        if "native_source_sha256" in config:
+            if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
+                raise ValueError("Native training source differs from the hardware profile")
         if config["reward"] != "original_sparse":
             reward_file = reward_sources[config["reward"]]
             source_checks = {reward_file: config["reward_source_sha256"]}

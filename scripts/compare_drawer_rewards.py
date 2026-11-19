@@ -27,6 +27,9 @@ def read_group(directory, shaped):
             manifest = json.loads(z.read(prefix + "manifest.json"))
             if manifest["config"] != cfg or manifest["test_evaluated"] or s["actual_model_steps"] != cfg["steps"]:
                 raise ValueError("Model evidence differs from experiment")
+            if "native_source_sha256" in cfg:
+                if hashes[prefix + "source/native_train.py"] != cfg["native_source_sha256"]:
+                    raise ValueError("Native trainer differs from frozen configuration")
             if shaped and hashes[prefix + "source/reward_train.py"] != cfg["reward_source_sha256"]:
                 raise ValueError("Reward code differs from frozen configuration")
             if shaped and cfg["observation_mode"] == "proprio8":
@@ -74,8 +77,10 @@ def main():
     args = parser.parse_args()
     control_cfg, control = read_group(args.control, False)
     treat_cfg, treatment = read_group(args.treatment, True)
-    if {k: v for k, v in treat_cfg.items() if k not in ("reward", "reward_source_sha256", "trainer_source_sha256")} != {
-            k: v for k, v in control_cfg.items() if k != "reward"}:
+    ignored = {"reward", "reward_source_sha256", "trainer_source_sha256",
+               "source_config", "source_config_sha256", "source_fingerprint"}
+    if {k: v for k, v in treat_cfg.items() if k not in ignored} != {
+            k: v for k, v in control_cfg.items() if k not in ignored}:
         raise ValueError("Non-reward configuration differs")
     pairs, seeds = [], []
     for seed in control:
