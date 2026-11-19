@@ -1,0 +1,11 @@
+{
+  "files": 4,
+  "bytes": 812677236,
+  "all_sha256_matched": true,
+  "server": "galaxea-5090",
+  "local_path": ".runtime/models/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "model": "google/siglip-base-patch16-224",
+  "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "eligible_as_research": false,
+  "note": "Public model assets and engineering checks only; no formal SigLIP PPO runs yet."
+}

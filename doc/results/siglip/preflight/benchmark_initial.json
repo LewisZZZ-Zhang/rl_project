@@ -1,0 +1,135 @@
+{
+  "engineering_only": true,
+  "model": "google/siglip-base-patch16-224",
+  "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+  "parameters": 92884224,
+  "trainable_parameters": 0,
+  "raw_camera_shape": [
+    3,
+    84,
+    84
+  ],
+  "preprocessed_shape": [
+    16,
+    3,
+    224,
+    224
+  ],
+  "features": "2x2 average-pooled spatial patch grid, 3072 values per camera",
+  "preprocessing_seconds_for_16_images": 0.02075721201254055,
+  "results": {
+    "float32": {
+      "batch_vs_single_max_abs": 2.09808349609375e-05,
+      "feature_shape": [
+        16,
+        3072
+      ],
+      "all_finite": true,
+      "throughput": [
+        {
+          "images": 2,
+          "iterations": 10,
+          "seconds": 0.04956673295237124,
+          "images_per_second": 403.4964341752771,
+          "milliseconds_per_call": 4.956673295237124,
+          "peak_allocated_bytes": 419904512
+        },
+        {
+          "images": 8,
+          "iterations": 10,
+          "seconds": 0.16364650503965095,
+          "images_per_second": 488.85859175920865,
+          "milliseconds_per_call": 16.364650503965095,
+          "peak_allocated_bytes": 457128960
+        },
+        {
+          "images": 32,
+          "iterations": 10,
+          "seconds": 0.5872929129982367,
+          "images_per_second": 544.8729125068818,
+          "milliseconds_per_call": 58.72929129982367,
+          "peak_allocated_bytes": 641219584
+        },
+        {
+          "images": 64,
+          "iterations": 10,
+          "seconds": 1.2310480510350317,
+          "images_per_second": 519.8822251185934,
+          "milliseconds_per_call": 123.10480510350317,
+          "peak_allocated_bytes": 892746752
+        }
+      ]
+    },
+    "bfloat16": {
+      "batch_vs_single_max_abs": 0.0625,
+      "feature_shape": [
+        16,
+        3072
+      ],
+      "all_finite": true,
+      "relative_l2_to_fp32": 0.021010417491197586,
+      "mean_cosine_to_fp32": 0.9997808933258057,
+      "throughput": [
+        {
+          "images": 2,
+          "iterations": 10,
+          "seconds": 0.019023575994651765,
+          "images_per_second": 1051.3270483752763,
+          "milliseconds_per_call": 1.9023575994651765,
+          "peak_allocated_bytes": 228270592
+        },
+        {
+          "images": 8,
+          "iterations": 10,
+          "seconds": 0.03163350000977516,
+          "images_per_second": 2528.964546296773,
+          "milliseconds_per_call": 3.163350000977516,
+          "peak_allocated_bytes": 249946624
+        },
+        {
+          "images": 32,
+          "iterations": 10,
+          "seconds": 0.0954401780036278,
+          "images_per_second": 3352.8856158235203,
+          "milliseconds_per_call": 9.54401780036278,
+          "peak_allocated_bytes": 340533760
+        },
+        {
+          "images": 64,
+          "iterations": 10,
+          "seconds": 0.1843815430183895,
+          "images_per_second": 3471.0632611213637,
+          "milliseconds_per_call": 18.43815430183895,
+          "peak_allocated_bytes": 466821632
+        }
+      ]
+    }
+  },
+  "environment_fingerprint": {
+    "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+    "runtime_versions": {
+      "torch": "2.7.1+cu128",
+      "numpy": "1.23.5",
+      "mujoco": "2.3.7",
+      "robosuite": "1.4.0",
+      "gym": "0.25.2",
+      "gymnasium": "1.0.0",
+      "stable-baselines3": "2.4.1"
+    },
+    "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "extension_sha256": {
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+    }
+  },
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "4.51.3",
+    "pillow": "12.3.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "benchmark_source_sha256": "aa29e0527821776f418839b3b636115b91a8d4372cc69fc34735b6176b1db74c",
+  "note": "Single-process encoder throughput only; excludes environment sampling, PPO updates and multi-seed contention. BF16 and FP32 feature differences are diagnostics, not evidence of equal downstream policies."
+}

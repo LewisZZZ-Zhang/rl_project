@@ -1,0 +1,23 @@
+{
+  "engineering_only": true,
+  "precision": "bfloat16",
+  "batch_size": 8,
+  "feature_differences": {
+    "single_max_abs": 0.0,
+    "reordered_max_abs": 0.0
+  },
+  "passed": true,
+  "synthetic_training_steps": 512,
+  "timeout_observations_encoded": true,
+  "normalized_terminal_state_preserved": true,
+  "encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+  "encoder_unchanged_after_policy_initialization_and_update": true,
+  "policy_updated": true,
+  "reload_actions_exact": true,
+  "frozen_logprob_approx_kl": 0.0,
+  "policy_parameters": 829455,
+  "encoder_parameters": 92884224,
+  "encoder_trainable_parameters": 0,
+  "source_sha256": "12494fc8b2e0f4fa38f5b3fb88731543fd46d39a2e20f7a5b5d25c9dce888322",
+  "note": "Synthetic one-step timeout fixture uses captured LIBERO images. This is an implementation check, not an experiment score."
+}

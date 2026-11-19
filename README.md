@@ -19,7 +19,7 @@
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；随后增加抓取/抬升反馈也未改善原生成功，确定性接触回合由 17/30 降至 12/30。下一候选回到原奖励，检验预训练视觉表示。
 
-**最新进展：** 方法 6 已完整结束，结果与视频见[最终归档](doc/results/grasp_clearance/final/audit/summary.json)。当前准备 SigLIP 视觉编码器的工程检查，尚未启动其正式训练。
+**最新进展：** 方法 6 已完整结束，结果与视频见[最终归档](doc/results/grasp_clearance/final/audit/summary.json)。SigLIP 资产、测速与冻结管线初步检查已通过；[工程证据](doc/results/siglip/preflight/pipeline_bf16_reload.json)单独保存。下一步为真实 LIBERO 三 seed 短测，尚未启动其正式训练。
 
 ## 报告与证据
 
