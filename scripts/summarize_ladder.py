@@ -17,6 +17,8 @@ def inspect_checkpoint(run, config):
     # These checkpoints were produced locally by this experiment.
     from stable_baselines3 import PPO
     model = PPO.load(run / "final_model.zip", device="cpu")
+    if model.target_kl != config.get("target_kl"):
+        raise ValueError("Actual PPO KL target differs from the frozen protocol")
     with (run / "final_vecnormalize.pkl").open("rb") as stream:
         normalization = pickle.load(stream)
     if model.num_timesteps != config["steps"] or normalization.norm_reward:
@@ -80,6 +82,9 @@ def audit(runs, config_path):
         if "native_source_sha256" in config:
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
                 raise ValueError("Native training source differs from the hardware profile")
+        if "experiment_source_sha256" in config:
+            if hashlib.sha256((run / "source/kl_train.py").read_bytes()).hexdigest() != config["experiment_source_sha256"]:
+                raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
             reward_file = reward_sources[config["reward"]]
             source_checks = {reward_file: config["reward_source_sha256"]}

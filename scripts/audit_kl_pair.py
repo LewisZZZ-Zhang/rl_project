@@ -1,0 +1,73 @@
+"""Verify saved PPO parameters and source against the matched native controls."""
+import argparse
+import json
+from pathlib import Path
+import pickle
+
+from stable_baselines3 import PPO
+from rl_project.kl_train import digest, validate_config
+from rl_project.paths import ROOT
+
+
+def check_model(run, config, params, seed, target):
+    model = PPO.load(run / 'final_model.zip', device='cpu')
+    if (model.target_kl != target or model.num_timesteps != config['steps']
+            or model.n_envs != config['envs'] or model.seed != seed):
+        raise ValueError('Actual checkpoint seed, budget, envs or KL target mismatch')
+    for key, expected in params.items():
+        if key in ('seed', 'device', 'target_kl'):
+            continue
+        actual = getattr(model, key)
+        if key in ('learning_rate', 'clip_range') and callable(actual):
+            actual = actual(1.0)
+        if actual != expected:
+            raise ValueError(f'Actual checkpoint parameter mismatch: {key}')
+    if model.clip_range_vf is not None or not model.normalize_advantage or model.use_sde:
+        raise ValueError('Unplanned PPO option')
+    with (run / 'final_vecnormalize.pkl').open('rb') as stream:
+        norm = pickle.load(stream)
+    if (set(norm.obs_rms) != {'state'} or round(norm.obs_rms['state'].count) != config['steps'] + config['envs']
+            or norm.norm_reward or not norm.norm_obs):
+        raise ValueError('Observation normalization or checkpoint pairing differs')
+    return dict(seed=seed, target_kl=model.target_kl, steps=model.num_timesteps,
+                model_sha256=digest(run / 'final_model.zip'),
+                normalization_sha256=digest(run / 'final_vecnormalize.pkl'))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--runs', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    validate_config(config)
+    control = json.loads((ROOT / config['control_config']).read_text())
+    controls, treatment = [], []
+    for seed in control['seeds']:
+        run = ROOT / config['control_runs'] / f'seed{seed}'
+        params = json.loads((run / 'manifest.json').read_text())['ppo']
+        controls.append(check_model(run, control, params, seed, None))
+    for seed in config['seeds']:
+        run = args.runs / f'seed{seed}'
+        manifest = json.loads((run / 'manifest.json').read_text())
+        if (manifest['ppo'] != dict(config['ppo_parameters'], seed=seed)
+                or manifest['config'] != config or manifest['config_sha256'] != digest(args.config)
+                or digest(run / 'source/kl_train.py') != config['experiment_source_sha256']
+                or (manifest['project_dirty'] and not config['engineering_smoke'])):
+            raise ValueError('Intervention manifest/source mismatch')
+        item = check_model(run, config, manifest['ppo'], seed, 0.02)
+        updates = json.loads((run / 'optimizer_steps.json').read_text())
+        maximum = config['steps'] // 1024 * 40
+        if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum
+                or not 0 < updates['optimizer_steps'] <= maximum):
+            raise ValueError('Invalid measured optimizer step count')
+        item['updates'] = updates
+        treatment.append(item)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(dict(controls=controls, treatment=treatment,
+        engineering_smoke=config['engineering_smoke'], algorithm_change={'target_kl': [None, .02]}), indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()

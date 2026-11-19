@@ -1,0 +1,104 @@
+{
+  "coordinator_pid": 1740084,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "configs/native-5090/kl-drawer/smoke.json",
+        "--runs",
+        "outputs/kl_drawer/smoke/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "configs/native-5090/kl-drawer/smoke.json",
+        "--runs",
+        "outputs/kl_drawer/smoke/runs",
+        "--output",
+        "outputs/kl_drawer/smoke/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "configs/native-5090/kl-drawer/smoke.json",
+        "--runs",
+        "outputs/kl_drawer/smoke/runs",
+        "--output",
+        "outputs/kl_drawer/smoke/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/smoke/runs/seed997",
+        "--output",
+        "outputs/kl_drawer/smoke/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/smoke/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/kl_drawer/smoke/rollouts/step1024_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/kl_drawer/smoke/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/kl_drawer/smoke/rollouts/step1024_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795088070.5317488,
+  "config_sha256": "f9a34fe4efbc231e53e60ba3df156185427f5a3817d6681ceaee007e0b3f3a84",
+  "runner_sha256": "76e017c43c05919a1269cda579a6befb90b23946ee511a21f64ddf96b84a2c1f",
+  "command_index": 5,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/kl_drawer/smoke/runs/seed997/checkpoints/step1024",
+    "--intermediate-step",
+    "1024",
+    "--output",
+    "outputs/kl_drawer/smoke/rollouts/step1024_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795088110.6673777
+}

@@ -135,6 +135,8 @@ def main():
               "bowl_reach_place_potential_v1": "rl_project.bowl_reward_train"}[config["reward"]]
     if "native_source_sha256" in config:
         module = "rl_project.native_train"
+    if config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
+        module = "rl_project.kl_train"
     run_seed_jobs(config, args.runs, args.jobs, lambda seed: [sys.executable, "-m", module,
         "--config", str(args.config), "--seed", str(seed), "--output", str(args.runs / f"seed{seed}")])
     print("All matched visual seeds completed", flush=True)
