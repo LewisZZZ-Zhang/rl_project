@@ -24,6 +24,8 @@ def main():
                         help="Replay a copied scheduled checkpoint, loading latest_model and its matching statistics")
     parser.add_argument("--action-seed", type=int,
                         help="Sample actions for an exploration replay. Default uses the deterministic policy.")
+    parser.add_argument("--additional-seed", action="store_true",
+                        help="Explicit supplementary replay of another planned seed; label as post-hoc coverage")
     args = parser.parse_args()
     manifest = json.loads((args.run / "manifest.json").read_text())
     config = manifest["config"]
@@ -43,8 +45,12 @@ def main():
             raise ValueError("Replay source/runtime differs from training")
         from rl_project.native_train import check_runtime_change
         check_runtime_change(config["fingerprint"], actual_runtime)
-    if manifest["seed"] != config["seeds"][0]:
+    if manifest["seed"] not in config["seeds"]:
+        raise ValueError("Replay seed is not in the frozen configuration")
+    if manifest["seed"] != config["seeds"][0] and not args.additional_seed:
         raise ValueError("Replay must use predetermined first seed")
+    if args.additional_seed and manifest["seed"] == config["seeds"][0]:
+        raise ValueError("The first seed already belongs to the predetermined replay set")
     vision = config["observation_mode"] == "proprio8_rgb"
     raw = DummyVecEnv([lambda: LadderEnv(config["task"], "validation", config["horizon"],
                                        vision, render_mode="rgb_array")])
@@ -106,6 +112,7 @@ def main():
                 if writer:
                     writer.close()
         report = {"seed": manifest["seed"], "observation_mode": config["observation_mode"],
+                  "selection": "supplementary coverage of remaining planned seeds" if args.additional_seed else "predetermined first seed",
                   "training_fingerprint": config["fingerprint"], "replay_fingerprint": actual_runtime,
                   "torch_version_change_authorized": args.allow_torch_version_change,
                   "action_mode": "sampled" if args.action_seed is not None else "deterministic",

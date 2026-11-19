@@ -64,7 +64,7 @@ def sections(outputs, native=False):
     return result
 
 
-def compose(title, sources, state, output):
+def compose(title, sources, state, output, *, seed=601):
     width, height = 480, 360
     heading = ImageFont.truetype("DejaVuSans.ttf", 21)
     label = ImageFont.truetype("DejaVuSans.ttf", 17)
@@ -80,7 +80,7 @@ def compose(title, sources, state, output):
             records = [episode["initial"], *trajectory]
             reader = stack.enter_context(imageio.get_reader(video))
             frames, _ = imageio_ffmpeg.count_frames_and_secs(str(video))
-            if (report["seed"] != 601 or frames != len(records) or frames != episode["steps"] + 1
+            if (report["seed"] != seed or frames != len(records) or frames != episode["steps"] + 1
                     or reader.get_meta_data()["fps"] != 20
                     or [r["step"] for r in trajectory] != list(range(1, frames))):
                 raise ValueError(f"Replay timing or seed mismatch: {directory}")
@@ -106,7 +106,7 @@ def compose(title, sources, state, output):
                 canvas = Image.new("RGB", (width * len(clips), height + 128), "#16202a")
                 draw = ImageDraw.Draw(canvas)
                 draw.text((12, 5), title, font=heading)
-                draw.text((12, 34), f"Open top drawer   /   training seed 601   /   validation state {state}   /   20 Hz", font=label)
+                draw.text((12, 34), f"Open top drawer   /   training seed {seed}   /   validation state {state}   /   20 Hz", font=label)
                 for i, (name, records, reader) in enumerate(clips):
                     x = width * i
                     last = len(records) - 1
@@ -122,7 +122,7 @@ def compose(title, sources, state, output):
         if imageio_ffmpeg.count_frames_and_secs(str(tmp))[0] != count:
             raise ValueError("Rendered panel frame count differs from the source")
         tmp.replace(output)
-    output.with_suffix(".json").write_text(json.dumps(dict(title=title, state=state, fps=20, frames=count,
+    output.with_suffix(".json").write_text(json.dumps(dict(title=title, seed=seed, state=state, fps=20, frames=count,
                                                           sources=index), indent=2) + "\n")
 
 
