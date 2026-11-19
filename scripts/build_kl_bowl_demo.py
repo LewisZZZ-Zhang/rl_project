@@ -1,0 +1,32 @@
+"""Compose fixed seed 701 bowl comparisons using distance, not drawer opening."""
+import argparse
+from pathlib import Path
+from build_drawer_demo import compose
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--budget', choices=['short', 'long'], required=True)
+    parser.add_argument('--control', type=Path, required=True)
+    parser.add_argument('--treatment', type=Path, required=True)
+    args = parser.parse_args()
+    steps = (20480, 102400, 200704) if args.budget == 'short' else (100352, 501760, 1003520)
+    output = args.treatment / 'demo'
+    compose(f'Bowl placement  |  {args.budget} budget, fixed seed and state', [
+        ('No KL target', args.control / 'replay'), ('target_kl=0.02', args.treatment / 'replay')],
+        30, output / 'paired_state30.mp4', seed=701, task='place_bowl')
+    compose(f'Bowl placement progress  |  {args.budget} budget', [
+        (f'{steps[0]:,} steps', args.treatment / 'rollouts' / f'step{steps[0]}_deterministic'),
+        (f'{steps[1]:,} steps', args.treatment / 'rollouts' / f'step{steps[1]}_deterministic'),
+        (f'{steps[2]:,} steps', args.treatment / 'replay')],
+        30, output / 'progress_state30.mp4', seed=701, task='place_bowl')
+    if args.budget == 'long':
+        for step in steps[:2]:
+            compose(f'Exploration replay  |  Bowl placement at {step:,} steps', [
+                ('Deterministic action', args.treatment / 'rollouts' / f'step{step}_deterministic'),
+                ('Sampled action', args.treatment / 'rollouts' / f'step{step}_sampled')],
+                30, output / f'exploration_step{step}_state30.mp4', seed=701, task='place_bowl')
+
+
+if __name__ == '__main__':
+    main()

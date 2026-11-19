@@ -1,0 +1,73 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": null,
+      "steps": 200704,
+      "model_sha256": "64015e6f7a40bbdb3bf3f3520fd3ac85ca69c6b78aab9bfd0d3722602a7fa041",
+      "normalization_sha256": "6ef4c55492bf86bebd3af2d847c76c9f2c11c90ce9af85586aee9e517e2c9526"
+    },
+    {
+      "seed": 702,
+      "target_kl": null,
+      "steps": 200704,
+      "model_sha256": "4f4258f7d074548a21ccbc112f50d0e9ec42422bcd7a5ac3c8e97dca7da0dfe1",
+      "normalization_sha256": "75a50743a3728b9b9322e77521c6aa84824a08754362c6a9947fddee0a4b5810"
+    },
+    {
+      "seed": 703,
+      "target_kl": null,
+      "steps": 200704,
+      "model_sha256": "875a320e56195de6ee3d733a9cc1bb688726de2f4dd0ae65ac97c22649684d72",
+      "normalization_sha256": "df45cd126f50d243222dab73b5d7a40a935a94c6e494e3fc002f86a063cac6ed"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 200704,
+      "model_sha256": "a9b9d112586ae7ef7628499133f55846707d874009353d9a5ac0a138f9e90a99",
+      "normalization_sha256": "68698c8976edc9cbb3058d8734369e61f5a471d215217146db027ae866d01400",
+      "updates": {
+        "optimizer_steps": 2712,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 7840,
+        "sb3_epoch_counter": 799
+      }
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 200704,
+      "model_sha256": "498a2f1a6939d8d0b207f1e62a2181ce65a73a153d99fc96bb13e60be47d0b2c",
+      "normalization_sha256": "38737dca221da8ea2fc32fec9fa4c6e05fcf2b783e6d33ebd36d836e1112e15b",
+      "updates": {
+        "optimizer_steps": 2706,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 7840,
+        "sb3_epoch_counter": 796
+      }
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 200704,
+      "model_sha256": "583a5f7c9968859bea8dd12cb74b152381e8447d939cfa00f697a6529879db55",
+      "normalization_sha256": "6a158b52868f35a8c8426ba14ec2024ebeb2a9a9f8d16e221c40cfadf9b2a958",
+      "updates": {
+        "optimizer_steps": 2672,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 7840,
+        "sb3_epoch_counter": 785
+      }
+    }
+  ],
+  "engineering_smoke": false,
+  "algorithm_change": {
+    "target_kl": [
+      null,
+      0.02
+    ]
+  }
+}

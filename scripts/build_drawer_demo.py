@@ -64,7 +64,8 @@ def sections(outputs, native=False):
     return result
 
 
-def compose(title, sources, state, output, *, seed=601):
+def compose(title, sources, state, output, *, seed=601, task='open_drawer'):
+    task_label = {'open_drawer': 'Open top drawer', 'place_bowl': 'Place bowl in top drawer'}[task]
     width, height = 480, 360
     heading = ImageFont.truetype("DejaVuSans.ttf", 21)
     label = ImageFont.truetype("DejaVuSans.ttf", 17)
@@ -106,7 +107,7 @@ def compose(title, sources, state, output, *, seed=601):
                 canvas = Image.new("RGB", (width * len(clips), height + 128), "#16202a")
                 draw = ImageDraw.Draw(canvas)
                 draw.text((12, 5), title, font=heading)
-                draw.text((12, 34), f"Open top drawer   /   training seed {seed}   /   validation state {state}   /   20 Hz", font=label)
+                draw.text((12, 34), f"{task_label}   /   training seed {seed}   /   validation state {state}   /   20 Hz", font=label)
                 for i, (name, records, reader) in enumerate(clips):
                     x = width * i
                     last = len(records) - 1
@@ -115,14 +116,15 @@ def compose(title, sources, state, output, *, seed=601):
                     canvas.paste(last_images[i], (x, 86))
                     draw.text((x + 12, 60), name, font=label)
                     record = records[min(step, last)]
-                    opening = -100 * record["joint_qpos"]
+                    metric = (f"opening {-100 * record['joint_qpos']:.1f} cm" if task == 'open_drawer'
+                              else f"goal distance {100 * record['goal_gap']:.1f} cm")
                     status = "SUCCESS" if record["is_success"] else ("TIME LIMIT" if step >= last else "")
-                    draw.text((x + 12, height + 96), f"Step {min(step, last):3d}   |   opening {opening:.1f} cm   {status}", font=label)
+                    draw.text((x + 12, height + 96), f"Step {min(step, last):3d}   |   {metric}   {status}", font=label)
                 writer.append_data(np.asarray(canvas))
         if imageio_ffmpeg.count_frames_and_secs(str(tmp))[0] != count:
             raise ValueError("Rendered panel frame count differs from the source")
         tmp.replace(output)
-    output.with_suffix(".json").write_text(json.dumps(dict(title=title, seed=seed, state=state, fps=20, frames=count,
+    output.with_suffix(".json").write_text(json.dumps(dict(title=title, seed=seed, task=task, state=state, fps=20, frames=count,
                                                           sources=index), indent=2) + "\n")
 
 
