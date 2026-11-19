@@ -28,6 +28,10 @@ def main():
     if config['steps'] not in (200704, 1003520):
         raise ValueError('Unexpected bowl budget')
     backup = json.loads(args.backup_manifest.read_text())
+    paths = [str(Path(entry['path']).resolve()) for entry in backup]
+    actual = {str(path.resolve()) for path in args.stage.rglob('*') if path.is_file()}
+    if len(paths) != len(set(paths)) or set(paths) != actual:
+        raise ValueError('Backup manifest must cover every stage file exactly once')
     for entry in backup:
         path = Path(entry['path'])
         if path.stat().st_size != entry['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']:
@@ -64,6 +68,15 @@ def main():
         demos.append(dict(record, path=str(video), sha256=hashlib.sha256(video.read_bytes()).hexdigest()))
     if len(demos) != (2 if config['steps']==200704 else 4):
         raise ValueError('Missing paired/progression/exploration panels')
+    if config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
+        campaign = json.loads((args.stage.parent / 'campaign_status.json').read_text())
+        if (campaign['phase'] != 'complete' or campaign['active_pid'] is not None
+                or any(item['exit_code'] for item in campaign['completed'])
+                or campaign['summary_sha256'] != hashlib.sha256((args.stage / 'audit/summary.json').read_bytes()).hexdigest()):
+            raise ValueError('Reward campaign has not completed all prespecified analyses')
+        for mode in ('deterministic', 'sampled'):
+            if not (args.stage / f'diagnosis_{mode}/summary.json').is_file():
+                raise ValueError('Missing prespecified reward diagnostic')
     args.output.mkdir(parents=True, exist_ok=False)
     for folder in ('audit', 'comparison'):
         shutil.copytree(args.stage / folder, args.output / folder)
