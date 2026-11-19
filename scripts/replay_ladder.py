@@ -52,6 +52,10 @@ def main():
     if args.additional_seed and manifest["seed"] == config["seeds"][0]:
         raise ValueError("The first seed already belongs to the predetermined replay set")
     vision = config["observation_mode"] == "proprio8_rgb"
+    encoder = None
+    if 'visual_representation' in config:
+        from rl_project.siglip_train import load_encoder
+        encoder = load_encoder(config)
     raw = DummyVecEnv([lambda: LadderEnv(config["task"], "validation", config["horizon"],
                                        vision, render_mode="rgb_array")])
     env = VecNormalize.load(args.run / f"{prefix}_vecnormalize.pkl", raw)
@@ -78,6 +82,8 @@ def main():
             env.seed(10000 + state_id - 30)
             env.set_options({"initial_state_id": state_id})
             obs = env.reset()
+            if encoder is not None:
+                obs = encoder.encode_observations(obs)
             if args.action_seed is not None:
                 import torch
                 torch.manual_seed(args.action_seed + state_id - 30)
@@ -104,6 +110,8 @@ def main():
                         break
                     batched = ({k: v[None] for k, v in raw_obs.items()} if vision else raw_obs[None])
                     obs = env.normalize_obs(batched)
+                    if encoder is not None:
+                        obs = encoder.encode_observations(obs)
                 imageio.imwrite(args.output / f"state_{state_id}_final.png", native_env.render())
                 results.append({"initial_state_id": state_id, "initial": initial, "final": info,
                                 "steps": step + 1, "return": total})
@@ -119,6 +127,9 @@ def main():
                   "action_seed_base": args.action_seed, "checkpoint_steps": model.num_timesteps, "inference_device": device, "checkpoint_kind": prefix,
                   "model_sha256": hashlib.sha256((args.run / f"{prefix}_model.zip").read_bytes()).hexdigest(),
                   "episodes": results}
+        if encoder is not None:
+            report['visual_representation'] = config['visual_representation']
+            report['encoder_device'] = 'cuda'
         (args.output / "replay.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
     finally:

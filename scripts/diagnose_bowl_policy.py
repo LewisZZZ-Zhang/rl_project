@@ -39,6 +39,10 @@ def main():
         parser.error('Require completed native bowl models and unchanged runtime')
     args.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
+    encoder = None
+    if 'visual_representation' in config:
+        from rl_project.siglip_train import load_encoder
+        encoder = load_encoder(config)
     records, models = [], {}
     for seed in config['seeds']:
         run = args.stage / 'runs' / f'seed{seed}'
@@ -60,6 +64,8 @@ def main():
                 env.seed(10000+state-30)
                 env.set_options({'initial_state_id': state})
                 obs = env.reset()
+                if encoder is not None:
+                    obs = encoder.encode_observations(obs)
                 initial_z = float(raw.native.sim.data.body_xpos[raw.native.obj_body_id['akita_black_bowl_1']][2])
                 initial = measure(raw, initial_z)
                 if args.sampled:
@@ -75,6 +81,8 @@ def main():
                     if terminated or truncated:
                         break
                     obs = env.normalize_obs({k: v[None] for k,v in observation.items()})
+                    if encoder is not None:
+                        obs = encoder.encode_observations(obs)
                 final = trajectory[-1]
                 if (not args.sampled and (float(final['is_success']) != float(expected[state]['success'])
                         or abs(final['goal_gap']-float(expected[state]['goal_gap'])) > 1e-7)):

@@ -16,10 +16,11 @@ FILES = ['config.json', 'preprocessor_config.json', 'model.safetensors', 'README
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'outputs/siglip/assets.json')
+    parser.add_argument('--revision', help='Immutable revision for reproducing a previously frozen model')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Asset provenance already exists; verify it instead of resolving main again')
-    info = HfApi(token=False).model_info(MODEL)
+    info = HfApi(token=False).model_info(MODEL,revision=args.revision)
     revision = info.sha
     destination = ROOT / '.runtime/models/siglip-base-patch16-224' / revision
     print(json.dumps(dict(model=MODEL, revision=revision, destination=str(destination))), flush=True)

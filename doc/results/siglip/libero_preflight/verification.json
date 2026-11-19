@@ -1,0 +1,16 @@
+{
+  "engineering_only": true,
+  "files": 230,
+  "bytes": 81759182,
+  "all_sha256_matched": true,
+  "seeds": [
+    997,
+    998,
+    999
+  ],
+  "steps_per_seed": 2048,
+  "protocol_tests_passed": 18,
+  "independent_reload_episodes_matched": 30,
+  "source_sha256": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+  "note": "Complete six-phase training/audit/fixed-video short run plus all-seed native evaluation diagnosis; not a learning result."
+}

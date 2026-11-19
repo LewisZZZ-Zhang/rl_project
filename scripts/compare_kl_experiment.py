@@ -19,6 +19,17 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1':
+        from rl_project.siglip_train import check_protocol, projection_parameters
+        check_protocol(control_config,treatment_config)
+        if sorted(control) != control_config['seeds'] or sorted(treatment) != sorted(control):
+            raise ValueError('Unpaired visual experiment seeds')
+        for seed in control:
+            if treatment[seed]['ppo'] != projection_parameters(control[seed]['ppo']):
+                raise ValueError('More than visual representation changed')
+            if sorted(control[seed]['final']) != sorted(treatment[seed]['final']):
+                raise ValueError('Unpaired validation states')
+        return
     if treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
         from rl_project.grasp_clearance_train import check_protocol
         check_protocol(control_config, treatment_config)
@@ -58,15 +69,20 @@ def main():
     ca, control = read_group(args.control / 'audit', True, task)
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
+    vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', True, task,
         reward_variant='bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
     if reward_change:
         trainer = 'grasp_clearance_train.py'
+    if vision_change:
+        trainer = 'siglip_train.py'
     check_pair(ca, cb, control, treatment)
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
                        if reward_change else {'target_kl': [None, .02]})
+    if vision_change:
+        expected_change = {'visual_representation': ['scratch_naturecnn_84','frozen_siglip_base16_224_from84_bf16_grid2x2']}
     if (paired['engineering_smoke'] or paired['algorithm_change'] != expected_change
             or [r['seed'] for r in paired['controls']] != ca['seeds']
             or [r['seed'] for r in paired['treatment']] != ca['seeds']):
@@ -132,7 +148,8 @@ def main():
             hashes[path] = hashlib.sha256(content).hexdigest()
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
-         labels=('Reach/place reward', 'Grasp/clearance reward') if reward_change else None)
+         labels=(('Scratch NatureCNN', 'Frozen SigLIP') if vision_change else
+                 ('Reach/place reward', 'Grasp/clearance reward') if reward_change else None))
     print(json.dumps(result, indent=2))
 
 

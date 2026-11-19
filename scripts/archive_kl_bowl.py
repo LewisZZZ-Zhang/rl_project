@@ -68,7 +68,7 @@ def main():
         demos.append(dict(record, path=str(video), sha256=hashlib.sha256(video.read_bytes()).hexdigest()))
     if len(demos) != (2 if config['steps']==200704 else 4):
         raise ValueError('Missing paired/progression/exploration panels')
-    if config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
+    if config.get('experiment') in ('bowl_grasp_clearance_target_kl_v1','bowl_frozen_siglip_target_kl_v1'):
         campaign = json.loads((args.stage.parent / 'campaign_status.json').read_text())
         if (campaign['phase'] != 'complete' or campaign['active_pid'] is not None
                 or any(item['exit_code'] for item in campaign['completed'])

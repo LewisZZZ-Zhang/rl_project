@@ -10,6 +10,9 @@ from rl_project.paths import ROOT
 
 
 def check_model(run, config, params, seed, target):
+    if config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1':
+        from rl_project.siglip_train import resolve_parameters
+        params = resolve_parameters(params)
     model = PPO.load(run / 'final_model.zip', device='cpu')
     if (model.target_kl != target or model.num_timesteps != config['steps']
             or model.n_envs != config['envs'] or model.seed != seed):
@@ -53,6 +56,11 @@ def main():
         trainer = 'grasp_clearance_train.py'
         control_target = .02
         change = {'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
+    if config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1':
+        from rl_project.siglip_train import validate_config as validate
+        trainer = 'siglip_train.py'
+        control_target = .02
+        change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
     validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
@@ -74,6 +82,17 @@ def main():
         if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum
                 or not 0 < updates['optimizer_steps'] <= maximum):
             raise ValueError('Invalid measured optimizer step count')
+        if 'visual_representation' in config:
+            spec = config['visual_representation']
+            checks = json.loads((run/'encoder_checks.json').read_text())
+            if (checks['expected_weight_sha256'] != spec['expected_encoder_weight_sha256']
+                    or checks['final_weight_sha256'] != spec['expected_encoder_weight_sha256']
+                    or checks['frozen_parameters'] != spec['frozen_parameter_count']
+                    or checks['trainable_encoder_parameters'] != 0
+                    or checks['trainable_policy_parameters'] != spec['trainable_policy_parameter_count']
+                    or digest(run/'source/siglip_features.py') != spec['source_sha256']):
+                raise ValueError('Frozen encoder or projection differs from protocol')
+            item['encoder_checks_sha256'] = digest(run/'encoder_checks.json')
         item['updates'] = updates
         treatment.append(item)
     args.output.parent.mkdir(parents=True, exist_ok=True)

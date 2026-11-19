@@ -1,0 +1,16 @@
+{
+  "render_backend": "egl",
+  "renderer": "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "parallel_seeds": 3,
+  "environment": {
+    "MUJOCO_GL": "egl",
+    "PYOPENGL_PLATFORM": "egl",
+    "DISPLAY": null,
+    "GALLIUM_DRIVER": null,
+    "MESA_D3D12_DEFAULT_ADAPTER_NAME": null,
+    "LD_LIBRARY_PATH": "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/cv2/../../lib64:"
+  }
+}

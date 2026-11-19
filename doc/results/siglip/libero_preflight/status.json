@@ -1,0 +1,104 @@
+{
+  "coordinator_pid": 1896233,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "configs/native-5090/siglip/smoke.json",
+        "--runs",
+        "outputs/siglip/libero_preflight/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "configs/native-5090/siglip/smoke.json",
+        "--runs",
+        "outputs/siglip/libero_preflight/runs",
+        "--output",
+        "outputs/siglip/libero_preflight/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "configs/native-5090/siglip/smoke.json",
+        "--runs",
+        "outputs/siglip/libero_preflight/runs",
+        "--output",
+        "outputs/siglip/libero_preflight/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip/libero_preflight/runs/seed997",
+        "--output",
+        "outputs/siglip/libero_preflight/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip/libero_preflight/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/siglip/libero_preflight/rollouts/step1024_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip/libero_preflight/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/siglip/libero_preflight/rollouts/step1024_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795106190.5834992,
+  "config_sha256": "27239bc5595474ec0b23b7a4146a951d64cb263b542af7de38d36335965327e9",
+  "runner_sha256": "df433f0ae941e110c27c9d5d25a29dbe3eeef2d830884920b1b370feec53e7b7",
+  "command_index": 5,
+  "command": [
+    "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/siglip/libero_preflight/runs/seed997/checkpoints/step1024",
+    "--intermediate-step",
+    "1024",
+    "--output",
+    "outputs/siglip/libero_preflight/rollouts/step1024_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795106252.113215
+}

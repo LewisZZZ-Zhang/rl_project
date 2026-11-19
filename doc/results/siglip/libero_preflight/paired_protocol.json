@@ -1,0 +1,76 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "0380bc17094c52724f5f2ce5ef9b819ae82530370cdfa8c39bebbf0d74d9b148",
+      "normalization_sha256": "b192368e9d38fdfe60b160428bc9c5c375e3badac95f640d2a9d1db41839c689"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "a484137666da011564bbc7e00b6598f07a484525c94854f20a75071f9a4e8161",
+      "normalization_sha256": "1a4c3d70a5c82318fad69aecb34949ab5457ad58b951fd35cc990f0e30c11852"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "5117792a4d33700a47e2f5971280ea7a2c7a4ba4110a57cbc37ae612810d5aff",
+      "normalization_sha256": "daa8dd522a46f5212783537d667911714085cdf0828812355717e2b838c97ade"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 997,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "aae1dc5710f5fe8afda69f20f675ee79289fd22ae7d91e455c51169cc4105ba9",
+      "normalization_sha256": "aed552a70b57634133db86ca4541d89fb140a87ce5db77898550bad73bdd0079",
+      "encoder_checks_sha256": "e450253781b36a8f2e337e6c3c75568a0493d593c79a8566523656bccaff8048",
+      "updates": {
+        "optimizer_steps": 53,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 14
+      }
+    },
+    {
+      "seed": 998,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "84b6bae851b1ad878b8c1a48b7af3dcbd0c9f3545c0a7e912d9bc09efe1a59b5",
+      "normalization_sha256": "761ef9e843683100628ab73a5321d19105d885c2938e0393cf740448efc648f4",
+      "encoder_checks_sha256": "c076195e988410d14f55a60943e8035398ed7a4359e1c3c6e624842306974144",
+      "updates": {
+        "optimizer_steps": 80,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 20
+      }
+    },
+    {
+      "seed": 999,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "0b621bdef809b60d3c5aeb177e43197920b5d5eaa9726e788bd07977701377b3",
+      "normalization_sha256": "fd81aeb97258da8e7958631ca57e5b6cd6e1c7ddca8d291573bd0dc7a78c737e",
+      "encoder_checks_sha256": "600771f21a4c6145b949c98d85bca448702c2bffa4fc65af730410aec16af5f1",
+      "updates": {
+        "optimizer_steps": 52,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 14
+      }
+    }
+  ],
+  "engineering_smoke": true,
+  "algorithm_change": {
+    "visual_representation": [
+      "scratch_naturecnn_84",
+      "frozen_siglip_base16_224_from84_bf16_grid2x2"
+    ]
+  }
+}

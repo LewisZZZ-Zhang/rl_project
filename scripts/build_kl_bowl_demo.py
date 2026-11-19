@@ -11,10 +11,15 @@ def main():
     parser.add_argument('--treatment', type=Path, required=True)
     parser.add_argument('--reward-comparison', action='store_true',
                         help='Label the KL-controlled reach/place versus grasp/clearance reward comparison')
+    parser.add_argument('--vision-comparison', action='store_true',help='Label scratch CNN versus frozen SigLIP')
     args = parser.parse_args()
+    if args.reward_comparison and args.vision_comparison:
+        parser.error('Choose one intervention label')
     steps = (20480, 102400, 200704) if args.budget == 'short' else (100352, 501760, 1003520)
     output = args.treatment / 'demo'
     labels = ('Reach/place reward', 'Grasp/clearance reward') if args.reward_comparison else ('No KL target', 'target_kl=0.02')
+    if args.vision_comparison:
+        labels = ('Scratch NatureCNN', 'Frozen SigLIP')
     compose(f'Bowl placement  |  {args.budget} budget, fixed seed and state', [
         (labels[0], args.control / 'replay'), (labels[1], args.treatment / 'replay')],
         30, output / 'paired_state30.mp4', seed=701, task='place_bowl')
