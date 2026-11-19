@@ -1,0 +1,47 @@
+[
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/replay/state_30.mp4",
+    "frames": 9,
+    "sha256": "abd44f6024e77a56eb82748d6c1c51379c1e7916977b3bd98fb7091ae3eb3b4a"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/replay/state_31.mp4",
+    "frames": 9,
+    "sha256": "68cb254eefc24dc9ee2ab792c34e7de464e0ad6379ec9e4483ac3ee82ea1ceb3"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/replay/state_32.mp4",
+    "frames": 9,
+    "sha256": "242bb26cdefbf84f012f7d007f5814cef5f357d5a3adac665431f50c1122b3cb"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_deterministic/state_30.mp4",
+    "frames": 9,
+    "sha256": "b0187d657d6b5f3b8e92943018d4f98bebf71ae86ab3cbec3161c536f6f92df6"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_deterministic/state_31.mp4",
+    "frames": 9,
+    "sha256": "126484ce746803fde2f475bccd5a0342f849cf69904575569e68f604e19000dc"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_deterministic/state_32.mp4",
+    "frames": 9,
+    "sha256": "606fb7c22227275b98f28a738b39749144180f42c2af3a6ca8460ce72debb42d"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_sampled/state_30.mp4",
+    "frames": 9,
+    "sha256": "2bfba820482c62c2abd5364ac52dd238ef2e026074ea27fcfaaa1ea403bbe8c4"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_sampled/state_31.mp4",
+    "frames": 9,
+    "sha256": "5df9753ac256f526f77a0ff5e0ba13ff430f010fcd28fab7bcb0460d36e26b7e"
+  },
+  {
+    "path": "outputs/squashed_gsde/libero_preflight/rollouts/step1024_sampled/state_32.mp4",
+    "frames": 9,
+    "sha256": "73a6e660c398c5795a7835155acd20b78ee3cfaf6c2719d723c1e2a612367a91"
+  }
+]

@@ -49,7 +49,10 @@ def inspect_checkpoint(run, config):
                 or sum(p.numel() for p in model.policy.parameters()) != config['visual_representation']['trainable_policy_parameter_count']):
             raise ValueError('Unexpected encoded visual policy architecture')
     if 'exploration' in config:
-        from rl_project.gsde import validate_replay_exploration
+        if config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1':
+            from rl_project.squashed_gsde import validate_replay_exploration
+        else:
+            from rl_project.gsde import validate_replay_exploration
         validate_replay_exploration(model,config)
         if (tuple(model.policy.log_std.shape) != (64,7)
                 or model.policy.mlp_extractor.policy_net[0].in_features != 264
@@ -104,7 +107,8 @@ def audit(runs, config_path):
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
                        "bowl_frozen_siglip_target_kl_v1": "siglip_train.py",
-                       "bowl_gsde_target_kl_v1": "gsde_train.py"}[config["experiment"]]
+                       "bowl_gsde_target_kl_v1": "gsde_train.py",
+                       "bowl_squashed_gsde_target_kl_v1": "squashed_gsde_train.py"}[config["experiment"]]
             if hashlib.sha256((run / "source" / trainer).read_bytes()).hexdigest() != config["experiment_source_sha256"]:
                 raise ValueError("KL experiment source differs from the frozen protocol")
         if config["reward"] != "original_sparse":
@@ -132,8 +136,11 @@ def audit(runs, config_path):
             artifacts.append(run/'encoder_checks.json')
         rows = list(csv.DictReader((run / "validation.csv").open()))
         if 'exploration' in config:
-            for name,expected in [('gsde.py',config['exploration']['source_sha256']),
-                                  ('kl_bowl_train.py',config['parent_experiment_source_sha256'])]:
+            squashed = config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
+            helper = 'squashed_gsde.py' if squashed else 'gsde.py'
+            parent = 'gsde_train.py' if squashed else 'kl_bowl_train.py'
+            for name,expected in [(helper,config['exploration']['source_sha256']),
+                                  (parent,config['parent_experiment_source_sha256'])]:
                 if hashlib.sha256((run/'source'/name).read_bytes()).hexdigest() != expected:
                     raise ValueError('Exploration source differs from frozen protocol')
             noise_path = run/'action_noise.csv'
@@ -143,9 +150,17 @@ def audit(runs, config_path):
                 raise ValueError('Missing actual marginal action-noise diagnostics')
             for r in noise:
                 values = [float(r[k]) for k in ('marginal_std_min','marginal_std_mean','marginal_std_max')]
-                if (not all(math.isfinite(v) and v>0 for v in values) or values != sorted(values)
+                if (not all(math.isfinite(v) and (v>=0 if squashed else v>0) for v in values) or values != sorted(values)
                         or not 0 <= float(r['expected_outside_bounds_fraction']) <= 1):
                     raise ValueError('Invalid marginal-noise measurement')
+                if squashed:
+                    extra = [float(r[k]) for k in ('latent_std_mean','latent_abs_mean_max',
+                        'expected_saturation_fraction','expected_inverse_clamp_fraction',
+                        'quadrature_128_256_max_abs_difference')]
+                    if (not all(math.isfinite(v) and v>=0 for v in extra) or extra[0]<=0
+                            or extra[2]>1 or extra[3]>1 or values[-1]>1
+                            or float(r['expected_outside_bounds_fraction'])!=0):
+                        raise ValueError('Invalid transformed action distribution diagnostics')
             artifacts.append(noise_path)
         groups = {}
         for row in rows:

@@ -99,7 +99,10 @@ def main():
                     writer.append_data(frame)
                 for step in range(config["horizon"]):
                     if model.use_sde:
-                        from rl_project.gsde import refresh_replay_noise, validate_replay_exploration
+                        if config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1':
+                            from rl_project.squashed_gsde import refresh_replay_noise, validate_replay_exploration
+                        else:
+                            from rl_project.gsde import refresh_replay_noise, validate_replay_exploration
                         if step == 0:
                             validate_replay_exploration(model,config)
                         refresh_replay_noise(model,step,args.action_seed is not None)

@@ -50,8 +50,11 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                         or hashes[prefix+'source/kl_bowl_train.py'] != cfg['parent_experiment_source_sha256']):
                     raise ValueError('Visual encoder or parent trainer differs from protocol')
             if 'exploration' in cfg:
-                if (hashes[prefix+'source/gsde.py'] != cfg['exploration']['source_sha256']
-                        or hashes[prefix+'source/kl_bowl_train.py'] != cfg['parent_experiment_source_sha256']):
+                squashed = cfg.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
+                helper = 'squashed_gsde.py' if squashed else 'gsde.py'
+                parent = 'gsde_train.py' if squashed else 'kl_bowl_train.py'
+                if (hashes[prefix+'source/'+helper] != cfg['exploration']['source_sha256']
+                        or hashes[prefix+'source/'+parent] != cfg['parent_experiment_source_sha256']):
                     raise ValueError('Exploration helper or parent trainer differs from protocol')
             if shaped and cfg["observation_mode"] == "proprio8":
                 if hashes[prefix + "source/reward_state_train.py"] != cfg["trainer_source_sha256"]:

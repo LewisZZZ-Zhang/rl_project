@@ -67,6 +67,11 @@ def main():
         trainer = 'gsde_train.py'
         control_target = .02
         change = {'exploration': ['independent_gaussian_std_init1', config['exploration']['kind']]}
+    if config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1':
+        from rl_project.squashed_gsde_train import validate_config as validate
+        trainer = 'squashed_gsde_train.py'
+        control_target = .02
+        change = {'squash_output': [False, True]}
     validate(config)
     control = json.loads((ROOT / config['control_config']).read_text())
     controls, treatment = [], []
@@ -101,8 +106,11 @@ def main():
             item['encoder_checks_sha256'] = digest(run/'encoder_checks.json')
         item['updates'] = updates
         if 'exploration' in config:
-            if (digest(run/'source/gsde.py') != config['exploration']['source_sha256']
-                    or digest(run/'source/kl_bowl_train.py') != config['parent_experiment_source_sha256']):
+            squashed = config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
+            helper = 'squashed_gsde.py' if squashed else 'gsde.py'
+            parent = 'gsde_train.py' if squashed else 'kl_bowl_train.py'
+            if (digest(run/'source'/helper) != config['exploration']['source_sha256']
+                    or digest(run/'source'/parent) != config['parent_experiment_source_sha256']):
                 raise ValueError('Exploration helper or parent trainer changed')
         treatment.append(item)
     args.output.parent.mkdir(parents=True, exist_ok=True)

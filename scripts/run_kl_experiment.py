@@ -20,7 +20,7 @@ def main():
     config = json.loads(args.config.read_text())
     if config.get('experiment') not in ('drawer_visual_shaped_target_kl_v1', 'bowl_visual_shaped_target_kl_v1',
                                         'bowl_grasp_clearance_target_kl_v1', 'bowl_frozen_siglip_target_kl_v1',
-                                        'bowl_gsde_target_kl_v1'):
+                                        'bowl_gsde_target_kl_v1', 'bowl_squashed_gsde_target_kl_v1'):
         parser.error('Expected KL intervention profile')
     args.output.mkdir(parents=True, exist_ok=False)
     planned = commands(dict(kind='native', config=str(args.config)), args.output)
