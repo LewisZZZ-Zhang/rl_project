@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "actual_archiver_verified": true,
+  "actual_report_reader_verified": true,
+  "historical_formal_baseline_reader_verified": true,
+  "negative_cases": [
+    "engineering archive cannot publish as formal",
+    "reject exact_replay_pairs",
+    "reject raw_videos",
+    "reject matched_pure_bc_updates"
+  ],
+  "artifacts": {
+    "learning_curves.png": {
+      "sha256": "dc5775d5bd4dd4f0859aaa689b0aad36f5c27330f64fed5406481b03d707626d",
+      "dimensions": [
+        1620,
+        810
+      ],
+      "nonblank": true
+    },
+    "final_comparison.png": {
+      "sha256": "aa29cd511496e94c06760a910caa3b9b5eb2c0604a8f91af9448fb75ad4e04ad",
+      "dimensions": [
+        1800,
+        864
+      ],
+      "nonblank": true
+    },
+    "final_comparison.pdf": {
+      "sha256": "d22c2d579addaf8b54e34a434dd2641ec306109d510d830e427df1d869cecf75",
+      "pages": 1,
+      "text_extractable": true
+    },
+    "learning_curves.pdf": {
+      "sha256": "8643eed7ea49ae07e51de467466f80e24420fb1ee462f498ba2a6125205dffe1",
+      "pages": 1,
+      "text_extractable": true
+    }
+  },
+  "human_visual_review": false,
+  "source_sha256": {
+    "archive_frozen_bc_results.py": "3633bfdab24947673de6105c6ddf1dcd070b99c9a5044013384dd9db0a719aaf",
+    "write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd",
+    "finalize_frozen_bc_campaign.py": "bf32f587517c17c2fe4a53cf8758a5b6474ecb38cd4cee0b5ace8ab4c3db94f3"
+  },
+  "validation_archive_sha256": "da8dd839e56bc4f9a1160e5a0e65242360f5857e72fa8a87db0e79b638b073db",
+  "validation_report_sha256": "3bd95719d25d324cda6d79f8b5a7aa6ac0be26d357a8b590301d67e80940cd5f"
+}
