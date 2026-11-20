@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step100352_deterministic/state_30.mp4",
+    "sha256": "3695f176eb5e273f8fd5269ed94579ca798dace4d15a3ce19fc922c040709456",
+    "model_sha256": "b700e87444e8698482d81a22ed36e4efcba05dfd346cffb05cd727851324f506",
+    "replay_sha256": "820cc85978d0c2242cb31e6929480b4528ded7573bda4edb9be314763513ccac",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+    "sha256": "b78b6cce70fe820c1f9e292070eb6c5a9d900f56bdce5db28804c1a701261193",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+    "replay_sha256": "20ad6d89df92a076d53b1a6ade2e7fb6eca867a01466ae7b2e6ace7a57e343f5",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/replay/state_30.mp4",
+    "sha256": "6adf4fd337a8a20c9cda1a3c61339987277d580d836cb00d50f7ef8e91a5f3c2",
+    "model_sha256": "37bd2519cf30c48ea842ab8e65993a0b6472c4a46118f098e090d456f30fa459",
+    "replay_sha256": "e3aa3e9238991237791a3203696fd56949202965df979f67f1f26188706f4886",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  }
+]

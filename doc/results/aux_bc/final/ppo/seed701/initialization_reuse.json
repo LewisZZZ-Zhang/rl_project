@@ -1,0 +1,18 @@
+{
+  "source_run": "outputs/bc_initialization/formal/runs/seed701",
+  "copied_files_sha256": {
+    "bc_model.zip": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+    "bc_vecnormalize.pkl": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+    "bc_optimizer.pt": "823db0f63c4ff9aacd51229adaad12dbf931f845a0e72de891da3bdda07c5f68",
+    "bc_initialization.json": "9912c1f99b5a80dcdef1543d222c7d198f2b9ac4d4f3ef2d06286e5d458fa30b",
+    "bc_validation.csv": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49",
+    "bc_metrics.jsonl": "5476ef39e616e3ae9edb04090ded7a1a00b416e87d4822f45a647fef57e4b87b"
+  },
+  "initial_policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+  "initial_norm_count": 6369.0001,
+  "new_supervised_updates": 0,
+  "inherited_supervised_updates": 10000,
+  "ppo_optimizer_empty": true,
+  "learning_rate_before_training": 3e-05,
+  "bc_revalidation_sha256": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49"
+}

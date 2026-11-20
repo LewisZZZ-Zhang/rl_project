@@ -1,0 +1,18 @@
+{
+  "source_run": "outputs/bc_initialization/formal/runs/seed703",
+  "copied_files_sha256": {
+    "bc_model.zip": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+    "bc_vecnormalize.pkl": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+    "bc_optimizer.pt": "d72ce1dac761b7c514583a6dbdba76f20f6b380d9e04bb9aaa7ac893d62186e4",
+    "bc_initialization.json": "4cd503a20dd27504b3faf98d35c48c2a1e625e090257ec3d979114f3379d2ebb",
+    "bc_validation.csv": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2",
+    "bc_metrics.jsonl": "ed52c9e5fd70a1ce3b17d02dc49e451df048e3059511f544be9e1cbf8abcf4c0"
+  },
+  "initial_policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+  "initial_norm_count": 6369.0001,
+  "new_supervised_updates": 0,
+  "inherited_supervised_updates": 10000,
+  "ppo_optimizer_empty": true,
+  "learning_rate_before_training": 3e-05,
+  "bc_revalidation_sha256": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2"
+}

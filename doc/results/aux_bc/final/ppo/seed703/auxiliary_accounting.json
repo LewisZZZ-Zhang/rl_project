@@ -1,0 +1,17 @@
+{
+  "auxiliary_minibatches": 8608,
+  "sample_exposures": 2203648,
+  "batch_size": 256,
+  "dataset_transitions": 6369,
+  "sample_rng_seed": 200703,
+  "indices_sha256": "e96de59d408f6e7b26e60ecdf74c11981e799c5e6545fc2f0dff837ca4c84d22",
+  "separate_auxiliary_optimizer_steps": 0,
+  "coefficient": 0.1,
+  "joint_optimizer_steps": 8608,
+  "new_initialization_updates": 0,
+  "inherited_initialization_updates": 10000,
+  "ppo_transitions": 1003520,
+  "auxiliary_log_sha256": "ff0bf1db78927bccf90f428e435b4c570141143018431cef5b9abaaee68613fa",
+  "sample_sequence_definition": "SHA256 of concatenated little-endian int32 indices in actual update order",
+  "auxiliary_source_sha256": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371"
+}

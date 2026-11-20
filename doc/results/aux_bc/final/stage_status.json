@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 2544071,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc/formal.json",
+        "--runs",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc/formal.json",
+        "--runs",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc/formal.json",
+        "--runs",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/rollouts/step100352_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/rollouts/step100352_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/rollouts/step501760_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/rollouts/step501760_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795175585.8337913,
+  "config_sha256": "0b0ae6c7e2b141156043c23084b86018c6b6b01eea7adb5bde07117caf7f2ea4",
+  "runner_sha256": "a65745782bc708ba895255232cae8658c09e260bbbd1983f358316e95018bc1f",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/runs/seed701/checkpoints/step501760",
+    "--intermediate-step",
+    "501760",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/rollouts/step501760_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795179140.35806
+}
