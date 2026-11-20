@@ -1,0 +1,191 @@
+{
+  "gradient_steps": 1000,
+  "batch_size": 256,
+  "training_samples": 5277,
+  "development_samples": 1092,
+  "metrics": [
+    {
+      "gradient_steps": 0,
+      "training": {
+        "nll": 7.040526163991437,
+        "action_mse": 0.17370186357041972
+      },
+      "development": {
+        "nll": 7.045192341228108,
+        "action_mse": 0.17503507445458652
+      },
+      "action_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "gradient_steps": 100,
+      "training": {
+        "nll": 6.270750680836353,
+        "action_mse": 0.017428106006795913
+      },
+      "development": {
+        "nll": 6.270316323081215,
+        "action_mse": 0.01733053978171915
+      },
+      "action_std": [
+        0.969339907169342,
+        0.9693926572799683,
+        0.9690567255020142,
+        0.9694238901138306,
+        0.9694236516952515,
+        0.969323992729187,
+        0.9605236649513245
+      ]
+    },
+    {
+      "gradient_steps": 500,
+      "training": {
+        "nll": 5.341575820630803,
+        "action_mse": 0.004970951419048464
+      },
+      "development": {
+        "nll": 5.344552483750787,
+        "action_mse": 0.005594829032085504
+      },
+      "action_std": [
+        0.8545417189598083,
+        0.8548707365989685,
+        0.853034257888794,
+        0.8555135130882263,
+        0.8554970026016235,
+        0.8548325300216675,
+        0.8407760262489319
+      ]
+    },
+    {
+      "gradient_steps": 1000,
+      "training": {
+        "nll": 4.275853899994966,
+        "action_mse": 0.0035731023151636568
+      },
+      "development": {
+        "nll": 4.287723359607515,
+        "action_mse": 0.00539102805715029
+      },
+      "action_std": [
+        0.7341042757034302,
+        0.7344950437545776,
+        0.7322816848754883,
+        0.7352862358093262,
+        0.7352609038352966,
+        0.7344971299171448,
+        0.7205999493598938
+      ]
+    }
+  ],
+  "value_heads_unchanged": true,
+  "shared_visual_features_trained": true,
+  "ppo_optimizer_empty": true,
+  "ppo_transitions": 0,
+  "norm_observation_count": 5277.0001,
+  "protocol": {
+    "engineering_only": true,
+    "seed": 998,
+    "gradient_steps": 1000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "loss": "negative log likelihood of original seven-dimensional demonstration actions",
+    "log_std_bounds": [
+      -2.3025850929940455,
+      0.0
+    ],
+    "gradient_norm_clip": 0.5,
+    "adam_eps": 1e-05,
+    "training_state_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "development_state_ids": [
+      24,
+      25,
+      26,
+      27,
+      29
+    ],
+    "excluded_failure_state_ids": [
+      28
+    ],
+    "failure_data_retained": true,
+    "development_used_for_gradients": false,
+    "checkpoint_selection": "fixed final supervised update; no early stopping",
+    "control_config_sha256": "bf2613cfc5182b9e1d7493c0db7b7faf8e16141caaf1bd0c633af7f060f12e2f",
+    "ppo_parameters": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_kwargs": {
+          "cnn_output_dim": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "dataset_summary_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+    "ppo_transitions": 0,
+    "simulator_rollouts": 0,
+    "source_sha256": {
+      "scripts/probe_bowl_bc.py": "9912ea9ddda2102d44b0ecced455131626a07d7b38eb83d3a1a78058325a42f7",
+      "src/rl_project/bc_initialize.py": "67711b9be8ccc19afa67c69d3b2cfc025b600cebe927815d34e6ca481f67783e"
+    },
+    "project_commit": "43b943cfcf179d4a7e938bc715c6f81ccd589217",
+    "project_dirty": false
+  },
+  "passed": true,
+  "reloaded_mean_actions_exact": true,
+  "frozen_logprob_approx_kl_4_to_256": 0.0,
+  "model_sha256": "1ef0568c6de6567efc10e74ccfcdffd087aeb69bac39e74fba36b70f48c13e1b",
+  "normalization_sha256": "3c63b5f9b746d1340be8cb51b27dad3097c3dcadd56435964f88e5a5e6d68de7",
+  "trainable_parameters": 997711
+}

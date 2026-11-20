@@ -1,0 +1,92 @@
+{
+  "engineering_only": true,
+  "seed": 999,
+  "gradient_steps": 1000,
+  "batch_size": 256,
+  "learning_rate": 0.0003,
+  "loss": "negative log likelihood of original seven-dimensional demonstration actions",
+  "log_std_bounds": [
+    -2.3025850929940455,
+    0.0
+  ],
+  "gradient_norm_clip": 0.5,
+  "adam_eps": 1e-05,
+  "training_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "development_state_ids": [
+    24,
+    25,
+    26,
+    27,
+    29
+  ],
+  "excluded_failure_state_ids": [
+    28
+  ],
+  "failure_data_retained": true,
+  "development_used_for_gradients": false,
+  "checkpoint_selection": "fixed final supervised update; no early stopping",
+  "control_config_sha256": "bf2613cfc5182b9e1d7493c0db7b7faf8e16141caaf1bd0c633af7f060f12e2f",
+  "ppo_parameters": {
+    "learning_rate": 0.0003,
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          64,
+          64
+        ],
+        "vf": [
+          64,
+          64
+        ]
+      },
+      "features_extractor_kwargs": {
+        "cnn_output_dim": 128
+      }
+    },
+    "device": "cuda",
+    "target_kl": 0.02
+  },
+  "dataset_summary_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+  "ppo_transitions": 0,
+  "simulator_rollouts": 0,
+  "source_sha256": {
+    "scripts/probe_bowl_bc.py": "9912ea9ddda2102d44b0ecced455131626a07d7b38eb83d3a1a78058325a42f7",
+    "src/rl_project/bc_initialize.py": "67711b9be8ccc19afa67c69d3b2cfc025b600cebe927815d34e6ca481f67783e"
+  },
+  "project_commit": "43b943cfcf179d4a7e938bc715c6f81ccd589217",
+  "project_dirty": false
+}
