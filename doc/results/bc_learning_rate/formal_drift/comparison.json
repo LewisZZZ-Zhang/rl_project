@@ -1,0 +1,935 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "bc_success_rate": 0.5,
+      "control_ppo_success_rate": 0.0,
+      "treatment_ppo_success_rate": 0.0,
+      "conditions": {
+        "bc_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.00020504734938464497,
+            "teacher_action_mse_per_dimension": [
+              0.00018452328044291333,
+              0.00021236244258964772,
+              0.0006467375085944406,
+              3.156718586845246e-06,
+              1.782061520614905e-05,
+              7.895414070754176e-06,
+              0.00036283546620175655
+            ],
+            "clipped_mean_teacher_action_mse": 0.0002049971316612503,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.025682435008859878,
+            "gaussian_sample_outside_action_bounds_fraction": 0.070261146278823
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.00020504734938464497,
+            "teacher_action_mse_per_dimension": [
+              0.00018452328044291333,
+              0.00021236244258964772,
+              0.0006467375085944406,
+              3.156718586845246e-06,
+              1.782061520614905e-05,
+              7.895414070754176e-06,
+              0.00036283546620175655
+            ],
+            "clipped_mean_teacher_action_mse": 0.0002049971316612503,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.025682435008859878,
+            "gaussian_sample_outside_action_bounds_fraction": 0.070261146278823
+          },
+          "kl_mean_difference": 0.0,
+          "teacher_mse_difference": 0.0
+        },
+        "bc_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0006372153440574644,
+            "teacher_action_mse_per_dimension": [
+              0.0009493673150525614,
+              0.0005547317830946338,
+              0.001200106710084884,
+              8.4264069653974e-06,
+              0.00011134110964026459,
+              0.00021079580785514346,
+              0.001425738275709369
+            ],
+            "clipped_mean_teacher_action_mse": 0.000637155208498849,
+            "mean_action_squared_drift_from_bc": 0.0003470332578310533,
+            "mean_action_squared_drift_per_dimension": [
+              0.0008002610815014491,
+              0.00033022749889929443,
+              0.0005167281030178773,
+              4.913458524595725e-06,
+              8.554318855428201e-05,
+              0.00020503760012647638,
+              0.0004865218741933635
+            ],
+            "kl_bc_to_candidate_mean": 0.12146165472022576,
+            "kl_bc_to_candidate_median": 0.02445377642437252,
+            "kl_bc_to_candidate_p95": 0.41701486980164526,
+            "kl_bc_to_candidate_max": 47.29568180920474,
+            "raw_mean_outside_action_bounds_fraction": 0.020501087858600813,
+            "gaussian_sample_outside_action_bounds_fraction": 0.06990451152974597
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0005751100027254376,
+            "teacher_action_mse_per_dimension": [
+              0.0007226956804039596,
+              0.00037274539826439055,
+              0.001305578653021139,
+              6.679115824440803e-06,
+              9.352716668427635e-05,
+              0.00027440274224988675,
+              0.0012501412626299657
+            ],
+            "clipped_mean_teacher_action_mse": 0.0005750892247721029,
+            "mean_action_squared_drift_from_bc": 0.00025812561178881855,
+            "mean_action_squared_drift_per_dimension": [
+              0.0005234207159501329,
+              0.0001277683485312608,
+              0.00044917126004354556,
+              3.2694691215649493e-06,
+              7.17516576533033e-05,
+              0.0002651550415394456,
+              0.0003663427896824417
+            ],
+            "kl_bc_to_candidate_mean": 0.09034397489592721,
+            "kl_bc_to_candidate_median": 0.024278451503816245,
+            "kl_bc_to_candidate_p95": 0.2498394525057795,
+            "kl_bc_to_candidate_max": 43.1639633166003,
+            "raw_mean_outside_action_bounds_fraction": 0.014422537738599915,
+            "gaussian_sample_outside_action_bounds_fraction": 0.06985389732963868
+          },
+          "kl_mean_difference": -0.03111767982429854,
+          "teacher_mse_difference": -6.210534133202679e-05
+        },
+        "final_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.30560827204253116,
+            "teacher_action_mse_per_dimension": [
+              0.3187770291419229,
+              0.02781107905020683,
+              0.51854674950911,
+              0.030108790532987605,
+              0.014372530223137598,
+              0.03027314027438995,
+              1.1993685855659817
+            ],
+            "clipped_mean_teacher_action_mse": 0.30559388966622913,
+            "mean_action_squared_drift_from_bc": 0.3052651350633415,
+            "mean_action_squared_drift_per_dimension": [
+              0.3209526600132944,
+              0.027002121182245195,
+              0.5193693979479301,
+              0.030109179310399168,
+              0.014408058765552,
+              0.03030284277816869,
+              1.1947116854458208
+            ],
+            "kl_bc_to_candidate_mean": 110.19754482267882,
+            "kl_bc_to_candidate_median": 91.75921412834205,
+            "kl_bc_to_candidate_p95": 214.28342897517496,
+            "kl_bc_to_candidate_max": 234.4125755193159,
+            "raw_mean_outside_action_bounds_fraction": 0.007783235762510374,
+            "gaussian_sample_outside_action_bounds_fraction": 0.018841543734635955
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.01341678442820866,
+            "teacher_action_mse_per_dimension": [
+              0.010503327839759994,
+              0.0021696618452889957,
+              0.014960031928957283,
+              0.021504899040397745,
+              0.0016313304440104509,
+              0.021353907900217226,
+              0.021794331998828412
+            ],
+            "clipped_mean_teacher_action_mse": 0.011222490174114216,
+            "mean_action_squared_drift_from_bc": 0.013081772123091898,
+            "mean_action_squared_drift_per_dimension": [
+              0.009585761610963174,
+              0.0021805521873274987,
+              0.013463909054550121,
+              0.021636734297936326,
+              0.0016697829276350435,
+              0.02124056485039781,
+              0.021795099932831297
+            ],
+            "kl_bc_to_candidate_mean": 4.6109516126949135,
+            "kl_bc_to_candidate_median": 4.451550412029285,
+            "kl_bc_to_candidate_p95": 8.039876166967918,
+            "kl_bc_to_candidate_max": 213.3792936152195,
+            "raw_mean_outside_action_bounds_fraction": 0.14195993988740102,
+            "gaussian_sample_outside_action_bounds_fraction": 0.12413089285664086
+          },
+          "kl_mean_difference": -105.5865932099839,
+          "teacher_mse_difference": -0.2921914876143225
+        },
+        "final_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.3073832430734779,
+            "teacher_action_mse_per_dimension": [
+              0.31658590210426196,
+              0.02809958512505113,
+              0.511536328513084,
+              0.027837054536767533,
+              0.01358011656874998,
+              0.031506089417858506,
+              1.2225376252485878
+            ],
+            "clipped_mean_teacher_action_mse": 0.30737329209957526,
+            "mean_action_squared_drift_from_bc": 0.3070464961796356,
+            "mean_action_squared_drift_per_dimension": [
+              0.31880762704832055,
+              0.027306174013961126,
+              0.5123819924568882,
+              0.027832711906552225,
+              0.013612907422103178,
+              0.031533683644283966,
+              1.2178503767653628
+            ],
+            "kl_bc_to_candidate_mean": 110.83506521360218,
+            "kl_bc_to_candidate_median": 91.1523174385565,
+            "kl_bc_to_candidate_p95": 214.12765332301075,
+            "kl_bc_to_candidate_max": 231.50068693047785,
+            "raw_mean_outside_action_bounds_fraction": 0.005293497521476796,
+            "gaussian_sample_outside_action_bounds_fraction": 0.018095254292626203
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.014435856421527785,
+            "teacher_action_mse_per_dimension": [
+              0.009544634819497874,
+              0.0019047974480179443,
+              0.017316241894848775,
+              0.02127514571285407,
+              0.0018432213336097166,
+              0.024620555707477274,
+              0.024546398034388014
+            ],
+            "clipped_mean_teacher_action_mse": 0.012223072675052342,
+            "mean_action_squared_drift_from_bc": 0.014034318050844218,
+            "mean_action_squared_drift_per_dimension": [
+              0.008680984795100979,
+              0.0018638239863726167,
+              0.0157092794512437,
+              0.021406753424669314,
+              0.0018795305590447809,
+              0.024510466016275007,
+              0.024189388123200983
+            ],
+            "kl_bc_to_candidate_mean": 4.948239070061683,
+            "kl_bc_to_candidate_median": 4.580607272864122,
+            "kl_bc_to_candidate_p95": 7.840131868831743,
+            "kl_bc_to_candidate_max": 226.75204512330325,
+            "raw_mean_outside_action_bounds_fraction": 0.14178049929345266,
+            "gaussian_sample_outside_action_bounds_fraction": 0.12396581615434057
+          },
+          "kl_mean_difference": -105.88682614354049,
+          "teacher_mse_difference": -0.29294738665195014
+        }
+      },
+      "initial_bc_inference_exact": true,
+      "control_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09814462065696716,
+          0.095998115837574,
+          0.09815777093172073,
+          0.09980151802301407,
+          0.09897087514400482,
+          0.10000717639923096,
+          0.0986710712313652
+        ]
+      },
+      "treatment_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09964808821678162,
+          0.09984319657087326,
+          0.09914524108171463,
+          0.09989764541387558,
+          0.10031525045633316,
+          0.09920362383127213,
+          0.10009369254112244
+        ]
+      }
+    },
+    {
+      "seed": 702,
+      "bc_success_rate": 0.2,
+      "control_ppo_success_rate": 0.0,
+      "treatment_ppo_success_rate": 0.0,
+      "conditions": {
+        "bc_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.00013513950542451414,
+            "teacher_action_mse_per_dimension": [
+              2.4017254976406343e-05,
+              2.9106304093481718e-05,
+              0.0008676182339630344,
+              4.036323253309949e-06,
+              1.2289466137267458e-05,
+              7.0970476407119126e-06,
+              1.8119079073813899e-06
+            ],
+            "clipped_mean_teacher_action_mse": 0.0001350059721655195,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.0803669560146244,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07152290754192873
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.00013513950542451414,
+            "teacher_action_mse_per_dimension": [
+              2.4017254976406343e-05,
+              2.9106304093481718e-05,
+              0.0008676182339630344,
+              4.036323253309949e-06,
+              1.2289466137267458e-05,
+              7.0970476407119126e-06,
+              1.8119079073813899e-06
+            ],
+            "clipped_mean_teacher_action_mse": 0.0001350059721655195,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.0803669560146244,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07152290754192873
+          },
+          "kl_mean_difference": 0.0,
+          "teacher_mse_difference": 0.0
+        },
+        "bc_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0004091211865789054,
+            "teacher_action_mse_per_dimension": [
+              0.0006787325636080499,
+              0.0003817788509381341,
+              0.001446331238749248,
+              1.5523444020677766e-05,
+              0.00018737479083555554,
+              0.00014497633192926863,
+              9.131085971388523e-06
+            ],
+            "clipped_mean_teacher_action_mse": 0.0004088947254975892,
+            "mean_action_squared_drift_from_bc": 0.0002957690685736943,
+            "mean_action_squared_drift_per_dimension": [
+              0.0006106724769453933,
+              0.0003127756076596221,
+              0.0008158634280027574,
+              1.0062899685518127e-05,
+              0.00017472920113091164,
+              0.0001378714063853946,
+              8.408460206226388e-06
+            ],
+            "kl_bc_to_candidate_mean": 0.10351918634124127,
+            "kl_bc_to_candidate_median": 0.04256000937993909,
+            "kl_bc_to_candidate_p95": 0.40524137845441405,
+            "kl_bc_to_candidate_max": 3.9698759754619424,
+            "raw_mean_outside_action_bounds_fraction": 0.06489020478657784,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07130936227433385
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.00031813376445146086,
+            "teacher_action_mse_per_dimension": [
+              0.0006660637564180075,
+              0.0002238628819162768,
+              0.0010997560219832667,
+              8.9810694730053e-06,
+              0.00010350754283913602,
+              0.00011454366806626021,
+              1.0221410464267707e-05
+            ],
+            "clipped_mean_teacher_action_mse": 0.00031786348475021224,
+            "mean_action_squared_drift_from_bc": 0.00021150479366289913,
+            "mean_action_squared_drift_per_dimension": [
+              0.0005978366738975013,
+              0.0001904673590974923,
+              0.00048393049588775006,
+              4.949392511820816e-06,
+              8.687716036643693e-05,
+              0.00010758510498895313,
+              8.887368890302909e-06
+            ],
+            "kl_bc_to_candidate_mean": 0.07402668660668314,
+            "kl_bc_to_candidate_median": 0.01962389106663065,
+            "kl_bc_to_candidate_p95": 0.32075661598467714,
+            "kl_bc_to_candidate_max": 3.866785337363142,
+            "raw_mean_outside_action_bounds_fraction": 0.08220622210259516,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07150941939309086
+          },
+          "kl_mean_difference": -0.029492499734558128,
+          "teacher_mse_difference": -9.098742212744455e-05
+        },
+        "final_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.5370669631109032,
+            "teacher_action_mse_per_dimension": [
+              0.03560541565778172,
+              0.07067117137960455,
+              0.21899575735598237,
+              0.0017507737259740835,
+              0.012659999323146478,
+              0.3485367478184086,
+              3.0712488765154604
+            ],
+            "clipped_mean_teacher_action_mse": 0.4545878150364484,
+            "mean_action_squared_drift_from_bc": 0.5368028927644938,
+            "mean_action_squared_drift_per_dimension": [
+              0.03553959161255503,
+              0.06968940037270756,
+              0.21731992060996497,
+              0.0017307049504068357,
+              0.012667840247125481,
+              0.34905169637538636,
+              3.0716210951833522
+            ],
+            "kl_bc_to_candidate_mean": 236.5081222582245,
+            "kl_bc_to_candidate_median": 342.1843965038299,
+            "kl_bc_to_candidate_p95": 391.23360159950795,
+            "kl_bc_to_candidate_max": 406.30974868221017,
+            "raw_mean_outside_action_bounds_fraction": 0.1412646075858511,
+            "gaussian_sample_outside_action_bounds_fraction": 0.1400674859798341
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.04192590027036131,
+            "teacher_action_mse_per_dimension": [
+              0.05834911017086195,
+              0.03202311870699949,
+              0.1075134616963705,
+              0.007328148675918483,
+              0.014199215600898143,
+              0.006964085804711806,
+              0.06710416123677049
+            ],
+            "clipped_mean_teacher_action_mse": 0.04192590027036131,
+            "mean_action_squared_drift_from_bc": 0.04164655875759716,
+            "mean_action_squared_drift_per_dimension": [
+              0.058228050123623386,
+              0.03201228865519873,
+              0.105311298001084,
+              0.007427592031382069,
+              0.01421137566710381,
+              0.007119625853486336,
+              0.06721568097130286
+            ],
+            "kl_bc_to_candidate_mean": 15.231400308342725,
+            "kl_bc_to_candidate_median": 13.807887231428193,
+            "kl_bc_to_candidate_p95": 23.35593116856933,
+            "kl_bc_to_candidate_max": 201.00871101899708,
+            "raw_mean_outside_action_bounds_fraction": 0.0,
+            "gaussian_sample_outside_action_bounds_fraction": 0.0013635400019704343
+          },
+          "kl_mean_difference": -221.27672194988176,
+          "teacher_mse_difference": -0.4951410628405419
+        },
+        "final_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.5332234159941028,
+            "teacher_action_mse_per_dimension": [
+              0.034322332616818184,
+              0.07317809195007248,
+              0.20700087476994902,
+              0.0014776576645380629,
+              0.012308682834436322,
+              0.35610560717570705,
+              3.0481706649472278
+            ],
+            "clipped_mean_teacher_action_mse": 0.454419747880614,
+            "mean_action_squared_drift_from_bc": 0.5329585345545528,
+            "mean_action_squared_drift_per_dimension": [
+              0.034228428383446356,
+              0.07218305745628473,
+              0.20535606300351197,
+              0.001449239714574877,
+              0.012318045496318627,
+              0.35663170094135366,
+              3.0485432068864067
+            ],
+            "kl_bc_to_candidate_mean": 234.90530197270377,
+            "kl_bc_to_candidate_median": 340.291827127714,
+            "kl_bc_to_candidate_p95": 387.81114137960117,
+            "kl_bc_to_candidate_max": 399.93294096806983,
+            "raw_mean_outside_action_bounds_fraction": 0.14142161810555592,
+            "gaussian_sample_outside_action_bounds_fraction": 0.139967144999892
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.04510527592646646,
+            "teacher_action_mse_per_dimension": [
+              0.06981645861656645,
+              0.034057985565320026,
+              0.11595817592414638,
+              0.005670797283889112,
+              0.013743752416241544,
+              0.007796648400182536,
+              0.06869311327892057
+            ],
+            "clipped_mean_teacher_action_mse": 0.04510527592646646,
+            "mean_action_squared_drift_from_bc": 0.04481853406711652,
+            "mean_action_squared_drift_per_dimension": [
+              0.06963381083137293,
+              0.03403103449547285,
+              0.11378631553376517,
+              0.005765917869478987,
+              0.013744879512494526,
+              0.007958914379087852,
+              0.06880886584814572
+            ],
+            "kl_bc_to_candidate_mean": 16.397541044657796,
+            "kl_bc_to_candidate_median": 14.343384693295322,
+            "kl_bc_to_candidate_p95": 30.079231767780442,
+            "kl_bc_to_candidate_max": 200.68218390908376,
+            "raw_mean_outside_action_bounds_fraction": 0.0,
+            "gaussian_sample_outside_action_bounds_fraction": 0.0013727454414262672
+          },
+          "kl_mean_difference": -218.50776092804597,
+          "teacher_mse_difference": -0.4881181400676364
+        }
+      },
+      "initial_bc_inference_exact": true,
+      "control_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09043927490711212,
+          0.09073462337255478,
+          0.09999427199363708,
+          0.08983248472213745,
+          0.10382210463285446,
+          0.09225892275571823,
+          0.08807661384344101
+        ]
+      },
+      "treatment_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09823480248451233,
+          0.0987105742096901,
+          0.09642036259174347,
+          0.09851207584142685,
+          0.09992589801549911,
+          0.09869468957185745,
+          0.09875937551259995
+        ]
+      }
+    },
+    {
+      "seed": 703,
+      "bc_success_rate": 0.4,
+      "control_ppo_success_rate": 0.0,
+      "treatment_ppo_success_rate": 0.0,
+      "conditions": {
+        "bc_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0003026830140996792,
+            "teacher_action_mse_per_dimension": [
+              0.00011318532592752758,
+              0.00012056008445458341,
+              0.0005260731963587543,
+              3.5429769694700093e-06,
+              1.8848770350264305e-05,
+              1.599375973323016e-05,
+              0.0013205769849039166
+            ],
+            "clipped_mean_teacher_action_mse": 0.0003025427802201124,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.03111051297579795,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07085070764261356
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0003026830140996792,
+            "teacher_action_mse_per_dimension": [
+              0.00011318532592752758,
+              0.00012056008445458341,
+              0.0005260731963587543,
+              3.5429769694700093e-06,
+              1.8848770350264305e-05,
+              1.599375973323016e-05,
+              0.0013205769849039166
+            ],
+            "clipped_mean_teacher_action_mse": 0.0003025427802201124,
+            "mean_action_squared_drift_from_bc": 0.0,
+            "mean_action_squared_drift_per_dimension": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "kl_bc_to_candidate_mean": 0.0,
+            "kl_bc_to_candidate_median": 0.0,
+            "kl_bc_to_candidate_p95": 0.0,
+            "kl_bc_to_candidate_max": 0.0,
+            "raw_mean_outside_action_bounds_fraction": 0.03111051297579795,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07085070764261356
+          },
+          "kl_mean_difference": 0.0,
+          "teacher_mse_difference": 0.0
+        },
+        "bc_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0004503171331782657,
+            "teacher_action_mse_per_dimension": [
+              0.0007479270368342114,
+              0.0007927981681487849,
+              0.0012941556913430793,
+              8.378602880571493e-06,
+              7.848603390966537e-05,
+              0.0001870829223494426,
+              4.33914767820965e-05
+            ],
+            "clipped_mean_teacher_action_mse": 0.00045008325501514176,
+            "mean_action_squared_drift_from_bc": 0.0004233235058313094,
+            "mean_action_squared_drift_per_dimension": [
+              0.0006401846229081671,
+              0.0004972471361703462,
+              0.0005380108592956671,
+              3.506674213949373e-06,
+              5.078422139118165e-05,
+              0.0001536040519460575,
+              0.001079926974893754
+            ],
+            "kl_bc_to_candidate_mean": 0.14816324470339287,
+            "kl_bc_to_candidate_median": 0.03442726950540198,
+            "kl_bc_to_candidate_p95": 0.3778237137774968,
+            "kl_bc_to_candidate_max": 94.34436122057218,
+            "raw_mean_outside_action_bounds_fraction": 0.027746001839266086,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07078879313167306
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.0006138738046386485,
+            "teacher_action_mse_per_dimension": [
+              0.0008058900739029626,
+              0.000243329709433687,
+              0.0009171060605057918,
+              5.445755676129765e-06,
+              0.00010680634918081854,
+              0.00045903527280185803,
+              0.0017595034109692922
+            ],
+            "clipped_mean_teacher_action_mse": 0.0006134165241000702,
+            "mean_action_squared_drift_from_bc": 0.0003067455397047177,
+            "mean_action_squared_drift_per_dimension": [
+              0.0008686491268080534,
+              0.00013620383967333642,
+              0.0004999250272355464,
+              1.6956684438225123e-06,
+              9.11778919112577e-05,
+              0.0004673106556973224,
+              8.225656816363912e-05
+            ],
+            "kl_bc_to_candidate_mean": 0.10736095169507358,
+            "kl_bc_to_candidate_median": 0.016495868357526478,
+            "kl_bc_to_candidate_p95": 0.5415558930912583,
+            "kl_bc_to_candidate_max": 10.770273368788082,
+            "raw_mean_outside_action_bounds_fraction": 0.04306574254760783,
+            "gaussian_sample_outside_action_bounds_fraction": 0.07101318136215122
+          },
+          "kl_mean_difference": -0.04080229300831929,
+          "teacher_mse_difference": 0.00016355667146038277
+        },
+        "final_model_bc_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.3563621195329151,
+            "teacher_action_mse_per_dimension": [
+              0.2689764670954506,
+              0.02961969212169436,
+              0.6597119549419679,
+              0.009897451083877056,
+              0.013201712495395415,
+              0.20772845512097093,
+              1.3053991038710662
+            ],
+            "clipped_mean_teacher_action_mse": 0.3563621195329151,
+            "mean_action_squared_drift_from_bc": 0.35457034931911413,
+            "mean_action_squared_drift_per_dimension": [
+              0.2678627108530161,
+              0.029521137872009606,
+              0.6536085778273767,
+              0.009835274540970754,
+              0.0128935301767432,
+              0.20726644779867406,
+              1.3010047661650284
+            ],
+            "kl_bc_to_candidate_mean": 136.04338775305595,
+            "kl_bc_to_candidate_median": 112.32387984808545,
+            "kl_bc_to_candidate_p95": 252.355037970966,
+            "kl_bc_to_candidate_max": 267.2021874947337,
+            "raw_mean_outside_action_bounds_fraction": 0.0,
+            "gaussian_sample_outside_action_bounds_fraction": 0.026444172359235508
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.04197892331028176,
+            "teacher_action_mse_per_dimension": [
+              0.015923504050669095,
+              0.09417296850048729,
+              0.11825861425210404,
+              0.0002488411160108446,
+              0.009964905611844956,
+              0.006657602338076909,
+              0.048626027302778374
+            ],
+            "clipped_mean_teacher_action_mse": 0.03556186919401443,
+            "mean_action_squared_drift_from_bc": 0.04239153791847465,
+            "mean_action_squared_drift_per_dimension": [
+              0.016128537720157606,
+              0.09318503909938121,
+              0.11999760574464759,
+              0.00024005752318057087,
+              0.010017709534344965,
+              0.0067553128200517855,
+              0.050416502987558245
+            ],
+            "kl_bc_to_candidate_mean": 14.988188156389848,
+            "kl_bc_to_candidate_median": 14.751555460771158,
+            "kl_bc_to_candidate_p95": 22.447627166937824,
+            "kl_bc_to_candidate_max": 266.8847920356306,
+            "raw_mean_outside_action_bounds_fraction": 0.14216181055559293,
+            "gaussian_sample_outside_action_bounds_fraction": 0.14054927115190238
+          },
+          "kl_mean_difference": -121.0551995966661,
+          "teacher_mse_difference": -0.31438319622263333
+        },
+        "final_model_final_norm": {
+          "control": {
+            "observations": 6369,
+            "teacher_action_mse": 0.3571722874263929,
+            "teacher_action_mse_per_dimension": [
+              0.27019702352595787,
+              0.029806722239994747,
+              0.6613516885223402,
+              0.010038245961350546,
+              0.013037555755163544,
+              0.21018371907234346,
+              1.3055910569076188
+            ],
+            "clipped_mean_teacher_action_mse": 0.3571722874263929,
+            "mean_action_squared_drift_from_bc": 0.3553752039739588,
+            "mean_action_squared_drift_per_dimension": [
+              0.2691007924596698,
+              0.0296900370771051,
+              0.6552206443107466,
+              0.009975356788020551,
+              0.012731433004662321,
+              0.20971402894426466,
+              1.301194135233263
+            ],
+            "kl_bc_to_candidate_mean": 136.34861412606773,
+            "kl_bc_to_candidate_median": 112.7382926451123,
+            "kl_bc_to_candidate_p95": 252.53225534371123,
+            "kl_bc_to_candidate_max": 267.5938589760401,
+            "raw_mean_outside_action_bounds_fraction": 0.0,
+            "gaussian_sample_outside_action_bounds_fraction": 0.026289308646117008
+          },
+          "treatment": {
+            "observations": 6369,
+            "teacher_action_mse": 0.04608294198100387,
+            "teacher_action_mse_per_dimension": [
+              0.01700781654636111,
+              0.0996729710404247,
+              0.12458864274408153,
+              0.0002606210414795256,
+              0.00983665307334739,
+              0.017641275715135046,
+              0.053572613706197404
+            ],
+            "clipped_mean_teacher_action_mse": 0.03962289024102741,
+            "mean_action_squared_drift_from_bc": 0.04651660379542417,
+            "mean_action_squared_drift_per_dimension": [
+              0.017422258695888957,
+              0.09866009171207162,
+              0.12650695877472778,
+              0.0002509875120805424,
+              0.009888449591199628,
+              0.017680294089059818,
+              0.055207186192941606
+            ],
+            "kl_bc_to_candidate_mean": 16.440758381015534,
+            "kl_bc_to_candidate_median": 15.392483150823704,
+            "kl_bc_to_candidate_p95": 27.42466235517176,
+            "kl_bc_to_candidate_max": 263.906019746402,
+            "raw_mean_outside_action_bounds_fraction": 0.14108516699190274,
+            "gaussian_sample_outside_action_bounds_fraction": 0.13982024155597123
+          },
+          "kl_mean_difference": -119.90785574505219,
+          "teacher_mse_difference": -0.311089345445389
+        }
+      },
+      "initial_bc_inference_exact": true,
+      "control_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09630753099918365,
+          0.09772184491157532,
+          0.0970907211303711,
+          0.09985698014497757,
+          0.0990477129817009,
+          0.09529098868370056,
+          0.09451611340045929
+        ]
+      },
+      "treatment_action_std": {
+        "bc": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "final": [
+          0.09979252517223358,
+          0.0999930128455162,
+          0.09892871975898743,
+          0.09989767521619797,
+          0.10022615641355515,
+          0.1000383198261261,
+          0.0996282771229744
+        ]
+      }
+    }
+  ],
+  "engineering_only": false,
+  "observations_per_seed": 6369,
+  "control_summary_sha256": "17113e8c59b8c493f8548f46258d32d69754c7c72d3797b50c8d02f0873b07ea",
+  "treatment_summary_sha256": "da9bc698fc4b5845a6fdd9f27936251f522b20766e303a2f0379c65117212feb",
+  "source_sha256": "5a4c588b4ead837dcdbba8081a04cec919529a3d92af3c47698134f75f29634f",
+  "gradient_updates": 0,
+  "simulator_steps": 0,
+  "independent_torch_kl_verified": true,
+  "limitations": [
+    "Training-demonstration support only, not a held-out or on-policy success estimate.",
+    "Raw seven-dimensional Gaussian KL precedes environment clipping; it is not the executed-action KL.",
+    "BC-to-final KL on demonstrations is not the per-minibatch PPO approximate KL used for early stopping.",
+    "Crossing saved models and normalization is a counterfactual output diagnostic, not a trained ablation or causal explanation of rollout success.",
+    "The four conditions need not add linearly; shared-feature, actor, value-loss and exploration causes are not separated here.",
+    "Changes in these training-demonstration diagnostics do not establish a causal explanation for closed-loop validation success."
+  ]
+}

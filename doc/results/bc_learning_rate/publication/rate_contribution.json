@@ -1,0 +1,56 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "bc_only": 0.5,
+      "bc_ppo_lr_3e4": 0.0,
+      "bc_ppo_lr_3e5": 0.0,
+      "lower_lr_vs_original_lr_difference_pp": 0.0,
+      "lower_lr_vs_bc_difference_pp": -50.0,
+      "original_lr_vs_bc_difference_pp": -50.0,
+      "new_supervised_updates": 0,
+      "inherited_supervised_updates": 10000,
+      "ppo_transitions_per_rate": 1003520,
+      "initial_policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+      "shared_bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+      "shared_bc_norm_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0"
+    },
+    {
+      "seed": 702,
+      "bc_only": 0.2,
+      "bc_ppo_lr_3e4": 0.0,
+      "bc_ppo_lr_3e5": 0.0,
+      "lower_lr_vs_original_lr_difference_pp": 0.0,
+      "lower_lr_vs_bc_difference_pp": -20.0,
+      "original_lr_vs_bc_difference_pp": -20.0,
+      "new_supervised_updates": 0,
+      "inherited_supervised_updates": 10000,
+      "ppo_transitions_per_rate": 1003520,
+      "initial_policy_tensor_sha256": "f8986bfc1cf98843cc275264253c743c06ca642e0c9e990b542903ffe53dae5a",
+      "shared_bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+      "shared_bc_norm_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7"
+    },
+    {
+      "seed": 703,
+      "bc_only": 0.4,
+      "bc_ppo_lr_3e4": 0.0,
+      "bc_ppo_lr_3e5": 0.0,
+      "lower_lr_vs_original_lr_difference_pp": 0.0,
+      "lower_lr_vs_bc_difference_pp": -40.0,
+      "original_lr_vs_bc_difference_pp": -40.0,
+      "new_supervised_updates": 0,
+      "inherited_supervised_updates": 10000,
+      "ppo_transitions_per_rate": 1003520,
+      "initial_policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+      "shared_bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+      "shared_bc_norm_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14"
+    }
+  ],
+  "means_percent": [
+    36.66666666666667,
+    0.0,
+    0.0
+  ],
+  "comparison_sha256": "6eb7941ee3dbc3caefbaef7ab35cabac08784654be8ec5b63f47b9f0a0d952ed",
+  "note": "Paired shared initialization; exploratory validation, zero new BC fitting."
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "post_hoc": true,
+  "independent_torch_kl_and_demonstration_mse_verified": true,
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "conditions_per_group": 4,
+  "observations_per_seed": 6369,
+  "gradient_updates": 0,
+  "simulator_steps": 0,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "verified_at": 1795173240.433871,
+  "files": {
+    "outputs/bc_learning_rate/formal_drift_v1/summary.json": {
+      "bytes": 131373,
+      "sha256": "da9bc698fc4b5845a6fdd9f27936251f522b20766e303a2f0379c65117212feb"
+    },
+    "outputs/bc_learning_rate/formal_drift_v1/seed703_moments.npz": {
+      "bytes": 766776,
+      "sha256": "807bdaeffa37d76de416f34563f23643f33dd53064f98e1568fa556259d9ce20"
+    },
+    "outputs/bc_learning_rate/formal_drift_v1/seed702_moments.npz": {
+      "bytes": 767217,
+      "sha256": "a52689fff41144a9a17a775ba1c68cc77d581f104034138292487e8b0888394b"
+    },
+    "outputs/bc_learning_rate/formal_drift_v1/seed701_moments.npz": {
+      "bytes": 767289,
+      "sha256": "f6b4b9bda2ed07a9e7d3082e20a6d13c4bdbe2c6c3e646c49bbb153724e7f662"
+    }
+  },
+  "comparison_sha256": "4ea7c05424047937c0673a7500f5905b106fe671b2f4e20dcb4ef1b2151768b5",
+  "control_summary_sha256": "17113e8c59b8c493f8548f46258d32d69754c7c72d3797b50c8d02f0873b07ea",
+  "treatment_summary_sha256": "da9bc698fc4b5845a6fdd9f27936251f522b20766e303a2f0379c65117212feb"
+}

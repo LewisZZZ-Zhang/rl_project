@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "formal_seeds": [
+    701,
+    702,
+    703
+  ],
+  "final_success_rates": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "completed_ppo_research_runs": 86,
+  "completed_ppo_transitions": 60164096,
+  "historical_bc_initialization_phases": 3,
+  "historical_bc_updates": 30000,
+  "new_bc_initialization_phases": 0,
+  "new_bc_updates": 0,
+  "raw_research_videos": 384,
+  "prespecified_demos": 63,
+  "supplemental_post_hoc_demos": 1,
+  "matrix_completed_cells": 20,
+  "report_pages": 55,
+  "slide_pages": 22,
+  "pdf_checks": {
+    "report": {
+      "passed": true,
+      "sha256": "a681b7d1b74011cece5f763d0bb73b368764bf3e4ee851f960facf797439df16",
+      "pages": 55
+    },
+    "slides": {
+      "passed": true,
+      "sha256": "6e9b92e3ab44593f871c3bd3d8ba5243ea33819428692cd24839cc522c88fe50",
+      "pages": 22
+    },
+    "matrix": {
+      "passed": true,
+      "sha256": "313517097a261fe089d14d8dbab7ff9b7bc08ebd6ee21522a9502ef10f9c89d0",
+      "pages": 1
+    },
+    "figure": {
+      "passed": true,
+      "sha256": "d99056159a21032c98342485e45edf4eb67c70f7f4b08305615967a0b8d1f5f2",
+      "pages": 1
+    }
+  },
+  "source_sha256": {
+    "scripts/write_bc_lr_report.py": "a6e2ec70b7b956188458846d9587bc58f1456f52171b8a9cff8bb006ea2ea215",
+    "scripts/build_bc_lr_summary.py": "5359e980543bd5bb10b17f216c14333c8c6ef53836343c6c1a4b9c4d09431c22",
+    "scripts/write_bc_lr_slide.py": "a74f1254e4c47c54b2b1b97fe5189492ab1d63e4966f599f22a3ab3d45523303",
+    "scripts/build_research_matrix.py": "1892f386f0074eb16789f3e92f773c955d0ac0eeddb8c36384aee02facc3a9b2",
+    "scripts/write_native_report.py": "5d547ad80e41b1043b5c7a78daebd4173141cdc92204f306642eee7839bec2cb",
+    "scripts/build_slides.py": "3e89efeeb56b84e6a6715d7af45bfe7087badf79bc3516ba985518b6b1f3edfb",
+    "scripts/check_slides.py": "5a3c5a4b3f618770e3219ea8252379d40652a3625696ed87f1e0fcc3ab1a5b83",
+    "doc/RESEARCH_STORY.md": "fd2eec21382d4b5330a7a4a7973b2a0f374868a260eefc0c247b73ead98f1b0e",
+    "doc/REPORT.md": "2412f46b9453f2dbe20830565f9267ebdfa28c929bdf5c1dc33740d153e80ed8",
+    "doc/SLIDES.html": "47c14526f11d2fb496ab8d8f56d7c5e7300c3bf141a9466a6c3b3d2964af1182"
+  },
+  "formal_archive_sha256": "bf7f5e3cd9eed97c304bbb7d9ed523dcf7b8e7f78f24df23c95e9d3d1d4bf27a",
+  "noise_archive_sha256": "19aa979bf1b6497d2286aec10c06780c1ebfa346909e6570f6b69ab606e6217e",
+  "drift_archive_sha256": "3454ac67915bf8d06479c33c22667b9a6112d7cb3a1643c08cc2bd43617f41f2",
+  "human_visual_review": false,
+  "next_method": "PPO plus fixed BC loss, with a matched-supervision continued-BC control; not implemented or run yet"
+}

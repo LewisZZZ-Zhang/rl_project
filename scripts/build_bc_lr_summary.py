@@ -18,7 +18,7 @@ def draw(evidence,folder):
         x=[group+(index-1)*.11 for group in range(3)];y=[100*row[k] for k in keys]
         ax.plot(x,y,linewidth=.8,alpha=.35,color=['#126b77','#bd6a2d','#77508c'][index],zorder=3)
         ax.scatter(x,y,s=48,label=f"Seed {row['seed']}",zorder=4,color=['#126b77','#bd6a2d','#77508c'][index],clip_on=False)
-    for group,mean in enumerate(means):ax.text(group,mean+5,f'Mean {mean:.1f}%',ha='center',fontsize=10)
+    for group,mean in enumerate(means):ax.text(group,max(100*r[keys[group]] for r in rows)+5,f'Mean {mean:.1f}%',ha='center',fontsize=10)
     ax.set_ylim(-4,112);ax.set_yticks(range(0,101,20));ax.set_ylabel('Original-start validation success (%)')
     ax.set_xticks(range(3),['Same BC only\nHistorical initialization','BC + PPO lr=3e-4\n1,003,520 PPO transitions','BC + PPO lr=3e-5\n1,003,520 PPO transitions'])
     ax.grid(axis='y',alpha=.2,zorder=0);ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),ncol=3);ax.spines[['top','right']].set_visible(False)

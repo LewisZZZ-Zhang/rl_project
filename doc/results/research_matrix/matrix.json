@@ -774,7 +774,25 @@
       "column": 3,
       "method": "15  Same BC, PPO lr 3e-5 (from 14)",
       "task": "Place bowl",
-      "status": "no_final_result"
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/bc_learning_rate/final/audit/summary.json": "ed570ecfa83a559695ecd5c1c4b99988b996954d68e5976f01fcef540867bc9d"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/bc-initialization/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
     }
   ],
   "render_check": {

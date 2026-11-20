@@ -4,7 +4,7 @@
 
 ## 当前结果
 
-已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加三十六次自主研究训练，累计 **83 次 PPO 研究训练、57,153,536 个训练转移**；三个 BC 监督初始化阶段另计，共 30,000 次梯度更新。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7、10 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
+已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加三十九次自主研究训练，累计 **86 次 PPO 研究训练、60,164,096 个训练转移**；三个 BC 监督初始化阶段另计，共 30,000 次梯度更新。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7、10 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
 
 | 实验 | 5090 最终结果 |
 |---|---|
@@ -24,12 +24,13 @@
 | 放碗：真实动作前缀课程初始化，百万 PPO 步 | 0% / 0% / 0%；原始起点训练 0/6,998，教师额外动作 2,837,300 步 |
 | 开抽屉：视觉稀疏＋KL，移除塑形，百万步 | 0% / 0% / 0%；训练原生成功 0/12,036 |
 | 放碗：示范初始化＋PPO，百万步 | BC-only：50%/20%/40%；PPO 最终：0%/0%/0% |
+| 放碗：同一BC初始化，仅将PPO学习率降低十倍 | 最终0%/0%/0%；更多接触和抬升，但仍未完成放置 |
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；新增抓取/抬升反馈和冻结 SigLIP 也没有改善最终成功。确定性双指接触分别为原 CNN 17/30、新奖励 12/30、SigLIP 8/30；接触不等于安全夹持。
 
-**最新进展：** 方法 14 于 2026-11-20 17:28:59（上海）完整结束。三个 seed 的 BC-only 为 **50%/20%/40%**，接续各 1,003,520 个 PPO 转移后最终均为 **0%**，平均下降 36.7 个百分点；从零 PPO 对照也均为零。初始化获得了部分能力，但当前 PPO 配置未能保留。两组比较、四组全 seed 诊断、21 段原始回放和六段 demo 已归档。详见[报告第 22 节](doc/REPORT.md)和[任务 × 方法矩阵](doc/RESEARCH_MATRIX.md)。
+**最新进展：** 方法15于2026-11-20 19:08:47（上海）完整结束。复用方法14完全相同的BC模型和归一化，只把PPO学习率从3e-4降至3e-5。三个seed各完成1,003,520步，固定最终分数仍为 **0%/0%/0%**；同一份BC-only为50%/20%/40%。接触、抬升和离线动作漂移有所改善，但完整放置尚未解决。两种学习率与BC的配对结果、独立诊断和全部预定视频已归档，见[报告第23节](doc/REPORT.md)与[研究主线](doc/RESEARCH_STORY.md)。
 
-方法 15 已于 2026-11-20 18:05:20（上海）启动：复用同一 BC 模型和归一化，只把 PPO 学习率由 3e-4 降到 3e-5。三个工程 seed 通过完整短程审计和 240 次独立回放；正式组 701–703 各预定 1,003,520 步，尚无完整结果，不计入上述已完成研究总数。新增监督更新为零，训练按 30 分钟间隔检查。教师示范只来自训练初态，教师使用真值，策略仍只看自身状态与相机。BC-only 和 BC＋PPO 是同一初始化的前后快照，额外数据与计算成本单列。
+训练初态的独立噪声诊断中，确定性BC成功42/90，原噪声12/90，降低噪声后31/90或35/90；这不等于验证泛化或后续PPO改善，且拟合初态确定性也仅41/87。下一轮拟在PPO更新中继续加入BC损失，保持其他因素不变，并加入监督minibatch数匹配的纯BC续训对照，分离额外模仿与PPO的贡献。尚无该方法的结果。教师示范只来自训练初态，教师使用真值，策略仍只看自身状态与相机；成本分列。
 
 方法 13 的开抽屉简化也保留负结果：删除塑形、只保留视觉和 KL 后最终全零，比方法 5 下降 93.3 个百分点。任务推进、回头做消融、再根据失败改方法，构成当前研究主线。
 
@@ -47,7 +48,7 @@
 
 所有原始模型、归一化统计、日志和视频存放在两台机器的 `outputs/native_5090_rebaseline/`，不上传 Git。2,830 个完整运行文件已做服务器到本机的大小及 SHA256 校验。
 
-新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 13 另存于 `outputs/sparse_kl_drawer/formal/`，349 文件、180,236,528 字节完成单服务器核验，三个 seed 最终均为 0%；[奖励消融结果](doc/results/sparse_kl_drawer/final/comparison/comparison.json)已归档。方法 14 另存于 `outputs/bc_initialization/formal/`，466 文件、249,577,613 字节完成单服务器核验，无独立第二副本；[BC/PPO 三方比较](doc/results/bc_initialization/final/bc_comparison/comparison.json)已归档。累计 369 段原始研究回放、57 段预定并排 demo，另有一段[事后选例说明视频](doc/results/bc_initialization/illustration/verification.json)展示初态 31 的 BC 成功与 PPO 后失败；工程脚本视频另计。
+新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 13 另存于 `outputs/sparse_kl_drawer/formal/`，349 文件、180,236,528 字节完成单服务器核验，三个 seed 最终均为 0%；[奖励消融结果](doc/results/sparse_kl_drawer/final/comparison/comparison.json)已归档。方法 14 另存于 `outputs/bc_initialization/formal/`，466 文件、249,577,613 字节完成单服务器核验，无独立第二副本；[BC/PPO 三方比较](doc/results/bc_initialization/final/bc_comparison/comparison.json)已归档。方法15另存于 `outputs/bc_learning_rate/formal/`，390文件、229,258,768字节完成同机核验，无独立第二副本；本轮新增BC拟合为零。累计 384 段原始研究回放、63 段预定并排 demo，另有一段[事后选例说明视频](doc/results/bc_initialization/illustration/verification.json)展示初态 31 的 BC 成功与 PPO 后失败；工程脚本视频另计。
 
 ## 模型与实验约定
 

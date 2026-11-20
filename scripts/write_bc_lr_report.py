@@ -118,6 +118,45 @@ def load_final_evidence(base=None):
     return dict(summary=summary,triple=triple,primary=primary,diagnostics=diagnostics,backup=backup)
 
 
+
+def diagnostic_sections(evidence):
+    noise=ROOT/'doc/results/bc_action_noise/training_sensitivity_v1'
+    drift=ROOT/'doc/results/bc_learning_rate/formal_drift'
+    if not noise.exists() or not drift.exists():return ''
+    for folder in (noise,drift):
+        hashes=json.loads((folder/'archive_sha256.json').read_text())
+        require(set(hashes)=={str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()}-{'archive_sha256.json'},'Incomplete diagnostic archive')
+        for name,digest in hashes.items():require(sha(folder/name)==digest,'Changed diagnostic archive: '+name)
+        require(json.loads((folder/'verification.json').read_text())['passed'],'Unverified diagnostic')
+    n=json.loads((noise/'summary.json').read_text());d=json.loads((drift/'summary.json').read_text());c=json.loads((drift/'comparison.json').read_text())
+    require(n['training_only'] and n['engineering_only'] and n['episodes']==360 and n['gradient_updates']==n['ppo_training_transitions']==0
+            and d['stage_summary_sha256']==sha(ROOT/'doc/results/bc_learning_rate/final/audit/summary.json')
+            and c['treatment_summary_sha256']==sha(drift/'summary.json')
+            and c['control_summary_sha256']==sha(ROOT/'doc/results/bc_initialization/formal_drift/summary.json')
+            and c['independent_torch_kl_verified'] and d['gradient_updates']==d['simulator_steps']==0,'Unmatched auxiliary diagnostic')
+    pairs=list(csv.DictReader((noise/'paired_training_states.csv').open()))
+    require(len(pairs)==90 and {(int(r['seed']),int(r['initial_state_id'])) for r in pairs}=={(s,i) for s in (701,702,703) for i in range(30)},'Missing noise pairs')
+    for group in n['conditions']:
+        require(group['successes']==sum(int(r[group['condition']]) for r in pairs)
+                and group['episodes']==90,'Wrong paired noise score')
+    text='\n### 23.5 降低学习率减少了漂移，但没有解决完整动作链\n\n'
+    text+='在相同 6,369 个训练示范观察上，交叉使用 BC/最终模型与 BC/最终归一化。下表是 BC 到候选策略的原始七维 Gaussian KL 均值，发生在动作裁剪之前；它不是 PPO 每个 minibatch 的近似 KL，也不是任务成功率。\n\n'
+    text+='| Seed | 原学习率：只换模型 | 低学习率：只换模型 | 低学习率：只换归一化 |\n|---|---:|---:|---:|\n'
+    for row in c['seeds']:
+        a=row['conditions']['final_model_bc_norm'];b=row['conditions']['bc_model_final_norm']
+        text+=f"| {row['seed']} | {a['control']['kl_bc_to_candidate_mean']:.2f} | {a['treatment']['kl_bc_to_candidate_mean']:.2f} | {b['treatment']['kl_bc_to_candidate_mean']:.3f} |\n"
+    text+='\n低学习率大幅减小了这批观察上的累计模型偏移，也保留了更多接触和抬升行为，但完整成功仍为零。归一化单独替换的影响较小，不等于已经排除其闭环作用；四种条件并非可相加的因果分解，共享特征、actor、critic 与探索仍未独立区分。KL 与示范动作误差已用独立计算核对。\n\n'
+    text+='### 23.6 训练初态上的动作噪声诊断\n\n固定三份 BC 初始化，在训练初态 0–29 比较确定性和三个噪声尺度；每个初态使用相同噪声 RNG。只临时改变 log_std，均值网络、归一化和保存检查点保持不变，不新增梯度。\n\n'
+    text+='| 执行方式 | seed701 成功/30 | seed702 成功/30 | seed703 成功/30 | 总成功/90 |\n|---|---:|---:|---:|---:|\n'
+    labels={'deterministic':'确定性均值','sampled_scale1':'原噪声（std 约 0.1）','sampled_scale03':'0.3 倍噪声（约 0.03）','sampled_scale01':'0.1 倍噪声（约 0.01）'}
+    for group in n['conditions']:
+        counts=[sum(int(r[group['condition']]) for r in pairs if int(r['seed'])==seed) for seed in (701,702,703)]
+        text+=f"| {labels[group['condition']]} | {counts[0]} | {counts[1]} | {counts[2]} | {group['successes']} |\n"
+    text+=f"\n这些是训练初态的辅助诊断，不替代正式验证分数。360 个回合共 {n['environment_action_steps']:,} 个环境动作步，单列成本。减噪改善采样执行，但确定性在已拟合初态上仍仅成功 41/87，因此初始化本身也不稳定；一个固定噪声 RNG 不能证明噪声尺度的一般排名，更不能证明后续 PPO 会改善。\n\n"
+    text+='### 23.7 下一项干预：在线训练中继续约束示范动作\n\n下一轮拟直接对照方法 15，保持相同初始化、原始起点、学习率、初始动作噪声、奖励和 PPO 预算，在 PPO 更新中加入固定权重的 BC 损失。依据是累计动作偏移仍存在，而只降低学习率不足以完成放置。动作噪声变化保留为独立候选，避免同时改动多个因素。\n\n新增监督计算必须单列，并预定继续纯 BC 的对照：从同一初始化出发，匹配本轮实际使用的监督 minibatch 数，使用同一训练示范、批大小和学习率；该组不做 PPO 交互，归一化保持初始 BC 统计。它与原始 BC-only、PPO-only 和 PPO＋BC 一起报告，以区分额外模仿训练与在线强化学习的贡献。当前只确定下一项研究问题，尚无该方法的成绩。\n'
+    return text
+
+
 def append_bc_lr_results(text):
     evidence=load_final_evidence()
     if evidence is None:return text
@@ -173,5 +212,6 @@ def append_bc_lr_results(text):
               '既有 BC 和原学习率视频只作为复用来源，不重复计数。\n\n'
               '模型和视频保存在 5090 的 outputs/bc_learning_rate/formal，Git 保存结果、轨迹和来源索引。'
               '完整性核验为同机 SHA256 校验，没有独立第二副本。是否继续推进难度，由固定最终模型的多 seed 稳定性决定。\n')
+    section+=diagnostic_sections(evidence)
     marker='## 参考资料'
     return text.replace(marker,section+'\n'+marker,1) if marker in text else text+'\n'+section

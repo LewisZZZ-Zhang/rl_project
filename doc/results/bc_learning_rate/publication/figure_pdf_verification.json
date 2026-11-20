@@ -1,0 +1,22 @@
+{
+  "pdf": "doc/results/bc_learning_rate/publication/rate_contribution.pdf",
+  "pdf_sha256": "d99056159a21032c98342485e45edf4eb67c70f7f4b08305615967a0b8d1f5f2",
+  "verification_host": "nyushrobo5090",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 578,
+      "image_objects": 0,
+      "maximum_channel_stddev": 33.545770597887
+    }
+  ],
+  "expected_text": [
+    "Method 15",
+    "Mean 36.7%",
+    "Same BC only"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}
