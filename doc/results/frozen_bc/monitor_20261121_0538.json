@@ -1,0 +1,86 @@
+{
+  "checked_at": 1795210679.8532226,
+  "training_phase": "running",
+  "coordinator": {
+    "live": true,
+    "state": "S",
+    "pid": 2801093
+  },
+  "waiters": {
+    "formal_finish": {
+      "live": true,
+      "state": "S",
+      "pid": 2801095,
+      "phase": "waiting",
+      "error": null
+    },
+    "formal_delivery": {
+      "live": true,
+      "state": "S",
+      "pid": 2808948,
+      "phase": "waiting",
+      "error": null
+    }
+  },
+  "gpu": "45 %, 6 %, 9404 MiB, 32607 MiB, 277.02 W",
+  "cpu": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 3  0   2560 5390604 3592312 27011964    0    0     3    14    1    1  5  0 94  0  0\n 6  0   2560 5410884 3592320 27011964    0    0     0   732 21058 14522 18  0 81  0  0",
+  "alerts": [],
+  "estimate_scope": "Training only; extrapolated from elapsed PPO time including evaluation; controls and replays excluded",
+  "seeds": [
+    {
+      "seed": 701,
+      "live": true,
+      "state": "S",
+      "pid": 2801111,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 881664,
+      "progress_percent": 43.92857142857143,
+      "average_fps": 123.36141038197846,
+      "estimated_remaining_training_hours": 2.5340537488708224,
+      "intermediate_validation_step": 802816,
+      "intermediate_success_rate": 0.9,
+      "bc_success_rate": 0.6
+    },
+    {
+      "seed": 702,
+      "live": true,
+      "state": "S",
+      "pid": 2801112,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 874496,
+      "progress_percent": 43.57142857142857,
+      "average_fps": 122.32424115260875,
+      "estimated_remaining_training_hours": 2.5718169398907103,
+      "intermediate_validation_step": 802816,
+      "intermediate_success_rate": 0.7,
+      "bc_success_rate": 0.5
+    },
+    {
+      "seed": 703,
+      "live": true,
+      "state": "S",
+      "pid": 2801113,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 874496,
+      "progress_percent": 43.57142857142857,
+      "average_fps": 122.4269914601708,
+      "estimated_remaining_training_hours": 2.5696584699453555,
+      "intermediate_validation_step": 802816,
+      "intermediate_success_rate": 0.8,
+      "bc_success_rate": 0.4
+    }
+  ],
+  "source": "outputs/frozen_bc/scheduled_monitor_v1/1795210679.json",
+  "source_sha256": "115b31a61d7d737cc5325232e56c013e7c367e1bde210a8a617d471db0382e1a",
+  "next_check_at": 1795212479.8532226,
+  "final_results": false
+}
