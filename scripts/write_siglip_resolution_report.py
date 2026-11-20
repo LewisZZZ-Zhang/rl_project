@@ -209,4 +209,30 @@ def append_siglip_resolution_results(text):
     section += '''复现仍需方法 7 的外置冻结编码器和预处理资产，PPO checkpoint 本身不包含这些权重。后续按任务成功与接触/抬升证据选择迭代：分辨率对照不能排除空间读出、奖励、记忆或探索的限制。任何新方案另列条件、固定预算并保留失败结果，不用事后挑选的成功片段替代验证。
 
 '''
+    neutral_path=ROOT/'doc/results/bowl_drawer_motion/zero_command/summary.json'
+    if neutral_path.exists():
+        neutral=json.loads(neutral_path.read_text())
+        verified=json.loads(neutral_path.with_name('backup_verified.json').read_text())
+        episodes=neutral['episodes']
+        if (not neutral['engineering_only'] or not neutral['repeat_exact'] or not verified['verified_sha256']
+                or len(episodes)!=20 or {(r['repeat'],r['initial_state_id']) for r in episodes}
+                   !={(repeat,state) for repeat in range(2) for state in range(30,40)}):
+            raise ValueError('Incomplete zero-command engineering evidence')
+        motion=max(abs(r['final_minus_initial_qpos']) for r in episodes)
+        drift=max(r['max_eef_displacement_m'] for r in episodes)
+        section += '''### 18.5 事后检查：抽屉为何移动
+
+原生目标区随抽屉移动。归档轨迹中，方法 7 和方法 10 的确定性回放分别有 25/30、23/30 回合在结束时向关闭方向移动超过 5 cm；末期达到 LIBERO Close 阈值的分别为 10/30、9/30。这项位移使用 step 1 作为基准，因为旧轨迹的 reset 记录没有关节位置。它是事后行为统计，不增加新的任务成功条件。
+
+正式训练结束后，用相同验证初态 30–39、原环境重置及 250 步预算，运行两个独立环境实例，全部七维动作设为零。重复轨迹逐字节一致；这不是新的策略训练，工程录像不计入研究视频总数。
+
+'''
+        section += (f"两次重复覆盖十个唯一初态，末期抽屉相对 reset 的最大绝对位移为 {motion:.6g} m；"
+                    f"末端全程最大漂移为 {1000*drift:.2f} mm。"
+                    "零命令仍经过主动控制器，不等于零力矩、移除机器人或固定世界位姿。"
+                    "在这些初态与条件下，观察不到与策略回放同量级的抽屉关闭运动；"
+                    "尚不能据此确定具体碰撞机制或证明维持开放就能成功，夹持和抬升仍有独立缺口。\n\n"
+                    "[完整零命令工程证据](results/bowl_drawer_motion/zero_command/summary.json)、"
+                    "[两机备份核验](results/bowl_drawer_motion/zero_command/backup_verified.json)和"
+                    "[既有策略抽屉运动汇总](results/bowl_drawer_motion/summary.csv)保留来源。\n\n")
     return text.replace('## 参考资料',section+'## 参考资料',1)
