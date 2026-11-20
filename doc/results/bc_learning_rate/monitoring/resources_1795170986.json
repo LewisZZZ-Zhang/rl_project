@@ -1,0 +1,13 @@
+{
+  "checked_at": 1795170986.8548925,
+  "measurement": "single nvidia-smi sample at the scheduled training check",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "gpu_utilization_percent": 37,
+  "memory_used_mib": 8990,
+  "memory_total_mib": 32607,
+  "power_w": 136.74,
+  "power_limit_w": 600,
+  "mem_total_kib": 63406396,
+  "mem_available_kib": 35509092,
+  "training_snapshot": "check_1795170984.json"
+}
