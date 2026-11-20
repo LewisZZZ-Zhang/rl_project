@@ -1,0 +1,104 @@
+{
+  "coordinator_pid": 2397912,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "configs/native-5090/bc-initialization/smoke.json",
+        "--runs",
+        "outputs/bc_initialization/libero_preflight/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "configs/native-5090/bc-initialization/smoke.json",
+        "--runs",
+        "outputs/bc_initialization/libero_preflight/runs",
+        "--output",
+        "outputs/bc_initialization/libero_preflight/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "configs/native-5090/bc-initialization/smoke.json",
+        "--runs",
+        "outputs/bc_initialization/libero_preflight/runs",
+        "--output",
+        "outputs/bc_initialization/libero_preflight/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/libero_preflight/runs/seed997",
+        "--output",
+        "outputs/bc_initialization/libero_preflight/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/libero_preflight/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/bc_initialization/libero_preflight/rollouts/step1024_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/libero_preflight/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/bc_initialization/libero_preflight/rollouts/step1024_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795162188.923442,
+  "config_sha256": "eea69deb83c80719831b738a7b5263d05d34ca07106cbd075851a9c877f6000e",
+  "runner_sha256": "895baba4dacfb643a8b5e0019e469418ba378f4a6d09fd8ea85607192b5f989d",
+  "command_index": 5,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/bc_initialization/libero_preflight/runs/seed997/checkpoints/step1024",
+    "--intermediate-step",
+    "1024",
+    "--output",
+    "outputs/bc_initialization/libero_preflight/rollouts/step1024_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795162390.0280933
+}

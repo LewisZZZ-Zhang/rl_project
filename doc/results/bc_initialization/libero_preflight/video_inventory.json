@@ -1,0 +1,137 @@
+[
+  {
+    "path": "outputs/bc_initialization/libero_preflight/replay/state_30.mp4",
+    "frames": 251,
+    "sha256": "7bb95f0fb653e86a10bcbb5904a00b0411c4dec3e14c7273b0467beee92aac38",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 2048,
+    "action_mode": "deterministic",
+    "initial_state_id": 30
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/replay/state_31.mp4",
+    "frames": 251,
+    "sha256": "5c99c2b70548de0b4843f934b885ff495a05ac93ae1568bc886ad106af8ab288",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 2048,
+    "action_mode": "deterministic",
+    "initial_state_id": 31
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/replay/state_32.mp4",
+    "frames": 251,
+    "sha256": "a05aa89cfe08b3b4fe639944efe480b7d3e5f7883ca260fce24197b2429a277c",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 2048,
+    "action_mode": "deterministic",
+    "initial_state_id": 32
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_deterministic/state_30.mp4",
+    "frames": 251,
+    "sha256": "c3b260e20d740a39e35676d91023b6001275bfbdcee457d6e42ff5397b3e0024",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "deterministic",
+    "initial_state_id": 30
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_deterministic/state_31.mp4",
+    "frames": 251,
+    "sha256": "d15f10e9a45f342b1afc109324e17b28f5909fcf57584a9fff8b21780da3321a",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "deterministic",
+    "initial_state_id": 31
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_deterministic/state_32.mp4",
+    "frames": 251,
+    "sha256": "7ecc7bec049c6ef2d9c639927a7cd0a9669e4e68490ffd1c6c916dab1c683ba5",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "deterministic",
+    "initial_state_id": 32
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_sampled/state_30.mp4",
+    "frames": 232,
+    "sha256": "fb91a6e8eedea17870aab43e226226388983fad1c5a1ebacdf0808873afbedbf",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "sampled",
+    "initial_state_id": 30
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_sampled/state_31.mp4",
+    "frames": 251,
+    "sha256": "043117c5ded368c1eb6107fc8e10097efc1179e355784072868aae36729631fd",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "sampled",
+    "initial_state_id": 31
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight/rollouts/step1024_sampled/state_32.mp4",
+    "frames": 251,
+    "sha256": "1e7e19d5043764e0fbd82e101d1732ebe528892058412021c49e91a6cdb115d1",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 1024,
+    "action_mode": "sampled",
+    "initial_state_id": 32
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_deterministic_repeat0/replay/state_30.mp4",
+    "frames": 251,
+    "sha256": "a1fe26aead9d4823c57bd437bc9f1c04b96e51441f8e69e9515534e9ce0c2d86",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "initial_state_id": 30
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_deterministic_repeat0/replay/state_31.mp4",
+    "frames": 198,
+    "sha256": "4b0b3a1ee4751302b5056fb78f929194969a6d9e2337a110e46fda1848d5f6b1",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "initial_state_id": 31
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_deterministic_repeat0/replay/state_32.mp4",
+    "frames": 189,
+    "sha256": "cc48a76570c22458736faa32977bcdc329c84fe5eb99a5d41db7d3fa7b70b1d9",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "initial_state_id": 32
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_sampled_repeat0/replay/state_30.mp4",
+    "frames": 251,
+    "sha256": "026e367c58d8ddbb33ca21c3217d3c0645639689cc8a569c18205e5b7283c331",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "initial_state_id": 30
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_sampled_repeat0/replay/state_31.mp4",
+    "frames": 251,
+    "sha256": "47b6bf1711035c3b71b5d1498ece864c1d4e749f32d0a4e6b7ad5f2b22398829",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "initial_state_id": 31
+  },
+  {
+    "path": "outputs/bc_initialization/libero_preflight_checks/bc_sampled_repeat0/replay/state_32.mp4",
+    "frames": 251,
+    "sha256": "ac543df84aac533fd4f02a4b904928dcee0a907a5f3f13a0d26ce41d1fa0cc77",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "initial_state_id": 32
+  }
+]

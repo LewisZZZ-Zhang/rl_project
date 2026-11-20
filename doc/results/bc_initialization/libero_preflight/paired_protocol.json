@@ -1,0 +1,133 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+      "normalization_sha256": "7f52dbaab4983ac611a892448941bf7d21143977535aa65a7f42d9c78db8623d"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "5b0ba695bcb9bdd81e3c477d60e482894740d6b2d4a33a4f68f6f642368f39a5",
+      "normalization_sha256": "f8485fb58001f1e2a640fa1df04165f5893ec58b23579cb594d3af3bf385cf62"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "34e4638b4f0c9066837df4692e7c6fafa0b12c515fe36ea1f39f6a6b5a4032b8",
+      "normalization_sha256": "e78ee8de12337718c23ec8ea8b063337b75ae99cef7c813b65c7f3cd3d5dd37c"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 997,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "c7834bb846433ded08839961c9e253d6c63507aa00d0f836a20ec5117e4dd008",
+      "normalization_sha256": "fddd60e6e4bfa4ab4e9beaf90e66bc9d9346c8f8f51448aa159fdb8fcd9f9802",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.4,
+        "bc_model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "bc_normalization_sha256": "3ad545b5e982b86fe7f3fadbc02bf713a3b75721030d645a2f9d1feb97f0a60e",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.853828882973175,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "updates": {
+        "optimizer_steps": 2,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 2
+      }
+    },
+    {
+      "seed": 998,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "cb0a68fb5910035474e4869b4671164ca2a491c129846716310c081c2316967a",
+      "normalization_sha256": "1ab1f309f6f286cdb8d3b3adeeb55129fa1da2c818bd58e436917818de92f4b5",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.1,
+        "bc_model_sha256": "f16973b59f14977c90a8f66d1d3eb7fd561b3dff71144476ec6d695e900baefa",
+        "bc_normalization_sha256": "208ee2b0d81f5b17cdcaa3fa492e2d75bab2c01c48f3a5d6d9f494ca10227031",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.848859128018375,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "updates": {
+        "optimizer_steps": 2,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 2
+      }
+    },
+    {
+      "seed": 999,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "2b0fcb4d16c67e55c1e846d50392b6331621dcd58b5b54707fb7850328655ce2",
+      "normalization_sha256": "59422bd0a2ea3e8d053f6b638cc7b15a3c620f7e9c5b6ab132768aad92cd5057",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.5,
+        "bc_model_sha256": "727ff9ac343d7af6f57076dab30a85f2fd6229f3130bdc4a13a2773899ec6ed6",
+        "bc_normalization_sha256": "59498906a0aaa8e982f040a334b8d1598fe06bbec2f414a10b2062a28b19d122",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.85062255099183,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "updates": {
+        "optimizer_steps": 2,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 2
+      }
+    }
+  ],
+  "engineering_smoke": true,
+  "algorithm_change": {
+    "policy_initialization": [
+      "random",
+      "supervised_gaussian_actor_initialization"
+    ]
+  }
+}
