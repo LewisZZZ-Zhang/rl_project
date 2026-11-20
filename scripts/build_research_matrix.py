@@ -19,6 +19,7 @@ LABELS = [
     '10  SigLIP, camera 224 (from 7)', '11  Grasp-pose shaping (from 6)',
     '12  Prefix curriculum (from 11)', '13  Sparse + KL (from 5)',
     '14  BC init + PPO (from 11)',
+    '15  Same BC, PPO lr 3e-5 (from 14)',
 ]
 # One prespecified budget per cell: long-budget results where both short and long exist.
 SOURCES = {
@@ -33,7 +34,8 @@ SOURCES = {
 }
 PENDING = {(11,3): 'doc/results/curriculum/final/audit',
            (12,2): 'doc/results/sparse_kl_drawer/final/audit',
-           (13,3): 'doc/results/bc_initialization/final/audit'}
+           (13,3): 'doc/results/bc_initialization/final/audit',
+           (14,3): 'doc/results/bc_learning_rate/final/audit'}
 
 
 def sha(path):
@@ -92,7 +94,7 @@ def collect():
             else:
                 item = dict(status='untested')
             parents = {5:'kl-bowl/long',6:'kl-bowl/long',7:'kl-bowl/long',8:'gsde/formal',
-                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal'}
+                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal'}
             if item['status']=='complete' and row in parents:
                 if item['control_config'] != 'configs/native-5090/'+parents[row]+'.json':
                     raise ValueError('Method parent differs from the actual frozen control')
@@ -105,7 +107,8 @@ def collect():
                          'Budget is shown per seed; 51,200-step bowl pilot is not matched to million-step arms.',
                          'Same validation states were used repeatedly; this is exploratory, not a fresh held-out test.',
                          'Pending cells have no reported final score; untested cells are not failures.',
-                         'BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.'],
+                         'BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.',
+                         'Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.'],
                 cells=cells)
 
 
