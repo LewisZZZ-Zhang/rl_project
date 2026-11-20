@@ -1,0 +1,16 @@
+{
+  "launch": {
+    "pid": 2808948,
+    "start_ticks": 52550963,
+    "command": [
+      "/usr/bin/python3",
+      "scripts/finalize_frozen_bc_campaign.py",
+      "--output",
+      "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_delivery"
+    ],
+    "started_at": 1795203882.6030836,
+    "project_commit": "175ad93a4640f7a035c8170bd91e74da31559f60"
+  },
+  "waiting_process_verified": true,
+  "postprocessor_identity_verified": true
+}
