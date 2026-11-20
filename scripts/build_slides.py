@@ -322,7 +322,9 @@ def main():
     from write_bc_slide import append_bc_slide
     from write_bc_lr_slide import append_bc_lr_slide
     from write_aux_bc_slide import append_aux_bc_slide
+    from write_budget_slide import append_budget_slide
     template=append_aux_bc_slide(append_bc_lr_slide(append_bc_slide(append_sparse_kl_slide(append_curriculum_slide(template)))))
+    template=append_budget_slide(template)
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:

@@ -21,6 +21,7 @@ LABELS = [
     '14  BC init + PPO (from 11)',
     '15  Same BC, PPO lr 3e-5 (from 14)',
     '16  Same BC, PPO + BC loss (from 15)',
+    '17  Same method, doubled budget (from 16)',
 ]
 # One prespecified budget per cell: long-budget results where both short and long exist.
 SOURCES = {
@@ -37,7 +38,8 @@ PENDING = {(11,3): 'doc/results/curriculum/final/audit',
            (12,2): 'doc/results/sparse_kl_drawer/final/audit',
            (13,3): 'doc/results/bc_initialization/final/audit',
            (14,3): 'doc/results/bc_learning_rate/final/audit',
-           (15,3): 'doc/results/aux_bc/final/audit'}
+           (15,3): 'doc/results/aux_bc/final/audit',
+           (16,3): 'doc/results/aux_bc_budget/final/audit'}
 
 
 def sha(path):
@@ -96,13 +98,13 @@ def collect():
             else:
                 item = dict(status='untested')
             parents = {5:'kl-bowl/long',6:'kl-bowl/long',7:'kl-bowl/long',8:'gsde/formal',
-                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal'}
+                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal',16:'auxiliary-bc/formal'}
             if item['status']=='complete' and row in parents:
                 if item['control_config'] != 'configs/native-5090/'+parents[row]+'.json':
                     raise ValueError('Method parent differs from the actual frozen control')
             cells.append(dict(row=row, column=col, method=LABELS[row], task=TASKS[col], **item))
     return dict(scope='5090 robot-state/vision progression; original-start final validation only',
-                excluded='4070 results, 87D course A/B, engineering teachers, shorter repeat budgets, intermediate checkpoints',
+                excluded='4070 results, 87D course A/B, engineering teachers, unselected shorter pilot repeats, intermediate checkpoints',
                 caveats=['Task order is the research schedule, not a universal difficulty ranking.',
                          'Each task and seed trains independently; shaping is task-specific.',
                          'Rows are alternatives with their parent listed, not cumulative module additions.',
@@ -111,7 +113,8 @@ def collect():
                          'Pending cells have no reported final score; untested cells are not failures.',
                          'BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.',
                          'Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.',
-                         'Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.'],
+                         'Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.',
+                         'Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change.'],
                 cells=cells)
 
 
@@ -151,14 +154,18 @@ def main():
     fig.text(.32,.92,'Original-start success: mean [three training seeds]; each cell shows its actual budget.',fontsize=10)
     fig.text(.02,.13,'Green: stable-pass threshold met. Red: tested below that threshold. Gray: untested. Amber: no final result.',fontsize=10)
     fig.text(.02,.10,'All rows use 8D robot state; CNN / SigLIP rows also use two cameras. Shaping differs by task; policies train independently.',fontsize=10)
-    fig.text(.02,.07,'Long-budget arms are shown when both short and long exist. The 51,200-step bowl pilot is not a matched million-step comparison.',fontsize=10)
+    fig.text(.02,.07,'Within-row pilot repeats use the longer budget; rows 16 and 17 explicitly compare budgets. The 51,200-step pilot is unmatched.',fontsize=10)
     fig.text(.02,.04,'Task order follows the study plan. Validation states were reused. 87D course A/B and engineering teacher results are excluded.',fontsize=10)
-    fig.text(.02,.015,'Methods 14-16 use demonstrations. Method 16 adds BC batches and a matched BC-only control beyond the displayed PPO budget.',fontsize=10)
+    fig.text(.02,.015,'Methods 14-17 use demonstrations. Rows 16 and 17 also incur separate sample-matched pure-BC costs beyond displayed PPO steps.',fontsize=10)
     fig.canvas.draw(); renderer=fig.canvas.get_renderer()
     for text,rect in checked:
         box=text.get_window_extent(renderer); bounds=rect.get_window_extent(renderer)
         if not (bounds.x0<=box.x0 and bounds.x1>=box.x1 and bounds.y0<=box.y0 and bounds.y1>=box.y1):
             raise ValueError('Cell label exceeds its bounds')
+    for item in [*ax.get_yticklabels(),*ax.get_xticklabels(),*fig.texts]:
+        box=item.get_window_extent(renderer);bounds=fig.bbox
+        if not (bounds.x0<=box.x0<=box.x1<=bounds.x1 and bounds.y0<=box.y0<=box.y1<=bounds.y1):
+            raise ValueError('Matrix label exceeds figure bounds')
     fig.savefig(args.output/'matrix.png',dpi=180)
     fig.savefig(args.output/'matrix.pdf')
     plt.close(fig)

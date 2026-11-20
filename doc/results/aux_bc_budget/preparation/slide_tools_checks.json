@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "engineering_fixture_only": true,
+  "actual_engineering_seeds": [
+    997,
+    998,
+    999
+  ],
+  "formal_results_used": false,
+  "formal_publication_unchanged": true,
+  "human_visual_review": false,
+  "slides": [
+    {
+      "slide": 1,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 2,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 3,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 4,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 5,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 6,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 7,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 8,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 9,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 10,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 11,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 12,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 13,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 14,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 15,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 16,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 17,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 18,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 19,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 20,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 21,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 22,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 23,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 24,
+      "height": 842,
+      "horizontal_overflow": false
+    }
+  ],
+  "fixture_sha256": "225c217f24381385f255982a02aa3beea65d5a91f4e097505941cd894f1b36fa",
+  "source_sha256": "5bc6063d848f91c6e46ba91513ef1150264b8efd826a7239f13c7ce80fdf09a6",
+  "note": "Only the new layout is exercised using actual engineering results. Budget narrative and global counters are planned formal-template placeholders, not published outcomes."
+}

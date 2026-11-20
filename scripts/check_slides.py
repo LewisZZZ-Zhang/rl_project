@@ -35,6 +35,8 @@ def main():
         expected_slides = 22
     if (ROOT/'doc/results/aux_bc/final/audit/summary.json').exists():
         expected_slides = 23
+    if (ROOT/'doc/results/aux_bc_budget/final/audit/summary.json').exists():
+        expected_slides = 24
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)

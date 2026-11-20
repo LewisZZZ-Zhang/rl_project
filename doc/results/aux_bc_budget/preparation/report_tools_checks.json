@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "engineering_figure": {
+    "means_percent": [
+      33.333333333333336,
+      26.666666666666668,
+      13.333333333333334,
+      36.66666666666667,
+      43.333333333333336
+    ],
+    "seeds": [
+      997,
+      998,
+      999
+    ],
+    "engineering_only": true,
+    "condition_order": [
+      "bc_only",
+      "short_ppo_bc",
+      "long_ppo_bc",
+      "short_matched_bc",
+      "long_matched_bc"
+    ],
+    "text_bounds_checked": true,
+    "human_visual_review": false
+  },
+  "existing_publications_byte_unchanged": true,
+  "formal_reader_returns_none_without_archive": true,
+  "formal_positive_reader_pending_real_archive": true,
+  "matrix_cells": 68,
+  "matrix_completed_cells": 21,
+  "matrix_bounds_checked": {
+    "cell_labels_inside_bounds": 68,
+    "human_visual_review": false
+  },
+  "frozen_sources_unchanged": true
+}

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "engineering_layout_fixtures_only": true,
+  "pdf_checks": {
+    "slides": {
+      "pdf_sha256": "e4aaede0cd35175d57efd8161c65df487405771516ceb609a04f8a6e13ce560a",
+      "page_count": 24,
+      "passed": true,
+      "visual_human_review": false
+    },
+    "figure": {
+      "pdf_sha256": "350c4d7e611b0ca8f9ef77420f1b2fe149ce98ac092f8a5c036f624c5c6fc77b",
+      "page_count": 1,
+      "passed": true,
+      "visual_human_review": false
+    },
+    "matrix": {
+      "pdf_sha256": "2947e9991af40beb9b0b671892a6d71ee9f3df8ad100c890d6d2bfe9826e5fac",
+      "page_count": 1,
+      "passed": true,
+      "visual_human_review": false
+    }
+  },
+  "formal_positive_reader_pending_archive": true,
+  "formal_results_not_read": true,
+  "training_dependencies_unchanged": true,
+  "archive_dependencies_unchanged": true,
+  "source_sha256": {
+    "scripts/write_budget_report.py": "96fc4cfd2066907d05111d2e27fef8803754a450b966757e48706131860d4a3d",
+    "scripts/write_budget_slide.py": "c5e251b6a5d8db50aa0a6d9918e1dfc8e130ad8baa1e4229f5bc5a252dce463e",
+    "scripts/build_budget_summary.py": "4596a7ae71e61c5146664e0d63422e7d827b349b5d40bb8258be7afdfb60a017",
+    "scripts/check_budget_publication.py": "5bc6063d848f91c6e46ba91513ef1150264b8efd826a7239f13c7ce80fdf09a6",
+    "scripts/build_research_matrix.py": "56197a3e6b2686d9224357ddc77ff99e35841318b287972807106211f6b6707f",
+    "scripts/build_slides.py": "6641c06c2f4857b19c5746eea4b98cfc81f30bb94455d1a8c6e5108df32e40a5",
+    "scripts/check_slides.py": "d55f4c6786e58e9bef20cd6367944c8576411299286098dbbd819cec834fcb0c",
+    "scripts/write_native_report.py": "73507c18f2bdd0ed478c57943d417b9ce5f67f7de40468caacbe63d4e5c48927"
+  }
+}
