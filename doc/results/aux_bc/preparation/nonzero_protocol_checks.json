@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "unittest_tests": 12,
+  "core_real_data_tests": 4,
+  "zero_gate_seeds": [
+    997,
+    998,
+    999
+  ],
+  "zero_gate_exact": true,
+  "engineering_coefficient": 0.1,
+  "formal_training_started": false,
+  "matched_continued_bc_required": true,
+  "configs_sha256": {
+    "configs/native-5090/auxiliary-bc/smoke.json": "1bc56ce2414f877907059f5b556bcb2967c482bf8838138d7db84a6d53553c2f",
+    "configs/native-5090/auxiliary-bc/formal.json": "0b0ae6c7e2b141156043c23084b86018c6b6b01eea7adb5bde07117caf7f2ea4"
+  }
+}

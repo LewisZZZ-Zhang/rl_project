@@ -1,0 +1,12 @@
+{
+  "coordinator_pid": 2523675,
+  "phase": "complete",
+  "active": {},
+  "exit_codes": {
+    "seed999": 0,
+    "seed997": 0,
+    "seed998": 0
+  },
+  "pending": [],
+  "parallel_seeds": 3
+}

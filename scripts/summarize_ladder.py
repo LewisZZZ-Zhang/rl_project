@@ -107,7 +107,8 @@ def audit(runs, config_path):
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
                 raise ValueError("Native training source differs from the hardware profile")
         if "experiment_source_sha256" in config:
-            trainer = {"bowl_bc_reuse_low_learning_rate_v1": "bc_lr_train.py",
+            trainer = {"bowl_ppo_auxiliary_bc_v1": "aux_bc_train.py",
+                       "bowl_bc_reuse_low_learning_rate_v1": "bc_lr_train.py",
                        "bowl_bc_initialized_ppo_v1": "bc_train.py",
                        "drawer_visual_shaped_target_kl_v1": "kl_train.py",
                        "drawer_visual_sparse_target_kl_v1": "sparse_kl_train.py",
@@ -235,6 +236,10 @@ def audit(runs, config_path):
             from rl_project.bc_lr_audit import audit_reuse
             summaries[-1]['bc_reuse']=audit_reuse(run,config,manifest['seed'])
             artifacts.extend([run/'initialization_reuse.json',run/'bc_revalidation.csv'])
+        if 'auxiliary_bc' in config:
+            from rl_project.aux_bc_audit import audit_auxiliary
+            summaries[-1]['auxiliary_bc']=audit_auxiliary(run,config,manifest['seed'])
+            artifacts.extend([run/'auxiliary_accounting.json',run/'auxiliary_batches.jsonl'])
         if curriculum is not None:
             summaries[-1]['training_initialization']=curriculum
         artifacts.extend([run / "manifest.json", run / "complete.json", run / "validation.csv",

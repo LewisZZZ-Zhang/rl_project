@@ -1,0 +1,15 @@
+{
+  "engineering_only": true,
+  "seed": 998,
+  "initialization_reused": true,
+  "new_supervised_updates": 0,
+  "ppo_steps": 2048,
+  "learning_rate": 3e-05,
+  "source_stage_summary_sha256": "0adce784085be3855026f316f82d93c0246a532ec137f41046c3088d760ea244",
+  "source_bc_model_sha256": "f16973b59f14977c90a8f66d1d3eb7fd561b3dff71144476ec6d695e900baefa",
+  "source_bc_normalization_sha256": "208ee2b0d81f5b17cdcaa3fa492e2d75bab2c01c48f3a5d6d9f494ca10227031",
+  "source_sha256": "314427c8f12f2b152ab2672db44ee026c38feea9dd7e0ec2c64d3702f247b9a5",
+  "project_commit": "24730d5b7cff1d0523619fa5c6af7999d4ba1743",
+  "project_dirty": false,
+  "started_at": 1795174222.78428
+}

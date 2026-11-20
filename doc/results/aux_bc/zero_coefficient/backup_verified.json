@@ -1,0 +1,9 @@
+{
+  "verified_sha256": true,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "engineering_ppo_transitions": 6144,
+  "new_supervised_updates": 0,
+  "independent_actual_checkpoint_check": true,
+  "verified_at": 1795174457.0477424
+}

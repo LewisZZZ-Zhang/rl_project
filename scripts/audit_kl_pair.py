@@ -72,6 +72,11 @@ def main():
         trainer = 'siglip_train.py'
         control_target = .02
         change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if config.get('experiment') == 'bowl_ppo_auxiliary_bc_v1':
+        from rl_project.aux_bc_train import validate_config as validate
+        trainer = 'aux_bc_train.py'
+        control_target = .02
+        change = {'auxiliary_bc_coefficient':[0.,.1]}
     if config.get('experiment') == 'bowl_bc_reuse_low_learning_rate_v1':
         from rl_project.bc_lr_train import validate_config as validate
         trainer = 'bc_lr_train.py'
@@ -145,6 +150,9 @@ def main():
         if 'bc_reuse' in config:
             from rl_project.bc_lr_audit import audit_reuse
             item['bc_reuse']=audit_reuse(run,config,seed)
+        if 'auxiliary_bc' in config:
+            from rl_project.aux_bc_audit import audit_auxiliary
+            item['auxiliary_bc']=audit_auxiliary(run,config,seed)
         updates = json.loads((run / 'optimizer_steps.json').read_text())
         maximum = config['steps'] // 1024 * 40
         if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum
