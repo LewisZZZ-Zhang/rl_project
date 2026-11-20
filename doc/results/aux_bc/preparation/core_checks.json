@@ -1,0 +1,23 @@
+{
+  "phase": "implementation_preflight",
+  "formal_training_started": false,
+  "coefficient": 0.1,
+  "zero_gate_coefficient": 0.0,
+  "tests": {
+    "command": "python -m unittest discover -s tests -p test_aux_bc.py -v",
+    "tests": 4,
+    "passed": true
+  },
+  "files_sha256": {
+    "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+    "scripts/probe_aux_bc_zero.py": "314427c8f12f2b152ab2672db44ee026c38feea9dd7e0ec2c64d3702f247b9a5",
+    "tests/test_aux_bc.py": "f836b6d5f95224aacaf50ca9bfaa14071bcfd31eac388173cdf3e9f271db0a22"
+  },
+  "source_control": "e25f8068d8b2bf70d59fa45994cf45aa1492a6dc",
+  "notes": [
+    "Actual shared initializer and 6369 transitions used for engineering checks.",
+    "No new BC initializer; auxiliary loss is added after PPO KL stopping, once per actual optimizer step.",
+    "Positive-coefficient training and exact zero-coefficient reproduction are not yet completed.",
+    "Matched BC-only continuation remains mandatory before interpreting any formal treatment."
+  ]
+}
