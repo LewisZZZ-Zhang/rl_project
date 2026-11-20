@@ -1,0 +1,154 @@
+{
+  "checked_at": 1795187273.131474,
+  "checked_at_local": "2026-11-20T23:07:53.131474",
+  "next_training_check_at": 1795189073.131474,
+  "controller": {
+    "pid": 2610651,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 50333581,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_budget_campaign.py --output outputs/aux_bc_budget ",
+    "identity_matches": true
+  },
+  "campaign": {
+    "phase": "running",
+    "command_index": 0,
+    "active_pid": 2610667,
+    "error": null
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2610736,
+        "exists": true,
+        "state": "R",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 701 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed701 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/fps": "290",
+        "time/time_elapsed": "5517",
+        "time/total_timesteps": "1604608",
+        "time/iterations": "1567"
+      },
+      "native_training_episodes": 7253,
+      "native_training_successes": 2636,
+      "auxiliary_bc": {
+        "actual_joint_batches": 12803,
+        "sample_exposures": 3277568,
+        "last_ppo_timesteps": 1604608,
+        "coefficient": 0.1,
+        "last_nll": -11.539613723754883,
+        "normalization_count": 1610981.0001
+      },
+      "complete": null,
+      "last_complete_validation": {
+        "evaluation": 15,
+        "step": 1505280,
+        "successes": 6.0,
+        "episodes": 10
+      }
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2610737,
+        "exists": true,
+        "state": "S",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 702 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed702 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/iterations": "1564",
+        "time/fps": "289",
+        "time/total_timesteps": "1601536",
+        "time/time_elapsed": "5534"
+      },
+      "native_training_episodes": 6707,
+      "native_training_successes": 1244,
+      "auxiliary_bc": {
+        "actual_joint_batches": 12892,
+        "sample_exposures": 3300352,
+        "last_ppo_timesteps": 1601536,
+        "coefficient": 0.1,
+        "last_nll": -11.562857627868652,
+        "normalization_count": 1607909.0001
+      },
+      "complete": null,
+      "last_complete_validation": {
+        "evaluation": 15,
+        "step": 1505280,
+        "successes": 4.0,
+        "episodes": 10
+      }
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2610738,
+        "exists": true,
+        "state": "R",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 703 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed703 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/total_timesteps": "1644544",
+        "time/time_elapsed": "5535",
+        "time/fps": "297",
+        "time/iterations": "1606"
+      },
+      "native_training_episodes": 7470,
+      "native_training_successes": 2845,
+      "auxiliary_bc": {
+        "actual_joint_batches": 13541,
+        "sample_exposures": 3466496,
+        "last_ppo_timesteps": 1644544,
+        "coefficient": 0.1,
+        "last_nll": -11.612404823303223,
+        "normalization_count": 1650917.0001
+      },
+      "complete": null,
+      "last_complete_validation": {
+        "evaluation": 16,
+        "step": 1605632,
+        "successes": 4.0,
+        "episodes": 10
+      }
+    }
+  ],
+  "common_validation": {
+    "step": 1505280,
+    "seeds": [
+      {
+        "seed": 701,
+        "evaluation": 15,
+        "step": 1505280,
+        "successes": 6.0,
+        "episodes": 10
+      },
+      {
+        "seed": 702,
+        "evaluation": 15,
+        "step": 1505280,
+        "successes": 4.0,
+        "episodes": 10
+      },
+      {
+        "seed": 703,
+        "evaluation": 15,
+        "step": 1505280,
+        "successes": 8.0,
+        "episodes": 10
+      }
+    ]
+  },
+  "validation_snapshot_sha256": {
+    "outputs/aux_bc_budget/formal/runs/seed701/validation.csv": "61fae1dc9c3d26b57b57c6cf4e3a179568176624d6720819bf1d69aac33fd94e",
+    "outputs/aux_bc_budget/formal/runs/seed702/validation.csv": "c5690f4826c6fc52779609266925ef0d3bb40fe1d9499104cbb4722ffc93c337",
+    "outputs/aux_bc_budget/formal/runs/seed703/validation.csv": "05a200707eec4e520610b2b13938cb648ed2bd44d08f9b9ed1b5cfe9701be9d3"
+  }
+}

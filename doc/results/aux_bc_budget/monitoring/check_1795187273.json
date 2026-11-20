@@ -1,0 +1,601 @@
+{
+  "checked_at": 1795187273.131474,
+  "checked_at_local": "2026-11-20T23:07:53.131474",
+  "next_training_check_at": 1795189073.131474,
+  "controller": {
+    "pid": 2610651,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 50333581,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_budget_campaign.py --output outputs/aux_bc_budget ",
+    "identity_matches": true
+  },
+  "campaign": {
+    "phase": "running",
+    "coordinator_pid": 2610651,
+    "started_at": 1795181710.268818,
+    "completed": [],
+    "config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+    "project_commit": "97d03a2851b1d5530e7f6b6349503ce73034fbd5",
+    "engineering_archive_sha256": "452f56f9293fe5f98f3ec40ec8531a20ba63fcbd4f12ca30684e537d9b578d8a",
+    "runner_sha256": "0495cfdfcb7a5b78dc99c3a293361bc87a4a6c7ca50c363a70b5f7e5e0b96e85",
+    "dependencies_sha256": {
+      "scripts/run_budget_campaign.py": "0495cfdfcb7a5b78dc99c3a293361bc87a4a6c7ca50c363a70b5f7e5e0b96e85",
+      "scripts/run_kl_experiment.py": "425e504ca881bea31201799b1875bcb2d6152eee7714032f3135ab0cfe1a5fec",
+      "scripts/run_visual_pilots.py": "0103609bdff8b4d87927db3944fe92d2887e9d97b902fd76c109bf9311505b9f",
+      "scripts/run_budget_bc_controls.py": "090a51a25abed0ff5928c9ae0fe59a088bde8b872e497816565461fbec81032c",
+      "scripts/continue_budget_bc_control.py": "56ae3daa63a1e324d81173c55fcadea41cf749f98d15f50290759760135bb9b2",
+      "scripts/compare_budget_bc.py": "a32b4bdbfbf2de3ec305de27b86f58e3b1f84efeb9a13f34481caadc04a20d13",
+      "scripts/build_budget_formal_demo.py": "5c52fd05772eb5d496a6312df5ab6f32fd3cae5c61fbb70b8aaade34c2655c1c",
+      "scripts/diagnose_bowl_policy.py": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+      "scripts/replay_ladder.py": "6e79da7d266ea7835ed1b75dd40e66e407eb623ee1b37396a13f9725350e9450",
+      "scripts/diagnose_bc_drift.py": "91c38718ef77285ae89feee7bbb9ed18c8473275972ae2db66d595467a5792cf",
+      "scripts/audit_kl_pair.py": "c9e2d04ff57b33c504369bff96e38dbcaa17c6942ea6e825fdd989ae38478744",
+      "scripts/summarize_ladder.py": "b90cf84739fe6239333462f92f2f9afb44c62f0878ac95c8298090fcd324d4ad",
+      "scripts/build_drawer_demo.py": "047270af1f5dd5b955b61ca85431477d850177de10c911296e59bd90781039bf",
+      "scripts/verify_budget_prefix.py": "b925165450b86f29098647b4f0732b70d24463e043e4f9042f7c557deac4aed5",
+      "scripts/archive_budget_results.py": "edef2aec167714cc7045494099f5d40004dca2719a6ce78a89ae188d4aa37f79",
+      "scripts/run_rebaseline_5090.py": "4ee2d77ba77d8da242be77c64f30d00666f52ae8091df13c322cf2b90b1a14ff",
+      "scripts/run_aux_bc_controls.py": "41fa1c707dd92d03e01bf0aba536a4ec250b522faa7368543fa5b0f3cfbe9dff",
+      "scripts/continue_aux_bc_control.py": "5e1b9658ee70e799f6929d101bb45889446f783b2712aee670bfeb475adc1a46",
+      "scripts/compare_aux_bc.py": "011b06dd45c1c7894620eaba867e23018f104e1193cc0722cf1e97131172fe64",
+      "scripts/compare_bc_lr_drift.py": "5a4c588b4ead837dcdbba8081a04cec919529a3d92af3c47698134f75f29634f",
+      "src/rl_project/bowl_env.py": "7dbd1bbd2d003c8759ebbd5176c807b8978fd268b084ef491a21dca0694caf2d",
+      "src/rl_project/audit_reset.py": "4abf3762872a5a22d97870ecef8e131ddea4c9cb0a97a3ef75c1dd07659ac84e",
+      "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "src/rl_project/train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70",
+      "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "src/rl_project/bc_lr_audit.py": "7edb1ddb02b2febd00ee9b64912ce2a41f62d9556758cebcef41ac43796f9179",
+      "src/rl_project/evaluate.py": "70bdc5dd9d03eae2a13b5baa2b9684e4f3150fcd52059f73f09248ce32c03e60",
+      "src/rl_project/kl_bowl_train.py": "f72b4cfc949ddcc491eefd04873e6126c561de009f2ad6d42183e9516296c3d6",
+      "src/rl_project/bc_audit.py": "8e4bb3a2eeb54f8c1ed7a086cbbeb4fb50c690de30ff9975f3347a93e50075cf",
+      "src/rl_project/squashed_gsde_train.py": "2a11595453c30154dd593150cf5c72460c23af1ba11d9335b0799408243eb9a1",
+      "src/rl_project/reward_state_train.py": "724b6409509f9a48a3f050803a8eade6b5b890f8ac7979bbfc9e03a76deaf654",
+      "src/rl_project/squashed_gsde.py": "11d304108777a05126b2b081d0dfac9fc2bcd59197af5dea8afe5a5e42707c14",
+      "src/rl_project/preflight.py": "8f8c13474d9b11181e3928d1ae80cdeda04410ec4727eb5b5ce0b92514560127",
+      "src/rl_project/bowl_pilot.py": "41643233699fae79a21a102252780b7d6210f125eaf5c156589b16ae0d61aa3c",
+      "src/rl_project/ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+      "src/rl_project/archive_study.py": "bb1e3ef9d2f407caa4ce67774943a35271d1bf6dc518bdae243691dbe5a6d601",
+      "src/rl_project/sparse_kl_train.py": "8277435b895f46e5a2eb5dd03c7de0c7fd29149555b4add955c5cc5f94944b48",
+      "src/rl_project/curriculum_env.py": "3edd5ab1e7c0351c4cfef8ec78ba62370d1bd27329ee33e4cf7228245f020439",
+      "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+      "src/rl_project/grasp_clearance_train.py": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322",
+      "src/rl_project/curriculum_audit.py": "90633d51c14933e2055046edad13afa75040731df2142bd646707607006712ff",
+      "src/rl_project/aux_bc_audit.py": "967131133cdb107bc4e81ff35d260d8bf6c882328f4688d6e8b44827472ab3c7",
+      "src/rl_project/render_task.py": "579d22b137d66aeacb6021925ad86337db3d8b9ff0de8295b18df52480c25b71",
+      "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "src/rl_project/budget_gate.py": "bc9a888373cbb2ce977ea2addf5b7ffe1ec97bf241eae6fd81f11ac206ff3296",
+      "src/rl_project/curriculum_train.py": "1836c55e59661f49b00eae80ca55a04b426ee36630162db7f67e8547eb6fa510",
+      "src/rl_project/run_study.py": "be31b3ebb16b08aa445def4cf7d434de389af7236d55e940563e3e737727fc0d",
+      "src/rl_project/drawer_proprio.py": "f51a1e13bc187907f76c44c22b4822ba56f22806080679d7c7510cfa7a088e8e",
+      "src/rl_project/aux_bc_train.py": "0220f570661ef9b17a3c8988b90fe174af641106446e05b72616f85fed87f05a",
+      "src/rl_project/gsde_train.py": "f1002380c8c95f1d29033413d72b51fbc275ab3d51f15337a1f6bff2de8c2f62",
+      "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "src/rl_project/siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+      "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "src/rl_project/bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+      "src/rl_project/__init__.py": "d7ed3a2c5424ea39b964b9cd0931e5231cd93d42a8d4944ebac61bc8e0a3e5d0",
+      "src/rl_project/budget_audit.py": "f1bad110b105b21b6d942480120ee3e2572445ccd089d2993b93c523fcafe020",
+      "src/rl_project/aggregate.py": "9a02b714419dfdf778449962ae50681012c7a1aab3c70ac0e8184ec31d6725eb",
+      "src/rl_project/siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+      "src/rl_project/budget_train.py": "c5e21689f11dc513b90a4f6c85e79bc8795a70be87cde94af8f9fc5268a8fe85",
+      "src/rl_project/grasp_pose_train.py": "1b99561572a6acfdd0491e171e70c26405cf7935da4f5020b8888ef47220ba07",
+      "src/rl_project/summarize.py": "4dc6031a6f76d8cd0a77eda178719290062b4b70657bf9ff3a9004d3ce777ab6",
+      "src/rl_project/bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+      "src/rl_project/budget_prefix.py": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
+      "src/rl_project/native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+      "src/rl_project/diagnostics.py": "7f12d745a20179c70f46ed0dbac3d01e258b66072b1cd27b06cd8fd1d2119072",
+      "src/rl_project/kl_train.py": "a61ced566d46d31001e3e5e00f50a55ca139fa8614a9b8b86accf629e7f3e5fa",
+      "src/rl_project/gsde.py": "a2aac3500080b529f53ba115f6e39662a22c402d7ea8b120423d8e9bec190019",
+      "src/rl_project/paths.py": "fe048c6b714fa7947653ebb9c930c9be7aa68e31e8d01ad62ce7d3de4a548cf6",
+      "src/rl_project/bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+      "src/rl_project/bc_lr_train.py": "19ecdcc5cb032a3a3a30e0139ae5a2dd4bfce5c9f73c4e9e3064b6ce4b51c861",
+      "src/rl_project/siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+      "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e"
+    },
+    "new_initialization_updates": 0,
+    "auxiliary_coefficient": 0.1,
+    "matched_bc_continuation_required": true,
+    "command_index": 0,
+    "active_pid": 2610667,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/run_kl_experiment.py",
+      "--config",
+      "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json",
+      "--output",
+      "/home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal"
+    ]
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2610736,
+        "exists": true,
+        "state": "R",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 701 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed701 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/fps": "290",
+        "time/time_elapsed": "5517",
+        "time/total_timesteps": "1604608",
+        "time/iterations": "1567"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 1.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 8.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 8.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 12,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 13,
+          "successes": 7.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 14,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 15,
+          "successes": 6.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 7253,
+      "native_training_successes": 2636,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.79926815896761,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 5.0,
+        "episodes": 10
+      },
+      "initialization_reuse": {
+        "source_run": "outputs/bc_initialization/formal/runs/seed701",
+        "copied_files_sha256": {
+          "bc_model.zip": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+          "bc_vecnormalize.pkl": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+          "bc_optimizer.pt": "823db0f63c4ff9aacd51229adaad12dbf931f845a0e72de891da3bdda07c5f68",
+          "bc_initialization.json": "9912c1f99b5a80dcdef1543d222c7d198f2b9ac4d4f3ef2d06286e5d458fa30b",
+          "bc_validation.csv": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49",
+          "bc_metrics.jsonl": "5476ef39e616e3ae9edb04090ded7a1a00b416e87d4822f45a647fef57e4b87b"
+        },
+        "initial_policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+        "initial_norm_count": 6369.0001,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_optimizer_empty": true,
+        "learning_rate_before_training": 3e-05,
+        "bc_revalidation_sha256": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49"
+      },
+      "supervision_cost_note": "Initial BC is inherited; auxiliary demonstration batches belong to joint PPO steps, with matched pure BC continuation reported separately",
+      "auxiliary_bc": {
+        "actual_joint_batches": 12803,
+        "sample_exposures": 3277568,
+        "last_ppo_timesteps": 1604608,
+        "coefficient": 0.1,
+        "last_nll": -11.539613723754883,
+        "normalization_count": 1610981.0001
+      }
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2610737,
+        "exists": true,
+        "state": "S",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 702 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed702 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/iterations": "1564",
+        "time/fps": "289",
+        "time/total_timesteps": "1601536",
+        "time/time_elapsed": "5534"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 1.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 1.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 12,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 13,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 14,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 15,
+          "successes": 4.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 6707,
+      "native_training_successes": 1244,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.80800725502195,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 2.0,
+        "episodes": 10
+      },
+      "initialization_reuse": {
+        "source_run": "outputs/bc_initialization/formal/runs/seed702",
+        "copied_files_sha256": {
+          "bc_model.zip": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+          "bc_vecnormalize.pkl": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+          "bc_optimizer.pt": "93e4522bc7d7656b563fcdc267a733eae8c250ebc4a727f03bce211f8eed3e5a",
+          "bc_initialization.json": "e8318cda05ff11aadd42fcc276a8ca44ed67e7e764f46560c7c21998a0b49c40",
+          "bc_validation.csv": "0fcfffbf7dd4b011eeda0714b8a201de8d820fcb5698cbcbf1dff074ac9d28bc",
+          "bc_metrics.jsonl": "956bfe45454cdda698f833d4e693d0e635ba1d3f14004080d83431808fc14fd5"
+        },
+        "initial_policy_tensor_sha256": "f8986bfc1cf98843cc275264253c743c06ca642e0c9e990b542903ffe53dae5a",
+        "initial_norm_count": 6369.0001,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_optimizer_empty": true,
+        "learning_rate_before_training": 3e-05,
+        "bc_revalidation_sha256": "0fcfffbf7dd4b011eeda0714b8a201de8d820fcb5698cbcbf1dff074ac9d28bc"
+      },
+      "supervision_cost_note": "Initial BC is inherited; auxiliary demonstration batches belong to joint PPO steps, with matched pure BC continuation reported separately",
+      "auxiliary_bc": {
+        "actual_joint_batches": 12892,
+        "sample_exposures": 3300352,
+        "last_ppo_timesteps": 1601536,
+        "coefficient": 0.1,
+        "last_nll": -11.562857627868652,
+        "normalization_count": 1607909.0001
+      }
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2610738,
+        "exists": true,
+        "state": "R",
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 703 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed703 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/total_timesteps": "1644544",
+        "time/time_elapsed": "5535",
+        "time/fps": "297",
+        "time/iterations": "1606"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 2.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 4.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 7.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 12,
+          "successes": 6.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 13,
+          "successes": 7.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 14,
+          "successes": 7.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 15,
+          "successes": 8.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 16,
+          "successes": 4.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 7470,
+      "native_training_successes": 2845,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.814228695002384,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 4.0,
+        "episodes": 10
+      },
+      "initialization_reuse": {
+        "source_run": "outputs/bc_initialization/formal/runs/seed703",
+        "copied_files_sha256": {
+          "bc_model.zip": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+          "bc_vecnormalize.pkl": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+          "bc_optimizer.pt": "d72ce1dac761b7c514583a6dbdba76f20f6b380d9e04bb9aaa7ac893d62186e4",
+          "bc_initialization.json": "4cd503a20dd27504b3faf98d35c48c2a1e625e090257ec3d979114f3379d2ebb",
+          "bc_validation.csv": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2",
+          "bc_metrics.jsonl": "ed52c9e5fd70a1ce3b17d02dc49e451df048e3059511f544be9e1cbf8abcf4c0"
+        },
+        "initial_policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+        "initial_norm_count": 6369.0001,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_optimizer_empty": true,
+        "learning_rate_before_training": 3e-05,
+        "bc_revalidation_sha256": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2"
+      },
+      "supervision_cost_note": "Initial BC is inherited; auxiliary demonstration batches belong to joint PPO steps, with matched pure BC continuation reported separately",
+      "auxiliary_bc": {
+        "actual_joint_batches": 13541,
+        "sample_exposures": 3466496,
+        "last_ppo_timesteps": 1644544,
+        "coefficient": 0.1,
+        "last_nll": -11.612404823303223,
+        "normalization_count": 1650917.0001
+      }
+    }
+  ],
+  "formal/status.json": {
+    "coordinator_pid": 2610667,
+    "phase": "running",
+    "completed": [],
+    "started_at": 1795181710.2978325,
+    "config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+    "runner_sha256": "425e504ca881bea31201799b1875bcb2d6152eee7714032f3135ab0cfe1a5fec",
+    "command_index": 0,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/run_visual_pilots.py",
+      "--config",
+      "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json",
+      "--runs",
+      "/home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs"
+    ],
+    "active_pid": 2610669
+  },
+  "formal/runs/status.json": {
+    "coordinator_pid": 2610669,
+    "phase": "training",
+    "active": {
+      "seed701": 2610736,
+      "seed702": 2610737,
+      "seed703": 2610738
+    },
+    "exit_codes": {},
+    "pending": [],
+    "parallel_seeds": 3
+  },
+  "active_processes": [
+    {
+      "pid": 2610667,
+      "exists": true,
+      "state": "S",
+      "start_ticks": 50333730,
+      "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_kl_experiment.py --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal ",
+      "command_matches_status": true
+    },
+    {
+      "pid": 2610669,
+      "exists": true,
+      "state": "S",
+      "start_ticks": 50333732,
+      "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_visual_pilots.py --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --runs /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs ",
+      "command_matches_status": true
+    }
+  ]
+}
