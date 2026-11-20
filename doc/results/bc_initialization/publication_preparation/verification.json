@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": [
+    "all_120_real_engineering_diagnostic_episodes",
+    "actual_engineering_audit_zip",
+    "bc_wrong_model",
+    "bc_duplicate_state",
+    "bc_wrong_action_rng",
+    "bc_changed_source",
+    "bc_changed_return",
+    "bc_missing_trace_step",
+    "bc_primary_replay_disagreement",
+    "shaped_reward_as_native",
+    "ppo_wrong_model",
+    "ppo_duplicate_state",
+    "ppo_wrong_action_rng",
+    "ppo_changed_source",
+    "ppo_changed_return",
+    "ppo_missing_trace_step",
+    "ppo_primary_replay_disagreement",
+    "active_job_before_any_output_read",
+    "error_job",
+    "missing_stage",
+    "failed_stage",
+    "missing_archive_emits_no_result",
+    "empty_archive",
+    "pending_formal_group_leaves_report_unchanged"
+  ],
+  "real_engineering_diagnostic_episodes": 120,
+  "formal_campaign_inspected": false,
+  "formal_publication_verified": false,
+  "limitation": "Final model/video/complete formal archive validation remains pending campaign completion.",
+  "source_sha256": {
+    "archive_bc_results.py": "ac49e0a5a85ec2fb63f7bbeb4c45ceac6bf491e3961c8f54e26579dcaf0dde20",
+    "write_bc_report.py": "ccc0b23abab6da115e59dfbebb2ffa7879101ed409145cf635e3b58976b9f8c5",
+    "verify_bc_publication_tools.py": "a5e083e64e547f6494a05d1029df9fe5b60473aa87085567ce763f68f594a449"
+  },
+  "engineering_summary_sha256": "943e94d3408a1bd68334793dd622304fec9f59a1015e48b082c4c49ae02236e8",
+  "checked_at": 1795163823.3383548
+}

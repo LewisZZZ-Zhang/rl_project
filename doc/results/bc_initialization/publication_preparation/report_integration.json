@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "formal_archive_present": false,
+  "report_unchanged": true,
+  "report_sha256": "bca191f0be6fb685f4eb868ba810388dda07e15ceef8861e268b4d5e5f2148aa",
+  "frozen_training_sources_unchanged": true,
+  "checked_paths": [
+    "src/",
+    "configs/",
+    "scripts/run_bc_campaign.py",
+    "scripts/run_kl_experiment.py",
+    "scripts/audit_kl_pair.py",
+    "scripts/compare_bc_initialization.py",
+    "scripts/replay_bc_initialization.py",
+    "scripts/build_bc_demo.py",
+    "scripts/compare_kl_experiment.py",
+    "scripts/diagnose_bowl_policy.py",
+    "scripts/replay_ladder.py",
+    "scripts/summarize_ladder.py"
+  ]
+}
