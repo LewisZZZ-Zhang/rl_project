@@ -1,0 +1,80 @@
+[
+  {
+    "path": "orientation_v1/yaw-90_state0.mp4",
+    "frames": 251,
+    "sha256": "503f6c2fe0fb84028ac76f993258c7031bc4596bce7c007f5d47c89a86d44586",
+    "bytes": 158735
+  },
+  {
+    "path": "orientation_v1/yaw0_state0.mp4",
+    "frames": 251,
+    "sha256": "10c78bf156b9105b050e075ef449ed82d8c29dc9d18f3c9ca1081d20c55dcf0e",
+    "bytes": 121147
+  },
+  {
+    "path": "orientation_v1/yaw90_state0.mp4",
+    "frames": 251,
+    "sha256": "8b5a422f6a02ff7bf6cc7fb682c05080a49ab3ddc06ea1b323601e1dd4a4f0a2",
+    "bytes": 167340
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x+0.000_z0.015_state0.mp4",
+    "frames": 251,
+    "sha256": "5b81f4963e45166f102b61e7ab86dd997fb5b160c0c0fac21ef22cbc828ee39e",
+    "bytes": 164846
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x+0.000_z0.030_state0.mp4",
+    "frames": 251,
+    "sha256": "503f6c2fe0fb84028ac76f993258c7031bc4596bce7c007f5d47c89a86d44586",
+    "bytes": 158735
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x+0.040_z0.015_state0.mp4",
+    "frames": 251,
+    "sha256": "e4c102231007ef245a75f17f113b870ca4a867acaaab226e7560e2bae7dff4d3",
+    "bytes": 167627
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x+0.040_z0.030_state0.mp4",
+    "frames": 251,
+    "sha256": "338e5084efb21a9846fee21efccc4ed751bb2f714f6ea1c09719bd484289a31e",
+    "bytes": 163753
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x-0.040_z0.015_state0.mp4",
+    "frames": 251,
+    "sha256": "5a6a93b77f10e4e5060f6dae5af31540730debfec886b90195b241ab5de95c88",
+    "bytes": 160853
+  },
+  {
+    "path": "pose_grid_v1/yaw-90_x-0.040_z0.030_state0.mp4",
+    "frames": 251,
+    "sha256": "352e66786dddf115274e45272059ec56fc1347efc0a04de2c92bca6fc1483dc8",
+    "bytes": 160701
+  },
+  {
+    "path": "probe_v1/center_above3cm_state0.mp4",
+    "frames": 251,
+    "sha256": "9bfe0223de9e6eff33cee77524e7c2138df71c4e55e39a27d5c6ce10fb3f0097",
+    "bytes": 121835
+  },
+  {
+    "path": "probe_v1/center_above6cm_state0.mp4",
+    "frames": 251,
+    "sha256": "9bfe0223de9e6eff33cee77524e7c2138df71c4e55e39a27d5c6ce10fb3f0097",
+    "bytes": 121835
+  },
+  {
+    "path": "probe_v1/center_origin_state0.mp4",
+    "frames": 251,
+    "sha256": "9bfe0223de9e6eff33cee77524e7c2138df71c4e55e39a27d5c6ce10fb3f0097",
+    "bytes": 121835
+  },
+  {
+    "path": "probe_v1/offset_x4cm_above3cm_state0.mp4",
+    "frames": 251,
+    "sha256": "3a42afb4d8ed7282df4fe1260fced790d3024947753021d40b3d891ed4d4c03c",
+    "bytes": 281896
+  }
+]

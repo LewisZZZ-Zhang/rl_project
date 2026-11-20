@@ -1,0 +1,14 @@
+[
+  {
+    "path": "center_state0_repeat0.mp4",
+    "frames": 251,
+    "sha256": "5b81f4963e45166f102b61e7ab86dd997fb5b160c0c0fac21ef22cbc828ee39e",
+    "bytes": 164846
+  },
+  {
+    "path": "edge_state0_repeat0.mp4",
+    "frames": 251,
+    "sha256": "e4c102231007ef245a75f17f113b870ca4a867acaaab226e7560e2bae7dff4d3",
+    "bytes": 167627
+  }
+]
