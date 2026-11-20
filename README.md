@@ -33,6 +33,7 @@
 ## 报告与证据
 
 - [当前研究报告](doc/REPORT.md)、[HTML](doc/REPORT.html)、[PDF](doc/REPORT.pdf)。
+- [任务难度 × 方法配置总览](doc/RESEARCH_MATRIX.md)、[单页矩阵 PDF](doc/results/research_matrix/matrix.pdf)。
 - [方法说明](doc/METHODS.md)、[研究计划](doc/PROJECT_PLAN.md)、[执行记录](doc/RESEARCH_LOG.md)。
 - [逐次运行表](doc/results/native_5090_rebaseline/per_run.csv)、[完整汇总](doc/results/native_5090_rebaseline/campaign_summary.json)、[视频索引与哈希](doc/results/native_5090_rebaseline/video_inventory.json)。
 - [展示稿](doc/SLIDES.html)、[PDF](doc/SLIDES.pdf)。

@@ -1,0 +1,672 @@
+{
+  "scope": "5090 robot-state/vision progression; original-start final validation only",
+  "excluded": "4070 results, 87D course A/B, engineering teachers, shorter repeat budgets, intermediate checkpoints",
+  "caveats": [
+    "Task order is the research schedule, not a universal difficulty ranking.",
+    "Each task and seed trains independently; shaping is task-specific.",
+    "Rows are alternatives with their parent listed, not cumulative module additions.",
+    "Budget is shown per seed; 51,200-step bowl pilot is not matched to million-step arms.",
+    "Same validation states were used repeatedly; this is exploratory, not a fresh held-out test.",
+    "Pending cells have no reported final score; untested cells are not failures."
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "column": 0,
+      "method": "1  State / sparse",
+      "task": "Close drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/drawer_close_state/audit/summary.json": "1f75b70f5de0a26eac185b749031ce18e1d86c88e0907aa25510f2dd25456afc",
+        "doc/results/native_5090_rebaseline/drawer_close_state/audit/final_per_seed.csv": "3c00e71e0b6c2d50c94b21526a34edfce77fe1d8f5e1fdb69f9e5780e5dc6f97"
+      },
+      "seeds": [
+        401,
+        402,
+        403
+      ],
+      "control_config": null,
+      "reward": "original_sparse",
+      "success_rates": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_success_rate": 1.0,
+      "steps_per_seed": 200704,
+      "stable_pass": true
+    },
+    {
+      "row": 0,
+      "column": 1,
+      "method": "1  State / sparse",
+      "task": "Close microwave",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/microwave_state_long/audit/summary.json": "0511493c6858e7b6822ce1234f972c881a297d2a009a2600f25ecd16061aa436"
+      },
+      "seeds": [
+        501,
+        502,
+        503
+      ],
+      "control_config": null,
+      "reward": "original_sparse",
+      "success_rates": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_success_rate": 1.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": true
+    },
+    {
+      "row": 0,
+      "column": 2,
+      "method": "1  State / sparse",
+      "task": "Open drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/drawer_open_state_long/audit/summary.json": "eed0ade3689fc3306a0c37494776579b1136993ac550d588d8bd5bcd2b12a687"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": null,
+      "reward": "original_sparse",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 0,
+      "column": 3,
+      "method": "1  State / sparse",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/bowl_state_pilot/audit/summary.json": "d8c80c5abaee27ba2a16578c9f939e5d79b1fade062a363bc112d3f9a283bfae",
+        "doc/results/native_5090_rebaseline/bowl_state_pilot/audit/final_per_seed.csv": "6341db1bd9c02ae44d59c2c8f2fe0eb799a855a62623df16871249154ec88a6a"
+      },
+      "seeds": [
+        301,
+        302,
+        303
+      ],
+      "control_config": null,
+      "reward": "original_sparse",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 51200,
+      "stable_pass": false
+    },
+    {
+      "row": 1,
+      "column": 0,
+      "method": "2  State + CNN / sparse",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 1,
+      "column": 1,
+      "method": "2  State + CNN / sparse",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "method": "2  State + CNN / sparse",
+      "task": "Open drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/drawer_open_visual_sparse/audit/summary.json": "02eed0f3493b1c8d27532145a6a7e144a13e56d5bad836d7f75887b5edff6cbf"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": null,
+      "reward": "original_sparse",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "method": "2  State + CNN / sparse",
+      "task": "Place bowl",
+      "status": "untested"
+    },
+    {
+      "row": 2,
+      "column": 0,
+      "method": "3  State / shaping",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "method": "3  State / shaping",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "method": "3  State / shaping",
+      "task": "Open drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/drawer_open_state_shaped/audit/summary.json": "b16be836cbfeaa79fa5f0f27e00e6540748027db30a9a8a50ad16f6b070dbf03"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": null,
+      "reward": "drawer_reach_pull_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "method": "3  State / shaping",
+      "task": "Place bowl",
+      "status": "untested"
+    },
+    {
+      "row": 3,
+      "column": 0,
+      "method": "4  State + CNN / shaping",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "method": "4  State + CNN / shaping",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "method": "4  State + CNN / shaping",
+      "task": "Open drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/drawer_open_visual_shaped/audit/summary.json": "68d8be0a3fe7449529330d0797ca48789dbf310c0fd942292cf2cc384e439b61"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": null,
+      "reward": "drawer_reach_pull_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "method": "4  State + CNN / shaping",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/native_5090_rebaseline/bowl_visual_shaped_long/audit/summary.json": "59e289114f1c3d731f5843db50f41c625242166d2f7b5e0ff02263f4e64c6686"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": null,
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 4,
+      "column": 0,
+      "method": "5  CNN + shaping + KL limit (from 4)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "method": "5  CNN + shaping + KL limit (from 4)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "method": "5  CNN + shaping + KL limit (from 4)",
+      "task": "Open drawer",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/kl_drawer/final/audit/summary.json": "fdf6ef982d2d0a9519515b757ce19c4bb584bace5abf7142010421002a6a91b7"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": "configs/native-5090/rebaseline/reward-open-drawer-visual-long.json",
+      "reward": "drawer_reach_pull_potential_v1",
+      "success_rates": [
+        0.8,
+        1.0,
+        1.0
+      ],
+      "mean_success_rate": 0.9333333333333333,
+      "steps_per_seed": 1003520,
+      "stable_pass": true
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "method": "5  CNN + shaping + KL limit (from 4)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/kl_bowl/long/audit/summary.json": "24afe6c1560776f486dcb09cdb09268125d0b67a95e30040d236fc4d912ab589"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/rebaseline/reward-place-bowl-visual-long.json",
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 5,
+      "column": 0,
+      "method": "6  Grasp/lift shaping (from 5)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 5,
+      "column": 1,
+      "method": "6  Grasp/lift shaping (from 5)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 5,
+      "column": 2,
+      "method": "6  Grasp/lift shaping (from 5)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 5,
+      "column": 3,
+      "method": "6  Grasp/lift shaping (from 5)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/grasp_clearance/final/audit/summary.json": "7b9afabebfde1d7fa24590ce2fba7b5b3375fa2aa8927597b1e37973a4b06865"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/kl-bowl/long.json",
+      "reward": "bowl_grasp_clearance_potential_v2",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 6,
+      "column": 0,
+      "method": "7  Frozen SigLIP, camera 84 (from 5)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 6,
+      "column": 1,
+      "method": "7  Frozen SigLIP, camera 84 (from 5)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 6,
+      "column": 2,
+      "method": "7  Frozen SigLIP, camera 84 (from 5)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 6,
+      "column": 3,
+      "method": "7  Frozen SigLIP, camera 84 (from 5)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/siglip/final/audit/summary.json": "d5f86852a6171db1f1e059388a97f78f71ec419e0d78808bf44baf3dc91f72c2"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/kl-bowl/long.json",
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 7,
+      "column": 0,
+      "method": "8  gSDE exploration (from 5)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 7,
+      "column": 1,
+      "method": "8  gSDE exploration (from 5)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 7,
+      "column": 2,
+      "method": "8  gSDE exploration (from 5)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 7,
+      "column": 3,
+      "method": "8  gSDE exploration (from 5)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/gsde/final/audit/summary.json": "2a1a048ac2e71fac05dcaf27506fc122e09a968424776800052012de94c52ec9"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/kl-bowl/long.json",
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 8,
+      "column": 0,
+      "method": "9  tanh gSDE actions (from 8)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 8,
+      "column": 1,
+      "method": "9  tanh gSDE actions (from 8)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 8,
+      "column": 2,
+      "method": "9  tanh gSDE actions (from 8)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 8,
+      "column": 3,
+      "method": "9  tanh gSDE actions (from 8)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/squashed_gsde/final/audit/summary.json": "ad2e489ebc9587a42beef66dcba77a90b9b36b87f5602dc6b76115c63456c6c1"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/gsde/formal.json",
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 9,
+      "column": 0,
+      "method": "10  SigLIP, camera 224 (from 7)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 9,
+      "column": 1,
+      "method": "10  SigLIP, camera 224 (from 7)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 9,
+      "column": 2,
+      "method": "10  SigLIP, camera 224 (from 7)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "method": "10  SigLIP, camera 224 (from 7)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/siglip_resolution/final/audit/summary.json": "d7bb923fe38b6d22e75c582b22ee66e45ad2c5c90a36a6019b76322e890b0245"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/siglip/formal.json",
+      "reward": "bowl_reach_place_potential_v1",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 10,
+      "column": 0,
+      "method": "11  Grasp-pose shaping (from 6)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 10,
+      "column": 1,
+      "method": "11  Grasp-pose shaping (from 6)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 10,
+      "column": 2,
+      "method": "11  Grasp-pose shaping (from 6)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 10,
+      "column": 3,
+      "method": "11  Grasp-pose shaping (from 6)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/grasp_pose/final/audit/summary.json": "f65fc3d89686208687d2b6cb74d310328ba57e4d0f46c09bdba03f37565ae14a"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/grasp-clearance/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
+    },
+    {
+      "row": 11,
+      "column": 0,
+      "method": "12  Prefix curriculum (from 11)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 11,
+      "column": 1,
+      "method": "12  Prefix curriculum (from 11)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 11,
+      "column": 2,
+      "method": "12  Prefix curriculum (from 11)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 11,
+      "column": 3,
+      "method": "12  Prefix curriculum (from 11)",
+      "task": "Place bowl",
+      "status": "no_final_result"
+    },
+    {
+      "row": 12,
+      "column": 0,
+      "method": "Candidate: sparse + KL (from 5)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 12,
+      "column": 1,
+      "method": "Candidate: sparse + KL (from 5)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 12,
+      "column": 2,
+      "method": "Candidate: sparse + KL (from 5)",
+      "task": "Open drawer",
+      "status": "no_final_result"
+    },
+    {
+      "row": 12,
+      "column": 3,
+      "method": "Candidate: sparse + KL (from 5)",
+      "task": "Place bowl",
+      "status": "untested"
+    }
+  ],
+  "render_check": {
+    "cell_labels_inside_bounds": 52,
+    "human_visual_review": false
+  }
+}
