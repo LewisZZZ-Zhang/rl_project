@@ -1,0 +1,128 @@
+{
+  "gradient_steps": 10000,
+  "batch_size": 256,
+  "training_samples": 6369,
+  "development_samples": 0,
+  "metrics": [
+    {
+      "gradient_steps": 0,
+      "training": {
+        "nll": 7.037688025463917,
+        "action_mse": 0.17289099515646203
+      },
+      "development": null,
+      "action_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "gradient_steps": 100,
+      "training": {
+        "nll": 6.276296597931632,
+        "action_mse": 0.01858512434854489
+      },
+      "development": null,
+      "action_std": [
+        0.9695606231689453,
+        0.9696090817451477,
+        0.9692239761352539,
+        0.9696272015571594,
+        0.9696254134178162,
+        0.9695084095001221,
+        0.9605057239532471
+      ]
+    },
+    {
+      "gradient_steps": 500,
+      "training": {
+        "nll": 5.349040518527241,
+        "action_mse": 0.00534505032114393
+      },
+      "development": null,
+      "action_std": [
+        0.8553872108459473,
+        0.8557126522064209,
+        0.853716254234314,
+        0.8563644886016846,
+        0.8563470840454102,
+        0.8556370139122009,
+        0.8407450914382935
+      ]
+    },
+    {
+      "gradient_steps": 10000,
+      "training": {
+        "nll": -9.638215409846522,
+        "action_mse": 0.000135173806504735
+      },
+      "development": null,
+      "action_std": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612
+      ]
+    }
+  ],
+  "value_heads_unchanged": true,
+  "shared_visual_features_trained": true,
+  "ppo_optimizer_empty": true,
+  "ppo_transitions": 0,
+  "norm_observation_count": 6369.0001,
+  "initial_critic_heads_sha256": "1e15b636c95e68d5268c3ff672daa27312fc9445a97e7821877210f724605cad",
+  "bc_critic_heads_sha256": "1e15b636c95e68d5268c3ff672daa27312fc9445a97e7821877210f724605cad",
+  "model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+  "normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+  "source_dataset_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+  "selected_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29
+  ],
+  "action_std": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612
+  ],
+  "seconds": 62.80800725502195,
+  "validation_sha256": "0fcfffbf7dd4b011eeda0714b8a201de8d820fcb5698cbcbf1dff074ac9d28bc"
+}

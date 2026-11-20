@@ -1,0 +1,186 @@
+[
+  {
+    "title": "Ability retained after PPO with lower learning rate",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Same BC only",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "PPO lr 3e-5",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "37bd2519cf30c48ea842ab8e65993a0b6472c4a46118f098e090d456f30fa459",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/bc_vs_low_lr_state30.mp4",
+    "sha256": "7b7459a0c22661663d8a88c5a8a939729504970f508512422b9a4ebb64b95578"
+  },
+  {
+    "title": "Exploration replay: lower-rate PPO at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b700e87444e8698482d81a22ed36e4efcba05dfd346cffb05cd727851324f506",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b700e87444e8698482d81a22ed36e4efcba05dfd346cffb05cd727851324f506",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "6cd95439683037bdae5130661c31bef9c03490d4f1836609b04a358b2e9e2e1d"
+  },
+  {
+    "title": "Exploration replay: lower-rate PPO at 501,760 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "87f831bc45e0d2e08bb71e65ea05f39ba162b2759b33669fa7be61ef7bc94408",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "87f831bc45e0d2e08bb71e65ea05f39ba162b2759b33669fa7be61ef7bc94408",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "00c31bbed68b63dad5bc319f6750ec845271bc2cb46cb62e9d55047a7a021999"
+  },
+  {
+    "title": "Same BC initialization: PPO learning-rate comparison",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "PPO lr 3e-4",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "PPO lr 3e-5",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "37bd2519cf30c48ea842ab8e65993a0b6472c4a46118f098e090d456f30fa459",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/learning_rate_state30.mp4",
+    "sha256": "ef7fd5729af52bf572596d8a36f5b8920c5d27c57d15f38608052ae21b693af4"
+  },
+  {
+    "title": "Same BC initialization: PPO rates at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "PPO lr 3e-4",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "PPO lr 3e-5",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b700e87444e8698482d81a22ed36e4efcba05dfd346cffb05cd727851324f506",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/learning_rate_step100352_state30.mp4",
+    "sha256": "dc27db674ac6dda9a566fa6b172e7129e57125e26d77feed799b154b53d6cfb1"
+  },
+  {
+    "title": "Same BC initialization and lower-rate PPO progress",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "BC only",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "100,352 PPO steps",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b700e87444e8698482d81a22ed36e4efcba05dfd346cffb05cd727851324f506",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 PPO steps",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "87f831bc45e0d2e08bb71e65ea05f39ba162b2759b33669fa7be61ef7bc94408",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 PPO steps",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "37bd2519cf30c48ea842ab8e65993a0b6472c4a46118f098e090d456f30fa459",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/demo/progress_state30.mp4",
+    "sha256": "2d529c3c563beea229b896195940d30f674be5828aa6ce2805e68f127014fc70"
+  }
+]

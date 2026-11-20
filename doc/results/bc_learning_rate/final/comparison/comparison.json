@@ -1,0 +1,209 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 968,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0257916375,
+        "last_logged_action_std": 0.09853588044643402,
+        "last_logged_clip_fraction": 0.19453125
+      },
+      "treatment": {
+        "training_episodes": 4016,
+        "training_successes": 16,
+        "first_native_success_step": 968,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028249454,
+        "last_logged_action_std": 0.09973525255918503,
+        "last_logged_clip_fraction": 0.06676136363636363,
+        "optimizer_steps": {
+          "optimizer_steps": 7840,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2558,
+          "checked_learning_rate_steps": 7840,
+          "observed_learning_rates": [
+            3e-05
+          ]
+        },
+        "bc_reuse": {
+          "verified": true,
+          "new_supervised_updates": 0,
+          "inherited_supervised_updates": 10000,
+          "initial_ppo_evaluation_matches_control": true,
+          "source_run": "outputs/bc_initialization/formal/runs/seed701",
+          "source_bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+          "source_bc_normalization_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+          "initial_policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+          "bc_revalidation_sha256": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49",
+          "learning_rate": 3e-05,
+          "checked_learning_rate_steps": 7840,
+          "optimizer_steps": 7840
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.5,
+          "bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+          "bc_normalization_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.79926815896761,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 1996,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0266744075,
+        "last_logged_action_std": 0.09359404444694519,
+        "last_logged_clip_fraction": 0.17578125
+      },
+      "treatment": {
+        "training_episodes": 4013,
+        "training_successes": 2,
+        "first_native_success_step": 31596,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027030497,
+        "last_logged_action_std": 0.09846540540456772,
+        "last_logged_clip_fraction": 0.10107421875,
+        "optimizer_steps": {
+          "optimizer_steps": 10254,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 3149,
+          "checked_learning_rate_steps": 10254,
+          "observed_learning_rates": [
+            3e-05
+          ]
+        },
+        "bc_reuse": {
+          "verified": true,
+          "new_supervised_updates": 0,
+          "inherited_supervised_updates": 10000,
+          "initial_ppo_evaluation_matches_control": true,
+          "source_run": "outputs/bc_initialization/formal/runs/seed702",
+          "source_bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+          "source_bc_normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+          "initial_policy_tensor_sha256": "f8986bfc1cf98843cc275264253c743c06ca642e0c9e990b542903ffe53dae5a",
+          "bc_revalidation_sha256": "0fcfffbf7dd4b011eeda0714b8a201de8d820fcb5698cbcbf1dff074ac9d28bc",
+          "learning_rate": 3e-05,
+          "checked_learning_rate_steps": 10254,
+          "optimizer_steps": 10254
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.2,
+          "bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+          "bc_normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.80800725502195,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0291627155,
+        "last_logged_action_std": 0.09711883962154388,
+        "last_logged_clip_fraction": 0.16462053571428573
+      },
+      "treatment": {
+        "training_episodes": 4017,
+        "training_successes": 24,
+        "first_native_success_step": 1812,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028870479999999997,
+        "last_logged_action_std": 0.09978638589382172,
+        "last_logged_clip_fraction": 0.06163194444444445,
+        "optimizer_steps": {
+          "optimizer_steps": 7222,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2406,
+          "checked_learning_rate_steps": 7222,
+          "observed_learning_rates": [
+            3e-05
+          ]
+        },
+        "bc_reuse": {
+          "verified": true,
+          "new_supervised_updates": 0,
+          "inherited_supervised_updates": 10000,
+          "initial_ppo_evaluation_matches_control": true,
+          "source_run": "outputs/bc_initialization/formal/runs/seed703",
+          "source_bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+          "source_bc_normalization_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+          "initial_policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+          "bc_revalidation_sha256": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2",
+          "learning_rate": 3e-05,
+          "checked_learning_rate_steps": 7222,
+          "optimizer_steps": 7222
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.4,
+          "bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+          "bc_normalization_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.814228695002384,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "b18782eaddd7bb99a5acf1cdc322c8412eb1d8b8a5fd34e2e1b93d6f2c2d1aab",
+  "treatment_summary_sha256": "ed570ecfa83a559695ecd5c1c4b99988b996954d68e5976f01fcef540867bc9d",
+  "bc_reuse_note": "Both arms start from byte-identical BC policy and normalization checkpoints. Only subsequent PPO learning rate changes from 3e-4 to 3e-5; new supervised updates are zero. Historical demonstration and BC fitting costs are shared. Actual gradient counts and wall time may differ due to KL early stopping."
+}

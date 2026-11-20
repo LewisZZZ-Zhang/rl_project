@@ -1,0 +1,93 @@
+{
+  "phase": "complete",
+  "coordinator_pid": 2472795,
+  "started_at": 1795169121.70385,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-learning-rate/formal.json",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_kl_experiment.py",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal",
+        "--treatment",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_bc_lr.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/lr_comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/build_bc_lr_demo.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "new_supervised_updates": 0,
+  "shared_bc_source_runs": "outputs/bc_initialization/formal/runs",
+  "config_sha256": "c8eac589bbefbd73b2f19b3b008c8af8bc83919abf1344f6dc6529ee2e1b1a95",
+  "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790",
+  "engineering_verification_sha256": "3d5b4dd36f731f4e41fa8558dc6e6672d0878b89a930266a558ae0e9eaf04990",
+  "runner_sha256": "b4debcd1b4dfdac4a9b48e99b952ce7d0ae865d026c0005e4e6e620859d52fc7",
+  "command_index": 5,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/build_bc_lr_demo.py",
+    "--stage",
+    "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal"
+  ],
+  "ended_at": 1795172927.5244813,
+  "summary_sha256": "ed570ecfa83a559695ecd5c1c4b99988b996954d68e5976f01fcef540867bc9d",
+  "observed_feasible": false,
+  "stable_pass": false,
+  "bc_mean_success_rate": 0.3666666666666667
+}

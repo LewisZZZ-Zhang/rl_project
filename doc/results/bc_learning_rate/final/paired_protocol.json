@@ -1,0 +1,187 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+      "normalization_sha256": "556c00be9bf4adaa0370d9c708867c1ef4eeb56f8d066eba872ca63f43394df5"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "3f765ee62b646b9ba6bb0905a3948ea681dbb604c9ed402033e3274939256dc5",
+      "normalization_sha256": "22e226fb8c49ed429e8bf6c99c200c60565d695205dc95eb6ef5fc883436ce7f"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "423ff7fcdfd458a882faf03dec13b22b5959463ea52f779203bdebf6bc8a3a08",
+      "normalization_sha256": "b119743a570ba8da91086b4cf75a6b29271444b4d5b107b6dc32931f0864ce68"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "37bd2519cf30c48ea842ab8e65993a0b6472c4a46118f098e090d456f30fa459",
+      "normalization_sha256": "904bae7ca3ad20c8afdce4963780500877b877c06a9376ad3df74f1407255597",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 1003520,
+        "bc_success_rate": 0.5,
+        "bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "bc_normalization_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.79926815896761,
+        "final_norm_observation_count": 1009893.0001000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/formal/runs/seed701",
+        "source_bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "source_bc_normalization_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+        "initial_policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+        "bc_revalidation_sha256": "71ae48448b6f019ca6f2fa7e08f1e4b3459b5a299b99fa1d4114a3e8606b9b49",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 7840,
+        "optimizer_steps": 7840
+      },
+      "updates": {
+        "optimizer_steps": 7840,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 2558,
+        "checked_learning_rate_steps": 7840,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "e3cd97d1d91ebaf08d9d6464a4647fcbff4331cda8f268f7f32aca107b729483",
+      "normalization_sha256": "0beac7f5d0e0cff455105997b8491272df56594c2dc1a96ddad25e5a9e55bc97",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 1003520,
+        "bc_success_rate": 0.2,
+        "bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+        "bc_normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.80800725502195,
+        "final_norm_observation_count": 1009893.0001000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/formal/runs/seed702",
+        "source_bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+        "source_bc_normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+        "initial_policy_tensor_sha256": "f8986bfc1cf98843cc275264253c743c06ca642e0c9e990b542903ffe53dae5a",
+        "bc_revalidation_sha256": "0fcfffbf7dd4b011eeda0714b8a201de8d820fcb5698cbcbf1dff074ac9d28bc",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 10254,
+        "optimizer_steps": 10254
+      },
+      "updates": {
+        "optimizer_steps": 10254,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 3149,
+        "checked_learning_rate_steps": 10254,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "9351545a1a8a203ece0058b6e25936ec9693f46fca62f9774d58ccbc9242803a",
+      "normalization_sha256": "47577af63dd05a4e538c86f0f313e80a4125826149436a096cf014709cff3fdd",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 1003520,
+        "bc_success_rate": 0.4,
+        "bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+        "bc_normalization_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.814228695002384,
+        "final_norm_observation_count": 1009893.0001000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/formal/runs/seed703",
+        "source_bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+        "source_bc_normalization_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+        "initial_policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+        "bc_revalidation_sha256": "7a3d2c9c72343d78060065aff5227e2009cfec55a7fe77cd4336205dcca632f2",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 7222,
+        "optimizer_steps": 7222
+      },
+      "updates": {
+        "optimizer_steps": 7222,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 2406,
+        "checked_learning_rate_steps": 7222,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    }
+  ],
+  "engineering_smoke": false,
+  "algorithm_change": {
+    "learning_rate": [
+      0.0003,
+      3e-05
+    ]
+  }
+}

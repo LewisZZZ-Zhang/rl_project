@@ -1,0 +1,12 @@
+{
+  "pid": 2478410,
+  "start_ticks": 49132067,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/wait_archive_bc_lr.py",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/finalization"
+  ],
+  "started_at": 1795169693.6424696,
+  "project_commit": "00cc7f523764ce3b090215a8e5f3c12a12015bb4"
+}

@@ -1,0 +1,22 @@
+{
+  "files": 390,
+  "bytes": 229258768,
+  "verified_sha256": true,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "research_training_runs": 3,
+  "steps_per_seed": 1003520,
+  "new_supervised_initialization_phases": 0,
+  "new_supervised_updates": 0,
+  "shared_historical_initialization_phases": 3,
+  "shared_historical_supervised_updates": 30000,
+  "shared_demonstration_transitions": 6369,
+  "shared_historical_teacher_collection_physical_steps": 13238,
+  "raw_videos": 15,
+  "demos": 6,
+  "reused_raw_videos": 3,
+  "finalizer_sha256": "2d157767da6b338ae4445a4eb4287f9b396f9325ea7ab5f7f8d13cbd6b48631f",
+  "verified_at": 1795172932.1914508,
+  "control_archive_manifest_sha256": "21e9e4bfa3b08ae93b4e94ff6fc6f880fb00221baadb08d289b1ee82d6f4fa1c"
+}
