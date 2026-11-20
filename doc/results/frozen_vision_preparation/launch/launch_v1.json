@@ -1,0 +1,30 @@
+{
+  "started_at": 1795201123.6949658,
+  "project_commit": "8c6f193de7245ef4ac8f5f5d6d5989842377be46",
+  "jobs": [
+    {
+      "name": "reward_v1",
+      "pid": 2767399,
+      "start_ticks": 52275072,
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_grasp_reward.py",
+        "--output",
+        "outputs/frozen_vision_preparation/reward_v1"
+      ],
+      "output": "outputs/frozen_vision_preparation/reward_v1"
+    },
+    {
+      "name": "native224_v1",
+      "pid": 2767400,
+      "start_ticks": 52275072,
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/rerender_bowl_demonstrations224.py",
+        "--output",
+        "outputs/bowl_demonstrations/native224_v1"
+      ],
+      "output": "outputs/bowl_demonstrations/native224_v1"
+    }
+  ]
+}

@@ -1,0 +1,2827 @@
+{
+  "protocol": {
+    "dataset_only": true,
+    "learned_policy": false,
+    "ppo_transitions": 0,
+    "task": "place_bowl",
+    "initial_state_split": "train",
+    "initial_state_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "reset_seed_rule": "997 + initial_state_id",
+    "repeats": 2,
+    "all_failures_retained": true,
+    "policy_observation_keys": [
+      "state",
+      "agentview",
+      "wrist"
+    ],
+    "observation_alignment": "observation[t] precedes action[t]; final observation is stored at T",
+    "arrays": [
+      "state",
+      "agentview",
+      "wrist",
+      "actions",
+      "rewards",
+      "terminated",
+      "truncated"
+    ],
+    "action_semantics": "Original seven-dimensional OSC delta pose plus gripper",
+    "teacher_uses_privileged_geometry": true,
+    "privileged_geometry_in_policy_observation": false,
+    "teacher_summary_sha256": "bbb1df65030f57bca387cfabc17c21d10c214f3ae99d8ba029818f2cbdb513d5",
+    "source_trajectories": {
+      "0": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state0_repeat0_trajectory.json",
+        "sha256": "752147c78f80fd0843f80ce345651e45ac24f4f591f7a64afd066b91d427d5be"
+      },
+      "1": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state1_repeat0_trajectory.json",
+        "sha256": "8122d16ab8f84818f357e2230ba0552c5cae6a285e2350438d1753eaa229f9a9"
+      },
+      "2": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state2_repeat0_trajectory.json",
+        "sha256": "e4a5ebcee3b6dbb6505aa99d3062a40e8fb7729b33ee356edab21103eba60d15"
+      },
+      "3": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state3_repeat0_trajectory.json",
+        "sha256": "ccb3a3700948aee6f6d7d9648c21c3c0a85b3b34ef22a85d4e4f4eb1ff03e7e3"
+      },
+      "4": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state4_repeat0_trajectory.json",
+        "sha256": "434cb8bbbd368f210bbcab1ad0d4fe0246c0e5756be4f938b6d3d0d2f42972e2"
+      },
+      "5": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state5_repeat0_trajectory.json",
+        "sha256": "6284efa0218e347b7f629eb1c7440756d30ae0beba75eaae0dbec131a4b016dd"
+      },
+      "6": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state6_repeat0_trajectory.json",
+        "sha256": "443c3694af005e6323fbc1cf94a20a623f4e0d0d4e5f2ebfc78a737ee89b05a2"
+      },
+      "7": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state7_repeat0_trajectory.json",
+        "sha256": "076b5dd83b9ebc083eee1d705b792da39db34e652e061a4adb65d89f0e6a1d75"
+      },
+      "8": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state8_repeat0_trajectory.json",
+        "sha256": "4bdf69ef22c77dff411f616706a30742dee9f9181b6b9d1aaf304a2e0a4eac10"
+      },
+      "9": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state9_repeat0_trajectory.json",
+        "sha256": "c9c57e01788e09a69670fdf29f73a02ba3af26d042fca4d480c60908e151fb39"
+      },
+      "10": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state10_repeat0_trajectory.json",
+        "sha256": "c11d452a84f9ed428de22c7fcf4f2abfcc6e0a3728d7507360306b21a965a2b5"
+      },
+      "11": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state11_repeat0_trajectory.json",
+        "sha256": "1b2749f173a2842fe3bdeb28ff23cd906e4ecadcf907d91edee2d92d40e1dc58"
+      },
+      "12": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state12_repeat0_trajectory.json",
+        "sha256": "9b553557e27315d363a6e0dc9b4c791c53c1350891118fd2a8a679d6e6fcfebd"
+      },
+      "13": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state13_repeat0_trajectory.json",
+        "sha256": "c8ff213e42a7a9bd2d6edb5c423d3f9d0d5e8a92d7ab348bbb13d355ff0c5a1a"
+      },
+      "14": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state14_repeat0_trajectory.json",
+        "sha256": "8cf7694a724948b53e783f7a82549b5e8ba4c6541b7c24c9e099fa2ae8d96749"
+      },
+      "15": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state15_repeat0_trajectory.json",
+        "sha256": "068217bbd6aaad3d2ff33836407fed9c87d1caa2b962b08975716454f8515b3a"
+      },
+      "16": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state16_repeat0_trajectory.json",
+        "sha256": "b70651172e021ad5f254a6fcd1ea8772ad91023876f61f0167d7869711f6af8a"
+      },
+      "17": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state17_repeat0_trajectory.json",
+        "sha256": "0737a9a1478dd5b3d7c6a15d899b164e2a83c59aace7633f3be43ebf3c09816d"
+      },
+      "18": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state18_repeat0_trajectory.json",
+        "sha256": "3316d2254a1727d20fd0ca6fafbaf5fe7054d74a6e19d6167207dda5d64ddc01"
+      },
+      "19": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state19_repeat0_trajectory.json",
+        "sha256": "b792867c59c9a79f3436314d5fe565298124475bcfd5baabd53f4d83b6202729"
+      },
+      "20": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state20_repeat0_trajectory.json",
+        "sha256": "7c640bcbceee174348014dbbaf68c81d97dba83dff72cdf3c17e7c6c0ddde7d9"
+      },
+      "21": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state21_repeat0_trajectory.json",
+        "sha256": "cb2ea990706375d2ee9e1b4d847faef89e174745af42a1e3f4e17ff4faa3fc95"
+      },
+      "22": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state22_repeat0_trajectory.json",
+        "sha256": "07ec4868040c03acd3c6fbf211f60bfe2650b1c74ece8da88e54dac6fa72a092"
+      },
+      "23": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state23_repeat0_trajectory.json",
+        "sha256": "d04ef7f1d5c29ea5a1074b064e15998e762267fe82b2364c2408ffbf1c2960ca"
+      },
+      "24": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state24_repeat0_trajectory.json",
+        "sha256": "b431a815c46a6d4119660f6d3391b6f2e656cf1db52f467eed5acedb2f9960fa"
+      },
+      "25": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state25_repeat0_trajectory.json",
+        "sha256": "4294fb42e5957c18f6ef64c27d349b1eafd58681acf9f94359a332a825d3eaa6"
+      },
+      "26": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state26_repeat0_trajectory.json",
+        "sha256": "2de37d1a24349f5602f0dc5d04b12aea99c553f11d7d5e4cb2b3ac9cfc964e4e"
+      },
+      "27": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state27_repeat0_trajectory.json",
+        "sha256": "c570270ba4ef7a8d716a0458806c9778359e2c97c2794be90b8b6b859d1ceb09"
+      },
+      "28": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state28_repeat0_trajectory.json",
+        "sha256": "a6e3a239e9e328b3e04db09e1fee400937d1c92ae3efa6d53d4082453d6d4497"
+      },
+      "29": {
+        "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state29_repeat0_trajectory.json",
+        "sha256": "cbe50dc3e427f50261aee99699aa710a35149e34f7a94456a7c2604397cbd834"
+      }
+    },
+    "original_dataset_summary_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+    "visual_protocol": {
+      "raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "source": "native MuJoCo render, no upscaling",
+      "camera_order": [
+        "agentview",
+        "wrist"
+      ],
+      "camera_names": [
+        "agentview",
+        "robot0_eye_in_hand"
+      ],
+      "orientation": "vertical flip then HWC to CHW",
+      "dtype": "uint8",
+      "color": "RGB",
+      "online_observation_class": "rl_project.siglip_resolution.Native224LadderEnv",
+      "original84_frames_verified_at_every_observation": true
+    },
+    "source_sha256": {
+      "scripts/rerender_bowl_demonstrations224.py": "97497cb6acf023e1e7f0966ea72572153efa9182290daaba793294c5521fe5c1",
+      "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31"
+    },
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "project_commit": "8c6f193de7245ef4ac8f5f5d6d5989842377be46",
+    "project_dirty": false,
+    "note": "Raw dataset retains all 30 states including the teacher failure. A future BC protocol must explicitly specify success filtering and trajectory-level training splits. No validation/test demonstration, policy update or learned success score is produced here."
+  },
+  "episodes": [
+    {
+      "initial_state_id": 0,
+      "steps": 217,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "697e4f86e710aa9facd7b4fe1ae28b092b7f336aec9dc6556eaa7289cb409243",
+        "agentview": "0d7756da8b7370ec3b3e0ab6ffd1042cd91ae447de7c1b1555dbbebc2f001864",
+        "wrist": "686f0a506484f37b60ce449b14cccc1a624fa75a865d2ba8e46bda373739cecb",
+        "actions": "c23f008e7b47a198314554d50fe5e8b65a69d7072a993e847d7f96cb60507d8f",
+        "rewards": "7b1a8856be15022c69b64a34ea531c69f3181b31bd0ea994f965d3159ecae199",
+        "terminated": "ab4e9a6b5fdf3d591be32a43309f34c348800867e9ef8c86325faee04d387d2c",
+        "truncated": "0481adcdcfa671e75b0618520535d5f621c908d98d6122cb60ae2fa543b64d99"
+      },
+      "source_trajectory_sha256": "752147c78f80fd0843f80ce345651e45ac24f4f591f7a64afd066b91d427d5be",
+      "original_dataset_file_sha256": "b2dff18a38dc20d4547cae1c11e841771709a5faa784a38cbd928f61c53e306b",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.14689792480889036,
+            -0.007161892412199881,
+            1.2715254966936869
+          ],
+          "initial_world_rotation": [
+            -0.008601985171994786,
+            0.9977330750421931,
+            0.06674366500237518,
+            -0.9999562944945453,
+            -0.008827221378042427,
+            0.0030804648156527517,
+            0.003662642739638372,
+            -0.06671424982409327,
+            0.9977654002412437
+          ]
+        }
+      },
+      "file": "state0.npz",
+      "file_sha256": "2b325b398037b74f3ff46578ede3c8f55a36b5f1edca2b4d86acdd12f2090f4a",
+      "bytes": 25618520
+    },
+    {
+      "initial_state_id": 1,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "fca245dca8ff3492c5f9d5e60728e8a62207e6127fd123352e236c604beddb05",
+        "agentview": "9f01f84c11d20b084dc74cab143c18f6981458c94320c852941b6f3c728f0012",
+        "wrist": "9f6d307708edac3944ab454f69a6ca6c7f88f590f3e54975a4f69ebae4c7b518",
+        "actions": "5412a621b2f0a38dc0f9524033c674635cb58f70ac3d363c231ba470b4c777de",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "8122d16ab8f84818f357e2230ba0552c5cae6a285e2350438d1753eaa229f9a9",
+      "original_dataset_file_sha256": "6ceb0f5b1345a44d28dd214305113effc0d74f9097c7a55a4fa8b7435289c47b",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1479288484851642,
+            -0.003492427949147925,
+            1.2585650703773874
+          ],
+          "initial_world_rotation": [
+            -0.00019920628560726739,
+            0.9977002812135823,
+            0.06777985824118128,
+            -0.9999902589518052,
+            0.00010011851364438717,
+            -0.004412706401401491,
+            -0.004409344436253376,
+            -0.06778007703316721,
+            0.9976905426228218
+          ]
+        }
+      },
+      "file": "state1.npz",
+      "file_sha256": "33ac83625cccb6f611c1d62a2c3d7395111ad8e5d174d337af04ffdeb03f2032",
+      "bytes": 25156839
+    },
+    {
+      "initial_state_id": 2,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "0b6a9908b10df5f8e9ea1cbc179186b93aa76cfdfecf1c2cf9d35bf9c9d80240",
+        "agentview": "3d5ad7b10795838aa14863edfd28c39210fa53977e0a0980a23f28f4bf1989ea",
+        "wrist": "25bba9177ed618b9312dcb8328708c4297061147c6551231f33254256bc1ffd7",
+        "actions": "40ba7edfb796bc6c994d991d801ef38d0c18b76921068e98f7a51e2d27dece85",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "e4a5ebcee3b6dbb6505aa99d3062a40e8fb7729b33ee356edab21103eba60d15",
+      "original_dataset_file_sha256": "e231038f064bbc134c66b8e74f7d45872e1f2a1a749718e5d0e7efc25465d7ec",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15824455297456516,
+            0.006364633608488709,
+            1.249750136865139
+          ],
+          "initial_world_rotation": [
+            0.01610420948107516,
+            0.9968186299062525,
+            0.07805942293414202,
+            -0.9998667740283071,
+            0.015847118055291376,
+            0.003911910475410327,
+            0.0026624483498491752,
+            -0.07811202161743906,
+            0.9969410330845155
+          ]
+        }
+      },
+      "file": "state2.npz",
+      "file_sha256": "a38eec456f678fd7f3e30ccd8d42cafc91ba4b4ef27692c1fee955295d610261",
+      "bytes": 26338121
+    },
+    {
+      "initial_state_id": 3,
+      "steps": 220,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "cf4afd01d080f6d5d173f3961ac5edbb0dc4dbc93b8967b3b6fda71c8fc1650f",
+        "agentview": "a41715954984745d26e490ed30648ab1997fd4d70d26a684a692fb3e3f040e9d",
+        "wrist": "b7af58f53bdd58e62559164e18b3a283cf933148d9db9126cdeefd00d6534ead",
+        "actions": "8e547afb41e8a0e322935fd79c1484eeff1dcc10f15249f59cbcabb9df65df8a",
+        "rewards": "75612b97838b1e39e8a4fd312f27a496b84bc8a30e68943a0fe1bbe617e25db5",
+        "terminated": "7911290f7b52063a61b9529b226aac175d71d4c4f2a1fe1a8ab13fee8e192e74",
+        "truncated": "3a4ce43f5c081705bcc6a4a09be3f4a0d6c2d4466006ca1bdc84edbdad4f6aa8"
+      },
+      "source_trajectory_sha256": "ccb3a3700948aee6f6d7d9648c21c3c0a85b3b34ef22a85d4e4f4eb1ff03e7e3",
+      "original_dataset_file_sha256": "846073ce1fce35d9d4a8205f465218f131df282acddf822426fb8cd51fa4029c",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.16360166418271668,
+            0.010840381181181753,
+            1.2670551193261235
+          ],
+          "initial_world_rotation": [
+            0.013333844220736302,
+            0.9984253406383993,
+            0.05448896924509471,
+            -0.9999100539625086,
+            0.013235181170114851,
+            0.002171166526736889,
+            0.0014465762993083262,
+            -0.05451301817446892,
+            0.9985120120792337
+          ]
+        }
+      },
+      "file": "state3.npz",
+      "file_sha256": "64f409f48530a5b4d4e6baf8566c8f6cb615373749005dcc7debf06cf4c9432b",
+      "bytes": 26013470
+    },
+    {
+      "initial_state_id": 4,
+      "steps": 220,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "e9d2a8ad5ac642308857bbb2d6bae355218050eed70cba9c95f486eeec2e300a",
+        "agentview": "098544d6a74f1a8967c9ae831dc0aa5f2e9346b493527d2e5085d968d7216959",
+        "wrist": "19ce67f90bd15298517e9ac48ffc5691d2b03c2f817de30f55a8729560415735",
+        "actions": "71f3eb6597ee78bca25f7cad8ab3ff130c7eda85504489c9e6163b3994389566",
+        "rewards": "75612b97838b1e39e8a4fd312f27a496b84bc8a30e68943a0fe1bbe617e25db5",
+        "terminated": "7911290f7b52063a61b9529b226aac175d71d4c4f2a1fe1a8ab13fee8e192e74",
+        "truncated": "3a4ce43f5c081705bcc6a4a09be3f4a0d6c2d4466006ca1bdc84edbdad4f6aa8"
+      },
+      "source_trajectory_sha256": "434cb8bbbd368f210bbcab1ad0d4fe0246c0e5756be4f938b6d3d0d2f42972e2",
+      "original_dataset_file_sha256": "9d74a9e7753e57c4dc44cfcb788adeeb0eec9237153d701cb05f8658a12f0c48",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15481068168361192,
+            0.005805712357491174,
+            1.272706790979186
+          ],
+          "initial_world_rotation": [
+            0.014203843966935914,
+            0.9985437067529764,
+            0.052045331400500994,
+            -0.9998641659757551,
+            0.013748873642240256,
+            0.009089448342808035,
+            0.008360646755473228,
+            -0.052167366979700494,
+            0.9986033573988398
+          ]
+        }
+      },
+      "file": "state4.npz",
+      "file_sha256": "2e020ef63f51ea806bd504911b979d77ee21e589b44380342429be35960f73ed",
+      "bytes": 25935471
+    },
+    {
+      "initial_state_id": 5,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "48f3feccb66d3160664155169f485539e37845031ac2b414eb9c868cc8f29551",
+        "agentview": "5cf9f57aa57a3889a537d0d07b00b2036caa103e2ed8f86072545ad6accc41cc",
+        "wrist": "05fa556f24fbe94fd743ff4fb345145bb0924591ee3038b3b8264d5a94a6014d",
+        "actions": "1a5a2b0f5175204f2f248545dd3591f7cf1d179573e2b82ad32e64b8d55488f9",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "6284efa0218e347b7f629eb1c7440756d30ae0beba75eaae0dbec131a4b016dd",
+      "original_dataset_file_sha256": "8ca2a7ba700177073fe52e14d4721bb0a469776f8b7f5ec4f9a986148ec4af1a",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1554221209555835,
+            0.015558446736791782,
+            1.2573253777671034
+          ],
+          "initial_world_rotation": [
+            0.0125027515364462,
+            0.9970280030452634,
+            0.07601869735526823,
+            -0.9999183372700131,
+            0.012667682118471912,
+            -0.001687785803133758,
+            -0.0026457504020234585,
+            -0.07599138749436884,
+            0.9971049638987315
+          ]
+        }
+      },
+      "file": "state5.npz",
+      "file_sha256": "a43da2c4473bcdce1d40c97e57a30ab359d670845267171773b9ffa37b8e41c3",
+      "bytes": 26316673
+    },
+    {
+      "initial_state_id": 6,
+      "steps": 233,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "5327198d92fff0a0bee723fcc6834586e32bbae6e6ba33f3394c9c02ecc7a752",
+        "agentview": "5f88748197934cffab2f76bae624d00c56e055d0de791f98e13a7fa1a9b88926",
+        "wrist": "0284e5756db3f89326aad78c348dc88b2ce97aa3601909ff4311f2450bc3244d",
+        "actions": "ed11526a5b4895fb2accafd8a9ca28a2f4e9264b7b93bbc41d7680371ed7a839",
+        "rewards": "a791c96430377ea74900108302108256f7c92546cebc9299ccc17debc175c6d2",
+        "terminated": "f681f28af38c9ee37a08c6f312772cda4009234556a08ebd89dcf7f65bc06de7",
+        "truncated": "22b92342f85d42ef387fbf4da5129fa0504beb1196a8aee849524a675f1e3696"
+      },
+      "source_trajectory_sha256": "443c3694af005e6323fbc1cf94a20a623f4e0d0d4e5f2ebfc78a737ee89b05a2",
+      "original_dataset_file_sha256": "e86ff2bdcc793b5ed668ae9df5cb5b3948c72b17b6f69068f67cd357fbe06d9c",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15002962665236017,
+            0.005022921441175979,
+            1.2840418910520253
+          ],
+          "initial_world_rotation": [
+            0.0023571058123757482,
+            0.9994058703155559,
+            0.034385322900841245,
+            -0.9999774172663642,
+            0.002572072876653453,
+            -0.006208816184143106,
+            -0.006293568898531077,
+            -0.034369911549537585,
+            0.9993893636469202
+          ]
+        }
+      },
+      "file": "state6.npz",
+      "file_sha256": "885ba2a0c48580c265e3574b10b50a53c467660c0da48b3d02c58f3e68f22fb0",
+      "bytes": 26856199
+    },
+    {
+      "initial_state_id": 7,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "9f156d77d846a5c5af5bf770733dfb3bcdc095a67d6a0e995d2cf0f4d6ed5796",
+        "agentview": "25b1e0558823e8176c112b2f71cb07ccff2b189682976536988c72e68f89c74b",
+        "wrist": "d9bca7b363c7132a0526e7162ce30dff3e137178a2285f7fc9910f8370892d8c",
+        "actions": "24ac0c1974305d1d3336062cfbb2a980e564ffc859fab1b4885606aa144dec73",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "076b5dd83b9ebc083eee1d705b792da39db34e652e061a4adb65d89f0e6a1d75",
+      "original_dataset_file_sha256": "da7a08a4e922002fc2185ef35cb3cd27d6ebe5a8506ce3b54c60662ebb9fef9b",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15682880796274395,
+            -0.004333588586487658,
+            1.248296855491531
+          ],
+          "initial_world_rotation": [
+            0.0025502058463328647,
+            0.9973039556877956,
+            0.07333700579936983,
+            -0.9999966283222037,
+            0.0025792508311709983,
+            -0.0003013459376562874,
+            -0.0004896880288186786,
+            -0.07333599003644375,
+            0.9973071707207409
+          ]
+        }
+      },
+      "file": "state7.npz",
+      "file_sha256": "71e5a478620bdd5176fa54b7a03185769c0ebaccfc81f10159b19c2aa5e7f708",
+      "bytes": 25450582
+    },
+    {
+      "initial_state_id": 8,
+      "steps": 219,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "f371bf5e28369c83c332a3835d8b2d073bc2b1688b5ad037908f88687cfe0451",
+        "agentview": "b347d5104f4d6827177d2e64185511fe4dc14a3c041670a45dadc28ec441601a",
+        "wrist": "f07edf42ab4ca4bdb5f4506cf1c266679ab3a3281fa791536000d5f76181b4e0",
+        "actions": "a7eac2762ed182dac64b783e1e90da6ad735d5989cef009917a361f7419c33db",
+        "rewards": "a888bb4b0f327056b3c0cb228f00c0b7fe4eb759ef825becdf0a029d8f591dc2",
+        "terminated": "4f9c7fcc02aea24f7faf3c2d2115cd83ce757d3001549379160a58b24851f447",
+        "truncated": "521781eb0d729a893724e9ca606c150be0fde72b31574898cc367bfe44710116"
+      },
+      "source_trajectory_sha256": "4bdf69ef22c77dff411f616706a30742dee9f9181b6b9d1aaf304a2e0a4eac10",
+      "original_dataset_file_sha256": "5f0678d55d8f273ac634ec4abc2fa65081a66c37f5c0b208a5ead5695c1d87f5",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15629952070655298,
+            -0.00040253997667419946,
+            1.2623699116932043
+          ],
+          "initial_world_rotation": [
+            -0.0013231840208183243,
+            0.9976686764484878,
+            0.06823094032452554,
+            -0.9999990763092031,
+            -0.0012988976259731277,
+            -0.00040030700337465724,
+            -0.0003107487518244148,
+            -0.06823140698006422,
+            0.9976694735916968
+          ]
+        }
+      },
+      "file": "state8.npz",
+      "file_sha256": "cbbfcb47c79316e257a8474af3fc79777cf1267f57f295b91b83ea1693b48cb4",
+      "bytes": 26177925
+    },
+    {
+      "initial_state_id": 9,
+      "steps": 220,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "b9ea4d26df793b830c0e0d34a95d49108819d07d1cf116d7f6f48d6967aa8e83",
+        "agentview": "f0736e0841170a7852f99f4012a5c8e2e10f0debed0603aeca9224246bc42f7f",
+        "wrist": "a8121459b3a5b906655a93bf4c737f4bffc999b904f5f135b323a69444d74bc9",
+        "actions": "e241e04710e7ed652f3d2ecb4649a6af72eebc95db72b1ebb69bbccdc29afd30",
+        "rewards": "75612b97838b1e39e8a4fd312f27a496b84bc8a30e68943a0fe1bbe617e25db5",
+        "terminated": "7911290f7b52063a61b9529b226aac175d71d4c4f2a1fe1a8ab13fee8e192e74",
+        "truncated": "3a4ce43f5c081705bcc6a4a09be3f4a0d6c2d4466006ca1bdc84edbdad4f6aa8"
+      },
+      "source_trajectory_sha256": "c9c57e01788e09a69670fdf29f73a02ba3af26d042fca4d480c60908e151fb39",
+      "original_dataset_file_sha256": "6cf917aec477dc76be524af72877ed0a2660ab17041c7f287852fa20ebe1f85c",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15594234587859251,
+            -0.009763227202832464,
+            1.2832156278795606
+          ],
+          "initial_world_rotation": [
+            -0.010099668356113256,
+            0.9990937592907652,
+            0.041347996872200886,
+            -0.9999441384306278,
+            -0.009962079591852968,
+            -0.003532278080169253,
+            -0.0031171649501721133,
+            -0.04138136194535647,
+            0.9991385620454358
+          ]
+        }
+      },
+      "file": "state9.npz",
+      "file_sha256": "6b938db5f89f8f2fd8970645143acac9c2ce4f605461ee1e828ec75b8d3ac861",
+      "bytes": 25635086
+    },
+    {
+      "initial_state_id": 10,
+      "steps": 216,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "2d880603c05c776765d931be769fcf78352e67073ec169e6373caf57b589dff2",
+        "agentview": "8dda0369f480e68569c267a0e023f1274d29c35257081d71c0d63c936a3910ac",
+        "wrist": "56cea43b917ffff0d5a813754aed1c15430f7a7acff76aedb95bc1ee783a7193",
+        "actions": "0b588d0b4290ef564acbbe5601fa1feb5343b625e56f6f7a3e2a4c4a0c86ad83",
+        "rewards": "f897a131ac6f4896d2276bfe2356e96c843d1eef81f9a2c735faea8e14d047c8",
+        "terminated": "250e96b79c2459031c0d9097c52b1c463be6813933300a89fe8a8283b0e9e5ca",
+        "truncated": "355b2ec7cf03486eeed45be8ccee0586ab9571a61052d2c104a18c634e9f6bfb"
+      },
+      "source_trajectory_sha256": "c11d452a84f9ed428de22c7fcf4f2abfcc6e0a3728d7507360306b21a965a2b5",
+      "original_dataset_file_sha256": "db33846dd18a939c56c239639b861e9115792f18b598788b7838b4d6e9299e53",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1499576058275367,
+            0.0027632557409171176,
+            1.2704545556315534
+          ],
+          "initial_world_rotation": [
+            0.0032653233450104513,
+            0.9980192553749285,
+            0.06282438670075287,
+            -0.9999877294575994,
+            0.0034928987350891227,
+            -0.003512917969625738,
+            -0.0037253989970789,
+            -0.06281214499839674,
+            0.9980184145811204
+          ]
+        }
+      },
+      "file": "state10.npz",
+      "file_sha256": "0c93af9c3aec4765b7595c4a1cfe245290935d9995153e378feb58f1a97517b9",
+      "bytes": 24976577
+    },
+    {
+      "initial_state_id": 11,
+      "steps": 233,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "38bbe4ec784da9dd9361b31c73010882c80fda86bcfca5f3b63b1fa4ed25f83f",
+        "agentview": "cbc608c20ad9ebb3e684d5b04a8da2e6e26b36daf29ec81d7c042f25728675b4",
+        "wrist": "1776685f0c10063f30d45c15019f28f3dabaa8674f8ed05db8cde90e5e4519e2",
+        "actions": "3c945405fff43e44cde223c5923b634172ff0461f00113331572123bdb4d48b9",
+        "rewards": "a791c96430377ea74900108302108256f7c92546cebc9299ccc17debc175c6d2",
+        "terminated": "f681f28af38c9ee37a08c6f312772cda4009234556a08ebd89dcf7f65bc06de7",
+        "truncated": "22b92342f85d42ef387fbf4da5129fa0504beb1196a8aee849524a675f1e3696"
+      },
+      "source_trajectory_sha256": "1b2749f173a2842fe3bdeb28ff23cd906e4ecadcf907d91edee2d92d40e1dc58",
+      "original_dataset_file_sha256": "05def3dc2903db24c387bc5a4919be065131dfd2421792ef5ae962141fed8199",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15163540520791396,
+            -0.0063894111162513915,
+            1.2707013824511826
+          ],
+          "initial_world_rotation": [
+            0.0017120047285314466,
+            0.9981541933965573,
+            0.06070646789821357,
+            -0.9999878861832713,
+            0.0014286790075716538,
+            0.00471024022801041,
+            0.004614815979183746,
+            -0.0607137964647301,
+            0.9981445478448083
+          ]
+        }
+      },
+      "file": "state11.npz",
+      "file_sha256": "0c1bea207e49ea7c0890d1419f11b109687748f7f30c01a28439396668f840d2",
+      "bytes": 26975480
+    },
+    {
+      "initial_state_id": 12,
+      "steps": 217,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "c6cacf209f6742928587dacaebde24d4698485523cc7cf2cbb801c5e1fc0872b",
+        "agentview": "60578184164acbf1476f7ec870a04597389edfbdc3921b079e69b6ca4364b15e",
+        "wrist": "c46b8ffe3509cedbec26cf30f7d2c11f207f7d72780217b5d22ee94556834b04",
+        "actions": "d683dfe68490e6043e03092820e8a56da3a1a234d39d54c4179e0b933b0fb237",
+        "rewards": "7b1a8856be15022c69b64a34ea531c69f3181b31bd0ea994f965d3159ecae199",
+        "terminated": "ab4e9a6b5fdf3d591be32a43309f34c348800867e9ef8c86325faee04d387d2c",
+        "truncated": "0481adcdcfa671e75b0618520535d5f621c908d98d6122cb60ae2fa543b64d99"
+      },
+      "source_trajectory_sha256": "9b553557e27315d363a6e0dc9b4c791c53c1350891118fd2a8a679d6e6fcfebd",
+      "original_dataset_file_sha256": "c1f8c55b4ceaccf49723c16d52dd14ef38a91eed62504b2654b75a8c78b1f2c8",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1600486955880161,
+            -0.002108197805751022,
+            1.2568198823334773
+          ],
+          "initial_world_rotation": [
+            0.00344139889363837,
+            0.9978968363712074,
+            0.06473067846076043,
+            -0.9999939265505579,
+            0.0033985118215908994,
+            0.0007726444172975466,
+            0.0005510314436926039,
+            -0.06473294429990031,
+            0.9979024713300462
+          ]
+        }
+      },
+      "file": "state12.npz",
+      "file_sha256": "d81429eb6c0faf6520c15ece65665040ab336e41abeee870dba0164dc584a9f1",
+      "bytes": 25878243
+    },
+    {
+      "initial_state_id": 13,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "6a4ae241cac36c89789f458303e10e55771eba8406cdaaeced91103a613fd62b",
+        "agentview": "afe8e85ad8163d630236f6c2c7157155438c3eaa9542549939a2e1fa58d1b3e6",
+        "wrist": "8a2e7928157f723b806a5ff889e345c65da22012755ebbdb01e00ce5e8c94733",
+        "actions": "a494ce185a40369f77e0f0a88a02514053aed21942c9e2bf89db9825c1eca4e3",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "c8ff213e42a7a9bd2d6edb5c423d3f9d0d5e8a92d7ab348bbb13d355ff0c5a1a",
+      "original_dataset_file_sha256": "e8d90eaf67173169576e1cd50226f04c8bfcc4f4dbde9b2d420463845c71dfbf",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.161647374644678,
+            -0.006153121501725174,
+            1.253682112017304
+          ],
+          "initial_world_rotation": [
+            -0.00902499096204984,
+            0.9975191429243057,
+            0.06981481961370153,
+            -0.9999535432837993,
+            -0.008766547213180542,
+            -0.004007358747852761,
+            -0.003385382151225108,
+            -0.0698477426229212,
+            0.9975519194699454
+          ]
+        }
+      },
+      "file": "state13.npz",
+      "file_sha256": "113b235ec8abc03132621f2a1e045d17a73f30b429f401d82f8162ec81d7d35d",
+      "bytes": 25754100
+    },
+    {
+      "initial_state_id": 14,
+      "steps": 233,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "116b25466112dba5087b0e42fb273767e93da02679db85a8cd108ae9ea373f61",
+        "agentview": "d1369140df5d49b38fdf932fc163c2a1f8b016f8f6e828bdf22ba9853d6be8a1",
+        "wrist": "465539f556f363c621be34d225a6b8a6b1ae0b990f7f69ac1240307c4d6c22a9",
+        "actions": "e6fdd628dffb8456a1d3be0fd35875e6322354f987963fe31bf121e0531f7383",
+        "rewards": "a791c96430377ea74900108302108256f7c92546cebc9299ccc17debc175c6d2",
+        "terminated": "f681f28af38c9ee37a08c6f312772cda4009234556a08ebd89dcf7f65bc06de7",
+        "truncated": "22b92342f85d42ef387fbf4da5129fa0504beb1196a8aee849524a675f1e3696"
+      },
+      "source_trajectory_sha256": "8cf7694a724948b53e783f7a82549b5e8ba4c6541b7c24c9e099fa2ae8d96749",
+      "original_dataset_file_sha256": "b2955754a0442ad9cfc4b0011cb56f61fa10d134284fe69e0349ef436bb3bc24",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15721813828249234,
+            -0.009593703015899081,
+            1.2720407986963462
+          ],
+          "initial_world_rotation": [
+            -0.005305455080600319,
+            0.99860329342315,
+            0.05256723799882714,
+            -0.9999859182116916,
+            -0.005304669408103813,
+            -0.00015446938360515888,
+            0.0001245981840797411,
+            -0.05256731728848574,
+            0.9986173749882302
+          ]
+        }
+      },
+      "file": "state14.npz",
+      "file_sha256": "b185bc061efce8a01e89747062fff1ab45841ec036bbdce3a57f274c2076941d",
+      "bytes": 27064307
+    },
+    {
+      "initial_state_id": 15,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "dc676e3c1bb2177f3210893728b3b3b2894e210d611a1cf79b7ef96c92be1e21",
+        "agentview": "808f64d031ca91a312d66d8957c4f7625440812b54de10d62252f8544c1a9436",
+        "wrist": "fa7d62598d20bda5775e8e8512b9b394911ad445d94845f8678dc77e840222e0",
+        "actions": "8260f9f83fd4693bdfcb732b7e35a26ad94b16a07c0fec77e841fa43af84ce09",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "068217bbd6aaad3d2ff33836407fed9c87d1caa2b962b08975716454f8515b3a",
+      "original_dataset_file_sha256": "1eb3d4d3fd1fe49748ecac6c2e22849de24b4b0e4ba5e4c55e6daa8c44e60469",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.14695589682135457,
+            0.00044952660461766773,
+            1.2627193475954186
+          ],
+          "initial_world_rotation": [
+            0.005029021745132423,
+            0.9980041789169725,
+            0.06294734152088373,
+            -0.9999873109980828,
+            0.0050005038590931195,
+            0.0006105767594266967,
+            0.0002945897332625874,
+            -0.0629496133857467,
+            0.9980166628826767
+          ]
+        }
+      },
+      "file": "state15.npz",
+      "file_sha256": "3e93a74d8cbe3ad56cc9b9b29b9d302a419524e14959078ae3922a4cdbb42467",
+      "bytes": 26024891
+    },
+    {
+      "initial_state_id": 16,
+      "steps": 217,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "4790ae11bf9f3b102fc8c318741af0931fa166bb737415d5214831941257c8f8",
+        "agentview": "4ab034387ba9c91f585129432d4627e75b0c5a5da51fed273ac671366e53b104",
+        "wrist": "382e0cb07059f5e32bd4668f6897bb77275e81546ceed385420b08443c1b1b32",
+        "actions": "ab1dcf42fd5a054fae0689e3fb930be2caa17485250662563d0d239c39c44de2",
+        "rewards": "7b1a8856be15022c69b64a34ea531c69f3181b31bd0ea994f965d3159ecae199",
+        "terminated": "ab4e9a6b5fdf3d591be32a43309f34c348800867e9ef8c86325faee04d387d2c",
+        "truncated": "0481adcdcfa671e75b0618520535d5f621c908d98d6122cb60ae2fa543b64d99"
+      },
+      "source_trajectory_sha256": "b70651172e021ad5f254a6fcd1ea8772ad91023876f61f0167d7869711f6af8a",
+      "original_dataset_file_sha256": "b1023f78d2b192941868d86d38f70617144a10fc59fe020f795785e8b6df87b8",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15068720094477106,
+            -0.011143791559923864,
+            1.258406158554656
+          ],
+          "initial_world_rotation": [
+            -0.007883244016110236,
+            0.9972481043362548,
+            0.07371616418079008,
+            -0.9999655420382226,
+            -0.007669963508848576,
+            -0.003175908685204301,
+            -0.002601768626586086,
+            -0.0737386605351607,
+            0.9972742053931278
+          ]
+        }
+      },
+      "file": "state16.npz",
+      "file_sha256": "c06ab5873e8de8cc30aa16da80bce18ad1741241bfd9d8928ad1d1eb8edea831",
+      "bytes": 25886759
+    },
+    {
+      "initial_state_id": 17,
+      "steps": 217,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "28bbc3fff6e08995aee345c28b5e765b3a2b83a7f305457bb5533e3f451ae30c",
+        "agentview": "0936e8ed315be9033b1c27b62855f1d8a85dc565a4b90b3dc955c68a17a0a654",
+        "wrist": "db0c453ac7589edf5912d58d20d6cbb19de6b453b444f247b43f9651255434c3",
+        "actions": "e47b9ba25eecb6d34c2f0ede17774d3778c1481f68e751bc5bc5fcf985937882",
+        "rewards": "7b1a8856be15022c69b64a34ea531c69f3181b31bd0ea994f965d3159ecae199",
+        "terminated": "ab4e9a6b5fdf3d591be32a43309f34c348800867e9ef8c86325faee04d387d2c",
+        "truncated": "0481adcdcfa671e75b0618520535d5f621c908d98d6122cb60ae2fa543b64d99"
+      },
+      "source_trajectory_sha256": "0737a9a1478dd5b3d7c6a15d899b164e2a83c59aace7633f3be43ebf3c09816d",
+      "original_dataset_file_sha256": "476155b3ff431b230a1b4174dbd1aee324b2dccc3c356ad5a877b158e0eb56cb",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15895241864125714,
+            -0.0015883957801978174,
+            1.2481144020463808
+          ],
+          "initial_world_rotation": [
+            0.0019088106948463857,
+            0.9972351415059736,
+            0.07428612917154952,
+            -0.9999972748800353,
+            0.0020033851201596287,
+            -0.0011986161034118342,
+            -0.0013441258253137772,
+            -0.07428363880169861,
+            0.9972362480035233
+          ]
+        }
+      },
+      "file": "state17.npz",
+      "file_sha256": "8db0450fec34db9fbb5afbed3fd2ba044c07fce2a8310b0497c604aa0bc4cf20",
+      "bytes": 25713137
+    },
+    {
+      "initial_state_id": 18,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "3953368384a07a43ef8030e157c473e871400579a9247f12f90c56e2fb08fb6d",
+        "agentview": "85750a764d04365cfc7e08545fbcb89dffb433d7e8b1e93990e5bfb7a2bb2363",
+        "wrist": "d0f1eaae27ff5a614c2c3cb7b78ba6f1fc971d8f6e77a81971cc738ed23bc4cb",
+        "actions": "d0626c71d4d92aeebe73e1338d5440bae37a26d12223d8dad5d9cf0a83905cb7",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "3316d2254a1727d20fd0ca6fafbaf5fe7054d74a6e19d6167207dda5d64ddc01",
+      "original_dataset_file_sha256": "d47373e3dadba1b98079a152a7c64f86ea772fcf9e44fc38040060be2b325733",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1546414770260876,
+            0.009243881398024572,
+            1.2667648268986398
+          ],
+          "initial_world_rotation": [
+            -0.00010623419940009038,
+            0.9987160645024222,
+            0.050657785374895056,
+            -0.9999996108465605,
+            -6.17318060533445e-05,
+            -0.0008800544937482314,
+            -0.0008757973639620525,
+            -0.050657859153128204,
+            0.9987156824066594
+          ]
+        }
+      },
+      "file": "state18.npz",
+      "file_sha256": "c23e5473c238936565226044cbbb2c02fef0613ab2ff5ee79e88f25174cede44",
+      "bytes": 25464823
+    },
+    {
+      "initial_state_id": 19,
+      "steps": 216,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "fb52d647ce280bf3e63a5410d938a324432e3c446d36d013a402d6025afd2294",
+        "agentview": "1fb68175f3f5700d0d8b382126cd08a930b873ef91c67eee9bca0616dcbefa53",
+        "wrist": "3fc934adbb906afe99cbd4a2a091b22450636593d1169e87a714c0535cbed349",
+        "actions": "4c6832aeb5c94fa450828418a1f7617d72a9ff5e4244ca68bfbb92bb83e0e7ab",
+        "rewards": "f897a131ac6f4896d2276bfe2356e96c843d1eef81f9a2c735faea8e14d047c8",
+        "terminated": "250e96b79c2459031c0d9097c52b1c463be6813933300a89fe8a8283b0e9e5ca",
+        "truncated": "355b2ec7cf03486eeed45be8ccee0586ab9571a61052d2c104a18c634e9f6bfb"
+      },
+      "source_trajectory_sha256": "b792867c59c9a79f3436314d5fe565298124475bcfd5baabd53f4d83b6202729",
+      "original_dataset_file_sha256": "8635e99f8e3e8f5a64a851401320a6d83c5a431fc0e2c8baa5ac5e92427ecb30",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.16072445842860192,
+            0.001516149066553005,
+            1.2589900893913508
+          ],
+          "initial_world_rotation": [
+            -0.007446624249190681,
+            0.9981194433722119,
+            0.06084508648721705,
+            -0.999969488379085,
+            -0.007576414623988448,
+            0.001902696065066451,
+            0.0023601055404302122,
+            -0.06082906134234667,
+            0.998145407842989
+          ]
+        }
+      },
+      "file": "state19.npz",
+      "file_sha256": "9a6e2cf5458df2275c600266b7975a8c8b999752560030769af6faf0e66bbb53",
+      "bytes": 25551802
+    },
+    {
+      "initial_state_id": 20,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "db56aa55cdf8323f3e8e16b1cca4e3fa75008cceb4429458ca95d2097a4c16d6",
+        "agentview": "5139cddbb953112cd89be5a14114bf926d5bcaae047bf723644b89fc9fe8fff2",
+        "wrist": "976a2a97001a317e07876445e5fefc1abf2ecf3f4c352ce1158835562ed21775",
+        "actions": "93aff71dc644a4357f2a9f80415d195bab6e657c11ba0a7bfa0948e126d214e9",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "7c640bcbceee174348014dbbaf68c81d97dba83dff72cdf3c17e7c6c0ddde7d9",
+      "original_dataset_file_sha256": "f68784bc9b3edb4970c16d863616e7a424808ca671fc540398938a68be0bfa9b",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.14959133641390251,
+            0.0020742508897179596,
+            1.280375447998838
+          ],
+          "initial_world_rotation": [
+            0.0029244672354382106,
+            0.9990537424426936,
+            0.04339432223962349,
+            -0.9999945603015244,
+            0.00298790348955541,
+            -0.001397068393993419,
+            -0.001525404454314195,
+            -0.04339000050685106,
+            0.9990570459174319
+          ]
+        }
+      },
+      "file": "state20.npz",
+      "file_sha256": "92a8ceca2e0ae6c5ee005945f2c4c4f8e2c95bebe714e9d24fe6b1de278eb84b",
+      "bytes": 25530148
+    },
+    {
+      "initial_state_id": 21,
+      "steps": 219,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "62fc4fbfa949959f647a0da9b5897792063d8355affdfeea77e8200ff5867192",
+        "agentview": "6de5ab7c4610f6d916b4a95b2caaa8e92f4ac1b829001d958d8847194f9be397",
+        "wrist": "fb0c43b7b907606a0fa25fcc702b08f9da6c0b13ab1c00c40d2dbced0786f0f6",
+        "actions": "033d7547b37bad7d99b368c4f859116399148fc558423254d521ea071764a39d",
+        "rewards": "a888bb4b0f327056b3c0cb228f00c0b7fe4eb759ef825becdf0a029d8f591dc2",
+        "terminated": "4f9c7fcc02aea24f7faf3c2d2115cd83ce757d3001549379160a58b24851f447",
+        "truncated": "521781eb0d729a893724e9ca606c150be0fde72b31574898cc367bfe44710116"
+      },
+      "source_trajectory_sha256": "cb2ea990706375d2ee9e1b4d847faef89e174745af42a1e3f4e17ff4faa3fc95",
+      "original_dataset_file_sha256": "aa87d6fc4389dd2a70ec3b547b6045313922c8c7b3e392e119a4a96ca9cf5bd5",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1550255426549731,
+            0.01859734100628758,
+            1.2510387007171166
+          ],
+          "initial_world_rotation": [
+            0.0103288886762411,
+            0.9969417299747102,
+            0.07746290140283821,
+            -0.9999463362685096,
+            0.010235935049770217,
+            0.0015969398365613813,
+            0.0007991507358008215,
+            -0.07747523906829136,
+            0.9969939561950276
+          ]
+        }
+      },
+      "file": "state21.npz",
+      "file_sha256": "8dc0e64fcc5a7d4b08fd1a746e12eb9a373cc305442c8553569a7cdee8eda982",
+      "bytes": 26090574
+    },
+    {
+      "initial_state_id": 22,
+      "steps": 220,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "65bc82c36611217692e6fa79cd604df0fd7bfcd8252b9c96f8fac9d5651f9ea7",
+        "agentview": "174d9537a2abd2b19f895fe30975a376c7824aeb111146e7ed5235263a814398",
+        "wrist": "b1314dc985d5ba6c1d3188882b5dd358366bf9e9a03bf64472e2231656d7aafb",
+        "actions": "a7e8ed37ada9a48409b2a651ce30f2ece6075e85d29fbf9d0e1f104f1821eb1e",
+        "rewards": "75612b97838b1e39e8a4fd312f27a496b84bc8a30e68943a0fe1bbe617e25db5",
+        "terminated": "7911290f7b52063a61b9529b226aac175d71d4c4f2a1fe1a8ab13fee8e192e74",
+        "truncated": "3a4ce43f5c081705bcc6a4a09be3f4a0d6c2d4466006ca1bdc84edbdad4f6aa8"
+      },
+      "source_trajectory_sha256": "07ec4868040c03acd3c6fbf211f60bfe2650b1c74ece8da88e54dac6fa72a092",
+      "original_dataset_file_sha256": "d2fe7b1f7b89741497cf783d7c7f14a198b323ef328f0d976c4616762a7b0037",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15162980737950768,
+            0.0005769860676771762,
+            1.2759133683109296
+          ],
+          "initial_world_rotation": [
+            0.0014097108471295972,
+            0.9988441914644383,
+            0.04804470723274463,
+            -0.999994353821989,
+            0.0012615196909973037,
+            0.0031146255331631484,
+            0.0030504162781645333,
+            -0.048048826685173955,
+            0.9988403301903201
+          ]
+        }
+      },
+      "file": "state22.npz",
+      "file_sha256": "ee95dafcd3c8b401643c3d4c3043751e379bc93efadaee258be75822c2d07a45",
+      "bytes": 25301283
+    },
+    {
+      "initial_state_id": 23,
+      "steps": 216,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "ca199395b51a257ba798ad0fd6b7115e5891c29fa35b6472735d0d7d833d69c2",
+        "agentview": "a289d613e7281ec02b965ff15a54160f98ebd0fb5c5c86fcb67c5328fd40a761",
+        "wrist": "4643c35cdb4a3e25f9e7979e6a9bcac3914c34bb2956bb9a297bd713bde40062",
+        "actions": "5490dead8bcdec0e60c37fe87f36a503fd46cd970c9fa75c9adf61605ed77886",
+        "rewards": "f897a131ac6f4896d2276bfe2356e96c843d1eef81f9a2c735faea8e14d047c8",
+        "terminated": "250e96b79c2459031c0d9097c52b1c463be6813933300a89fe8a8283b0e9e5ca",
+        "truncated": "355b2ec7cf03486eeed45be8ccee0586ab9571a61052d2c104a18c634e9f6bfb"
+      },
+      "source_trajectory_sha256": "d04ef7f1d5c29ea5a1074b064e15998e762267fe82b2364c2408ffbf1c2960ca",
+      "original_dataset_file_sha256": "e35c4393da65d084ccf7819a9967ff4e6696e17d1b088a1aea12f8af5380db26",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1540444940557915,
+            0.004676015711867462,
+            1.2648785192280083
+          ],
+          "initial_world_rotation": [
+            -0.010549067404737822,
+            0.9985160318854039,
+            0.053427064721145515,
+            -0.9999289185849857,
+            -0.010236934644958118,
+            -0.006112523745227669,
+            -0.005556523585067728,
+            -0.05348774847478653,
+            0.9985530460665305
+          ]
+        }
+      },
+      "file": "state23.npz",
+      "file_sha256": "d0267f317307f5aef67743a7ffe79d8b47e9fd38c45dc06c42a406e6ea320327",
+      "bytes": 26392485
+    },
+    {
+      "initial_state_id": 24,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "a981c76516f75c8f51e8041e07f74fa06f0838ac25d2b14240f2e2ac5d809d7f",
+        "agentview": "f49db61d160acfa2cb98c0c13f2b9244c928bde0254aafe731c018e56e83da70",
+        "wrist": "3d52206fcd6359218ba572f02f2d265b1ccec65a340061f5cd0a0dad6ca650f6",
+        "actions": "05141f41a5e090f09813bd0ca66d627f9b67bbdad212260ef450be53f266adb6",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "b431a815c46a6d4119660f6d3391b6f2e656cf1db52f467eed5acedb2f9960fa",
+      "original_dataset_file_sha256": "401cccf5ce8faca22d047c0af0309c43a4976de8155fd94b35df8ffab92d6dc7",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15393972370946674,
+            -0.007476403519787953,
+            1.27554129538416
+          ],
+          "initial_world_rotation": [
+            -0.012563902565929097,
+            0.9985653711363283,
+            0.052051396904218186,
+            -0.9999151344256187,
+            -0.012367416185307345,
+            -0.004095236683749448,
+            -0.003445620250458293,
+            -0.052098431687201616,
+            0.9986360103244942
+          ]
+        }
+      },
+      "file": "state24.npz",
+      "file_sha256": "671584eb311a8edab0008c24c62aa11ae558698fcf3dbc0549fc2da705131cd8",
+      "bytes": 25995799
+    },
+    {
+      "initial_state_id": 25,
+      "steps": 218,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "019e0f892cbe1a5ec9178f1b15124805d6557fa8429ad32a3fc3d4f7282d0665",
+        "agentview": "e941663f411acfd9a082116e58e17634f58396f876e72377620b6ce68fad0320",
+        "wrist": "590a034cb1c8fa5368bee1b32988fb6d7d2a94d48988ded9d391d07b32919591",
+        "actions": "19e066cee53ed8a3b11ae6bde5068b070a11e49440905ccd5aa5ba78ef4b921a",
+        "rewards": "630c921b456c64f0cc4e289c1ef96fe50c9b5a680412b7c524c09fa3d04b9153",
+        "terminated": "017e7ac7443cdf473e8eca3ea917a4a7000f84f1717c5e868433d2165f0d81ba",
+        "truncated": "b3a0a17c06a363287a2677118ee8fa1c247d4f802f8f8b1d991c79a668a645e9"
+      },
+      "source_trajectory_sha256": "4294fb42e5957c18f6ef64c27d349b1eafd58681acf9f94359a332a825d3eaa6",
+      "original_dataset_file_sha256": "16eafd7ede793722b200e63a0b2f437ef07669c9d551d16118a077f5050e8e27",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15095091667718205,
+            -0.01703285459042233,
+            1.2622381442023207
+          ],
+          "initial_world_rotation": [
+            -0.016303611236692273,
+            0.9982720848800827,
+            0.05645384672292609,
+            -0.9998667113979877,
+            -0.016326556179356244,
+            -5.478590467230052e-05,
+            0.0008670056607833626,
+            -0.056447215276709206,
+            0.9984052084142434
+          ]
+        }
+      },
+      "file": "state25.npz",
+      "file_sha256": "b561fbcbffc9b75122ce374b2e7526bbd82f48be0bf7d6364d262049757314ad",
+      "bytes": 25535081
+    },
+    {
+      "initial_state_id": 26,
+      "steps": 219,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "e1b6fce0397fa58be0ac89d8dcd7ef0608f6bb979839e02a267f51453ac87895",
+        "agentview": "645e1548dd5921ceb96ca71718edb1b62fffa7f190602b4a543962c03b92a1f6",
+        "wrist": "7caf431bce8ab212e3f9824bfa4a507f49960ce746ac634c7ffa1a7aabc68f34",
+        "actions": "14643cf70deeb1eacb107318d1de0560dc8a100882edd41c3b90dde0e8f80b7f",
+        "rewards": "a888bb4b0f327056b3c0cb228f00c0b7fe4eb759ef825becdf0a029d8f591dc2",
+        "terminated": "4f9c7fcc02aea24f7faf3c2d2115cd83ce757d3001549379160a58b24851f447",
+        "truncated": "521781eb0d729a893724e9ca606c150be0fde72b31574898cc367bfe44710116"
+      },
+      "source_trajectory_sha256": "2de37d1a24349f5602f0dc5d04b12aea99c553f11d7d5e4cb2b3ac9cfc964e4e",
+      "original_dataset_file_sha256": "81061e9b914e3ba820d03e384757b0cbdcb4c5cbc25743a46f7b51aacfffef8d",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.14466737855687917,
+            -0.019887417119775222,
+            1.2845383951382403
+          ],
+          "initial_world_rotation": [
+            -0.021295329068084512,
+            0.9990998035308845,
+            0.03668912024606631,
+            -0.9997728710359002,
+            -0.02131202145195865,
+            6.389260437602087e-05,
+            0.0008457544062168178,
+            -0.03667942647015589,
+            0.9993267255374014
+          ]
+        }
+      },
+      "file": "state26.npz",
+      "file_sha256": "0a3ed3cc8db4b47cd2dfa09bc85bd1f6b118e019745b0485183f1d9ac1034d58",
+      "bytes": 26540201
+    },
+    {
+      "initial_state_id": 27,
+      "steps": 220,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "5dc8be623bcc3d02c489b6b17d1d3b16f3720480ee7d99b8c1bd4a11dacd76bf",
+        "agentview": "2aa47c9045d6d644d0fb31c21587f2fbae1ce4282cea5c3ea37c380afb368436",
+        "wrist": "01a31ede3340932b8cfd96904e28bb01c4af49b448c243e72cded2531b85b41d",
+        "actions": "a3364f232cf8898409ae471a82e7e09327cde3e4159044c14b44605573408eeb",
+        "rewards": "75612b97838b1e39e8a4fd312f27a496b84bc8a30e68943a0fe1bbe617e25db5",
+        "terminated": "7911290f7b52063a61b9529b226aac175d71d4c4f2a1fe1a8ab13fee8e192e74",
+        "truncated": "3a4ce43f5c081705bcc6a4a09be3f4a0d6c2d4466006ca1bdc84edbdad4f6aa8"
+      },
+      "source_trajectory_sha256": "c570270ba4ef7a8d716a0458806c9778359e2c97c2794be90b8b6b859d1ceb09",
+      "original_dataset_file_sha256": "2fc1d0b481018566178dacaca16220e0e82926dc74292fb93044f7ff7d401378",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15282672722662044,
+            0.01447108382233329,
+            1.2737320194410815
+          ],
+          "initial_world_rotation": [
+            -0.0015644623641574706,
+            0.9992394397941008,
+            0.03896273113480872,
+            -0.9999960377869087,
+            -0.0014720865585434173,
+            -0.0023994523641938104,
+            -0.0023402709234219624,
+            -0.03896633060908371,
+            0.9992377836185284
+          ]
+        }
+      },
+      "file": "state27.npz",
+      "file_sha256": "56bd585d0828ad780659ef0e4a4554baa31006d9c32e853d0d2aa1ec300de76f",
+      "bytes": 25817768
+    },
+    {
+      "initial_state_id": 28,
+      "steps": 250,
+      "native_success": false,
+      "native_return": 0.0,
+      "array_sha256": {
+        "state": "7996814709649a8a529ab553ed74e09879632003e9c401306bc8fe6f543a7e60",
+        "agentview": "1fd5b542495359feadf4798388feeedb7d4e5f66a5d76d11004ca4f220d2fb84",
+        "wrist": "c8e526c90827ce4dca8036a119c98cd727cf5916d6bc5f525367f88192653570",
+        "actions": "db41e8d0b008f22f9221a1d76c74f2cb080d5a080809efc5b789d297d545e792",
+        "rewards": "e7409d2bd48f949566f8eaf95233e88d5870f0f0592604c54d5adaee7bc90939",
+        "terminated": "1cee10517ae1f2f759125b28c4391a8d6fc3194847d4f089b7cd1b26e48cd58f",
+        "truncated": "beb431e16ac643be5edf2042f1a56a78aa7c1184689ea1e4f374e8f7689fe648"
+      },
+      "source_trajectory_sha256": "a6e3a239e9e328b3e04db09e1fee400937d1c92ae3efa6d53d4082453d6d4497",
+      "original_dataset_file_sha256": "678bb6155c966209c17e70ca80527886765650301aba623e80490e4856771068",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.1536199661586992,
+            0.0027987964858675,
+            1.263997432422677
+          ],
+          "initial_world_rotation": [
+            0.010221174058872073,
+            0.9985448791879133,
+            0.052949521701834604,
+            -0.9999390766406308,
+            0.009986039137947655,
+            0.004703406150604002,
+            0.0041678061303764315,
+            -0.05299437017203044,
+            0.9985861135235803
+          ]
+        }
+      },
+      "file": "state28.npz",
+      "file_sha256": "94e352ecd014d056465d47853262997ac0bcb34e4a89b1cc8a1d01feaf07a567",
+      "bytes": 28613173
+    },
+    {
+      "initial_state_id": 29,
+      "steps": 217,
+      "native_success": true,
+      "native_return": 1.0,
+      "array_sha256": {
+        "state": "87eb63afbd7793837f280d75d4f339237dfd994f568a46d07eb1664f51555488",
+        "agentview": "b8f2763704cca5a028a7b96db24a17b697753e497f8a95f70011f95c77bade6c",
+        "wrist": "d44ec09463bfcc6808bb2ca06558deb5841124d4332c5f3eb452ce53e25a0153",
+        "actions": "ac0bbf779721ce83176e046d70d4ef52e9cfcdd4aab31f9f4a5c7723ac7bf3e7",
+        "rewards": "7b1a8856be15022c69b64a34ea531c69f3181b31bd0ea994f965d3159ecae199",
+        "terminated": "ab4e9a6b5fdf3d591be32a43309f34c348800867e9ef8c86325faee04d387d2c",
+        "truncated": "0481adcdcfa671e75b0618520535d5f621c908d98d6122cb60ae2fa543b64d99"
+      },
+      "source_trajectory_sha256": "cbe50dc3e427f50261aee99699aa710a35149e34f7a94456a7c2604397cbd834",
+      "original_dataset_file_sha256": "60c2559a0d41dfbd28adb9265b43986bf0d7ec2cc80b97d3fd3c043d73b1352c",
+      "camera_metadata": {
+        "agentview": {
+          "name": "agentview",
+          "fovy": 45.0,
+          "body_id": 0,
+          "local_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "local_quaternion": [
+            0.6380177212293417,
+            0.30484971880648903,
+            0.30484983801576876,
+            0.6380177212293417
+          ],
+          "initial_world_position": [
+            0.6586131746834771,
+            0.0,
+            1.6103500240372424
+          ],
+          "initial_world_rotation": [
+            -7.268184498698815e-08,
+            -0.6282664504107425,
+            0.7779982437565529,
+            0.9999999999999858,
+            7.268184498698815e-08,
+            1.521152659944569e-07,
+            -1.521152659944569e-07,
+            0.7779982437565529,
+            0.6282664504107283
+          ]
+        },
+        "wrist": {
+          "name": "robot0_eye_in_hand",
+          "fovy": 75.0,
+          "body_id": 11,
+          "local_position": [
+            0.05,
+            0.0,
+            0.0
+          ],
+          "local_quaternion": [
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0
+          ],
+          "initial_world_position": [
+            -0.15070643796935393,
+            -0.0015178837376950871,
+            1.2706906359558607
+          ],
+          "initial_world_rotation": [
+            0.0038185801322141444,
+            0.9987425967397112,
+            0.049986437194430355,
+            -0.9999917032303971,
+            0.0037428997951898246,
+            0.001607535844924183,
+            0.001418420298574436,
+            -0.04999216097291692,
+            0.9987486029652881
+          ]
+        }
+      },
+      "file": "state29.npz",
+      "file_sha256": "141c786a40ccd8bbffd8a758fca7c460407bc770cef9f05b0c86d38b4990f1c0",
+      "bytes": 25478713
+    }
+  ],
+  "unique_states": 30,
+  "all_repeats_exact": true,
+  "all_original84_frames_exact": true,
+  "all_original_states_actions_rewards_exact": true,
+  "teacher_successes": 29,
+  "unique_teacher_transitions": 6619,
+  "collection_physical_action_steps": 13238,
+  "ppo_transitions": 0,
+  "storage_scope": "single_host",
+  "independent_second_copy": false
+}

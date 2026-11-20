@@ -1,0 +1,14 @@
+{
+  "pid": 2769622,
+  "start_ticks": 52296901,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python3.10",
+    "scripts/cache_native224_siglip.py",
+    "--dataset",
+    "outputs/bowl_demonstrations/native224_v1",
+    "--output",
+    "outputs/bowl_demonstrations/native224_siglip_cache_v1"
+  ],
+  "started_at": 1795201341.9801953,
+  "project_commit": "506eb94d24e07aa1cfbd0d9afaa4ea84d4432dc6"
+}

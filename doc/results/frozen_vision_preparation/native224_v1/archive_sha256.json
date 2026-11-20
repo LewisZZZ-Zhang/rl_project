@@ -1,0 +1,9 @@
+{
+  "verification.json": "f887148e26f92c93a028663477f541003619b34b3906328f995393fad678aa37",
+  "features/status.json": "74bb00f586b9966dd07e4df8dad53ea705034d30fb59c1ce481ff09a56fdd4ed",
+  "features/summary.json": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+  "features/protocol.json": "e4c86a8acfe29581671dbbfd8286ff7712c21fb12e38131e294ab2d66b930de3",
+  "render/status.json": "06accb2e4536de0a71b9474ef743d6af459bf559b818b2a273040d20d3d76f24",
+  "render/summary.json": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+  "render/protocol.json": "df01780ea6c7123e783aed1f7ce82d4d13b320c8907e840933d5369c68dfc790"
+}

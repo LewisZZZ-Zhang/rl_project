@@ -1,0 +1,16 @@
+{
+  "pid": 2770736,
+  "start_ticks": 52303646,
+  "command": [
+    "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+    "scripts/cache_native224_siglip.py",
+    "--dataset",
+    "outputs/bowl_demonstrations/native224_v1",
+    "--output",
+    "outputs/bowl_demonstrations/native224_siglip_cache_v1"
+  ],
+  "started_at": 1795201409.4364002,
+  "project_commit": "784e903f3630f14fe838efaaeae52cc0c501ae88",
+  "prior_attempt": "feature_cache_launch_v1.json",
+  "prior_attempt_failed_before_output": true
+}

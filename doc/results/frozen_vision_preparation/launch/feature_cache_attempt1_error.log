@@ -1,0 +1,24 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+Traceback (most recent call last):
+  File "/home/lewis/projects/RL/rl_project/scripts/cache_native224_siglip.py", line 118, in <module>
+    if __name__=='__main__':main()
+  File "/home/lewis/projects/RL/rl_project/scripts/cache_native224_siglip.py", line 35, in main
+    cfg=read(ROOT/'configs/native-5090/siglip-resolution/formal.json');encoder=load_encoder(cfg)
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/siglip_resolution_train.py", line 103, in load_encoder
+    or any(importlib.metadata.version(k)!=v for k,v in spec['runtime_versions'].items())):
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/siglip_resolution_train.py", line 103, in <genexpr>
+    or any(importlib.metadata.version(k)!=v for k,v in spec['runtime_versions'].items())):
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/importlib/metadata/__init__.py", line 996, in version
+    return distribution(distribution_name).version
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/importlib/metadata/__init__.py", line 969, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/importlib/metadata/__init__.py", line 548, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for transformers

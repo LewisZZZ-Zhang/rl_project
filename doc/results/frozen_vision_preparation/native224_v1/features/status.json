@@ -1,0 +1,9 @@
+{
+  "phase": "complete",
+  "pid": 2770736,
+  "started_at": 1795201412.2166479,
+  "completed": 30,
+  "physical_action_steps": 700,
+  "ended_at": 1795201454.925493,
+  "summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c"
+}
