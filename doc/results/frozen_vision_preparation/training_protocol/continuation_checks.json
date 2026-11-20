@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "optimizer_loop_ast_exact_to_published_control": true,
+  "source_sha256": {
+    "audit_frozen_bc_stage.py": "c1b8b7259f5984628bfc685a280bb4bac164eb6f62957b7295196184eec0e93b",
+    "continue_frozen_bc_control.py": "7157f768f1cd3581cda2f0261dfcec74ba112b8c67c5d767196614a13bf132d9",
+    "run_frozen_bc_controls.py": "bb9b84d8a0b9f634afd153a647f5cd3facafe3d16f66b0e7d39938135865cbd3",
+    "verify_frozen_bc_replays.py": "aee83fe2571168c7a7a468dfb61807716ae102e39db9bf1d3d75030b0f5fe9fb",
+    "finish_frozen_bc_engineering.py": "cb25a8ca2f3f9ae5381c10e5e97ae0a92f51570fb8c7e840baeb959cfdc75c0d"
+  },
+  "planned_repeated_episodes": 360,
+  "planned_pairs": 180,
+  "planned_model_probability_checks": 9,
+  "planned_final_raw_videos": 18,
+  "video_selection": "first engineering seed997, states30-32, BC/PPO/matched pure BC, deterministic and sampled; first repeat only",
+  "engineering_completion_pending": true
+}
