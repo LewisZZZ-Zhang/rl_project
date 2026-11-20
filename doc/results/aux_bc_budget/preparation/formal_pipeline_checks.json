@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "static formal plan and engineering dependency immutability; not formal training",
+  "outer_phases": 12,
+  "inner_phases": 10,
+  "prespecified_demo_panels": 8,
+  "retained_steps": [
+    100352,
+    501760,
+    1505280
+  ],
+  "formal_steps_per_seed": 2007040,
+  "formal_training_started": false,
+  "engineering_frozen_dependencies_unchanged": true,
+  "source_sha256": {
+    "scripts/run_budget_campaign.py": "0495cfdfcb7a5b78dc99c3a293361bc87a4a6c7ca50c363a70b5f7e5e0b96e85",
+    "scripts/build_budget_formal_demo.py": "5c52fd05772eb5d496a6312df5ab6f32fd3cae5c61fbb70b8aaade34c2655c1c",
+    "scripts/archive_budget_results.py": "edef2aec167714cc7045494099f5d40004dca2719a6ce78a89ae188d4aa37f79",
+    "scripts/monitor_budget.py": "4a4deda70a2fba146bb10bb00e2e9f6fdbf5b79bcd2decf90b1c24aa4a150e5c",
+    "scripts/wait_archive_budget.py": "3203b85cfdfeedfc73252b5cf229fe1ec60ed22403e117d0eb895905decc7f50"
+  }
+}
