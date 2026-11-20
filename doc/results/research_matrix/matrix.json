@@ -7,7 +7,8 @@
     "Rows are alternatives with their parent listed, not cumulative module additions.",
     "Budget is shown per seed; 51,200-step bowl pilot is not matched to million-step arms.",
     "Same validation states were used repeatedly; this is exploratory, not a fresh held-out test.",
-    "Pending cells have no reported final score; untested cells are not failures."
+    "Pending cells have no reported final score; untested cells are not failures.",
+    "BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget."
   ],
   "cells": [
     {
@@ -699,10 +700,38 @@
       "method": "13  Sparse + KL (from 5)",
       "task": "Place bowl",
       "status": "untested"
+    },
+    {
+      "row": 13,
+      "column": 0,
+      "method": "14  BC init + PPO (from 11)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 13,
+      "column": 1,
+      "method": "14  BC init + PPO (from 11)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 13,
+      "column": 2,
+      "method": "14  BC init + PPO (from 11)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 13,
+      "column": 3,
+      "method": "14  BC init + PPO (from 11)",
+      "task": "Place bowl",
+      "status": "no_final_result"
     }
   ],
   "render_check": {
-    "cell_labels_inside_bounds": 52,
+    "cell_labels_inside_bounds": 56,
     "human_visual_review": false
   }
 }
