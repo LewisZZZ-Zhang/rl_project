@@ -62,6 +62,7 @@ def audit_control(run,treatment):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
+    args.stage=args.stage.resolve()
     cfg=read(args.stage/'audit/summary.json')['config'];validate_config(cfg)
     args.output.mkdir(parents=True,exist_ok=False);runs=args.output/'runs';runs.mkdir()
     run_seed_jobs(dict(cfg,steps=0),runs,3,lambda seed:[sys.executable,'scripts/continue_aux_bc_control.py',
