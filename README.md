@@ -4,7 +4,7 @@
 
 ## 当前结果
 
-已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加三十次自主研究训练，累计 **77 次研究训练、51,132,416 个训练转移**。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7、10 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
+已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加三十三次自主研究训练，累计 **80 次研究训练、54,142,976 个训练转移**。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7、10 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
 
 | 实验 | 5090 最终结果 |
 |---|---|
@@ -22,12 +22,13 @@
 | 放碗：冻结 SigLIP 原生 224×224，百万步 | 0% / 0% / 0%；训练原生成功 1/12,037 |
 | 放碗：CNN + 碗边抓取位姿奖励，百万步 | 0% / 0% / 0%；训练原生成功 0/12,036 |
 | 放碗：真实动作前缀课程初始化，百万 PPO 步 | 0% / 0% / 0%；原始起点训练 0/6,998，教师额外动作 2,837,300 步 |
+| 开抽屉：视觉稀疏＋KL，移除塑形，百万步 | 0% / 0% / 0%；训练原生成功 0/12,036 |
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；新增抓取/抬升反馈和冻结 SigLIP 也没有改善最终成功。确定性双指接触分别为原 CNN 17/30、新奖励 12/30、SigLIP 8/30；接触不等于安全夹持。
 
-**最新进展：** 方法 12 已于 2026-11-20 14:02:47（上海）完成训练、审计、独立诊断和视频，完整流程 161.37 分钟。三个 seed 各 1,003,520 个 PPO 转移，最终原始初态成功率均为零；辅助起点训练成功 9,659/18,292，原始起点训练 0/6,998，不能混称完整任务能力。额外教师动作 2,837,300 步，不计入 PPO 预算。前缀 200 步时成功较多，但前缀 160 步时 seed 差异很大，100/40 步前缀均未成功。详见[报告第 20 节](doc/REPORT.md)和[任务 × 方法矩阵](doc/RESEARCH_MATRIX.md)。
+**最新进展：** 方法 13 于 2026-11-20 15:30:39（上海）完整结束，三个 seed 各 1,003,520 步；视觉稀疏＋KL 最终均为 0%，训练成功 0/12,036。相对方法 5 仅删除塑形，平均最终成功率下降 93.3 个百分点；当前预算下 KL 限制不足以替代塑形。两组预定比较、全 seed 原始验证诊断、15 段原始回放和五段 demo 已完成归档。详见[报告第 21 节](doc/REPORT.md)和[任务 × 方法矩阵](doc/RESEARCH_MATRIX.md)。
 
-固定完整教师脚本曾在全部训练初态成功 29/30，但使用物体真值，不是 PPO 成绩，也未验证成功后稳定释放；[工程证据](doc/results/bowl_grasp_geometry/full_placement_transfer/summary.json)单独保留。课程没有把这条可执行路径转化为原始起点策略。下一轮优先补齐开抽屉“视觉＋稀疏奖励＋KL 限制”对照，检查成功方案中的塑形奖励作用；真实工程检查已通过；方法 13 于 2026-11-20 14:37:34（上海）启动三个正式 seed，各 1,003,520 步，目前尚无正式结果。后续放碗候选保留示范预训练以及更细的课程分配对照，均须单独固定协议。
+方法 12 的辅助起点课程同样未解决原始起点放碗。固定教师脚本在训练初态成功 29/30，但使用物体真值，不是学习策略成绩，也未验证稳定释放；[工程证据](doc/results/bowl_grasp_geometry/full_placement_transfer/summary.json)单独保留。按预定分支，接下来返回放碗准备 BC-only、BC＋PPO 与从零 PPO 的对照；策略仍只看八维自身状态和双相机，示范仅来自训练分区，额外数据与成本单列。此候选尚未开始示范学习。
 
 **运行位置更新：** 自 2026-11-20 10:12 起，后续项目操作全部在 5090 执行，4070 保持不动。新结果只做服务器内文件完整性核验并明确标记单机存储；历史双机备份记录保持原样。见[操作约定](doc/OPERATIONS_5090.md)。
 
@@ -43,7 +44,7 @@
 
 所有原始模型、归一化统计、日志和视频存放在两台机器的 `outputs/native_5090_rebaseline/`，不上传 Git。2,830 个完整运行文件已做服务器到本机的大小及 SHA256 校验。
 
-新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。累计 333 段原始研究回放、46 段并排 demo；工程脚本视频另计。
+新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 13 另存于 `outputs/sparse_kl_drawer/formal/`，349 文件、180,236,528 字节完成单服务器核验，三个 seed 最终均为 0%；[奖励消融结果](doc/results/sparse_kl_drawer/final/comparison/comparison.json)已归档。累计 348 段原始研究回放、51 段并排 demo；工程脚本视频另计。
 
 ## 模型与实验约定
 

@@ -1,0 +1,21 @@
+{
+  "pdf": "doc/results/research_matrix/matrix.pdf",
+  "pdf_sha256": "a35dee2a238ef8b2f8ee76c6aa2c2841ac44ad1540ab79c3dcdb2c76eabc225a",
+  "verification_host": "nyushrobo5090",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 1997,
+      "image_objects": 0,
+      "maximum_channel_stddev": 23.23506250629307
+    }
+  ],
+  "expected_text": [
+    "93.3",
+    "Prefix curriculum"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}

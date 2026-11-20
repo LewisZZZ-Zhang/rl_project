@@ -1,19 +1,18 @@
 {
   "pdf": "doc/results/research_matrix/matrix.pdf",
-  "pdf_sha256": "a35dee2a238ef8b2f8ee76c6aa2c2841ac44ad1540ab79c3dcdb2c76eabc225a",
+  "pdf_sha256": "cd49fdff2ae7fad6b68c2ba447c732664f7e89ada0661c5d1e347d19e032089c",
   "verification_host": "nyushrobo5090",
   "page_count": 1,
   "pages": [
     {
       "page": 1,
-      "text_characters": 1997,
+      "text_characters": 2009,
       "image_objects": 0,
-      "maximum_channel_stddev": 23.23506250629307
+      "maximum_channel_stddev": 22.978283917490543
     }
   ],
   "expected_text": [
-    "93.3",
-    "Prefix curriculum"
+    "13  Sparse"
   ],
   "passed": true,
   "visual_human_review": false,

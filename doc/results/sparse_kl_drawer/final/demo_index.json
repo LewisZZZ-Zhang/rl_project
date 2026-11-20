@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Exploration replay at 100,352 steps",
+    "seed": 601,
+    "task": "open_drawer",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "c5be193106e7049335cab066a7a53dc1a85414a12e29ff5b357a8d5886c9791c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "c5be193106e7049335cab066a7a53dc1a85414a12e29ff5b357a8d5886c9791c",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/sparse_kl_drawer/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "c1ae2be90d39ec95d5aed96c0c3f613b884133643bb31c5fbec7e99ac4b81ddc"
+  },
+  {
+    "title": "Exploration replay at 501,760 steps",
+    "seed": 601,
+    "task": "open_drawer",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "bcfabf114cc03127b45c03b6082351fc099fa160ebfe9cfcb0fe5c57536e1ef9",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "bcfabf114cc03127b45c03b6082351fc099fa160ebfe9cfcb0fe5c57536e1ef9",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/sparse_kl_drawer/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "783d8f0127f2b25681c0891796d5ecb2c002afb5aadc60abaabcf2b5662d36ba"
+  },
+  {
+    "title": "KL ablation at sparse reward",
+    "seed": 601,
+    "task": "open_drawer",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Sparse, no KL target",
+        "video": "outputs/native_5090_rebaseline/drawer_open_visual_sparse/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f9291e570c58c7793fa45e2f9eefb23b0580836a745a1fd80c2ade57aa7562fe",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sparse + KL",
+        "video": "outputs/sparse_kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f09fd8e6a325166f288ba6ffa3bca8fb5a8ba6b52f85d0c1e24275e23bd2cd81",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/sparse_kl_drawer/formal/demo/kl_state30.mp4",
+    "sha256": "180247c4fc0d90a904d3a9edf77e52118ceec318fcd42458500cc28cdd0b3f43"
+  },
+  {
+    "title": "Sparse + KL training progress",
+    "seed": 601,
+    "task": "open_drawer",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "c5be193106e7049335cab066a7a53dc1a85414a12e29ff5b357a8d5886c9791c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/sparse_kl_drawer/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "bcfabf114cc03127b45c03b6082351fc099fa160ebfe9cfcb0fe5c57536e1ef9",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/sparse_kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f09fd8e6a325166f288ba6ffa3bca8fb5a8ba6b52f85d0c1e24275e23bd2cd81",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/sparse_kl_drawer/formal/demo/progress_state30.mp4",
+    "sha256": "68291b4fc55fb4121f231e03d4976acea7095dfeb295d40b33b2f6560eeb17f4"
+  },
+  {
+    "title": "Reward ablation at fixed KL",
+    "seed": 601,
+    "task": "open_drawer",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Shaped + KL",
+        "video": "outputs/kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "2855695f42507b9df854399baa6f3a7048c8c1c07cf46b80b8ee5e02a5ddada5",
+        "steps": 24,
+        "native_success": true
+      },
+      {
+        "label": "Sparse + KL",
+        "video": "outputs/sparse_kl_drawer/formal/replay/state_30.mp4",
+        "initial_sha256": "b50ffd8ea3f185993350d2a2aa8d82f76fcd7801cf7dad9d71e75c6306854b4f",
+        "model_sha256": "f09fd8e6a325166f288ba6ffa3bca8fb5a8ba6b52f85d0c1e24275e23bd2cd81",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/sparse_kl_drawer/formal/demo/reward_state30.mp4",
+    "sha256": "e16ba0d47dbe1e41629559a5ba4e9e3b1e0991d31bbdd026a959620381315aef"
+  }
+]

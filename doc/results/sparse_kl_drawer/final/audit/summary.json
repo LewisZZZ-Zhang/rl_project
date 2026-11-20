@@ -1,0 +1,183 @@
+{
+  "config": {
+    "phase": "exploratory",
+    "task": "open_drawer",
+    "seeds": [
+      601,
+      602,
+      603
+    ],
+    "steps": 1003520,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 100352,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "original_sparse",
+    "observation_dim": 8,
+    "observation_mode": "proprio8_rgb",
+    "device": "cuda",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "source_config": "configs/ladder-open-drawer-visual-long.json",
+    "source_config_sha256": "632ec1e409a31e3dbf9326b51b84b4078799e46f197e691428c935c5ded0005d",
+    "source_fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cu124",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "engineering_smoke": false,
+    "retained_steps": [
+      100352,
+      501760
+    ],
+    "experiment": "drawer_visual_sparse_target_kl_v1",
+    "target_kl": 0.02,
+    "control_config": "configs/native-5090/kl-drawer/formal.json",
+    "control_config_sha256": "687664d1a2faa0d061b611ee513016fd299a6514955e07084e5c6932ee581483",
+    "control_runs": "outputs/kl_drawer/formal/runs",
+    "control_manifest_sha256": {
+      "601": "af95db75676c0d4a477871e1df8ccbbb1877fd750608276e831b855b6f7f089c",
+      "602": "88ebcc6fdc111e2ca71c8904a04eb84fcac2d2322ef9cf69d2a5064b5dda82ee",
+      "603": "43c4d324fba3dda7c90cdf891ddd4c8046f58132bac47d8858375c2859e50efc"
+    },
+    "secondary_control_config": "configs/native-5090/rebaseline/ladder-open-drawer-visual-long.json",
+    "secondary_control_config_sha256": "43e3bd3f873a05e6e6b434c31255e70b037bec042f26bc4c5825d0f59a219ada",
+    "secondary_control_runs": "outputs/native_5090_rebaseline/drawer_open_visual_sparse/runs",
+    "secondary_control_manifest_sha256": {
+      "601": "b3f90060f32633da7cae7e943f77d509ea619cbfa91b57c575e9ccb27f43eecb",
+      "602": "4312523a213d7de51c65dce12fd8fbc1ef73139fe501d10d732197d96863b84c",
+      "603": "079dc6ddfbfff1662739d3681a4435e9fab5df4a0720a877787ee4203f0df602"
+    },
+    "parent_experiment_source_sha256": "a61ced566d46d31001e3e5e00f50a55ca139fa8614a9b8b86accf629e7f3e5fa",
+    "ppo_parameters": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_kwargs": {
+          "cnn_output_dim": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "experiment_source_sha256": "8277435b895f46e5a2eb5dd03c7de0c7fd29149555b4add955c5cc5f94944b48"
+  },
+  "seeds": [
+    {
+      "seed": 601,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.14,
+      "goal_gap_unit": "m",
+      "training_episodes": 4012,
+      "training_successes": 0,
+      "checkpoint_sha256": {
+        "final_model.zip": "f09fd8e6a325166f288ba6ffa3bca8fb5a8ba6b52f85d0c1e24275e23bd2cd81",
+        "final_vecnormalize.pkl": "866beb855e465a27cdb6fda11a7b4904549fd2309d1eb5aac9ab2a52e9b94239"
+      }
+    },
+    {
+      "seed": 602,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.14012978784059085,
+      "goal_gap_unit": "m",
+      "training_episodes": 4012,
+      "training_successes": 0,
+      "checkpoint_sha256": {
+        "final_model.zip": "3f31b30944f02fb44f730802c517b91a6689e94ca8ee867cfe5defdbaccbda50",
+        "final_vecnormalize.pkl": "d92e54e0ce8cd78b2de6b79b753d2b0c12dd0a0b3419f56fc2548c9a08052eff"
+      }
+    },
+    {
+      "seed": 603,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.14,
+      "goal_gap_unit": "m",
+      "training_episodes": 4012,
+      "training_successes": 0,
+      "checkpoint_sha256": {
+        "final_model.zip": "d26565836623410d375fd98f7a0a545b6b39439d05c9f0a160a5c3d2c2e9c4d9",
+        "final_vecnormalize.pkl": "5fe5ebc6d7ab05bd6835a75de1ba69c0480aa68625188f01b4bf3a8f11d9d8c1"
+      }
+    }
+  ],
+  "mean_success_rate": 0.0,
+  "sample_std_success_rate": 0.0,
+  "stable_pass": false,
+  "observed_feasible": false,
+  "feasibility_evidence": [],
+  "feasibility_note": "Exploratory task progression uses any scheduled checkpoint >=80%; primary results remain all final checkpoints.",
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false
+}

@@ -657,28 +657,46 @@
     {
       "row": 12,
       "column": 0,
-      "method": "Candidate: sparse + KL (from 5)",
+      "method": "13  Sparse + KL (from 5)",
       "task": "Close drawer",
       "status": "untested"
     },
     {
       "row": 12,
       "column": 1,
-      "method": "Candidate: sparse + KL (from 5)",
+      "method": "13  Sparse + KL (from 5)",
       "task": "Close microwave",
       "status": "untested"
     },
     {
       "row": 12,
       "column": 2,
-      "method": "Candidate: sparse + KL (from 5)",
+      "method": "13  Sparse + KL (from 5)",
       "task": "Open drawer",
-      "status": "no_final_result"
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/sparse_kl_drawer/final/audit/summary.json": "24dc4d046a1093f20631ecd2a0c153b03390ed526f9054b20b62479d1cb5e847"
+      },
+      "seeds": [
+        601,
+        602,
+        603
+      ],
+      "control_config": "configs/native-5090/kl-drawer/formal.json",
+      "reward": "original_sparse",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
     },
     {
       "row": 12,
       "column": 3,
-      "method": "Candidate: sparse + KL (from 5)",
+      "method": "13  Sparse + KL (from 5)",
       "task": "Place bowl",
       "status": "untested"
     }

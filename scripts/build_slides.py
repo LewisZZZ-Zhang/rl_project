@@ -288,10 +288,38 @@ def formal_content():
             "FORMAL_SUMMARY": "；".join(cells) + "（五个训练 seed 的均值 ± 样本标准差）。"}
 
 
+def append_sparse_kl_slide(template):
+    from write_sparse_kl_report import load_final_evidence
+    data=load_final_evidence()
+    if data is None:return template
+    summary=data['summary']
+    rows=''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                 f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in data['primary']['seeds'])
+    slide='''<section id="s19"><span class="kicker">REWARD ABLATION</span>
+<h2>方法 13：成功之后删除塑形奖励</h2>
+<div class="columns"><div class="card"><p>回到开抽屉，直接对照方法 5。</p>
+<p>保留双 CNN、八维状态与 KL=0.02。</p><p>仅移除塑形：成功 1，其余 0。</p>
+<p>每 seed 1,003,520 步，从零训练。</p><p>次级对照：原视觉稀疏、无 KL 组。</p></div>
+<div><table><tr><th>Seed</th><th>塑形＋KL</th><th>稀疏＋KL</th></tr>'''+rows+'''</table>
+<p class="caption">固定最终模型；原始验证初态 30–39。</p></div></div>
+<p>'''+f'去掉塑形后的配对平均差 {data["primary"]["mean_difference_pp"]:.1f} 个百分点；训练成功 {sum(r["training_successes"] for r in summary["seeds"]):,}/{sum(r["training_episodes"] for r in summary["seeds"]):,}。'+'''</p>
+<p class="caption">本任务和预算下，KL 限制不足以替代塑形；不推断所有任务必须塑形。</p>
+<details><summary>讲稿 · 45 秒</summary>方法迭代也包括删除模块。这次简化没有成功，因此保留负结果，返回放碗准备示范初始化对照。教师信息和额外成本单列；尚未得到 BC 或 BC＋PPO 结果。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>19 / 20</span></footer></section>
+
+'''
+    template=template.replace('77 次研究训练 · 5,113 万 PPO 步 · 333 段原始回放','80 次研究训练 · 5,414 万 PPO 步 · 348 段原始回放')
+    template=template.replace('<span>19 / 19</span>','<span>20 / 20</span>').replace(' / 19</span>',' / 20</span>')
+    before,separator,after=template.partition('<section id="s19">')
+    if not separator:raise ValueError('Expected conclusion after curriculum')
+    after=after.replace('</div><p class="caption">','<p>开抽屉删除塑形未通过；返回放碗准备示范初始化对照。</p></div><p class="caption">',1)
+    return before+slide+'<section id="s20">'+after
+
+
 def main():
     """Render an offline HTML deck with repository-local figure references."""
     template = append_grasp_pose_slide(append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))))
-    template=append_curriculum_slide(template)
+    template=append_sparse_kl_slide(append_curriculum_slide(template))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:

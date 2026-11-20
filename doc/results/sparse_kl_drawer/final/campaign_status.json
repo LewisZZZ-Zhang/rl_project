@@ -1,0 +1,90 @@
+{
+  "coordinator_pid": 2343998,
+  "phase": "complete",
+  "started_at": 1795156655.3882701,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/sparse-kl-drawer/formal.json",
+        "--output",
+        "outputs/sparse_kl_drawer/formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_kl_experiment.py",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/kl_drawer/formal",
+        "--treatment",
+        "outputs/sparse_kl_drawer/formal",
+        "--output",
+        "outputs/sparse_kl_drawer/formal/comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_sparse_kl_secondary.py",
+        "--treatment",
+        "outputs/sparse_kl_drawer/formal",
+        "--output",
+        "outputs/sparse_kl_drawer/formal/secondary_comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_drawer_policy.py",
+        "--stage",
+        "outputs/sparse_kl_drawer/formal",
+        "--output",
+        "outputs/sparse_kl_drawer/formal/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_drawer_policy.py",
+        "--stage",
+        "outputs/sparse_kl_drawer/formal",
+        "--output",
+        "outputs/sparse_kl_drawer/formal/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/build_sparse_kl_demo.py",
+        "--treatment",
+        "outputs/sparse_kl_drawer/formal"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "config_sha256": "a5eabeb829b682e3115a1728c5b56b4324adc627d66929f00fd5a0bf31227bd9",
+  "project_commit": "a9dc2ce3ac15866b73fb20ced75dc67b2d3246df",
+  "engineering_verification_sha256": "c5a556611b4fe65b5e380ac93392ef135cd55927cd0ac727ffdb4849991d229e",
+  "runner_sha256": "99f6842b39dfcb0165cea1fc69218bc65ef3aaceaa5cc49084735c095988ace6",
+  "command_index": 5,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/build_sparse_kl_demo.py",
+    "--treatment",
+    "outputs/sparse_kl_drawer/formal"
+  ],
+  "ended_at": 1795159839.0454674,
+  "observed_feasible": false,
+  "stable_pass": false,
+  "summary_sha256": "24dc4d046a1093f20631ecd2a0c153b03390ed526f9054b20b62479d1cb5e847"
+}

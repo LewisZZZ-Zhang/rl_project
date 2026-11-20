@@ -17,7 +17,7 @@ LABELS = [
     '6  Grasp/lift shaping (from 5)', '7  Frozen SigLIP, camera 84 (from 5)',
     '8  gSDE exploration (from 5)', '9  tanh gSDE actions (from 8)',
     '10  SigLIP, camera 224 (from 7)', '11  Grasp-pose shaping (from 6)',
-    '12  Prefix curriculum (from 11)', 'Candidate: sparse + KL (from 5)',
+    '12  Prefix curriculum (from 11)', '13  Sparse + KL (from 5)',
 ]
 # One prespecified budget per cell: long-budget results where both short and long exist.
 SOURCES = {

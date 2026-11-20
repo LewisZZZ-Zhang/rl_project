@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "slides": 20,
+  "checks": [
+    "local images",
+    "navigation",
+    "horizontal layout"
+  ],
+  "pdf_sha256": "011ecdfdb9568b845d9a1a148c7361d467ba45cd7a6557d51e3ae3ce1ef48aa6",
+  "verification_host": "nyushrobo5090",
+  "visual_human_review": false
+}
