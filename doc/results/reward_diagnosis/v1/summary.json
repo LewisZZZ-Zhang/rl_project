@@ -1,0 +1,2848 @@
+{
+  "protocol": {
+    "scope": "Post-hoc frozen action replay, original validation states; no fitting or new score",
+    "project_commit": "8c6f193de7245ef4ac8f5f5d6d5989842377be46",
+    "source_sha256": {
+      "scripts/diagnose_grasp_reward.py": "8e258444e29451ad2ddfb9506f22d2e3827c74329bfd120e6c6235641de9bbc5",
+      "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094"
+    },
+    "archive_sha256": "28c9b1657a17dacc0a32ce2b89cedb8ebbf15a79e741419da8dbfea3898ff1bd",
+    "gamma": 0.99,
+    "modes": [
+      "deterministic",
+      "sampled"
+    ],
+    "seeds": [
+      701,
+      702,
+      703
+    ],
+    "state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "gradient_updates": 0,
+    "ppo_transitions": 0,
+    "terminal_potential": 0,
+    "timeout_potential": "actual; SB3 value bootstrap excluded from this fixed-trace analysis"
+  },
+  "groups": {
+    "deterministic": {
+      "episodes": 30,
+      "successes": 20,
+      "failures_no_lift": 6,
+      "failures_after_lift": 4,
+      "episodes_with_brief_contact": 7,
+      "max_absolute_telescoping_residual": 6.661338147750939e-16
+    },
+    "sampled": {
+      "episodes": 30,
+      "successes": 14,
+      "failures_no_lift": 3,
+      "failures_after_lift": 13,
+      "episodes_with_brief_contact": 9,
+      "max_absolute_telescoping_residual": 1.2247147740396258e-15
+    }
+  },
+  "episodes": [
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.00032794492867138647,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.9021342303492779,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8379863073310929,
+      "endpoint_term": -0.07312566209122391,
+      "telescoping_residual": -3.7470027081099033e-16,
+      "discounted_component_sums": {
+        "pose": -0.006455082666674876,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07450009384005045,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "311a22a9f5e3b72076c2190a4f3f717bbbdb49d511ec0a2fe78410813a073b20",
+      "trace_sha256": "5b91fe0defd794c3de043ea5698617b41b8ff7174e1f9b65361ee709ae981767"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 31,
+      "steps": 143,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        3,
+        85
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 85,
+      "max_lift": 0.28383666076538927,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.08128569581782497,
+      "discounted_native": 0.2399924795841344,
+      "discounted_shaped": 1.153288753199835,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.0073358681592515865,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": -3.469446951953614e-17,
+        "place": -0.07936785822504783,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 55,
+          "entering": true,
+          "shaped_reward": 0.2990755429627709,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04436056455463086
+        },
+        {
+          "step": 58,
+          "entering": false,
+          "shaped_reward": -0.29177601863162306,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.046245171328634566
+        },
+        {
+          "step": 59,
+          "entering": true,
+          "shaped_reward": 0.3051785193808942,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04943806134747942
+        }
+      ],
+      "source_trace_sha256": "2433a0219c618894b7500571a0f504412101c71567096820bec60d5eb5456581",
+      "trace_sha256": "49245e7598ea84befac023da16ecb901816aa07c3db15a961af6ac9921af90b3"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 32,
+      "steps": 138,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        76
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 76,
+      "max_lift": 0.26490061679178845,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.09829484852001102,
+      "discounted_native": 0.2523606630893462,
+      "discounted_shaped": 1.1511072039542753,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.006309303471399373,
+        "grasp": -1.3877787807814457e-17,
+        "grasp_clearance": -3.469446951953614e-17,
+        "place": -0.09494415566367137,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 63,
+          "entering": true,
+          "shaped_reward": 0.2966236267883124,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.0451190389291947
+        }
+      ],
+      "source_trace_sha256": "6143885db8056495411c4fb4455e80c0f1bebaf2251c43499b860fffd3e398d8",
+      "trace_sha256": "006011978329685ffd1655ba87148756c3dbbe889ea6eef255afd3d62ccf3681"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 33,
+      "steps": 196,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        89
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 89,
+      "max_lift": 0.30633343396408463,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.07535272753962152,
+      "discounted_native": 0.14088441290426768,
+      "discounted_shaped": 1.0615629439068843,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 3.3306690738754696e-16,
+      "discounted_component_sums": {
+        "pose": -0.007935309810305241,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": 2.7755575615628914e-17,
+        "place": -0.07138615918707826,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 108,
+          "entering": true,
+          "shaped_reward": 0.37667479689524636,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.1277660990564453
+        }
+      ],
+      "source_trace_sha256": "9beac22ae6edc1da1f132dfaf4522e00d6267a3dcf10d5c2fb916514751d5f8e",
+      "trace_sha256": "c0bd2b7eab3d35ffbe4d4b36d2007e49367f42041c55586848b251dbe8d55488"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 34,
+      "steps": 147,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        2,
+        90
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 90,
+      "max_lift": 0.29135873928988,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.07919793287187371,
+      "discounted_native": 0.23053581831852593,
+      "discounted_shaped": 1.1392937435447599,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -4.440892098500626e-16,
+      "discounted_component_sums": {
+        "pose": -0.007570530311506125,
+        "grasp": -2.7755575615628914e-17,
+        "grasp_clearance": -5.551115123125783e-17,
+        "place": -0.08367154446225962,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 55,
+          "entering": true,
+          "shaped_reward": 0.29809590795807545,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044738515882751496
+        },
+        {
+          "step": 57,
+          "entering": false,
+          "shaped_reward": -0.2909889395653895,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.0459654412051996
+        },
+        {
+          "step": 58,
+          "entering": true,
+          "shaped_reward": 0.3054552689964217,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04859866662914283
+        }
+      ],
+      "source_trace_sha256": "7a677ad64a5cd5bc77f179600c6de0279a3dd51afb21a8ebf58868b42e727646",
+      "trace_sha256": "6161879ff63f10c2cb96100b2019749d46081a5285b571986818737bbd5c0161"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 35,
+      "steps": 147,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        78
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 78,
+      "max_lift": 0.2649588886999439,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.09094988805064186,
+      "discounted_native": 0.23053581831852593,
+      "discounted_shaped": 1.1402004023039403,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 0.0,
+      "discounted_component_sums": {
+        "pose": -0.006846412880543402,
+        "grasp": 0.0,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.08348900313404216,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 70,
+          "entering": true,
+          "shaped_reward": 0.2978902207376542,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044812028722374234
+        }
+      ],
+      "source_trace_sha256": "3d05f917276fda1f51831b18adc1bfd19e8396e44b7a9a729f685a0dddbebad8",
+      "trace_sha256": "5ae6e613d5ff6c9f720f6b6d5ddc32ddb57ab1e5aef3925ad5bbaa4fee88ff6f"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 36,
+      "steps": 190,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.30125189384022666,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.569325780047995,
+      "discounted_native": 0.14964140560361563,
+      "discounted_shaped": 1.0525283549506523,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.0072110499487674055,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.08990200070419586,
+        "baseline": 1.0
+      },
+      "contact_events": [],
+      "source_trace_sha256": "ebdfd5b89ae2f7fe5e625b5da9272bd66a6304d332f8197faec0fe1b1a7c46ac",
+      "trace_sha256": "6a9105ad03c3b303c58941fc52adc445a41b66ed69718449efe2d79f6b79d387"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 37,
+      "steps": 189,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        88
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 88,
+      "max_lift": 0.2826290382577452,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.10082054260751283,
+      "discounted_native": 0.1511529349531471,
+      "discounted_shaped": 1.0636342121837123,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 2.220446049250313e-16,
+      "discounted_component_sums": {
+        "pose": -0.006173717184061057,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": 1.3877787807814457e-17,
+        "place": -0.08134500558537397,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 102,
+          "entering": true,
+          "shaped_reward": 0.29682013390577183,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.045374331757009424
+        }
+      ],
+      "source_trace_sha256": "bc76179db3a49d47df1ba0c14f0fa45e19390c8c64f727f395f860255fe315b2",
+      "trace_sha256": "08f2c921a99fbba045e3a98afcd7cdcc47476092ddb8378d8b553d8875dfd4d5"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 38,
+      "steps": 190,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        79
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 79,
+      "max_lift": 0.3144096815032049,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.07622748171010074,
+      "discounted_native": 0.14964140560361563,
+      "discounted_shaped": 1.064148144738215,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 0.0,
+      "discounted_component_sums": {
+        "pose": -0.008340578448830866,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": 6.938893903907228e-18,
+        "place": -0.07715268241656995,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 112,
+          "entering": true,
+          "shaped_reward": 0.5014851920191405,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.2475
+        }
+      ],
+      "source_trace_sha256": "b2f14b751fe5c2f089074e374aea62cfa004b4d70f0832bfa304384b58b429b4",
+      "trace_sha256": "e78a42e584b2ef75f1ca4044d8d67b0f95225d401b7ceeadda52c604e89f7332"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 701,
+      "initial_state_id": 39,
+      "steps": 131,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        73
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 73,
+      "max_lift": 0.25612568396545776,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.09538987897047901,
+      "discounted_native": 0.27075425951199406,
+      "discounted_shaped": 1.1738696922991363,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -2.220446049250313e-16,
+      "discounted_component_sums": {
+        "pose": -0.007649191694902087,
+        "grasp": -4.163336342344337e-17,
+        "grasp_clearance": -5.551115123125783e-17,
+        "place": -0.08923537551795555,
+        "baseline": 1.0000000000000004
+      },
+      "contact_events": [
+        {
+          "step": 59,
+          "entering": true,
+          "shaped_reward": 0.29921543251750204,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.0442094741360314
+        }
+      ],
+      "source_trace_sha256": "ee7457ece091643712048cd1c6d3d0ef778f27caada5dc006dc1a7d7930500bc",
+      "trace_sha256": "6409e761fd716969fcc542abc38f859f8dc8306e2dd43a6449d066761e762489"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.00018418850363211003,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.9127556347880813,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8371253520477253,
+      "endpoint_term": -0.07398661737459172,
+      "telescoping_residual": -1.6653345369377348e-16,
+      "discounted_component_sums": {
+        "pose": -0.007181871701639802,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07463426008845346,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "41cbbfa83f14adb65dc4843a006109f3ba78cce2582c6fb74497d71c7946b802",
+      "trace_sha256": "937ee08b3313b253ebabc292fca75a2b0c2f82176ba2dcff4ff11ccb633374e5"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 31,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.004247342900772111,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.9074700610209894,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8397380970077355,
+      "endpoint_term": -0.0735581766079655,
+      "telescoping_residual": 2.3592239273284576e-16,
+      "discounted_component_sums": {
+        "pose": -0.006311926124469803,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07289146070561377,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "aeaaff7e9d7c01617152fdfb9f6f041dcead3d9d0ac32f184c7ed333a5ef95ce",
+      "trace_sha256": "c535d349d6700c21ef756799e166f303957ffbc01324bd76a26f79c086d1d261"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 32,
+      "steps": 148,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        46,
+        3
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 46,
+      "max_lift": 0.22467903351884577,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.12487564885388114,
+      "discounted_native": 0.22823046013534068,
+      "discounted_shaped": 1.1269770010002704,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.0063093034713994425,
+        "grasp": -4.85722573273506e-17,
+        "grasp_clearance": 2.0816681711721685e-17,
+        "place": -0.09494415566367134,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 97,
+          "entering": true,
+          "shaped_reward": 0.30546699488059653,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04843905176453904
+        },
+        {
+          "step": 143,
+          "entering": false,
+          "shaped_reward": -0.4744367348735339,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.24008346432755584
+        },
+        {
+          "step": 146,
+          "entering": true,
+          "shaped_reward": 0.4954089631888326,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.2368719083303584
+        }
+      ],
+      "source_trace_sha256": "eb8a613730e974aff55f045117c207fce843356b63c51c9022f713958310d22f",
+      "trace_sha256": "62bbbe8e09acb5f72afa42182adda7467fbb900698f219ac5886394012b3de6f"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 33,
+      "steps": 191,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        5,
+        102
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 102,
+      "max_lift": 0.28778325834253704,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.09105598342843813,
+      "discounted_native": 0.14814499154757946,
+      "discounted_shaped": 1.0688235225501959,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.007935309810305241,
+        "grasp": 0.0,
+        "grasp_clearance": 4.163336342344337e-17,
+        "place": -0.07138615918707819,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 83,
+          "entering": true,
+          "shaped_reward": 0.3005669165937851,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044331253244576395
+        },
+        {
+          "step": 88,
+          "entering": false,
+          "shaped_reward": -0.28538180272532354,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04506391155874245
+        },
+        {
+          "step": 90,
+          "entering": true,
+          "shaped_reward": 0.3063822410293992,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04806117509450351
+        }
+      ],
+      "source_trace_sha256": "18c2b1be7a352098effacf80308abd05123d45b106b578bd00340c731dc82b35",
+      "trace_sha256": "dc60ee1dd3a947ad76859cb7ec5ec06d394a6fbf55fb916a604ee8924f30da9a"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 34,
+      "steps": 232,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        142,
+        17
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 142,
+      "max_lift": 0.2911299022464813,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.09766192837323362,
+      "discounted_native": 0.0981137673636859,
+      "discounted_shaped": 1.0068716925899208,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.007570530311506051,
+        "grasp": 2.0816681711721685e-17,
+        "grasp_clearance": 5.204170427930421e-17,
+        "place": -0.0836715444622596,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 70,
+          "entering": true,
+          "shaped_reward": 0.3011511091343416,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.045300777672707716
+        },
+        {
+          "step": 212,
+          "entering": false,
+          "shaped_reward": -0.4865482244580731,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.24517721663492759
+        },
+        {
+          "step": 216,
+          "entering": true,
+          "shaped_reward": 0.4919483323777004,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.23731981163765375
+        }
+      ],
+      "source_trace_sha256": "498792649423e7426acdb935ce4fb90cabc2bb0ac419841305cfd57f199f8a2c",
+      "trace_sha256": "fc8e8f234459129cfe42c09d569a1f66c46e44e0be6c12010cec3b2bc44701a6"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 35,
+      "steps": 192,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        88
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 88,
+      "max_lift": 0.27779925257574023,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.0892481007103264,
+      "discounted_native": 0.14666354163210368,
+      "discounted_shaped": 1.0563281256175179,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.006846412880543384,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": 3.469446951953614e-17,
+        "place": -0.0834890031340422,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 105,
+          "entering": true,
+          "shaped_reward": 0.3048690176511142,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04926223421080978
+        }
+      ],
+      "source_trace_sha256": "b55a43bc8d4076367d9f06f335b57ad2f8d3473e449d5da220551ed4384d662b",
+      "trace_sha256": "7bf9295dc107795f9ba505b43450d99027fff31d0b51efa02f530467a873957c"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.00018418850363211003,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.9017806587287093,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8297899472467327,
+      "endpoint_term": -0.07309700210030357,
+      "telescoping_residual": -3.3306690738754696e-16,
+      "discounted_component_sums": {
+        "pose": -0.0062779387450906205,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.08287359784599486,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "ff7ea92feae8fbece435754e336f245bb74faf2bcc71a8b531aaa2ef79763e39",
+      "trace_sha256": "fb4ef00404c195ced4648832120612e14cc7eab29253c0aff2be6008116b2fc1"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 37,
+      "steps": 200,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        85
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 85,
+      "max_lift": 0.2537728470441072,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.09137406111375412,
+      "discounted_native": 0.13533300490703204,
+      "discounted_shaped": 1.0478142821375973,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 2.220446049250313e-16,
+      "discounted_component_sums": {
+        "pose": -0.006173717184061022,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.08134500558537386,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 116,
+          "entering": true,
+          "shaped_reward": 0.30000578456080434,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044839785943651574
+        }
+      ],
+      "source_trace_sha256": "ebbd8639896d14024b1e3c7bec0c6d8a0bd1b3a2e6721a3495fa7254d6f1eb82",
+      "trace_sha256": "fb4ad357e9ddc68d4246692917ffe1ea1fbceb05da984e67360731e7a1626299"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        144
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 144,
+      "max_lift": 0.2954897054807115,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.08111774001810002,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.9079314554943027,
+      "endpoint_term": -0.0065752836402967795,
+      "telescoping_residual": -2.3418766925686896e-17,
+      "discounted_component_sums": {
+        "pose": 0.0047944162464339185,
+        "grasp": 0.020264629040545337,
+        "grasp_clearance": 0.019498264988463517,
+        "place": -0.0555673386189589,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 107,
+          "entering": true,
+          "shaped_reward": 0.30502630615760773,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.049524032324040713
+        }
+      ],
+      "source_trace_sha256": "2dfc2779c778d253cb34868a33c92a752e54dd54949ebeefb8c125722eef2205",
+      "trace_sha256": "3a2bc8bb54f41fdea95b951bb8507ea3911416554e6ec294d54fa75c5f1e4f1f"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 702,
+      "initial_state_id": 39,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        18
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 18,
+      "max_lift": 0.06677466952276878,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.9046167381669483,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8297885422958572,
+      "endpoint_term": -0.0733268904912853,
+      "telescoping_residual": 2.7755575615628914e-17,
+      "discounted_component_sums": {
+        "pose": -0.007079593593504055,
+        "grasp": 1.3877787807814457e-17,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.0820733479484575,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 68,
+          "entering": true,
+          "shaped_reward": 0.29914351798211747,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044196131646718755
+        },
+        {
+          "step": 86,
+          "entering": false,
+          "shaped_reward": -0.33946847574816674,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.08012603920642208
+        }
+      ],
+      "source_trace_sha256": "86a964d515e59fd05e5c680f6adad1a0270bf922ab993f6ce406dfc2d87e8cb0",
+      "trace_sha256": "58b268076c25fcdc01f7648c76c611703babc902787838b04038b0cbfb25ccd9"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 30,
+      "steps": 143,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        6,
+        81
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 81,
+      "max_lift": 0.2828602314130497,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.0789372384613185,
+      "discounted_native": 0.2399924795841344,
+      "discounted_shaped": 1.151104449006452,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 3.3306690738754696e-16,
+      "discounted_component_sums": {
+        "pose": -0.007874216556442028,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": -6.245004513516506e-17,
+        "place": -0.08101381402124071,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 56,
+          "entering": true,
+          "shaped_reward": 0.30324950860781197,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04676708830826173
+        },
+        {
+          "step": 62,
+          "entering": false,
+          "shaped_reward": -0.3050003299472548,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.06152043667525248
+        },
+        {
+          "step": 63,
+          "entering": true,
+          "shaped_reward": 0.3115006192948147,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.061612708434824116
+        }
+      ],
+      "source_trace_sha256": "e15f24ac2269ac60aa9e5e0db111a9944d54a5782d3aa6a845e61b133eb855b5",
+      "trace_sha256": "47284290c09ba1b1f50211798e005ca704de9f78a3e5831f86449fef9b3b09d6"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 31,
+      "steps": 172,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        109
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 109,
+      "max_lift": 0.2862726615693292,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.07724243605968595,
+      "discounted_native": 0.17931568359471053,
+      "discounted_shaped": 1.0926119572104116,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 3.3306690738754696e-16,
+      "discounted_component_sums": {
+        "pose": -0.007335868159251496,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.07936785822504785,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 64,
+          "entering": true,
+          "shaped_reward": 0.3009287600502006,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04513854771724918
+        }
+      ],
+      "source_trace_sha256": "48fbb7b8672947d1410e8428eaf1a382a5098ef7d1957898cd2157798967aeef",
+      "trace_sha256": "aaf02b513857b2b304b15f222225be23d12207ff250fd1c8581ac1b756e1ef89"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 32,
+      "steps": 150,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        1,
+        12,
+        64
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 64,
+      "max_lift": 0.248408927804598,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.10489647311169281,
+      "discounted_native": 0.2236886739786474,
+      "discounted_shaped": 1.1224352148435768,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.0063093034713993836,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.0949441556636713,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 72,
+          "entering": true,
+          "shaped_reward": 0.2989196391856848,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044240229099788274
+        },
+        {
+          "step": 73,
+          "entering": false,
+          "shaped_reward": -0.28645917275630206,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04468710010079624
+        },
+        {
+          "step": 74,
+          "entering": true,
+          "shaped_reward": 0.3019895210836333,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04572055324622258
+        },
+        {
+          "step": 86,
+          "entering": false,
+          "shaped_reward": -0.32470143174147637,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.08253989332874526
+        },
+        {
+          "step": 87,
+          "entering": true,
+          "shaped_reward": 0.3433758979518609,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.08710851492455791
+        }
+      ],
+      "source_trace_sha256": "a1fa7f523d543af46781e3a9e2db20af9df0800cd01088c71b54a2f8f5251f64",
+      "trace_sha256": "cb7ff72fc7ed21415ad9af76641f63a7c7b4e7b69a5367c4d4088c958418d2ef"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 33,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.0017017276963965378,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.9086775206966525,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8470224795050161,
+      "endpoint_term": -0.07365605149760042,
+      "telescoping_residual": 1.8041124150158794e-16,
+      "discounted_component_sums": {
+        "pose": -0.006618673079131019,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.06530033125367193,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "eb5e766e832195efc8d3ccd3900cad9e5a44e933a0862bdfd599bbba23451723",
+      "trace_sha256": "32f3cf3b3b4ec8d7e561011610dd4f92cb2738940128092e1af9030fb2e984ed"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 34,
+      "steps": 164,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        2,
+        96
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 96,
+      "max_lift": 0.29333506619115157,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.07147455863651775,
+      "discounted_native": 0.19432859888279502,
+      "discounted_shaped": 1.1030865241090295,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 2.220446049250313e-16,
+      "discounted_component_sums": {
+        "pose": -0.007570530311506136,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": -2.0816681711721685e-17,
+        "place": -0.08367154446225962,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 66,
+          "entering": true,
+          "shaped_reward": 0.298150495380693,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044419276816440915
+        },
+        {
+          "step": 68,
+          "entering": false,
+          "shaped_reward": -0.29062755855147526,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.0453532044462637
+        },
+        {
+          "step": 69,
+          "entering": true,
+          "shaped_reward": 0.30327433546992083,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04791584918231063
+        }
+      ],
+      "source_trace_sha256": "4b5d069cb8cd20cad164b2a89ea33cf40428dc7010cd839792e95d237b600922",
+      "trace_sha256": "52cb916be0d1cbc890f624a259d9860cf823e472c06da81787c91383a905edd5"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 35,
+      "steps": 224,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        15,
+        1,
+        114
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 114,
+      "max_lift": 0.2972982027756763,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.08088210802531504,
+      "discounted_native": 0.10632818368521114,
+      "discounted_shaped": 1.0159927676706253,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.006846412880543436,
+        "grasp": 3.469446951953614e-17,
+        "grasp_clearance": 3.122502256758253e-17,
+        "place": -0.08348900313404219,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 68,
+          "entering": true,
+          "shaped_reward": 0.29801936794935674,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04430472694562762
+        },
+        {
+          "step": 83,
+          "entering": false,
+          "shaped_reward": -0.3386211878657053,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.08292846409192106
+        },
+        {
+          "step": 109,
+          "entering": true,
+          "shaped_reward": 0.298352391939716,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044790654715429985
+        },
+        {
+          "step": 110,
+          "entering": false,
+          "shaped_reward": -0.2900488856838832,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.0452430855711414
+        },
+        {
+          "step": 111,
+          "entering": true,
+          "shaped_reward": 0.30325087462389366,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.047897446653155505
+        }
+      ],
+      "source_trace_sha256": "e5a6b4ee3bc75d34aa15f2a23010e31df23195f296e9febf57b785b9e5bdacf1",
+      "trace_sha256": "6d79ae82dfaa480b992a8187daabcbacbe81dc49e76ebd3ca3aaf4422770f3cd"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        21
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 21,
+      "max_lift": 0.1124824987006594,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.3430991907919313,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8750758380449972,
+      "endpoint_term": -0.02781111130203908,
+      "telescoping_residual": -3.122502256758253e-16,
+      "discounted_component_sums": {
+        "pose": 0.006991937174771089,
+        "grasp": 0.020264629040545327,
+        "grasp_clearance": 0.009386744148315118,
+        "place": -0.0805089561564526,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 230,
+          "entering": true,
+          "shaped_reward": 0.3025104766607833,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.046686909178281166
+        }
+      ],
+      "source_trace_sha256": "06d61a263ecdd8a58a5c83ea64bdb8a5764349adbc8daeded4d7716bb0785590",
+      "trace_sha256": "f4b73dcccf1003aed8e9054c1defee4d35e3f29a15b71fa8622e7076004fb6c4"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.009805590156985455,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.8941952757378586,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8399991350200221,
+      "endpoint_term": -0.07248214221054336,
+      "telescoping_residual": 4.163336342344337e-16,
+      "discounted_component_sums": {
+        "pose": -0.004370996537066228,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07457135228073095,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "308af87d8716714352163dc0b3d983e2aa19eb299a15dd7fbd93d9793ec839eb",
+      "trace_sha256": "88f343af9ce9ff4f806af44d64e3b1aa0296daccd39a5feb19666387d601585c"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        177
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 177,
+      "max_lift": 0.2634139708545373,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.25376970428971246,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8939365434579595,
+      "endpoint_term": -0.020570195676639622,
+      "telescoping_residual": -3.5735303605122226e-16,
+      "discounted_component_sums": {
+        "pose": 0.005284977987600427,
+        "grasp": 0.02026462904054535,
+        "grasp_clearance": 0.02026462904054534,
+        "place": -0.0708191764485502,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 74,
+          "entering": true,
+          "shaped_reward": 0.3018271178019454,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04641641244723758
+        }
+      ],
+      "source_trace_sha256": "bee7f56499c665895cc3b9c70ad0e5e7afdb0bae0bc7d46d6b044d232521d8cc",
+      "trace_sha256": "060af613cf332ed0938e77135dc93fad76fa24030aeed7609ecdfcf1e91f4914"
+    },
+    {
+      "mode": "deterministic",
+      "seed": 703,
+      "initial_state_id": 39,
+      "steps": 233,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        2,
+        65
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 65,
+      "max_lift": 0.2572492886460356,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.09311126524317204,
+      "discounted_native": 0.09713262969004904,
+      "discounted_shaped": 1.0002480624771908,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -6.661338147750939e-16,
+      "discounted_component_sums": {
+        "pose": -0.007649191694901972,
+        "grasp": 1.0408340855860843e-17,
+        "grasp_clearance": 2.0816681711721685e-17,
+        "place": -0.0892353755179554,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 166,
+          "entering": true,
+          "shaped_reward": 0.3011036174470394,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04615064174482281
+        },
+        {
+          "step": 168,
+          "entering": false,
+          "shaped_reward": -0.29460500411788204,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04892007219116645
+        },
+        {
+          "step": 169,
+          "entering": true,
+          "shaped_reward": 0.3070148726797193,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.05178138938802694
+        }
+      ],
+      "source_trace_sha256": "5e66938364536af10e8935f42d08fc1404db5b1ab6baf1749dba03eacb3ac85f",
+      "trace_sha256": "d67577ef3310a57df199cdc03913696911860dbe641404a5cbc3022e9cc3cd33"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.00018418850363211003,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.9033698979210558,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8378861459512549,
+      "endpoint_term": -0.07322582347106196,
+      "telescoping_residual": -3.608224830031759e-16,
+      "discounted_component_sums": {
+        "pose": -0.006531970171145611,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07452336771541791,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "9df32b6d0534dd09b639f4322098eb62ef4830260ba8496009591e713eb55aee",
+      "trace_sha256": "446ef72c00e55fa2b63e29bc1ea5608ef59a667fee9c2374cf0f3dd8b32978a0"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 31,
+      "steps": 156,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        24,
+        76
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 76,
+      "max_lift": 0.2937687230945454,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.10354604409033863,
+      "discounted_native": 0.21059844619672852,
+      "discounted_shaped": 1.1238947198124292,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.007335868159251444,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": 0.0,
+        "place": -0.07936785822504783,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 56,
+          "entering": true,
+          "shaped_reward": 0.2987953849965233,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04530041001858955
+        },
+        {
+          "step": 80,
+          "entering": false,
+          "shaped_reward": -0.39365843834805325,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.14581850088185508
+        },
+        {
+          "step": 81,
+          "entering": true,
+          "shaped_reward": 0.38675403883972326,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.1425193806851016
+        }
+      ],
+      "source_trace_sha256": "893e8b9cc31563b550cb4c44446c183bcba1a48664fd68f8970838b362b2d4aa",
+      "trace_sha256": "20e1c1e7b39972160f5da6068393363c911cd4ab87e1e0733c7235ff02da0fd8"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 32,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        38,
+        16,
+        1,
+        1,
+        7
+      ],
+      "brief_contact_segments_le_3": 2,
+      "longest_contact": 38,
+      "max_lift": 0.20768866571253253,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.6854193155998085,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8431874681935108,
+      "endpoint_term": -0.05555907267141831,
+      "telescoping_residual": -1.5265566588595902e-16,
+      "discounted_component_sums": {
+        "pose": 0.005957230507159121,
+        "grasp": -2.7755575615628914e-17,
+        "grasp_clearance": -3.469446951953614e-17,
+        "place": -0.08171124615146708,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 58,
+          "entering": true,
+          "shaped_reward": 0.29726459280068357,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04517339924219676
+        },
+        {
+          "step": 96,
+          "entering": false,
+          "shaped_reward": -0.4496057417221302,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.21040785423589325
+        },
+        {
+          "step": 97,
+          "entering": true,
+          "shaped_reward": 0.4654413625119964,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.20815654666723876
+        },
+        {
+          "step": 113,
+          "entering": false,
+          "shaped_reward": -0.45683732053837856,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.2126928487792713
+        },
+        {
+          "step": 114,
+          "entering": true,
+          "shaped_reward": 0.46497483671934026,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.2107358673604688
+        },
+        {
+          "step": 115,
+          "entering": false,
+          "shaped_reward": -0.4567584402598932,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.212864512485322
+        },
+        {
+          "step": 116,
+          "entering": true,
+          "shaped_reward": 0.4656287099736862,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.21115943128249529
+        },
+        {
+          "step": 117,
+          "entering": false,
+          "shaped_reward": -0.45720975533748776,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.21329235483080333
+        },
+        {
+          "step": 121,
+          "entering": true,
+          "shaped_reward": 0.46565851275728365,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.21155171465274836
+        },
+        {
+          "step": 128,
+          "entering": false,
+          "shaped_reward": -0.45698885172949577,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.21348487406583255
+        }
+      ],
+      "source_trace_sha256": "e043a1ea926f5a39e34df4fbd4ab2ed5e340d722c1a3a5e0e5aaa18acdd8bb63",
+      "trace_sha256": "1c41553200420594a02c293883f634357ea88a10be0cf83d020f10703aed9138"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 33,
+      "steps": 168,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        11,
+        86
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 86,
+      "max_lift": 0.289141181264426,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.09207849653789668,
+      "discounted_native": 0.18667127671570335,
+      "discounted_shaped": 1.107349807718319,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -6.661338147750939e-16,
+      "discounted_component_sums": {
+        "pose": -0.007935309810305314,
+        "grasp": 0.0,
+        "grasp_clearance": -2.7755575615628914e-17,
+        "place": -0.07138615918707822,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 71,
+          "entering": true,
+          "shaped_reward": 0.2974083544015392,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04429562720023822
+        },
+        {
+          "step": 82,
+          "entering": false,
+          "shaped_reward": -0.31629573273655986,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.07263143588484561
+        },
+        {
+          "step": 83,
+          "entering": true,
+          "shaped_reward": 0.32435775304862335,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.07338087598324419
+        }
+      ],
+      "source_trace_sha256": "244d1ca691ff149f72683a0e3f7d1c0a7b8640acaaaae1deedf192728238e73a",
+      "trace_sha256": "269a2442b558a62c2750ef3040bb820526e51adecb18a829c9aaf386bbf56da6"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 34,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        98,
+        3
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 98,
+      "max_lift": 0.38493809486813624,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.1499561662893495,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8966027008974508,
+      "endpoint_term": -0.012155224328783978,
+      "telescoping_residual": 4.0245584642661925e-16,
+      "discounted_component_sums": {
+        "pose": 0.004856172228831385,
+        "grasp": 0.02026462904054535,
+        "grasp_clearance": 0.020264629040545344,
+        "place": -0.06772421325029053,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 149,
+          "entering": true,
+          "shaped_reward": 0.3362190876855055,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.08047701634803946
+        },
+        {
+          "step": 247,
+          "entering": false,
+          "shaped_reward": -0.49175149211592406,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.25
+        },
+        {
+          "step": 248,
+          "entering": true,
+          "shaped_reward": 0.5010487606924885,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.2475
+        }
+      ],
+      "source_trace_sha256": "0d36dc3ecc6021e2130f10f17d3d4dd655b2c3da556897260110e2ae55919669",
+      "trace_sha256": "9bdeb3219036332ef817899cce84f4205bd195d543e55066a68ab48e218105de"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 35,
+      "steps": 134,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        77
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 77,
+      "max_lift": 0.27696314007061407,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.07786980202241334,
+      "discounted_native": 0.2627125872502283,
+      "discounted_shaped": 1.1723771712356426,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 0.0,
+      "discounted_component_sums": {
+        "pose": -0.006846412880543523,
+        "grasp": -4.163336342344337e-17,
+        "grasp_clearance": -2.7755575615628914e-17,
+        "place": -0.08348900313404214,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 58,
+          "entering": true,
+          "shaped_reward": 0.30426659891146995,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04862133116712809
+        }
+      ],
+      "source_trace_sha256": "54cca377bdd89e63ed3ce39d345e24abe6da81d060bb1e4855f33e8ace1df7e7",
+      "trace_sha256": "e18c2bfd4bf77407bf68a754c927e63ccffd8a455acd8b5f1db448679f2973b9"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.03584994966818811,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.8941109644826492,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8304116412817366,
+      "endpoint_term": -0.07247530806530031,
+      "telescoping_residual": 3.0531133177191805e-16,
+      "discounted_component_sums": {
+        "pose": -0.00528745150214417,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.08324239105393835,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "2ae5bf56055ada339be723acc3fde66518b995cc2f5b71830525bc1b8575cb51",
+      "trace_sha256": "0cf448fea3c8347a73a23034b70a342b311f3028d0c13fa251fbf4c677c50265"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 37,
+      "steps": 170,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        86
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 86,
+      "max_lift": 0.2787142661973605,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.1071475270656751,
+      "discounted_native": 0.18295651830906084,
+      "discounted_shaped": 1.0954377955396264,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 4.440892098500626e-16,
+      "discounted_component_sums": {
+        "pose": -0.006173717184061112,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": 3.469446951953614e-17,
+        "place": -0.08134500558537393,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 85,
+          "entering": true,
+          "shaped_reward": 0.2972895595384492,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04559848687779039
+        }
+      ],
+      "source_trace_sha256": "0179329c5500adb5593c78836812ae14c6eb7f8341951eb6a6ea55de3ac7bd5c",
+      "trace_sha256": "7656f92ecb109933942300c502579b36639c630fac64532b6d0b19323caee11a"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 38,
+      "steps": 169,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        85
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 85,
+      "max_lift": 0.247561175928523,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.07981306551681489,
+      "discounted_native": 0.1848045639485463,
+      "discounted_shaped": 1.0993113030831452,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.00834057844883072,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": 6.938893903907228e-18,
+        "place": -0.07715268241656989,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 85,
+          "entering": true,
+          "shaped_reward": 0.3178263807442366,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.0620129114761565
+        }
+      ],
+      "source_trace_sha256": "d31822f3c1eabd9da235dea4c6411a4cd44eb67c257f19f7c377e3284a916651",
+      "trace_sha256": "0e4fdd563eadf532bd3c6dbd4025f7cf5484b545defdd9c17dc77173aab18797"
+    },
+    {
+      "mode": "sampled",
+      "seed": 701,
+      "initial_state_id": 39,
+      "steps": 131,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        77
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 77,
+      "max_lift": 0.27936370224610396,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.08815599864185031,
+      "discounted_native": 0.27075425951199406,
+      "discounted_shaped": 1.1738696922991365,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 0.0,
+      "discounted_component_sums": {
+        "pose": -0.007649191694901962,
+        "grasp": -1.3877787807814457e-17,
+        "grasp_clearance": -6.938893903907228e-17,
+        "place": -0.08923537551795563,
+        "baseline": 1.0000000000000004
+      },
+      "contact_events": [
+        {
+          "step": 55,
+          "entering": true,
+          "shaped_reward": 0.30190891387428626,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04750006099204866
+        }
+      ],
+      "source_trace_sha256": "31d6ea7eff111e78e211984e57cf1ecd613d506f579d7a9558a444576c772266",
+      "trace_sha256": "f2b3609ccfc7568289a96fb3b64b12bdefab4a4dd8f436f13bc0de89aed0536b"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 30,
+      "steps": 144,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        71
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 71,
+      "max_lift": 0.2514743177445964,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.11432306402198833,
+      "discounted_native": 0.23759255478829303,
+      "discounted_shaped": 1.1487045242106095,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -6.661338147750939e-16,
+      "discounted_component_sums": {
+        "pose": -0.00787421655644202,
+        "grasp": 0.0,
+        "grasp_clearance": -1.3877787807814457e-17,
+        "place": -0.08101381402124075,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 74,
+          "entering": true,
+          "shaped_reward": 0.3003664311549331,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04702065159829643
+        }
+      ],
+      "source_trace_sha256": "203a36c6d985f27dad01b8bf173aa773cc2f2522b82d0dc603fba6b90df8b034",
+      "trace_sha256": "e74a64d606814744714edbb5db458f4bf59c5772085e11d5e27fd9ca4cd4a069"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 31,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.031431457500633475,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.9171902514556771,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8389501927942866,
+      "endpoint_term": -0.07434608082141511,
+      "telescoping_residual": 9.71445146547012e-16,
+      "discounted_component_sums": {
+        "pose": -0.006604848651361973,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.0733864423921712,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "e8061503de1c79b865f30bdb2e337d45b28c5a11cd3094b39b0cef61259b654d",
+      "trace_sha256": "19aa33d4e5a85f9289503b4a398d44956b4e9800155d4f578a8be9c37d6f19dd"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 32,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        2,
+        87,
+        2,
+        14,
+        2,
+        1,
+        1
+      ],
+      "brief_contact_segments_le_3": 5,
+      "longest_contact": 87,
+      "max_lift": 0.22353475872919604,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.6923100281690575,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8426289172573482,
+      "endpoint_term": -0.056117623607581726,
+      "telescoping_residual": 7.355227538141662e-16,
+      "discounted_component_sums": {
+        "pose": 0.005421788163040122,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": 2.7755575615628914e-17,
+        "place": -0.08173435474351136,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 65,
+          "entering": true,
+          "shaped_reward": 0.29595359736496224,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04423558962056193
+        },
+        {
+          "step": 67,
+          "entering": false,
+          "shaped_reward": -0.28801621570309244,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04497890422516945
+        },
+        {
+          "step": 68,
+          "entering": true,
+          "shaped_reward": 0.299162509631606,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.046297090957056024
+        },
+        {
+          "step": 155,
+          "entering": false,
+          "shaped_reward": -0.480089615663689,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.23721611518476024
+        },
+        {
+          "step": 157,
+          "entering": true,
+          "shaped_reward": 0.48936381122485956,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.23525700167450866
+        },
+        {
+          "step": 159,
+          "entering": false,
+          "shaped_reward": -0.48113780220360125,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.23764548451181045
+        },
+        {
+          "step": 165,
+          "entering": true,
+          "shaped_reward": 0.4749355801419387,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.21943122176261506
+        },
+        {
+          "step": 179,
+          "entering": false,
+          "shaped_reward": -0.45928438622790035,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.2150574901998782
+        },
+        {
+          "step": 180,
+          "entering": true,
+          "shaped_reward": 0.4669625067047965,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.21293197574155096
+        },
+        {
+          "step": 182,
+          "entering": false,
+          "shaped_reward": -0.45845360139485625,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.2146578269274219
+        },
+        {
+          "step": 185,
+          "entering": true,
+          "shaped_reward": 0.465523138842039,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.21085304973123128
+        },
+        {
+          "step": 186,
+          "entering": false,
+          "shaped_reward": -0.4570659744613992,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.21298287851639525
+        },
+        {
+          "step": 188,
+          "entering": true,
+          "shaped_reward": 0.45944120939021993,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.20560840521889195
+        },
+        {
+          "step": 189,
+          "entering": false,
+          "shaped_reward": -0.4497669793676119,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.20768525779686056
+        }
+      ],
+      "source_trace_sha256": "d14e565163dd815eb0b5b2e140fd77e1e85f993c48676b0fed6147ae8fbed822",
+      "trace_sha256": "017eb8f47a6d97c01b3fc0ab4b7bbf8420c240426c34323b7b0f715aa6aa2801"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 33,
+      "steps": 186,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        3,
+        106
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 106,
+      "max_lift": 0.29984850200098,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.5711062284448244,
+      "discounted_native": 0.15577974928671173,
+      "discounted_shaped": 1.0764582802893279,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.007935309810305286,
+        "grasp": -6.938893903907228e-18,
+        "grasp_clearance": 3.469446951953614e-17,
+        "place": -0.07138615918707825,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 75,
+          "entering": true,
+          "shaped_reward": 0.2997540895018939,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04434229668138926
+        },
+        {
+          "step": 78,
+          "entering": false,
+          "shaped_reward": -0.2851097180903335,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.045268800770266904
+        },
+        {
+          "step": 80,
+          "entering": true,
+          "shaped_reward": 0.2996453880749001,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04579340014771458
+        },
+        {
+          "step": 186,
+          "entering": false,
+          "shaped_reward": 1.0846824578407266,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.24048223163877724
+        }
+      ],
+      "source_trace_sha256": "cfb062c519afd8ca02f420216f88ebef47da9353134c1990d93c45d75052c6df",
+      "trace_sha256": "d1ad144e61525a0a3477f642a73059be6554abce75a0a77df24aae45b50c7142"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 34,
+      "steps": 216,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        152
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 152,
+      "max_lift": 0.280141755770158,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.10019393893372464,
+      "discounted_native": 0.11523033871371334,
+      "discounted_shaped": 1.0239882639399482,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.007570530311506042,
+        "grasp": 1.734723475976807e-17,
+        "grasp_clearance": -3.122502256758253e-17,
+        "place": -0.0836715444622596,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 65,
+          "entering": true,
+          "shaped_reward": 0.3035998973833501,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04881422469772726
+        }
+      ],
+      "source_trace_sha256": "31d80c3f89e5286e6515d05e3446232bca043bbd96e1a58d9f62fb6df51e2258",
+      "trace_sha256": "fd5d3548d4c947907e9ee3937093f39847b629a541513b1aa2bb35c9edd5ada9"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 35,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        2,
+        24
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 24,
+      "max_lift": 0.12503426887990599,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.8998817534204349,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8367215043317315,
+      "endpoint_term": -0.07294307965368235,
+      "telescoping_residual": -3.885780586188048e-16,
+      "discounted_component_sums": {
+        "pose": -0.005856448931351488,
+        "grasp": 4.163336342344337e-17,
+        "grasp_clearance": 1.3877787807814457e-17,
+        "place": -0.07636353057473513,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 71,
+          "entering": true,
+          "shaped_reward": 0.2994809869772035,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04425165120431187
+        },
+        {
+          "step": 73,
+          "entering": false,
+          "shaped_reward": -0.28091471228041676,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.044822753963976114
+        },
+        {
+          "step": 74,
+          "entering": true,
+          "shaped_reward": 0.30501250926536255,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04561230219234759
+        },
+        {
+          "step": 98,
+          "entering": false,
+          "shaped_reward": -0.3663010657726433,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.12390577484762061
+        }
+      ],
+      "source_trace_sha256": "8eadf1501d2e6b0740843a359309117c3e8189ce7c65d165f9f59908b3e2f43a",
+      "trace_sha256": "418708ac7cb8b69da11b8f305163c3861be11c8f82503adf85a214c37c8f6c07"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        38
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 38,
+      "max_lift": 0.20338170438010494,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.8745118282215583,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8320003181851203,
+      "endpoint_term": -0.07088663116191588,
+      "telescoping_residual": -4.163336342344337e-16,
+      "discounted_component_sums": {
+        "pose": -0.006037393637759353,
+        "grasp": -4.163336342344337e-17,
+        "grasp_clearance": 2.0816681711721685e-17,
+        "place": -0.0809037720149385,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 87,
+          "entering": true,
+          "shaped_reward": 0.30589349826929985,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.049037751115902084
+        },
+        {
+          "step": 125,
+          "entering": false,
+          "shaped_reward": -0.4449413754055195,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.20235986265667671
+        }
+      ],
+      "source_trace_sha256": "e7b79499bfd033870eb25edc4136d4a9d9df0cde3065b86f855f45b85bc73458",
+      "trace_sha256": "9cff3e0fcaec8064e58950a3a99048a97eb744dc289e5fb8efd30ac1cfec57d1"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.0027225248274086455,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.9113670653171521,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.838607215236875,
+      "endpoint_term": -0.0738740619936901,
+      "telescoping_residual": 2.7755575615628914e-17,
+      "discounted_component_sums": {
+        "pose": -0.005390078853760085,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.07494418974718371,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "050c264cbbbc32913017edaf27acd4678a48231e672a003509f5b16bcfd18ac7",
+      "trace_sha256": "471a3fda1764397ebb2bd69a0453c086291d4a85c66713bc93d1951b3599516b"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        1,
+        58,
+        6
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 58,
+      "max_lift": 0.2897749480850069,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.8798245442497503,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8431894670946476,
+      "endpoint_term": -0.07131727203995217,
+      "telescoping_residual": 3.0531133177191805e-16,
+      "discounted_component_sums": {
+        "pose": -0.006763409544484092,
+        "grasp": -1.3877787807814457e-17,
+        "grasp_clearance": -4.163336342344337e-17,
+        "place": -0.06898860719868752,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 55,
+          "entering": true,
+          "shaped_reward": 0.2972112262811717,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044493999441985684
+        },
+        {
+          "step": 56,
+          "entering": false,
+          "shaped_reward": -0.2871075080762915,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04494343377978352
+        },
+        {
+          "step": 57,
+          "entering": true,
+          "shaped_reward": 0.2994268277296781,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.046249426002319696
+        },
+        {
+          "step": 115,
+          "entering": false,
+          "shaped_reward": -0.4929552919526533,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.25
+        },
+        {
+          "step": 116,
+          "entering": true,
+          "shaped_reward": 0.5062258498988674,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.2475
+        },
+        {
+          "step": 122,
+          "entering": false,
+          "shaped_reward": -0.48887979862806097,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.25
+        }
+      ],
+      "source_trace_sha256": "bea77cb42a7154dcc481043d63b4f10578c44b12ab198662a0aefc13d15fc155",
+      "trace_sha256": "84a04bca394b65dec8a2cf098babea672a38785eac2fbe085436de1ccf1c08f6"
+    },
+    {
+      "mode": "sampled",
+      "seed": 702,
+      "initial_state_id": 39,
+      "steps": 144,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        69
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 69,
+      "max_lift": 0.24605120811858772,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.09320516379180477,
+      "discounted_native": 0.23759255478829303,
+      "discounted_shaped": 1.1407079875754356,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.007649191694901913,
+        "grasp": -1.3877787807814457e-17,
+        "grasp_clearance": 2.7755575615628914e-17,
+        "place": -0.08923537551795553,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 76,
+          "entering": true,
+          "shaped_reward": 0.29992693105374735,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.045324559112264594
+        }
+      ],
+      "source_trace_sha256": "22c9be7e359d019002ec57a94e471767622d7d94018e98026a2912b5c48a679d",
+      "trace_sha256": "0a972847d026e2fa7f81742de3ac1615e1c833e1db62ec693dce698ef961ceea"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "no_lift_above_2cm",
+      "grasp_contact_segments": [],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 0,
+      "max_lift": 0.0006774371577467075,
+      "initial_potential": -0.9111119694223172,
+      "final_raw_potential": -0.9042903474106795,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8378115356814241,
+      "endpoint_term": -0.07330043374089308,
+      "telescoping_residual": -4.163336342344337e-17,
+      "discounted_component_sums": {
+        "pose": -0.006502395070089725,
+        "grasp": 0.0,
+        "grasp_clearance": 0.0,
+        "place": -0.0746275530863049,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [],
+      "source_trace_sha256": "06b1369a47bd454a471561c95950c69cae9b91a2a1108742a72dae676ab42428",
+      "trace_sha256": "439cd4ce052edeb5e84d6fc5cda2de6573847d1332464ba3cefdffec97e568bf"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 31,
+      "steps": 210,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        1,
+        144
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 144,
+      "max_lift": 0.2922620120316102,
+      "initial_potential": -0.9132962736157008,
+      "final_raw_potential": -0.10567212431614892,
+      "discounted_native": 0.12239274379499834,
+      "discounted_shaped": 1.0356890174106992,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.007335868159251515,
+        "grasp": 1.0408340855860843e-17,
+        "grasp_clearance": -6.938893903907228e-18,
+        "place": -0.07936785822504788,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 65,
+          "entering": true,
+          "shaped_reward": 0.29833658874174257,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04487938123766751
+        },
+        {
+          "step": 66,
+          "entering": false,
+          "shaped_reward": -0.2894086701109251,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04533270832087627
+        },
+        {
+          "step": 67,
+          "entering": true,
+          "shaped_reward": 0.3025919691019637,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04789002277750619
+        }
+      ],
+      "source_trace_sha256": "d6c52cea15f94bf5ca405c9b1c93c26c8e6e48867c02fe673142c56c7079d66c",
+      "trace_sha256": "cf0784fd3039ba0101dce64b8f8bdbfa3448b4aaf2ce91a03cc191eec3bd4dc1"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 32,
+      "steps": 150,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        85
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 85,
+      "max_lift": 0.23628377952241109,
+      "initial_potential": -0.8987465408649292,
+      "final_raw_potential": -0.6247873244607053,
+      "discounted_native": 0.2236886739786474,
+      "discounted_shaped": 1.1224352148435766,
+      "endpoint_term": 0.0,
+      "telescoping_residual": -1.1102230246251565e-16,
+      "discounted_component_sums": {
+        "pose": -0.006309303471399474,
+        "grasp": 6.938893903907228e-18,
+        "grasp_clearance": 1.3877787807814457e-17,
+        "place": -0.09494415566367131,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 65,
+          "entering": true,
+          "shaped_reward": 0.3020954835301644,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04671340769611719
+        },
+        {
+          "step": 150,
+          "entering": false,
+          "shaped_reward": 1.1447615413182328,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.23754719659304677
+        }
+      ],
+      "source_trace_sha256": "5bf2851b61b2c623b487081a6e2c609f26eb81711b65b3c972473db3cab4ca90",
+      "trace_sha256": "b1ead5d86fa3f14cbaed0f7730fb3832f2b366f21cbf2a452c0b3b8c2c3812d3"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 33,
+      "steps": 186,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        4,
+        55,
+        74
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 74,
+      "max_lift": 0.2900250114511602,
+      "initial_potential": -0.9206785310026163,
+      "final_raw_potential": -0.09669501762120469,
+      "discounted_native": 0.15577974928671173,
+      "discounted_shaped": 1.0764582802893286,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.007935309810305305,
+        "grasp": -2.0816681711721685e-17,
+        "grasp_clearance": -2.0816681711721685e-17,
+        "place": -0.07138615918707827,
+        "baseline": 1.0
+      },
+      "contact_events": [
+        {
+          "step": 52,
+          "entering": true,
+          "shaped_reward": 0.3058188127109965,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04582780641761793
+        },
+        {
+          "step": 56,
+          "entering": false,
+          "shaped_reward": -0.2874518237649355,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04585308925557466
+        },
+        {
+          "step": 57,
+          "entering": true,
+          "shaped_reward": 0.3020321994070979,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04619843281981834
+        },
+        {
+          "step": 112,
+          "entering": false,
+          "shaped_reward": -0.48664194512689796,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.24263765463885575
+        },
+        {
+          "step": 113,
+          "entering": true,
+          "shaped_reward": 0.4916163128922487,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.24290545438090658
+        }
+      ],
+      "source_trace_sha256": "58f8453d46cf095be668a24c61a3e5816bed2aebd3f68b4f68479ace57dd6471",
+      "trace_sha256": "fe0143a6f09cbb47191119eeb45abfcdac24329eb6d41348e002294f24755f28"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 34,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        1,
+        21
+      ],
+      "brief_contact_segments_le_3": 1,
+      "longest_contact": 21,
+      "max_lift": 0.04883180836712564,
+      "initial_potential": -0.9087579252262343,
+      "final_raw_potential": -0.9394612085814239,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8326065936666941,
+      "endpoint_term": -0.07615133155953971,
+      "telescoping_residual": -5.273559366969494e-16,
+      "discounted_component_sums": {
+        "pose": -0.007221959914309794,
+        "grasp": -1.3877787807814457e-17,
+        "grasp_clearance": 0.0,
+        "place": -0.07911293025681425,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 110,
+          "entering": true,
+          "shaped_reward": 0.3011106893328092,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.0473118910212613
+        },
+        {
+          "step": 111,
+          "entering": false,
+          "shaped_reward": -0.29192909248090215,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04778978891036495
+        },
+        {
+          "step": 113,
+          "entering": true,
+          "shaped_reward": 0.3020321497644404,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04845504994715148
+        },
+        {
+          "step": 134,
+          "entering": false,
+          "shaped_reward": -0.31129472693106186,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.06877543830126182
+        }
+      ],
+      "source_trace_sha256": "9c8f3dedc7a6dcfdb4f560462d1f0c72f13297a8f58fbf6854a6f68f9975d3e7",
+      "trace_sha256": "c441b3a83a3bcd8ce00fcf1ed60817d45664531a918afbf7ff2176448497ba89"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 35,
+      "steps": 135,
+      "success": true,
+      "failure_stage": null,
+      "grasp_contact_segments": [
+        85
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 85,
+      "max_lift": 0.2805277115830884,
+      "initial_potential": -0.9096645839854143,
+      "final_raw_potential": -0.09855338682259207,
+      "discounted_native": 0.26008546137772603,
+      "discounted_shaped": 1.1697500453631409,
+      "endpoint_term": 0.0,
+      "telescoping_residual": 5.551115123125783e-16,
+      "discounted_component_sums": {
+        "pose": -0.006846412880543523,
+        "grasp": -5.551115123125783e-17,
+        "grasp_clearance": -6.938893903907228e-17,
+        "place": -0.08348900313404219,
+        "baseline": 1.0000000000000002
+      },
+      "contact_events": [
+        {
+          "step": 51,
+          "entering": true,
+          "shaped_reward": 0.29939159436053875,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.045884198600902454
+        }
+      ],
+      "source_trace_sha256": "1e587a97f035ed7133f25415bfff079d84b0e3d4de33c0f124be90bdf5539629",
+      "trace_sha256": "3dee38ff43d2bdc12f0e61394b75c10a114c4de0ad281703e2d703e8126af7ff"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        159
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 159,
+      "max_lift": 0.2705941339734437,
+      "initial_potential": -0.9028869493470366,
+      "final_raw_potential": -0.3413994506549576,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8752136164583632,
+      "endpoint_term": -0.027673332888674688,
+      "telescoping_residual": 1.2247147740396258e-15,
+      "discounted_component_sums": {
+        "pose": 0.0037475461505216633,
+        "grasp": 0.020264629040545323,
+        "grasp_clearance": 0.01291030278506147,
+        "place": -0.0806503453555852,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 92,
+          "entering": true,
+          "shaped_reward": 0.3068687978715441,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.05138759435272293
+        }
+      ],
+      "source_trace_sha256": "2669d334f04787d9246d8e16ab545680d25212feb5cbf78332a75eb21f2aa91a",
+      "trace_sha256": "8f784b677f5c4cc83d2a91a7c20fa1b6b0a644c1eb733e7412dcbbc5333338a8"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        10,
+        97
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 97,
+      "max_lift": 0.3038134736640059,
+      "initial_potential": -0.912481277230565,
+      "final_raw_potential": -0.11883443850190156,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.9028487339766341,
+      "endpoint_term": -0.009632543253930126,
+      "telescoping_residual": -7.997075224253081e-16,
+      "discounted_component_sums": {
+        "pose": 0.005839420296355553,
+        "grasp": 0.020264629040545358,
+        "grasp_clearance": 0.020264629040545337,
+        "place": -0.062461428238629914,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 136,
+          "entering": true,
+          "shaped_reward": 0.3085620538388604,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.05288013294058453
+        },
+        {
+          "step": 146,
+          "entering": false,
+          "shaped_reward": -0.2982911320697075,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.05455114789795573
+        },
+        {
+          "step": 154,
+          "entering": true,
+          "shaped_reward": 0.30434537485167357,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04730126081545908
+        }
+      ],
+      "source_trace_sha256": "19fef7cb8330c045c0097267034cbf31acc65456639facae5ee6f0964e634a4d",
+      "trace_sha256": "543b7ffefc0b09d822d28d9f7dc88bb44ca34ce21cc2c7ca7bd55d1e01d644ff"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        23
+      ],
+      "brief_contact_segments_le_3": 0,
+      "longest_contact": 23,
+      "max_lift": 0.1078824861087011,
+      "initial_potential": -0.9145067391345995,
+      "final_raw_potential": -0.9106920553543504,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.8406873924468888,
+      "endpoint_term": -0.0738193466877107,
+      "telescoping_residual": 8.326672684688674e-17,
+      "discounted_component_sums": {
+        "pose": -0.007070227047271154,
+        "grasp": 1.3877787807814457e-17,
+        "grasp_clearance": 1.3877787807814457e-17,
+        "place": -0.07118386434365895,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 54,
+          "entering": true,
+          "shaped_reward": 0.2995885570553737,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.04540157800861845
+        },
+        {
+          "step": 77,
+          "entering": false,
+          "shaped_reward": -0.3521950630861843,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.10898036984798468
+        }
+      ],
+      "source_trace_sha256": "1cd2833a137a4078fc6099f0041e2a86e4a99223fd12d087034e43e0ade2f6ec",
+      "trace_sha256": "3c5e9413425be71943fd188d8616e65197636bfbf49f733a09cc3e4def0b0a6a"
+    },
+    {
+      "mode": "sampled",
+      "seed": 703,
+      "initial_state_id": 39,
+      "steps": 250,
+      "success": false,
+      "failure_stage": "lift_without_completion",
+      "grasp_contact_segments": [
+        1,
+        1,
+        9
+      ],
+      "brief_contact_segments_le_3": 2,
+      "longest_contact": 9,
+      "max_lift": 0.06185662502712863,
+      "initial_potential": -0.9031154327871425,
+      "final_raw_potential": -0.8969019260824815,
+      "discounted_native": 0.0,
+      "discounted_shaped": 0.830413893515894,
+      "endpoint_term": -0.07270153927124835,
+      "telescoping_residual": -9.71445146547012e-17,
+      "discounted_component_sums": {
+        "pose": -0.006246241843608389,
+        "grasp": 0.0,
+        "grasp_clearance": 6.938893903907228e-18,
+        "place": -0.08228134847831611,
+        "baseline": 0.9189414838378189
+      },
+      "contact_events": [
+        {
+          "step": 57,
+          "entering": true,
+          "shaped_reward": 0.2995967035120855,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044419938947945714
+        },
+        {
+          "step": 58,
+          "entering": false,
+          "shaped_reward": -0.28710204816875473,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04486862519994517
+        },
+        {
+          "step": 59,
+          "entering": true,
+          "shaped_reward": 0.29791984223576634,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.044953339781741014
+        },
+        {
+          "step": 60,
+          "entering": false,
+          "shaped_reward": -0.29016364306158815,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.04540741392095052
+        },
+        {
+          "step": 61,
+          "entering": true,
+          "shaped_reward": 0.3045051173024868,
+          "grasp_shaping": 0.2475,
+          "clearance_shaping": 0.048209405446362055
+        },
+        {
+          "step": 70,
+          "entering": false,
+          "shaped_reward": -0.3155232203802921,
+          "grasp_shaping": -0.25,
+          "clearance_shaping": -0.07403915787539664
+        }
+      ],
+      "source_trace_sha256": "47491c3a948acb12c7b421dfd293fb0e39f6c05ab550f44a9363d280f50ae49c",
+      "trace_sha256": "78ed6e64e743a5d6d0d3cf2737fa75f1495461253ce8181fa2cf666b11e0a9e9"
+    }
+  ],
+  "physical_action_steps": 12319,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "all_original_physics_and_results_exact": true,
+  "limitations": [
+    "Frozen recorded actions, not a new evaluation or intervention.",
+    "Contact means two fingerpad groups touching, not stable force closure.",
+    "Timeout returns omit value bootstrap; raw finite discounted sums cannot diagnose reward hacking.",
+    "Potential identity and correct implementation do not imply good PPO credit assignment or sufficient observations."
+  ]
+}

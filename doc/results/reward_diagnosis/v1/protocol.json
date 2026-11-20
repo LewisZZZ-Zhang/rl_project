@@ -1,0 +1,39 @@
+{
+  "scope": "Post-hoc frozen action replay, original validation states; no fitting or new score",
+  "project_commit": "8c6f193de7245ef4ac8f5f5d6d5989842377be46",
+  "source_sha256": {
+    "scripts/diagnose_grasp_reward.py": "8e258444e29451ad2ddfb9506f22d2e3827c74329bfd120e6c6235641de9bbc5",
+    "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+    "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+    "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094"
+  },
+  "archive_sha256": "28c9b1657a17dacc0a32ce2b89cedb8ebbf15a79e741419da8dbfea3898ff1bd",
+  "gamma": 0.99,
+  "modes": [
+    "deterministic",
+    "sampled"
+  ],
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "state_ids": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "gradient_updates": 0,
+  "ppo_transitions": 0,
+  "terminal_potential": 0,
+  "timeout_potential": "actual; SB3 value bootstrap excluded from this fixed-trace analysis"
+}

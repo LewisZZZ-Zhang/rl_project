@@ -1,0 +1,21 @@
+{
+  "pdf": "doc/results/reward_diagnosis/v1/reward_traces.pdf",
+  "pdf_sha256": "589ee7ae32d801bc38f01120003680229328f904e7af4bc5dede609a01d38313",
+  "verification_host": "nyushrobo5090",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 987,
+      "image_objects": 0,
+      "maximum_channel_stddev": 41.43876796491699
+    }
+  ],
+  "expected_text": [
+    "Reward diagnosis",
+    "Lift without completion"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}
