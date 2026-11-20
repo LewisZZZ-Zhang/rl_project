@@ -125,6 +125,17 @@ def video_inventory(stage, summary, final_rows):
     videos = []
     for path in sorted(records):
         record = read(path)
+        final_replay = path.parent == stage/'replay'
+        expected_steps = 1003520 if final_replay else int(path.parent.name.split('_')[0][4:])
+        expected_mode = 'deterministic' if final_replay else path.parent.name.split('_',1)[1]
+        model_path = (stage/'runs/seed601/final_model.zip' if final_replay
+                      else stage/'runs/seed601/checkpoints'/f'step{expected_steps}'/'latest_model.zip')
+        if record['model_sha256'] != sha(model_path):
+            raise ValueError('Replay does not use the retained checkpoint')
+        if (record['checkpoint_steps'] != expected_steps or record['action_mode'] != expected_mode
+                or record['training_fingerprint'] != summary['config']['fingerprint']
+                or record['replay_fingerprint'] != summary['config']['fingerprint']):
+            raise ValueError('Replay checkpoint, action mode or native runtime differs')
         if record['seed'] != 601 or [r['initial_state_id'] for r in record['episodes']] != [30,31,32]:
             raise ValueError('Replay seed or state coverage differs')
         for episode in record['episodes']:
