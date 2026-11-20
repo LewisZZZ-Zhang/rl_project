@@ -1,0 +1,50 @@
+[
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_deterministic_state0_repeat0.mp4",
+    "frames": 251,
+    "sha256": "bb19efcf78420ba5dbeb48347c4922013d15f4b1f764fe723481e0a2c9af2913",
+    "seed": 997,
+    "mode": "deterministic",
+    "initial_state_id": 0
+  },
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_deterministic_state24_repeat0.mp4",
+    "frames": 251,
+    "sha256": "e89a98795d2de72fa6a907547ac235a3f1ee84143a8c0aab6401dfe6e201f949",
+    "seed": 997,
+    "mode": "deterministic",
+    "initial_state_id": 24
+  },
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_deterministic_state28_repeat0.mp4",
+    "frames": 251,
+    "sha256": "7a9047203d874db01a7356a2630f3e6915a1c28f0ff9a0edcdedcc6bfbe5fea0",
+    "seed": 997,
+    "mode": "deterministic",
+    "initial_state_id": 28
+  },
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_sampled_state0_repeat0.mp4",
+    "frames": 251,
+    "sha256": "67a9bf7591659538ab44413f608af2a47e56e8a02d6642268707cee8d8767bc8",
+    "seed": 997,
+    "mode": "sampled",
+    "initial_state_id": 0
+  },
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_sampled_state24_repeat0.mp4",
+    "frames": 251,
+    "sha256": "6c8e4a4b59fbe432897da55ca2c0ba9e5e4b95665853ac082a856c67a5e4ba1e",
+    "seed": 997,
+    "mode": "sampled",
+    "initial_state_id": 24
+  },
+  {
+    "path": "outputs/bowl_bc_engineering/closed_loop_v1/seed997_sampled_state28_repeat0.mp4",
+    "frames": 251,
+    "sha256": "47b25520b884622067e5366584b873b1185306b59a446acf2388ac33c1d8ef72",
+    "seed": 997,
+    "mode": "sampled",
+    "initial_state_id": 28
+  }
+]

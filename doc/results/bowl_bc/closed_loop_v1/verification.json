@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "unique_episodes": 60,
+  "repeated_episodes": 120,
+  "all_repeats_exact": true,
+  "raw_videos": 6,
+  "successes": [
+    {
+      "seed": 999,
+      "mode": "deterministic",
+      "initial_state_id": 2,
+      "steps": 205
+    }
+  ],
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "ppo_transitions": 0
+}

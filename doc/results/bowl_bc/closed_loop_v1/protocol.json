@@ -1,0 +1,66 @@
+{
+  "engineering_only": true,
+  "initial_state_split": "train",
+  "initial_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "seeds": [
+    997,
+    998,
+    999
+  ],
+  "repeats": 2,
+  "modes": [
+    "deterministic",
+    "sampled"
+  ],
+  "sample_seed_base": 20261120,
+  "reset_seed_rule": "997 + state_id",
+  "data_fit_states": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "data_development_states": [
+    24,
+    25,
+    26,
+    27,
+    29
+  ],
+  "excluded_teacher_failure_states": [
+    28
+  ],
+  "original_initialization": true,
+  "teacher_prefix_steps": 0,
+  "ppo_transitions": 0,
+  "policy_updates": 0,
+  "models": {
+    "997": {
+      "model_sha256": "0147a68d798ffb516da3001b794d2228eda549994e9a52f38659b97c13c7087d",
+      "normalization_sha256": "8e26438532c2a2d5fe912fcf96773e1b49be8f58b20420ba7b6ec72f3e259d19"
+    },
+    "998": {
+      "model_sha256": "1ef0568c6de6567efc10e74ccfcdffd087aeb69bac39e74fba36b70f48c13e1b",
+      "normalization_sha256": "3c63b5f9b746d1340be8cb51b27dad3097c3dcadd56435964f88e5a5e6d68de7"
+    },
+    "999": {
+      "model_sha256": "85198449259aac6a60822578d4964a16bf893bbf70e31c7af7eaf18a7deb6a65",
+      "normalization_sha256": "c6597c79e5ccff58073fbead026099d7edeb513312dace69377621a1ddce4e84"
+    }
+  },
+  "source_sha256": "5858923a06f8662e936cad9aa8e903fa52632b9bd170f45bc247e0d00c5dfaff",
+  "project_commit": "33227f6d204b688e92989683903e23cc17ddc23d",
+  "project_dirty": false,
+  "note": "Engineering closed-loop replay on train-split states only; not formal validation success."
+}
