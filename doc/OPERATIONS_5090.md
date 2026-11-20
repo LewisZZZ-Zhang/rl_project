@@ -17,3 +17,8 @@
 报告 PDF 使用 `scripts/check_report_pdf.py` 检查每页可提取文本、非空渲染及指定关键词。运行依赖 `pypdfium2==5.15.2` 安装在服务器 `.runtime/report-review-tools`，通过 `PYTHONPATH` 引用，不改变训练环境。检查结果保存在服务器 `.runtime`。这属于自动内容与渲染检查，不等同于人工目视布局审阅；页面图像不回传当前终端。幻灯片另保留既有浏览器布局检查。
 
 2026-11-20，当前 35 页报告通过检查，SHA256 为 `ec4a9e3828dee188b7b249e6d742a0efd2c3b3b1a81c47f47a9aa0704a670f7e`。记录：`.runtime/pdf-server-check-reusable/verification.json`。
+
+
+### 冻结视觉出版物工具
+
+服务器现有Chromium缓存位于`/home/lewis/projects/RL/rl_project/.runtime/playwright`。浏览器检查或PDF导出时设置`PLAYWRIGHT_BROWSERS_PATH`为该目录，不重新下载或修改训练依赖。`scripts/check_frozen_bc_publication.py --output <新的隔离目录>`使用实际工程归档检查可选幻灯片扩展和待完成矩阵，失败尝试保留在独立目录，不能覆盖正式出版物。方法18完整归档和独立报告完成后，主报告叙述、矩阵说明和累计计数仍需一起更新，再调用既有HTML/PDF生成器并做完整交付检查。

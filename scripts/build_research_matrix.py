@@ -22,6 +22,7 @@ LABELS = [
     '15  Same BC, PPO lr 3e-5 (from 14)',
     '16  Same BC, PPO + BC loss (from 15)',
     '17  Same method, doubled budget (from 16)',
+    '18  Frozen SigLIP + new BC + PPO/BC (from 17)',
 ]
 # One prespecified budget per cell: long-budget results where both short and long exist.
 SOURCES = {
@@ -85,6 +86,17 @@ def load_cell(relative):
                 stable_pass=mean >= .8 and min(scores) >= .6)
 
 
+def load_frozen_cell():
+    from write_frozen_bc_slide import load_final_evidence
+    evidence=load_final_evidence()
+    if evidence is None:return dict(status='no_final_result')
+    proof=evidence['proof'];cfg=proof['config'];scores=[r['success_rate'] for r in proof['seeds']]
+    base=ROOT/'doc/results/frozen_bc/final'
+    return dict(status='complete',source_sha256={str((base/n).relative_to(ROOT)):sha(base/n) for n in ('verification.json','archive_sha256.json')},
+        seeds=cfg['seeds'],control_config=cfg['control_config'],reward=cfg['reward'],success_rates=scores,
+        mean_success_rate=statistics.mean(scores),steps_per_seed=cfg['steps'],stable_pass=proof['stable_pass'])
+
+
 def collect():
     cells = []
     for row in range(len(LABELS)):
@@ -92,13 +104,15 @@ def collect():
             key = (row,col)
             if key in SOURCES:
                 item = load_cell(SOURCES[key])
+            elif key==(17,3):
+                item=load_frozen_cell()
             elif key in PENDING:
                 item = (load_cell(PENDING[key]) if (ROOT/PENDING[key]/'summary.json').exists()
                         else dict(status='no_final_result'))
             else:
                 item = dict(status='untested')
             parents = {5:'kl-bowl/long',6:'kl-bowl/long',7:'kl-bowl/long',8:'gsde/formal',
-                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal',16:'auxiliary-bc/formal'}
+                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal',16:'auxiliary-bc/formal',17:'auxiliary-bc-budget/formal'}
             if item['status']=='complete' and row in parents:
                 if item['control_config'] != 'configs/native-5090/'+parents[row]+'.json':
                     raise ValueError('Method parent differs from the actual frozen control')
@@ -114,7 +128,8 @@ def collect():
                          'BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.',
                          'Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.',
                          'Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.',
-                         'Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change.'],
+                         'Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change.',
+                         'Method 18 replaces the visual representation, uses native224 consistently, and adds new downstream BC initialization; it does not isolate resolution or freezing effects.'],
                 cells=cells)
 
 
@@ -156,7 +171,7 @@ def main():
     fig.text(.02,.10,'All rows use 8D robot state; CNN / SigLIP rows also use two cameras. Shaping differs by task; policies train independently.',fontsize=10)
     fig.text(.02,.07,'Within-row pilot repeats use the longer budget; rows 16 and 17 explicitly compare budgets. The 51,200-step pilot is unmatched.',fontsize=10)
     fig.text(.02,.04,'Task order follows the study plan. Validation states were reused. 87D course A/B and engineering teacher results are excluded.',fontsize=10)
-    fig.text(.02,.015,'Methods 14-17 use demonstrations. Rows 16 and 17 also incur separate sample-matched pure-BC costs beyond displayed PPO steps.',fontsize=10)
+    fig.text(.02,.015,'Methods 14-18 use demonstrations. Rows 16-18 add sample-matched pure-BC costs; row 18 also fits a new BC initializer.',fontsize=10)
     fig.canvas.draw(); renderer=fig.canvas.get_renderer()
     for text,rect in checked:
         box=text.get_window_extent(renderer); bounds=rect.get_window_extent(renderer)
