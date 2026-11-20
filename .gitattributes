@@ -7,3 +7,4 @@ doc/results/task_ladder/open_drawer_visual_interim/**/*.csv -text
 
 # Preserve exact bytes covered by the sparse-KL archive integrity manifest.
 doc/results/sparse_kl_drawer/final/** -text
+doc/results/bc_initialization/** -text
