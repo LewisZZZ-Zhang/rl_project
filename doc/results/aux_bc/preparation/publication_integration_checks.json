@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "formal_archive_absent": true,
+  "current_report_and_slides_byte_identical": true,
+  "publications_sha256": {
+    "doc/REPORT.md": "2412f46b9453f2dbe20830565f9267ebdfa28c929bdf5c1dc33740d153e80ed8",
+    "doc/SLIDES.html": "47c14526f11d2fb496ab8d8f56d7c5e7300c3bf141a9466a6c3b3d2964af1182"
+  },
+  "source_sha256": {
+    "scripts/write_native_report.py": "a663bbef1c5999adaa765af432b7b1550114faa7e9fea2f628a87d2ef5620d48",
+    "scripts/build_slides.py": "5a0e52a3d7a48bd08da1c0396bf2b97c85d19d421423b168b8f5ce2d734da249",
+    "scripts/check_slides.py": "59712aefdd5773491b9c650143cbbdf8e101ed923e7ef45c258277aa2c4c23ed",
+    "scripts/write_aux_bc_report.py": "3a5ffcba5f29ece4d7e56634eebc2ef87aa8f74875113f82478a66792551149b",
+    "scripts/write_aux_bc_slide.py": "3d9ce1278b9a185143da261c09121f8ae3654837d614e4c575a5aadf3acec81b"
+  },
+  "verified_at": 1795176258.079497
+}

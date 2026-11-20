@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "Actual engineering four-condition figure; not formal results",
+  "actual_engineering_seeds": [
+    997,
+    998,
+    999
+  ],
+  "means_percent": [
+    33.333333333333336,
+    20.0,
+    26.666666666666668,
+    36.66666666666667
+  ],
+  "missing_formal_archive_returns_none": true,
+  "missing_formal_archive_leaves_report_unchanged": true,
+  "no_claim_of_joint_ppo_gain_over_stronger_matched_bc": true,
+  "figure_text_bounds_checked": true,
+  "human_visual_review": false,
+  "figure_source_sha256": "f7db92334c49b42a08cb905ebc5e857517f9895fa48a9a3f72410b3afb030505",
+  "report_source_sha256": "3a5ffcba5f29ece4d7e56634eebc2ef87aa8f74875113f82478a66792551149b",
+  "fixture_files": {
+    ".runtime/aux_report_preflight_v1/four_conditions.pdf": "dbd9a52acffdf78515a169f57940a86888a82257f218fae3f6bbe03bfa126cd4",
+    ".runtime/aux_report_preflight_v1/four_conditions.png": "fe79d49de0109192d4a880f8ae0eea0d8bc3bd12d96b54e4b3de1e62a23462ee"
+  },
+  "verified_at": 1795175998.167764
+}

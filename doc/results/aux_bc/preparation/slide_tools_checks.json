@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "actual_engineering_scores_only": true,
+  "formal_results_used": false,
+  "official_slides_unchanged": true,
+  "no_formal_archive_no_new_slide": true,
+  "slide_count": 23,
+  "layout": [
+    {
+      "slide": 1,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 2,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 3,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 4,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 5,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 6,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 7,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 8,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 9,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 10,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 11,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 12,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 13,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 14,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 15,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 16,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 17,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 18,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 19,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 20,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 21,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 22,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 23,
+      "height": 842,
+      "horizontal_overflow": false
+    }
+  ],
+  "human_visual_review": false,
+  "source_sha256": {
+    "scripts/write_aux_bc_slide.py": "3d9ce1278b9a185143da261c09121f8ae3654837d614e4c575a5aadf3acec81b",
+    "scripts/write_aux_bc_report.py": "3a5ffcba5f29ece4d7e56634eebc2ef87aa8f74875113f82478a66792551149b"
+  },
+  "fixture_sha256": "e33fffada55d2b4510bb4befbe0634d35b56ea03e9a9829d4b9d634a409e5b11",
+  "verified_at": 1795176116.4811697
+}

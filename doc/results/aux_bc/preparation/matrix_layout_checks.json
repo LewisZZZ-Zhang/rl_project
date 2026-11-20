@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "formal_budget_text_width_checked": true,
+  "synthetic_maximum_update_count_for_layout_only": 117600,
+  "actual_engineering_scores_unchanged": true,
+  "slide_layout": {
+    "height": 842,
+    "overflow": false,
+    "footerTop": 825.5,
+    "blocks": [
+      {
+        "tag": "H2",
+        "bottom": 177.75
+      },
+      {
+        "tag": "P",
+        "bottom": 242.75
+      },
+      {
+        "tag": "TABLE",
+        "bottom": 545.25
+      },
+      {
+        "tag": "P",
+        "bottom": 585.25
+      },
+      {
+        "tag": "P",
+        "bottom": 627.75
+      }
+    ]
+  },
+  "matrix_cells": 64,
+  "completed_cells": 20,
+  "method16_cell": "no_final_result",
+  "untested_cells_not_failures": true,
+  "human_visual_review": false,
+  "source_sha256": {
+    "scripts/write_aux_bc_slide.py": "3d9ce1278b9a185143da261c09121f8ae3654837d614e4c575a5aadf3acec81b",
+    "scripts/build_research_matrix.py": "089c15ef937971e042f3d5f83d1245c03e05c53ebed5451d94fa44fb66819fff"
+  },
+  "verified_at": 1795176205.1838038
+}
