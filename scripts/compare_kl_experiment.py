@@ -57,8 +57,11 @@ def check_pair(control_config, treatment_config, control, treatment):
             if sorted(control[seed]['final']) != sorted(treatment[seed]['final']):
                 raise ValueError('Unpaired validation states')
         return
-    if treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
-        from rl_project.grasp_clearance_train import check_protocol
+    if treatment_config.get('experiment') in ('bowl_grasp_clearance_target_kl_v1','bowl_edge_grasp_pose_target_kl_v1'):
+        if treatment_config['experiment']=='bowl_edge_grasp_pose_target_kl_v1':
+            from rl_project.grasp_pose_train import check_protocol
+        else:
+            from rl_project.grasp_clearance_train import check_protocol
         check_protocol(control_config, treatment_config)
         if sorted(control) != control_config['seeds'] or sorted(treatment) != sorted(control):
             raise ValueError('Unpaired reward experiment seeds')
@@ -93,18 +96,22 @@ def main():
     if status['phase'] != 'complete' or status['active_pid'] is not None:
         raise ValueError('Wait for all training, audits and videos to finish')
     task = json.loads((args.control / 'audit/summary.json').read_text())['config']['task']
-    ca, control = read_group(args.control / 'audit', True, task)
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
+    pose_change = treatment_config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1'
+    ca, control = read_group(args.control / 'audit', True, task,
+        reward_variant='bowl_grasp_clearance_potential_v2' if pose_change else None)
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
     vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
     resolution_change = treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1'
     exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     mapping_change = treatment_config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', True, task,
-        reward_variant='bowl_grasp_clearance_potential_v2' if reward_change else None)
+        reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
     if reward_change:
         trainer = 'grasp_clearance_train.py'
+    if pose_change:
+        trainer = 'grasp_pose_train.py'
     if vision_change:
         trainer = 'siglip_train.py'
     if exploration_change:
@@ -117,6 +124,8 @@ def main():
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
                        if reward_change else {'target_kl': [None, .02]})
+    if pose_change:
+        expected_change={'reward':['bowl_grasp_clearance_potential_v2','bowl_edge_grasp_pose_potential_v3']}
     if vision_change:
         expected_change = {'visual_representation': ['scratch_naturecnn_84','frozen_siglip_base16_224_from84_bf16_grid2x2']}
     if exploration_change:
@@ -235,7 +244,8 @@ def main():
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
          marginal_noise=marginal_noise, mapping_noise=mapping_noise,
-         labels=(('SigLIP from 84', 'SigLIP native 224') if resolution_change else
+         labels=(('Origin reach + grasp/lift', 'Edge pose + grasp/lift') if pose_change else
+                 ('SigLIP from 84', 'SigLIP native 224') if resolution_change else
                  ('gSDE hard clip', 'gSDE tanh') if mapping_change else
                  ('Independent Gaussian', 'gSDE refresh=8') if exploration_change else
                  ('Scratch NatureCNN', 'Frozen SigLIP') if vision_change else

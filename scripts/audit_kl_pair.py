@@ -66,6 +66,11 @@ def main():
         trainer = 'siglip_train.py'
         control_target = .02
         change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1':
+        from rl_project.grasp_pose_train import validate_config as validate
+        trainer = 'grasp_pose_train.py'
+        control_target = .02
+        change = {'reward': ['bowl_grasp_clearance_potential_v2', 'bowl_edge_grasp_pose_potential_v3']}
     if config.get('experiment') == 'bowl_gsde_target_kl_v1':
         from rl_project.gsde_train import validate_config as validate
         trainer = 'gsde_train.py'
@@ -97,6 +102,12 @@ def main():
                 or (manifest['project_dirty'] and not config['engineering_smoke'])):
             raise ValueError('Intervention manifest/source mismatch')
         item = check_model(run, config, manifest['ppo'], seed, 0.02)
+        if 'grasp_pose' in config:
+            sources={'grasp_pose_reward.py':config['reward_source_sha256'],
+                     'grasp_clearance_reward.py':config['grasp_pose']['parent_reward_sha256'],
+                     'grasp_clearance_train.py':config['grasp_pose']['parent_trainer_sha256']}
+            if any(digest(run/'source'/name)!=expected for name,expected in sources.items()):
+                raise ValueError('Grasp pose reward or inherited components changed')
         updates = json.loads((run / 'optimizer_steps.json').read_text())
         maximum = config['steps'] // 1024 * 40
         if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum

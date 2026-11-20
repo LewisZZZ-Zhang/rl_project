@@ -101,6 +101,7 @@ def audit(runs, config_path):
             "drawer_reach_pull_potential_v1": "reward_train.py",
             "bowl_reach_place_potential_v1": "bowl_reward_train.py",
             "bowl_grasp_clearance_potential_v2": "grasp_clearance_reward.py",
+            "bowl_edge_grasp_pose_potential_v3": "grasp_pose_reward.py",
         }
         if "native_source_sha256" in config:
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
@@ -109,6 +110,7 @@ def audit(runs, config_path):
             trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
+                       "bowl_edge_grasp_pose_target_kl_v1": "grasp_pose_train.py",
                        "bowl_frozen_siglip_target_kl_v1": "siglip_train.py",
                        "bowl_gsde_target_kl_v1": "gsde_train.py",
                        "bowl_squashed_gsde_target_kl_v1": "squashed_gsde_train.py",
@@ -125,6 +127,9 @@ def audit(runs, config_path):
             if "base_reward_source_sha256" in config:
                 source_checks["bowl_reward_train.py"] = config["base_reward_source_sha256"]
                 source_checks["kl_bowl_train.py"] = config["parent_experiment_source_sha256"]
+            if 'grasp_pose' in config:
+                source_checks['grasp_clearance_reward.py']=config['grasp_pose']['parent_reward_sha256']
+                source_checks['grasp_clearance_train.py']=config['grasp_pose']['parent_trainer_sha256']
             for source, expected in source_checks.items():
                 if hashlib.sha256((run / "source" / source).read_bytes()).hexdigest() != expected:
                     raise ValueError("Reward implementation differs from frozen protocol")

@@ -1,0 +1,46 @@
+{
+  "engineering_only": true,
+  "models": [
+    {
+      "seed": 997,
+      "model_sha256": "71ce5603fdfa9932d15e9ac94f3d5eb0657fd151768f529e844c349b379c31e8",
+      "raw_camera_shape": [
+        3,
+        84,
+        84
+      ],
+      "trainable_policy_parameters": 997711,
+      "frozen_logprob_approx_kl_4_to_256": 8.412825991399586e-12,
+      "max_abs_logprob_difference": 5.7220458984375e-06
+    },
+    {
+      "seed": 998,
+      "model_sha256": "d44165edcb5579c250c4bf5b8a7beabd7caf04b242aadd9b77c982a02f747224",
+      "raw_camera_shape": [
+        3,
+        84,
+        84
+      ],
+      "trainable_policy_parameters": 997711,
+      "frozen_logprob_approx_kl_4_to_256": 7.617018127348274e-12,
+      "max_abs_logprob_difference": 7.62939453125e-06
+    },
+    {
+      "seed": 999,
+      "model_sha256": "ba733e110049e8d3fefb1f583996f3a5093effb77cc51fdc4097a1f2dc8e68a7",
+      "raw_camera_shape": [
+        3,
+        84,
+        84
+      ],
+      "trainable_policy_parameters": 997711,
+      "frozen_logprob_approx_kl_4_to_256": 1.858779796748422e-11,
+      "max_abs_logprob_difference": 1.1444091796875e-05
+    }
+  ],
+  "verification_source_sha256": "f337a94068525dff32d6f2ea6606730d3495af52212371107c37ce648b33718e",
+  "deterministic_repeat_exact": true,
+  "sampled_repeat_exact": true,
+  "training_capture_sha256": "ab04bda8f8f8985230683de2019ccf51a35907dd9c879073d4b39febbfc22272",
+  "passed": true
+}

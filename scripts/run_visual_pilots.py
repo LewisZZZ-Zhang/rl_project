@@ -135,7 +135,8 @@ def main():
     module = {"original_sparse": "rl_project.ladder_train",
               "drawer_reach_pull_potential_v1": "rl_project.reward_train",
               "bowl_reach_place_potential_v1": "rl_project.bowl_reward_train",
-              "bowl_grasp_clearance_potential_v2": "rl_project.grasp_clearance_train"}[config["reward"]]
+              "bowl_grasp_clearance_potential_v2": "rl_project.grasp_clearance_train",
+              "bowl_edge_grasp_pose_potential_v3": "rl_project.grasp_pose_train"}[config["reward"]]
     if "native_source_sha256" in config:
         module = "rl_project.native_train"
     if config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
@@ -144,6 +145,8 @@ def main():
         module = "rl_project.kl_bowl_train"
     elif config.get("experiment") == "bowl_grasp_clearance_target_kl_v1":
         module = "rl_project.grasp_clearance_train"
+    elif config.get("experiment") == "bowl_edge_grasp_pose_target_kl_v1":
+        module = "rl_project.grasp_pose_train"
     elif config.get("experiment") == "bowl_native224_siglip_target_kl_v1":
         module = "rl_project.siglip_resolution_train"
     elif config.get("experiment") == "bowl_frozen_siglip_target_kl_v1":

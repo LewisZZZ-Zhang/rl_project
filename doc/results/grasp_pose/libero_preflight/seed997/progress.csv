@@ -1,0 +1,4 @@
+time/fps,validation/success_rate,rollout/success_rate,time/iterations,rollout/ep_rew_mean,time/total_timesteps,time/time_elapsed,rollout/ep_len_mean,train/loss,train/policy_gradient_loss,train/std,train/learning_rate,train/approx_kl,train/clip_range,train/explained_variance,train/clip_fraction,train/value_loss,train/n_updates,train/entropy_loss
+142,0.0,0.0,1,0.07329709,1024,7,8.0,,,,,,,,,,,
+158,0.0,0.0,2,0.07326789,2048,12,8.0,0.002690497785806656,-0.03344497301926216,0.9990803003311157,0.0003,0.0282816,0.2,0.42777329683303833,0.154296875,0.29573056515720153,5,-9.929481135474312
+,0.0,,,,,,,-0.03054158389568329,-0.03628647622341911,0.998076319694519,0.0003,0.02842064,0.2,0.47716981172561646,0.1650390625,0.0736980102956295,8,-9.922763903935751

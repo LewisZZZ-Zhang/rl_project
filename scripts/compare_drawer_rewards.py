@@ -15,9 +15,11 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
     reward_map = {"open_drawer": ("drawer_reach_pull_potential_v1", "reward_train.py"),
                   "place_bowl": ("bowl_reach_place_potential_v1", "bowl_reward_train.py")}
     if reward_variant is not None:
-        if not shaped or task != 'place_bowl' or reward_variant != 'bowl_grasp_clearance_potential_v2':
+        variants={'bowl_grasp_clearance_potential_v2':'grasp_clearance_reward.py',
+                  'bowl_edge_grasp_pose_potential_v3':'grasp_pose_reward.py'}
+        if not shaped or task != 'place_bowl' or reward_variant not in variants:
             raise ValueError('Unsupported explicit reward variant')
-        reward_map[task] = (reward_variant, 'grasp_clearance_reward.py')
+        reward_map[task] = (reward_variant, variants[reward_variant])
     expected_reward = reward_map[task][0] if shaped else "original_sparse"
     if (cfg["reward"] != expected_reward or cfg["task"] != task
             or cfg["observation_mode"] not in ("proprio8", "proprio8_rgb")):
@@ -45,6 +47,11 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                                     ('kl_bowl_train.py', 'parent_experiment_source_sha256')]:
                     if hashes[prefix + 'source/' + source] != cfg[key]:
                         raise ValueError('Inherited reward or parent trainer changed')
+            if 'grasp_pose' in cfg:
+                for name,key in [('grasp_clearance_reward.py','parent_reward_sha256'),
+                                 ('grasp_clearance_train.py','parent_trainer_sha256')]:
+                    if hashes[prefix+'source/'+name]!=cfg['grasp_pose'][key]:
+                        raise ValueError('Inherited grasp reward or trainer changed')
             if 'visual_representation' in cfg:
                 spec = cfg['visual_representation']
                 sources = [('siglip_features.py',spec['source_sha256']),
