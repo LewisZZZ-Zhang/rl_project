@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "training_loop_ast_identical_except_boundary_and_gate": true,
+  "pure_bc_algorithm_byte_identical_except_config_validation": true,
+  "rejected_mutations": 13,
+  "source_sha256": "8b2a85d6415be58982b03dad1205662904d6b8706faf0ccfe9bfb76d204373a4",
+  "ppo_steps": 0,
+  "gradient_updates": 0
+}
