@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "states": 30,
+  "independent_repeated_episodes": 60,
+  "teacher_successes": 29,
+  "teacher_failure_state_ids": [
+    28
+  ],
+  "unique_transitions": 6619,
+  "collection_physical_action_steps": 13238,
+  "ppo_transitions": 0,
+  "policy_observation_keys": [
+    "state",
+    "agentview",
+    "wrist"
+  ],
+  "data_bytes": 50080888,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090"
+}

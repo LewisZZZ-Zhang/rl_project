@@ -1,0 +1,212 @@
+[
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state0.npz",
+    "bytes": 1616139,
+    "sha256": "b2dff18a38dc20d4547cae1c11e841771709a5faa784a38cbd928f61c53e306b",
+    "initial_state_id": 0,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state1.npz",
+    "bytes": 1702163,
+    "sha256": "6ceb0f5b1345a44d28dd214305113effc0d74f9097c7a55a4fa8b7435289c47b",
+    "initial_state_id": 1,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state2.npz",
+    "bytes": 1691873,
+    "sha256": "e231038f064bbc134c66b8e74f7d45872e1f2a1a749718e5d0e7efc25465d7ec",
+    "initial_state_id": 2,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state3.npz",
+    "bytes": 1642240,
+    "sha256": "846073ce1fce35d9d4a8205f465218f131df282acddf822426fb8cd51fa4029c",
+    "initial_state_id": 3,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state4.npz",
+    "bytes": 1669086,
+    "sha256": "9d74a9e7753e57c4dc44cfcb788adeeb0eec9237153d701cb05f8658a12f0c48",
+    "initial_state_id": 4,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state5.npz",
+    "bytes": 1696837,
+    "sha256": "8ca2a7ba700177073fe52e14d4721bb0a469776f8b7f5ec4f9a986148ec4af1a",
+    "initial_state_id": 5,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state6.npz",
+    "bytes": 1775414,
+    "sha256": "e86ff2bdcc793b5ed668ae9df5cb5b3948c72b17b6f69068f67cd357fbe06d9c",
+    "initial_state_id": 6,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state7.npz",
+    "bytes": 1495744,
+    "sha256": "da7a08a4e922002fc2185ef35cb3cd27d6ebe5a8506ce3b54c60662ebb9fef9b",
+    "initial_state_id": 7,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state8.npz",
+    "bytes": 1659330,
+    "sha256": "5f0678d55d8f273ac634ec4abc2fa65081a66c37f5c0b208a5ead5695c1d87f5",
+    "initial_state_id": 8,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state9.npz",
+    "bytes": 1693114,
+    "sha256": "6cf917aec477dc76be524af72877ed0a2660ab17041c7f287852fa20ebe1f85c",
+    "initial_state_id": 9,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state10.npz",
+    "bytes": 1453766,
+    "sha256": "db33846dd18a939c56c239639b861e9115792f18b598788b7838b4d6e9299e53",
+    "initial_state_id": 10,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state11.npz",
+    "bytes": 1782763,
+    "sha256": "05def3dc2903db24c387bc5a4919be065131dfd2421792ef5ae962141fed8199",
+    "initial_state_id": 11,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state12.npz",
+    "bytes": 1610268,
+    "sha256": "c1f8c55b4ceaccf49723c16d52dd14ef38a91eed62504b2654b75a8c78b1f2c8",
+    "initial_state_id": 12,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state13.npz",
+    "bytes": 1620501,
+    "sha256": "e8d90eaf67173169576e1cd50226f04c8bfcc4f4dbde9b2d420463845c71dfbf",
+    "initial_state_id": 13,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state14.npz",
+    "bytes": 1757005,
+    "sha256": "b2955754a0442ad9cfc4b0011cb56f61fa10d134284fe69e0349ef436bb3bc24",
+    "initial_state_id": 14,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state15.npz",
+    "bytes": 1764193,
+    "sha256": "1eb3d4d3fd1fe49748ecac6c2e22849de24b4b0e4ba5e4c55e6daa8c44e60469",
+    "initial_state_id": 15,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state16.npz",
+    "bytes": 1661933,
+    "sha256": "b1023f78d2b192941868d86d38f70617144a10fc59fe020f795785e8b6df87b8",
+    "initial_state_id": 16,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state17.npz",
+    "bytes": 1675308,
+    "sha256": "476155b3ff431b230a1b4174dbd1aee324b2dccc3c356ad5a877b158e0eb56cb",
+    "initial_state_id": 17,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state18.npz",
+    "bytes": 1583993,
+    "sha256": "d47373e3dadba1b98079a152a7c64f86ea772fcf9e44fc38040060be2b325733",
+    "initial_state_id": 18,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state19.npz",
+    "bytes": 1685800,
+    "sha256": "8635e99f8e3e8f5a64a851401320a6d83c5a431fc0e2c8baa5ac5e92427ecb30",
+    "initial_state_id": 19,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state20.npz",
+    "bytes": 1593396,
+    "sha256": "f68784bc9b3edb4970c16d863616e7a424808ca671fc540398938a68be0bfa9b",
+    "initial_state_id": 20,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state21.npz",
+    "bytes": 1677120,
+    "sha256": "aa87d6fc4389dd2a70ec3b547b6045313922c8c7b3e392e119a4a96ca9cf5bd5",
+    "initial_state_id": 21,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state22.npz",
+    "bytes": 1543144,
+    "sha256": "d2fe7b1f7b89741497cf783d7c7f14a198b323ef328f0d976c4616762a7b0037",
+    "initial_state_id": 22,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state23.npz",
+    "bytes": 1868024,
+    "sha256": "e35c4393da65d084ccf7819a9967ff4e6696e17d1b088a1aea12f8af5380db26",
+    "initial_state_id": 23,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state24.npz",
+    "bytes": 1709009,
+    "sha256": "401cccf5ce8faca22d047c0af0309c43a4976de8155fd94b35df8ffab92d6dc7",
+    "initial_state_id": 24,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state25.npz",
+    "bytes": 1682479,
+    "sha256": "16eafd7ede793722b200e63a0b2f437ef07669c9d551d16118a077f5050e8e27",
+    "initial_state_id": 25,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state26.npz",
+    "bytes": 1666584,
+    "sha256": "81061e9b914e3ba820d03e384757b0cbdcb4c5cbc25743a46f7b51aacfffef8d",
+    "initial_state_id": 26,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state27.npz",
+    "bytes": 1707964,
+    "sha256": "2fc1d0b481018566178dacaca16220e0e82926dc74292fb93044f7ff7d401378",
+    "initial_state_id": 27,
+    "success": true
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state28.npz",
+    "bytes": 1820448,
+    "sha256": "678bb6155c966209c17e70ca80527886765650301aba623e80490e4856771068",
+    "initial_state_id": 28,
+    "success": false
+  },
+  {
+    "path": "outputs/bowl_demonstrations/frozen_teacher_v1/state29.npz",
+    "bytes": 1575250,
+    "sha256": "60c2559a0d41dfbd28adb9265b43986bf0d7ec2cc80b97d3fd3c043d73b1352c",
+    "initial_state_id": 29,
+    "success": true
+  }
+]
