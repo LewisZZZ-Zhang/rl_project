@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Exploration replay  |  Bowl placement at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/curriculum/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "ddf5a0ee2ee171064bafb8612cf2432930576cdda649cc13f44aacbfa255fb23",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/curriculum/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "ddf5a0ee2ee171064bafb8612cf2432930576cdda649cc13f44aacbfa255fb23",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "54163f2abd11ac52f1f5d04a1e79d2ec882f9243573c723047eb8f762e5986be"
+  },
+  {
+    "title": "Exploration replay  |  Bowl placement at 501,760 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/curriculum/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "f8af60c9ee8979f8feb0cbc8417522aaa24d5e9e662a754039efeb1bee63934c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/curriculum/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "f8af60c9ee8979f8feb0cbc8417522aaa24d5e9e662a754039efeb1bee63934c",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "a1596e53002a8a2ddb3b7234881a8a3a8ede437d6820e557bdabf82f5179500a"
+  },
+  {
+    "title": "Bowl placement  |  long budget, fixed seed and state",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Original training resets",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Prefix curriculum; original eval",
+        "video": "outputs/curriculum/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "89727f8d8ef484e2461f25d477e4e9dc85291a88df01354e44e6bacbb50741b0",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/demo/paired_state30.mp4",
+    "sha256": "bc498b7410bd0a58c4938fbaaffa57315509e9adb2b553a9ecb893583770c6eb"
+  },
+  {
+    "title": "Bowl placement progress  |  long budget",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/curriculum/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "ddf5a0ee2ee171064bafb8612cf2432930576cdda649cc13f44aacbfa255fb23",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/curriculum/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "f8af60c9ee8979f8feb0cbc8417522aaa24d5e9e662a754039efeb1bee63934c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/curriculum/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "89727f8d8ef484e2461f25d477e4e9dc85291a88df01354e44e6bacbb50741b0",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/demo/progress_state30.mp4",
+    "sha256": "04467f1f0ad06da7574f95019b755a28908dc2b952536bc17f9d56c55c591767"
+  }
+]

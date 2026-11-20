@@ -195,6 +195,23 @@ def append_curriculum_results(text):
     for (stage,prefix),r in sorted(combined.items()):
         section+=(f"| {stage+1} | {prefix} | {r['resets']:,} | {r['completed_episodes']:,} | {r['successes']:,} | "
                   f"{r['completed_policy_steps']+r['partial_policy_steps']:,} | {r['teacher_steps']:,} |\n")
+    section+='\n各 seed 的辅助起点训练成功/完成回合如下；这是各阶段训练期间的累计表现，不是最终模型在辅助起点上的重新评估。\n\n'
+    section+='| Seed | 前缀 200 | 前缀 160 | 前缀 100 | 前缀 40 |\n|---|---:|---:|---:|---:|\n'
+    for seed,rows in data['distribution'].items():
+        cells=[]
+        for prefix in (200,160,100,40):
+            chosen=[r for r in rows if r['prefix_steps']==prefix]
+            successes=sum(r['successes'] for r in chosen)
+            episodes=sum(r['completed_episodes'] for r in chosen)
+            cells.append(f'{successes:,}/{episodes:,}')
+        section+=f'| {seed} | '+' | '.join(cells)+' |\n'
+    first=[r for (stage,prefix),r in combined.items() if stage==0]
+    first_steps=sum(r['completed_policy_steps']+r['partial_policy_steps'] for r in first)
+    original=combined[(0,0)]
+    original_steps=original['completed_policy_steps']+original['partial_policy_steps']
+    section+=(f'\n第一阶段原始起点占 {original_steps:,}/{first_steps:,} 个 PPO 转移（{100*original_steps/first_steps:.1f}%），'
+              '远高于按 reset 计的 20% 抽样概率。课程仍按预定步数推进，不以阶段成功率调整。'
+              '这提示实际数据分配和阶段间迁移值得后续受控比较；本轮未单独识别学习不足、遗忘与起点分布变化的作用。\n')
     section+='''
 | Seed | PPO 转移 | 额外教师动作步数 | 方法 11 累计日志分钟 | 方法 12 累计日志分钟 |
 |---|---:|---:|---:|---:|

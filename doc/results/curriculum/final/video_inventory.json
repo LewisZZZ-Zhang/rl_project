@@ -1,0 +1,137 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "658bce2628bfdb9cebc371dad7103ed46cd1f02ba7e3e5fe2792a5a9c111adb5"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "bffbb813f568c187ba11b888d0a6076feaece8ad0c6330ba6490514de2756511"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 1003520,
+    "frames": 251,
+    "sha256": "4031f54c11c6be900a7bd4af3ad2a1ed75e1f6317efa80cb2c164ed3ef01d697"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "d0b2171ba38b97573f73d7c9a9b63f4603c659be15951d50f91caca86ee68d96"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "8a6df0c8e638196f064154ec339ae906489b423b71d5e1f9b8db82d75ea0e154"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "2a518b94c87198b001f8af246a253335696b985afcae842cc37810492067e246"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "fe8fb302e308f6b68e337e9a8bdbdaeccf9a61efb902e5f7fc5eaa7773226fca"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "275f76f5ed3826cb19535ddd1db72667d6c591a9121c348a38fbe87a7ee8ecd0"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step100352_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 100352,
+    "frames": 251,
+    "sha256": "42e3596fe76c0a9a94156c9a58c0be0a978adbb3702c840249ecededbf8f963d"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "ba2ffd2c5149a0d2bfe2d0ca8ca19f3464c9d862e6be68fb53922fb5fcc3abc2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "cccdcaf0ce57f5782d6140edfafa811b4cdde709f933bf772de0f0d03233b1ad"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "deterministic",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "137509734ee267c1440a4aabc817fa7bbc80b2cd1754cad271ce9e75cf1b9482"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "fcdb7641e93cdca2cbbf669dab1974c471d883734a564d8befafac15dbc61ed8"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "9d275f2be5891964c181261efb46d5e0d401358adb694c4181db7c45d3aaf5af"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/curriculum/formal/rollouts/step501760_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "action_mode": "sampled",
+    "checkpoint_steps": 501760,
+    "frames": 251,
+    "sha256": "3fbc7bf64deb64df649f524c8b56bc83fb89c81e87f08a40cdbaa76a821ef7b4"
+  }
+]

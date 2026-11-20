@@ -1,0 +1,268 @@
+{
+  "pdf": "doc/REPORT.pdf",
+  "pdf_sha256": "fcaa988065141353a48d9717d2df0e53c0c1d3a1b3ad7c748e096cc5233e7d09",
+  "verification_host": "nyushrobo5090",
+  "page_count": 42,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 1200,
+      "image_objects": 0,
+      "maximum_channel_stddev": 33.613899117283566
+    },
+    {
+      "page": 2,
+      "text_characters": 1179,
+      "image_objects": 0,
+      "maximum_channel_stddev": 29.152835266362604
+    },
+    {
+      "page": 3,
+      "text_characters": 1021,
+      "image_objects": 0,
+      "maximum_channel_stddev": 24.80095895242405
+    },
+    {
+      "page": 4,
+      "text_characters": 943,
+      "image_objects": 0,
+      "maximum_channel_stddev": 27.519020694068388
+    },
+    {
+      "page": 5,
+      "text_characters": 439,
+      "image_objects": 1,
+      "maximum_channel_stddev": 22.704661099641147
+    },
+    {
+      "page": 6,
+      "text_characters": 12,
+      "image_objects": 2,
+      "maximum_channel_stddev": 25.84933736147146
+    },
+    {
+      "page": 7,
+      "text_characters": 13,
+      "image_objects": 2,
+      "maximum_channel_stddev": 23.56798524751718
+    },
+    {
+      "page": 8,
+      "text_characters": 126,
+      "image_objects": 1,
+      "maximum_channel_stddev": 21.879026546918887
+    },
+    {
+      "page": 9,
+      "text_characters": 6,
+      "image_objects": 2,
+      "maximum_channel_stddev": 90.37025574976043
+    },
+    {
+      "page": 10,
+      "text_characters": 583,
+      "image_objects": 1,
+      "maximum_channel_stddev": 22.312575146161503
+    },
+    {
+      "page": 11,
+      "text_characters": 386,
+      "image_objects": 2,
+      "maximum_channel_stddev": 21.8158414900321
+    },
+    {
+      "page": 12,
+      "text_characters": 441,
+      "image_objects": 2,
+      "maximum_channel_stddev": 22.585008882008072
+    },
+    {
+      "page": 13,
+      "text_characters": 127,
+      "image_objects": 2,
+      "maximum_channel_stddev": 27.504318677828138
+    },
+    {
+      "page": 14,
+      "text_characters": 1201,
+      "image_objects": 0,
+      "maximum_channel_stddev": 27.768681855364623
+    },
+    {
+      "page": 15,
+      "text_characters": 752,
+      "image_objects": 2,
+      "maximum_channel_stddev": 26.87622519972798
+    },
+    {
+      "page": 16,
+      "text_characters": 1233,
+      "image_objects": 0,
+      "maximum_channel_stddev": 32.226366901357814
+    },
+    {
+      "page": 17,
+      "text_characters": 707,
+      "image_objects": 1,
+      "maximum_channel_stddev": 28.25696957164803
+    },
+    {
+      "page": 18,
+      "text_characters": 945,
+      "image_objects": 0,
+      "maximum_channel_stddev": 25.996809494846094
+    },
+    {
+      "page": 19,
+      "text_characters": 501,
+      "image_objects": 1,
+      "maximum_channel_stddev": 81.91598170907994
+    },
+    {
+      "page": 20,
+      "text_characters": 169,
+      "image_objects": 2,
+      "maximum_channel_stddev": 22.567150458164353
+    },
+    {
+      "page": 21,
+      "text_characters": 1225,
+      "image_objects": 0,
+      "maximum_channel_stddev": 29.59048393829563
+    },
+    {
+      "page": 22,
+      "text_characters": 656,
+      "image_objects": 1,
+      "maximum_channel_stddev": 32.42765830317071
+    },
+    {
+      "page": 23,
+      "text_characters": 1069,
+      "image_objects": 0,
+      "maximum_channel_stddev": 28.57747592862585
+    },
+    {
+      "page": 24,
+      "text_characters": 1224,
+      "image_objects": 0,
+      "maximum_channel_stddev": 30.004685944535456
+    },
+    {
+      "page": 25,
+      "text_characters": 607,
+      "image_objects": 1,
+      "maximum_channel_stddev": 31.458402389161478
+    },
+    {
+      "page": 26,
+      "text_characters": 1166,
+      "image_objects": 0,
+      "maximum_channel_stddev": 30.334422644165986
+    },
+    {
+      "page": 27,
+      "text_characters": 871,
+      "image_objects": 0,
+      "maximum_channel_stddev": 24.958380417378567
+    },
+    {
+      "page": 28,
+      "text_characters": 611,
+      "image_objects": 1,
+      "maximum_channel_stddev": 36.04455572897475
+    },
+    {
+      "page": 29,
+      "text_characters": 1112,
+      "image_objects": 0,
+      "maximum_channel_stddev": 28.510555823023623
+    },
+    {
+      "page": 30,
+      "text_characters": 418,
+      "image_objects": 1,
+      "maximum_channel_stddev": 37.86521824978704
+    },
+    {
+      "page": 31,
+      "text_characters": 961,
+      "image_objects": 0,
+      "maximum_channel_stddev": 27.32918156431921
+    },
+    {
+      "page": 32,
+      "text_characters": 989,
+      "image_objects": 2,
+      "maximum_channel_stddev": 56.72351129205406
+    },
+    {
+      "page": 33,
+      "text_characters": 521,
+      "image_objects": 1,
+      "maximum_channel_stddev": 30.732973537687027
+    },
+    {
+      "page": 34,
+      "text_characters": 985,
+      "image_objects": 0,
+      "maximum_channel_stddev": 26.81307503145535
+    },
+    {
+      "page": 35,
+      "text_characters": 1316,
+      "image_objects": 0,
+      "maximum_channel_stddev": 32.305535744322384
+    },
+    {
+      "page": 36,
+      "text_characters": 908,
+      "image_objects": 0,
+      "maximum_channel_stddev": 25.249354230076392
+    },
+    {
+      "page": 37,
+      "text_characters": 502,
+      "image_objects": 1,
+      "maximum_channel_stddev": 30.687662959128996
+    },
+    {
+      "page": 38,
+      "text_characters": 1173,
+      "image_objects": 0,
+      "maximum_channel_stddev": 28.940282295147536
+    },
+    {
+      "page": 39,
+      "text_characters": 1141,
+      "image_objects": 0,
+      "maximum_channel_stddev": 30.31644386020499
+    },
+    {
+      "page": 40,
+      "text_characters": 526,
+      "image_objects": 1,
+      "maximum_channel_stddev": 30.12919306923178
+    },
+    {
+      "page": 41,
+      "text_characters": 983,
+      "image_objects": 0,
+      "maximum_channel_stddev": 25.803639700921465
+    },
+    {
+      "page": 42,
+      "text_characters": 144,
+      "image_objects": 0,
+      "maximum_channel_stddev": 10.112779213776186
+    }
+  ],
+  "expected_text": [
+    "2,837,300",
+    "51,132,416",
+    "1,475/2,019"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}

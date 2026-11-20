@@ -1,0 +1,278 @@
+{
+  "701": [
+    {
+      "stage": 0,
+      "prefix_steps": 0,
+      "resets": 713,
+      "completed_episodes": 713,
+      "successes": 0,
+      "completed_policy_steps": 178250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 0,
+      "prefix_steps": 200,
+      "resets": 2956,
+      "completed_episodes": 2956,
+      "successes": 2802,
+      "completed_policy_steps": 22832,
+      "partial_policy_steps": 0,
+      "teacher_steps": 591200
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 0,
+      "resets": 537,
+      "completed_episodes": 537,
+      "successes": 0,
+      "completed_policy_steps": 134250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 160,
+      "resets": 2019,
+      "completed_episodes": 2019,
+      "successes": 1475,
+      "completed_policy_steps": 66896,
+      "partial_policy_steps": 0,
+      "teacher_steps": 323040
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 0,
+      "resets": 234,
+      "completed_episodes": 234,
+      "successes": 0,
+      "completed_policy_steps": 58500,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 100,
+      "resets": 945,
+      "completed_episodes": 945,
+      "successes": 0,
+      "completed_policy_steps": 141750,
+      "partial_policy_steps": 0,
+      "teacher_steps": 94500
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 0,
+      "resets": 190,
+      "completed_episodes": 190,
+      "successes": 0,
+      "completed_policy_steps": 47500,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 40,
+      "resets": 729,
+      "completed_episodes": 729,
+      "successes": 0,
+      "completed_policy_steps": 153090,
+      "partial_policy_steps": 0,
+      "teacher_steps": 29160
+    },
+    {
+      "stage": 4,
+      "prefix_steps": 0,
+      "resets": 804,
+      "completed_episodes": 800,
+      "successes": 0,
+      "completed_policy_steps": 200000,
+      "partial_policy_steps": 452,
+      "teacher_steps": 0
+    }
+  ],
+  "702": [
+    {
+      "stage": 0,
+      "prefix_steps": 0,
+      "resets": 701,
+      "completed_episodes": 701,
+      "successes": 0,
+      "completed_policy_steps": 175250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 0,
+      "prefix_steps": 200,
+      "resets": 2912,
+      "completed_episodes": 2912,
+      "successes": 2733,
+      "completed_policy_steps": 25793,
+      "partial_policy_steps": 0,
+      "teacher_steps": 582400
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 0,
+      "resets": 343,
+      "completed_episodes": 343,
+      "successes": 0,
+      "completed_policy_steps": 85750,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 160,
+      "resets": 1279,
+      "completed_episodes": 1279,
+      "successes": 3,
+      "completed_policy_steps": 114948,
+      "partial_policy_steps": 0,
+      "teacher_steps": 204640
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 0,
+      "resets": 231,
+      "completed_episodes": 231,
+      "successes": 0,
+      "completed_policy_steps": 57750,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 100,
+      "resets": 955,
+      "completed_episodes": 955,
+      "successes": 0,
+      "completed_policy_steps": 143250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 95500
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 0,
+      "resets": 178,
+      "completed_episodes": 178,
+      "successes": 0,
+      "completed_policy_steps": 44500,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 40,
+      "resets": 743,
+      "completed_episodes": 743,
+      "successes": 0,
+      "completed_policy_steps": 156030,
+      "partial_policy_steps": 0,
+      "teacher_steps": 29720
+    },
+    {
+      "stage": 4,
+      "prefix_steps": 0,
+      "resets": 803,
+      "completed_episodes": 799,
+      "successes": 0,
+      "completed_policy_steps": 199750,
+      "partial_policy_steps": 499,
+      "teacher_steps": 0
+    }
+  ],
+  "703": [
+    {
+      "stage": 0,
+      "prefix_steps": 0,
+      "resets": 709,
+      "completed_episodes": 709,
+      "successes": 0,
+      "completed_policy_steps": 177250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 0,
+      "prefix_steps": 200,
+      "resets": 2788,
+      "completed_episodes": 2788,
+      "successes": 2630,
+      "completed_policy_steps": 24111,
+      "partial_policy_steps": 0,
+      "teacher_steps": 557600
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 0,
+      "resets": 341,
+      "completed_episodes": 341,
+      "successes": 0,
+      "completed_policy_steps": 85250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 1,
+      "prefix_steps": 160,
+      "resets": 1290,
+      "completed_episodes": 1290,
+      "successes": 16,
+      "completed_policy_steps": 115055,
+      "partial_policy_steps": 0,
+      "teacher_steps": 206400
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 0,
+      "resets": 242,
+      "completed_episodes": 242,
+      "successes": 0,
+      "completed_policy_steps": 60500,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 2,
+      "prefix_steps": 100,
+      "resets": 935,
+      "completed_episodes": 935,
+      "successes": 0,
+      "completed_policy_steps": 140250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 93500
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 0,
+      "resets": 181,
+      "completed_episodes": 181,
+      "successes": 0,
+      "completed_policy_steps": 45250,
+      "partial_policy_steps": 0,
+      "teacher_steps": 0
+    },
+    {
+      "stage": 3,
+      "prefix_steps": 40,
+      "resets": 741,
+      "completed_episodes": 741,
+      "successes": 0,
+      "completed_policy_steps": 155610,
+      "partial_policy_steps": 0,
+      "teacher_steps": 29640
+    },
+    {
+      "stage": 4,
+      "prefix_steps": 0,
+      "resets": 803,
+      "completed_episodes": 799,
+      "successes": 0,
+      "completed_policy_steps": 199750,
+      "partial_policy_steps": 494,
+      "teacher_steps": 0
+    }
+  ]
+}

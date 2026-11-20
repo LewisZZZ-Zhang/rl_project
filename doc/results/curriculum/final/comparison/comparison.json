@@ -1,0 +1,335 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027705534,
+        "last_logged_action_std": 0.9126835465431213,
+        "last_logged_clip_fraction": 0.10267857142857142
+      },
+      "treatment": {
+        "training_episodes": 9123,
+        "training_successes": 4277,
+        "first_native_success_step": 20,
+        "training_initialization": {
+          "verified": true,
+          "groups": {
+            "200": {
+              "episodes": 2956,
+              "successes": 2802,
+              "policy_steps": 22832
+            },
+            "160": {
+              "episodes": 2019,
+              "successes": 1475,
+              "policy_steps": 66896
+            },
+            "100": {
+              "episodes": 945,
+              "successes": 0,
+              "policy_steps": 141750
+            },
+            "40": {
+              "episodes": 729,
+              "successes": 0,
+              "policy_steps": 153090
+            },
+            "0": {
+              "episodes": 2474,
+              "successes": 0,
+              "policy_steps": 618500
+            }
+          },
+          "workers": [
+            {
+              "worker": 0,
+              "learner_steps": 250880,
+              "teacher_steps": 242160,
+              "teacher_seconds": 1381.3224358949228,
+              "resets": 2197,
+              "physical_action_steps": 493040,
+              "completed_episodes": 2196,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 1,
+              "learner_steps": 250880,
+              "teacher_steps": 280820,
+              "teacher_seconds": 1602.5180203789496,
+              "resets": 2388,
+              "physical_action_steps": 531700,
+              "completed_episodes": 2387,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 2,
+              "learner_steps": 250880,
+              "teacher_steps": 259220,
+              "teacher_seconds": 1487.4526892242138,
+              "resets": 2278,
+              "physical_action_steps": 510100,
+              "completed_episodes": 2277,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 3,
+              "learner_steps": 250880,
+              "teacher_steps": 255700,
+              "teacher_seconds": 1462.464122544683,
+              "resets": 2264,
+              "physical_action_steps": 506580,
+              "completed_episodes": 2263,
+              "unfinished_episode": true
+            }
+          ],
+          "policy_steps": 1003520,
+          "teacher_steps": 1037900,
+          "teacher_worker_seconds": 5933.757268042769,
+          "original_start_episodes": 2474,
+          "original_start_successes": 0,
+          "assisted_start_episodes": 6649,
+          "assisted_start_successes": 4277,
+          "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+        },
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028729633499999997,
+        "last_logged_action_std": 0.8863603472709656,
+        "last_logged_clip_fraction": 0.12677556818181818,
+        "optimizer_steps": {
+          "optimizer_steps": 10276,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 3151
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028654039,
+        "last_logged_action_std": 0.9010688662528992,
+        "last_logged_clip_fraction": 0.09326171875
+      },
+      "treatment": {
+        "training_episodes": 8141,
+        "training_successes": 2736,
+        "first_native_success_step": 28,
+        "training_initialization": {
+          "verified": true,
+          "groups": {
+            "200": {
+              "episodes": 2912,
+              "successes": 2733,
+              "policy_steps": 25793
+            },
+            "160": {
+              "episodes": 1279,
+              "successes": 3,
+              "policy_steps": 114948
+            },
+            "100": {
+              "episodes": 955,
+              "successes": 0,
+              "policy_steps": 143250
+            },
+            "40": {
+              "episodes": 743,
+              "successes": 0,
+              "policy_steps": 156030
+            },
+            "0": {
+              "episodes": 2252,
+              "successes": 0,
+              "policy_steps": 563000
+            }
+          },
+          "workers": [
+            {
+              "worker": 0,
+              "learner_steps": 250880,
+              "teacher_steps": 248280,
+              "teacher_seconds": 1404.5992227202514,
+              "resets": 2136,
+              "physical_action_steps": 499160,
+              "completed_episodes": 2135,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 1,
+              "learner_steps": 250880,
+              "teacher_steps": 228880,
+              "teacher_seconds": 1312.2766980610904,
+              "resets": 2042,
+              "physical_action_steps": 479760,
+              "completed_episodes": 2041,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 2,
+              "learner_steps": 250880,
+              "teacher_steps": 221260,
+              "teacher_seconds": 1264.34218033863,
+              "resets": 2002,
+              "physical_action_steps": 472140,
+              "completed_episodes": 2001,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 3,
+              "learner_steps": 250880,
+              "teacher_steps": 213840,
+              "teacher_seconds": 1218.405898828234,
+              "resets": 1965,
+              "physical_action_steps": 464720,
+              "completed_episodes": 1964,
+              "unfinished_episode": true
+            }
+          ],
+          "policy_steps": 1003520,
+          "teacher_steps": 912260,
+          "teacher_worker_seconds": 5199.623999948206,
+          "original_start_episodes": 2252,
+          "original_start_successes": 0,
+          "assisted_start_episodes": 5889,
+          "assisted_start_successes": 2736,
+          "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+        },
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0286254295,
+        "last_logged_action_std": 0.8934723138809204,
+        "last_logged_clip_fraction": 0.15959821428571427,
+        "optimizer_steps": {
+          "optimizer_steps": 9580,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 3010
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0280400105,
+        "last_logged_action_std": 0.9085280895233154,
+        "last_logged_clip_fraction": 0.12434895833333333
+      },
+      "treatment": {
+        "training_episodes": 8026,
+        "training_successes": 2646,
+        "first_native_success_step": 20,
+        "training_initialization": {
+          "verified": true,
+          "groups": {
+            "200": {
+              "episodes": 2788,
+              "successes": 2630,
+              "policy_steps": 24111
+            },
+            "160": {
+              "episodes": 1290,
+              "successes": 16,
+              "policy_steps": 115055
+            },
+            "100": {
+              "episodes": 935,
+              "successes": 0,
+              "policy_steps": 140250
+            },
+            "40": {
+              "episodes": 741,
+              "successes": 0,
+              "policy_steps": 155610
+            },
+            "0": {
+              "episodes": 2272,
+              "successes": 0,
+              "policy_steps": 568000
+            }
+          },
+          "workers": [
+            {
+              "worker": 0,
+              "learner_steps": 250880,
+              "teacher_steps": 229720,
+              "teacher_seconds": 1299.9334302188363,
+              "resets": 2048,
+              "physical_action_steps": 480600,
+              "completed_episodes": 2047,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 1,
+              "learner_steps": 250880,
+              "teacher_steps": 222740,
+              "teacher_seconds": 1263.899883804319,
+              "resets": 2010,
+              "physical_action_steps": 473620,
+              "completed_episodes": 2009,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 2,
+              "learner_steps": 250880,
+              "teacher_steps": 215060,
+              "teacher_seconds": 1215.105606630852,
+              "resets": 1973,
+              "physical_action_steps": 465940,
+              "completed_episodes": 1972,
+              "unfinished_episode": true
+            },
+            {
+              "worker": 3,
+              "learner_steps": 250880,
+              "teacher_steps": 219620,
+              "teacher_seconds": 1239.8602121314616,
+              "resets": 1999,
+              "physical_action_steps": 470500,
+              "completed_episodes": 1998,
+              "unfinished_episode": true
+            }
+          ],
+          "policy_steps": 1003520,
+          "teacher_steps": 887140,
+          "teacher_worker_seconds": 5018.799132785469,
+          "original_start_episodes": 2272,
+          "original_start_successes": 0,
+          "assisted_start_episodes": 5754,
+          "assisted_start_successes": 2646,
+          "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+        },
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0284006295,
+        "last_logged_action_std": 0.8897798657417297,
+        "last_logged_clip_fraction": 0.10993303571428571,
+        "optimizer_steps": {
+          "optimizer_steps": 8975,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2868
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "f65fc3d89686208687d2b6cb74d310328ba57e4d0f46c09bdba03f37565ae14a",
+  "treatment_summary_sha256": "19b08665b8fc47e15ceb8d8f00ad133970ad8ce62df2e6387326f69a8cc136a0",
+  "curriculum_note": "Training counts mix original and assisted starts; each seed includes an explicit breakdown and extra teacher costs. Primary validation always starts at original states without teacher actions."
+}

@@ -1,0 +1,529 @@
+{
+  "config": {
+    "phase": "exploratory",
+    "task": "place_bowl",
+    "seeds": [
+      701,
+      702,
+      703
+    ],
+    "steps": 1003520,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 100352,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "bowl_edge_grasp_pose_potential_v3",
+    "observation_dim": 8,
+    "observation_mode": "proprio8_rgb",
+    "device": "cuda",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "retained_steps": [
+      100352,
+      501760
+    ],
+    "reward_source_sha256": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "terminal_reward_source_sha256": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "source_config": "configs/reward-place-bowl-visual-long.json",
+    "source_config_sha256": "ca50e231581f66bf6ff546225e7bd701967d0e4ed3aa54318b5a0d60c10e0228",
+    "source_fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cu124",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "engineering_smoke": false,
+    "experiment": "bowl_prefix_curriculum_target_kl_v1",
+    "target_kl": 0.02,
+    "control_config": "configs/native-5090/grasp-pose/formal.json",
+    "control_config_sha256": "bf2613cfc5182b9e1d7493c0db7b7faf8e16141caaf1bd0c633af7f060f12e2f",
+    "control_runs": "outputs/grasp_pose/formal/runs",
+    "control_manifest_sha256": {
+      "701": "d269b6b1c32725e0951590f324e857d8d900940bca052f0f87a88e689c69ea59",
+      "702": "e2da9aaf8707e14342dcd2db7053d93fa58e7127e8a856205cc0e23e07a42d35",
+      "703": "f8198d415d852afd0bef675ecf9041d640ac3686ba5a5920de8d0cb583f628ff"
+    },
+    "ppo_parameters": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_kwargs": {
+          "cnn_output_dim": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "experiment_source_sha256": "1836c55e59661f49b00eae80ca55a04b426ee36630162db7f67e8547eb6fa510",
+    "base_reward_source_sha256": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+    "parent_experiment_source_sha256": "f72b4cfc949ddcc491eefd04873e6126c561de009f2ad6d42183e9516296c3d6",
+    "grasp_pose": {
+      "kind": "world_edge_position_and_symmetric_downward_orientation",
+      "world_offset_m": [
+        0.04,
+        0.0,
+        0.015
+      ],
+      "target_rotations": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      ],
+      "orientation_score": "(1+max_cosine_to_equivalent_target)/2",
+      "reach_scale_m": 0.18,
+      "component_weights": {
+        "reach": 0.2,
+        "grasp": 0.25,
+        "clearance": 0.25,
+        "place": 0.3
+      },
+      "parent_reward_sha256": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "parent_trainer_sha256": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322"
+    },
+    "curriculum": {
+      "kind": "fixed_scripted_prefix_reverse_curriculum_v1",
+      "prefix_steps": [
+        200,
+        160,
+        100,
+        40,
+        0
+      ],
+      "progress": "worker_learner_steps / (total_policy_steps / envs)",
+      "equal_budget_stages": 5,
+      "original_start_probability_before_final_stage": 0.2,
+      "final_stage_original_start_probability": 1.0,
+      "stage_update": "at_episode_reset",
+      "original_training_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "filter_failed_teacher_states": false,
+      "teacher_actions_in_ppo_rollout": false,
+      "teacher_rewards_in_training_return": false,
+      "physical_horizon_includes_prefix": true,
+      "validation_prefix_steps": 0,
+      "teacher_camera_observations_discarded": true,
+      "source_sha256": "3edd5ab1e7c0351c4cfef8ec78ba62370d1bd27329ee33e4cf7228245f020439",
+      "audit_source_sha256": "90633d51c14933e2055046edad13afa75040731df2142bd646707607006712ff",
+      "parent_trainer_sha256": "1b99561572a6acfdd0491e171e70c26405cf7935da4f5020b8888ef47220ba07",
+      "scripted_reference_sha256": "bbb1df65030f57bca387cfabc17c21d10c214f3ae99d8ba029818f2cbdb513d5"
+    }
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.38478654223261727,
+      "goal_gap_unit": "m_to_region_center",
+      "training_episodes": 9123,
+      "training_successes": 4277,
+      "checkpoint_sha256": {
+        "final_model.zip": "89727f8d8ef484e2461f25d477e4e9dc85291a88df01354e44e6bacbb50741b0",
+        "final_vecnormalize.pkl": "ea9f3afda12e993cace71c48aa2f2d7bb8e03c9c4c698c8b1b38eb8b8a104fa3"
+      },
+      "training_initialization": {
+        "verified": true,
+        "groups": {
+          "200": {
+            "episodes": 2956,
+            "successes": 2802,
+            "policy_steps": 22832
+          },
+          "160": {
+            "episodes": 2019,
+            "successes": 1475,
+            "policy_steps": 66896
+          },
+          "100": {
+            "episodes": 945,
+            "successes": 0,
+            "policy_steps": 141750
+          },
+          "40": {
+            "episodes": 729,
+            "successes": 0,
+            "policy_steps": 153090
+          },
+          "0": {
+            "episodes": 2474,
+            "successes": 0,
+            "policy_steps": 618500
+          }
+        },
+        "workers": [
+          {
+            "worker": 0,
+            "learner_steps": 250880,
+            "teacher_steps": 242160,
+            "teacher_seconds": 1381.3224358949228,
+            "resets": 2197,
+            "physical_action_steps": 493040,
+            "completed_episodes": 2196,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 1,
+            "learner_steps": 250880,
+            "teacher_steps": 280820,
+            "teacher_seconds": 1602.5180203789496,
+            "resets": 2388,
+            "physical_action_steps": 531700,
+            "completed_episodes": 2387,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 2,
+            "learner_steps": 250880,
+            "teacher_steps": 259220,
+            "teacher_seconds": 1487.4526892242138,
+            "resets": 2278,
+            "physical_action_steps": 510100,
+            "completed_episodes": 2277,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 3,
+            "learner_steps": 250880,
+            "teacher_steps": 255700,
+            "teacher_seconds": 1462.464122544683,
+            "resets": 2264,
+            "physical_action_steps": 506580,
+            "completed_episodes": 2263,
+            "unfinished_episode": true
+          }
+        ],
+        "policy_steps": 1003520,
+        "teacher_steps": 1037900,
+        "teacher_worker_seconds": 5933.757268042769,
+        "original_start_episodes": 2474,
+        "original_start_successes": 0,
+        "assisted_start_episodes": 6649,
+        "assisted_start_successes": 4277,
+        "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+      }
+    },
+    {
+      "seed": 702,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.32818043785448114,
+      "goal_gap_unit": "m_to_region_center",
+      "training_episodes": 8141,
+      "training_successes": 2736,
+      "checkpoint_sha256": {
+        "final_model.zip": "a1020a52fd53be71982293366ad1dd8a53e7183483d63afc5dfe907a496567df",
+        "final_vecnormalize.pkl": "2a5e2c85c472196315002a4c3da16b3457762bfd20c9455aa78660b74160e405"
+      },
+      "training_initialization": {
+        "verified": true,
+        "groups": {
+          "200": {
+            "episodes": 2912,
+            "successes": 2733,
+            "policy_steps": 25793
+          },
+          "160": {
+            "episodes": 1279,
+            "successes": 3,
+            "policy_steps": 114948
+          },
+          "100": {
+            "episodes": 955,
+            "successes": 0,
+            "policy_steps": 143250
+          },
+          "40": {
+            "episodes": 743,
+            "successes": 0,
+            "policy_steps": 156030
+          },
+          "0": {
+            "episodes": 2252,
+            "successes": 0,
+            "policy_steps": 563000
+          }
+        },
+        "workers": [
+          {
+            "worker": 0,
+            "learner_steps": 250880,
+            "teacher_steps": 248280,
+            "teacher_seconds": 1404.5992227202514,
+            "resets": 2136,
+            "physical_action_steps": 499160,
+            "completed_episodes": 2135,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 1,
+            "learner_steps": 250880,
+            "teacher_steps": 228880,
+            "teacher_seconds": 1312.2766980610904,
+            "resets": 2042,
+            "physical_action_steps": 479760,
+            "completed_episodes": 2041,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 2,
+            "learner_steps": 250880,
+            "teacher_steps": 221260,
+            "teacher_seconds": 1264.34218033863,
+            "resets": 2002,
+            "physical_action_steps": 472140,
+            "completed_episodes": 2001,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 3,
+            "learner_steps": 250880,
+            "teacher_steps": 213840,
+            "teacher_seconds": 1218.405898828234,
+            "resets": 1965,
+            "physical_action_steps": 464720,
+            "completed_episodes": 1964,
+            "unfinished_episode": true
+          }
+        ],
+        "policy_steps": 1003520,
+        "teacher_steps": 912260,
+        "teacher_worker_seconds": 5199.623999948206,
+        "original_start_episodes": 2252,
+        "original_start_successes": 0,
+        "assisted_start_episodes": 5889,
+        "assisted_start_successes": 2736,
+        "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+      }
+    },
+    {
+      "seed": 703,
+      "steps": 1003520,
+      "parameter_count": 997711,
+      "actual_model_steps": 1003520,
+      "actual_observation_space": "Dict('agentview': Box(0, 255, (3, 84, 84), uint8), 'state': Box(-inf, inf, (8,), float32), 'wrist': Box(0, 255, (3, 84, 84), uint8))",
+      "success_rate": 0.0,
+      "mean_goal_gap": 0.36766876413306326,
+      "goal_gap_unit": "m_to_region_center",
+      "training_episodes": 8026,
+      "training_successes": 2646,
+      "checkpoint_sha256": {
+        "final_model.zip": "295c219a6711962a4fbc61afdf60471e77d11867f6666074b8356caba7c96660",
+        "final_vecnormalize.pkl": "6bd833f1a9b94c0dd3cff3e20032cc30943625c49e88e6665f6c9feb08210525"
+      },
+      "training_initialization": {
+        "verified": true,
+        "groups": {
+          "200": {
+            "episodes": 2788,
+            "successes": 2630,
+            "policy_steps": 24111
+          },
+          "160": {
+            "episodes": 1290,
+            "successes": 16,
+            "policy_steps": 115055
+          },
+          "100": {
+            "episodes": 935,
+            "successes": 0,
+            "policy_steps": 140250
+          },
+          "40": {
+            "episodes": 741,
+            "successes": 0,
+            "policy_steps": 155610
+          },
+          "0": {
+            "episodes": 2272,
+            "successes": 0,
+            "policy_steps": 568000
+          }
+        },
+        "workers": [
+          {
+            "worker": 0,
+            "learner_steps": 250880,
+            "teacher_steps": 229720,
+            "teacher_seconds": 1299.9334302188363,
+            "resets": 2048,
+            "physical_action_steps": 480600,
+            "completed_episodes": 2047,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 1,
+            "learner_steps": 250880,
+            "teacher_steps": 222740,
+            "teacher_seconds": 1263.899883804319,
+            "resets": 2010,
+            "physical_action_steps": 473620,
+            "completed_episodes": 2009,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 2,
+            "learner_steps": 250880,
+            "teacher_steps": 215060,
+            "teacher_seconds": 1215.105606630852,
+            "resets": 1973,
+            "physical_action_steps": 465940,
+            "completed_episodes": 1972,
+            "unfinished_episode": true
+          },
+          {
+            "worker": 3,
+            "learner_steps": 250880,
+            "teacher_steps": 219620,
+            "teacher_seconds": 1239.8602121314616,
+            "resets": 1999,
+            "physical_action_steps": 470500,
+            "completed_episodes": 1998,
+            "unfinished_episode": true
+          }
+        ],
+        "policy_steps": 1003520,
+        "teacher_steps": 887140,
+        "teacher_worker_seconds": 5018.799132785469,
+        "original_start_episodes": 2272,
+        "original_start_successes": 0,
+        "assisted_start_episodes": 5754,
+        "assisted_start_successes": 2646,
+        "note": "Training success is separated by reset initialization; primary evaluation uses original validation states only."
+      }
+    }
+  ],
+  "mean_success_rate": 0.0,
+  "sample_std_success_rate": 0.0,
+  "stable_pass": false,
+  "observed_feasible": false,
+  "feasibility_evidence": [],
+  "feasibility_note": "Exploratory task progression uses any scheduled checkpoint >=80%; primary results remain all final checkpoints.",
+  "selection": "all fixed-budget final checkpoints",
+  "test_evaluated": false
+}

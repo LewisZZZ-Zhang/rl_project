@@ -14,7 +14,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <h2>文稿状态</h2>
 <p>2026-11-19，完整复现结果版。全部 <strong>47 次独立训练、23,435,264 个训练环境转移</strong>已完成，逐阶段审计、四组配对检查和录像流程通过。原始运行生成 <strong>147 段视频</strong>。本文的效果表和图只使用 galaxea-5090 的重新训练结果，旧工作站结果保存在 <a href="REPORT_4070_HISTORY.md">历史报告</a>，不合并入当前统计。</p>
 <p>这是既有研究方案的平台复现。原 87 维学习率对照的测试状态和旧成绩已被检查，因此不能把本轮称为首次使用未见测试集的确认性研究。组员名单、个人分工及课程提交信息仍待补充。</p>
-<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，随后方法 8、9 各完成三次探索与动作映射对照，再加入方法 10 三次原生分辨率对照，再加入方法 11 三次抓取位姿奖励对照，累计 <strong>74 次研究训练、48,121,856 个训练转移</strong>。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照，第 16 节报告 gSDE 探索对照，第 17 节报告 tanh 动作映射对照，第 18 节报告 SigLIP 原生相机分辨率对照，第 19 节报告抓取位姿奖励对照。全部研究现有 318 段原始回放和 42 段并排 demo；工程短测不计入研究次数。</p>
+<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，随后方法 8、9 各完成三次探索与动作映射对照，再加入方法 10 三次原生分辨率对照，再加入方法 11 三次抓取位姿奖励对照，再加入方法 12 三次课程初始化训练，累计 <strong>77 次研究训练、51,132,416 个 PPO 训练转移</strong>。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照，第 16 节报告 gSDE 探索对照，第 17 节报告 tanh 动作映射对照，第 18 节报告 SigLIP 原生相机分辨率对照，第 19 节报告抓取位姿奖励对照。全部研究现有 333 段原始回放和 46 段并排 demo；工程短测不计入研究次数。</p>
 <h2>摘要</h2>
 <p>我们使用 PPO，在固定 LIBERO 操作任务上研究任务难度、观测和训练奖励对学习表现的影响。各任务独立初始化 PPO；方法 7、10 采用冻结预训练视觉编码器，其余视觉组从零训练。课程主实验保留一个关抽屉环境、两种学习率和每组五个独立训练 seed：A=0.0003 的最终测试成功率为 100% ± 0，B=0.003 为 56% ± 47.2 个百分点。8 维机器人自身状态可在关抽屉和长预算关微波炉任务上达到三个 seed 全部成功，但开抽屉的状态、视觉、塑形奖励四组均未得到成功的最终确定性验证策略；视觉塑形训练中出现 51 个成功回合，仍未转化为最终验证能力。放碗在本次预算下也未学会。视觉组同时呈现逐渐增大的近似 KL、较高的裁剪比例及下降的动作标准差，提示探索与更新稳定性需要进一步受控检验。零成功不构成任务不可解或视觉无效的证明。</p>
 <p>随后仅加入 <code>target_kl=0.02</code>，开抽屉三个最终模型的验证成功率达到 80%、100%、100%，平均 93.3% ± 11.5 个百分点；配对基线均为零。这次有控制的自主迭代在不更换视觉网络或奖励的条件下跨过了开抽屉边界，同一方法随后推进放碗，短、长预算均未成功。</p>
@@ -1696,6 +1696,267 @@ agentview RGB → NatureCNN → 128 维 ─────┼→ 264 维特征 → 
 <p>四个初态全部触发原生成功，两个独立环境的完整轨迹逐字节一致；重复不当作八个独立初态。所有成功均发生在释放阶段之前，三个回合终止时仍有双指接触，因此没有验证稳定释放。结果说明这四个训练初态上存在可执行的任务路径，不能证明 PPO 已学会、全部训练初态可行或验证泛化。</p>
 <p>四段工程视频为 218/219/219/221 帧，保存在服务器 outputs/bowl_grasp_geometry/full_placement_v1，不计入正式回放总数。20 文件、3,057,335 字节完成服务器内完整性核验，没有独立第二份副本。完整来源见<a href="results/bowl_grasp_geometry/full_placement/summary.json">脚本结果</a>及<a href="results/bowl_grasp_geometry/full_placement/verification.json">核验记录</a>。下一候选为课程初始化或示范预训练配对研究，仍须从原始验证初态报告最终能力；目前未启动新的正式方法。</p>
 <p>固定控制器随后扩展到全部训练初态：原生成功 <strong>29/30</strong>，其中原四初态 4/4、新增初态 25/26。60 条独立重复轨迹完全一致，原四初态的完整轨迹及全部初态抓取前 100 步与既有证据一致。唯一失败初态 28 没有双指抓取；26 次成功在释放前，三次在释放阶段，仍未检查成功后的稳定性。五段工程录像及全部失败保留，73 文件、17,929,399 字节在 5090 内校验。见<a href="results/bowl_grasp_geometry/full_placement_transfer/summary.json">扩展证据</a>。下一轮优先检验课程初始化，最终评估仍从原始验证初态开始，不使用教师前缀。</p>
+<h2>20. 方法 12：从辅助起点逐步回到完整任务</h2>
+<h3>20.1 干预、主指标与额外成本</h3>
+<p>直接对照方法 11，仅改变训练初始化。每个 worker 按 learner 转移进度划分五个等预算阶段，在下次 reset 时使用 200/160/100/40/0 步固定脚本前缀。前四段每次重置有 20% 概率使用原始起点，最后一段全部原始起点。20% 是回合起点抽样概率，不是 PPO 转移占比；阶段切换只在回合边界发生。所有 30 个训练初态均保留，包括脚本未能抓住碗的初态 28。</p>
+<p>教师前缀使用物体真值，仅在训练 reset 中执行，不进入 PPO rollout、Monitor 原生回报或归一化观察计数。物理时限仍为 250 步，包含前缀；策略接手后才建立初始势函数。策略仍为 8 维自身状态+双路 84×84 NatureCNN，997,711 个可训练参数，七维动作；奖励、PPO 与每 seed 1,003,520 个 learner 转移均不变。课程引入了额外教师信息和仿真开销，不能称为相同总环境交互成本。</p>
+<p>主成绩始终使用固定预算最终模型，从原始验证初态 30–39 开始，不执行教师前缀。辅助起点上的成功只作训练诊断，不能替代完整任务能力。300 项真实环境核验、三个 PPO 工程短测、模型重载和独立重复回放在正式启动前通过，来源见<a href="results/curriculum/libero_preflight/verification.json">工程归档</a>。</p>
+<h3>20.2 原始初态上的最终结果</h3>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">方法 11 最终成功</th>
+<th style="text-align: right;">方法 12 最终成功</th>
+<th style="text-align: right;">原始起点训练成功/回合</th>
+<th style="text-align: right;">辅助起点训练成功/回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0/2,474</td>
+<td style="text-align: right;">4,277/6,649</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0/2,252</td>
+<td style="text-align: right;">2,736/5,889</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0/2,272</td>
+<td style="text-align: right;">2,646/5,754</td>
+</tr>
+</tbody>
+</table>
+<p>最终均值 <strong>0.0% ± 0.0 个百分点</strong>，与方法 11 配对平均差 0.0 个百分点。课程初始化未突破原始初态的放碗边界；辅助起点成功没有转化为预定的完整任务能力。 样本标准差按三个训练 seed 计算；预定检查点与最终模型分开报告。</p>
+<p><img alt="课程初始化配对学习曲线" src="results/curriculum/final/comparison/paired_curves.png" /></p>
+<h3>20.3 实际起点分布与预算核对</h3>
+<p>下表汇总三个 seed。PPO 转移包含结束时未完成回合，完成回合数与成功数不包含未完成回合。阶段按每个回合 reset 时确定；教师步数是额外执行的脚本动作，不含普通重置内部的仿真工作。原始起点的长回合可能占据比其抽样概率更大的转移比例。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">前缀步数</th>
+<th style="text-align: right;">重置次数</th>
+<th style="text-align: right;">完成回合</th>
+<th style="text-align: right;">训练成功</th>
+<th style="text-align: right;">PPO 转移</th>
+<th style="text-align: right;">额外教师步数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,123</td>
+<td style="text-align: right;">2,123</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">530,750</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">8,656</td>
+<td style="text-align: right;">8,656</td>
+<td style="text-align: right;">8,165</td>
+<td style="text-align: right;">72,736</td>
+<td style="text-align: right;">1,731,200</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,221</td>
+<td style="text-align: right;">1,221</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">305,250</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">4,588</td>
+<td style="text-align: right;">4,588</td>
+<td style="text-align: right;">1,494</td>
+<td style="text-align: right;">296,899</td>
+<td style="text-align: right;">734,080</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">707</td>
+<td style="text-align: right;">707</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">176,750</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">2,835</td>
+<td style="text-align: right;">2,835</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">425,250</td>
+<td style="text-align: right;">283,500</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">137,250</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2,213</td>
+<td style="text-align: right;">2,213</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">464,730</td>
+<td style="text-align: right;">88,520</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,410</td>
+<td style="text-align: right;">2,398</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">600,945</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>各 seed 的辅助起点训练成功/完成回合如下；这是各阶段训练期间的累计表现，不是最终模型在辅助起点上的重新评估。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">前缀 200</th>
+<th style="text-align: right;">前缀 160</th>
+<th style="text-align: right;">前缀 100</th>
+<th style="text-align: right;">前缀 40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">2,802/2,956</td>
+<td style="text-align: right;">1,475/2,019</td>
+<td style="text-align: right;">0/945</td>
+<td style="text-align: right;">0/729</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">2,733/2,912</td>
+<td style="text-align: right;">3/1,279</td>
+<td style="text-align: right;">0/955</td>
+<td style="text-align: right;">0/743</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">2,630/2,788</td>
+<td style="text-align: right;">16/1,290</td>
+<td style="text-align: right;">0/935</td>
+<td style="text-align: right;">0/741</td>
+</tr>
+</tbody>
+</table>
+<p>第一阶段原始起点占 530,750/603,486 个 PPO 转移（87.9%），远高于按 reset 计的 20% 抽样概率。课程仍按预定步数推进，不以阶段成功率调整。这提示实际数据分配和阶段间迁移值得后续受控比较；本轮未单独识别学习不足、遗忘与起点分布变化的作用。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">PPO 转移</th>
+<th style="text-align: right;">额外教师动作步数</th>
+<th style="text-align: right;">方法 11 累计日志分钟</th>
+<th style="text-align: right;">方法 12 累计日志分钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">1,003,520</td>
+<td style="text-align: right;">1,037,900</td>
+<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">157.6</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">1,003,520</td>
+<td style="text-align: right;">912,260</td>
+<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">141.9</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">1,003,520</td>
+<td style="text-align: right;">887,140</td>
+<td style="text-align: right;">62.4</td>
+<td style="text-align: right;">136.8</td>
+</tr>
+</tbody>
+</table>
+<p>三个 seed 总计 3,010,560 个 PPO 转移，另有 <strong>2,837,300 个教师动作步数</strong>。日志时间包含期间评估与教师重置，不含后续诊断和视频；worker 教师耗时之和不是墙钟时间。本组改变了训练起点、剩余回合时限和额外信息，结果不能只归因于某一种探索机制。</p>
+<h3>20.4 最终模型行为与视频</h3>
+<p>诊断仍从原始验证初态开始。所有 seed 和状态均保留；接触、抬升不等同于稳定放置。</p>
+<table>
+<thead>
+<tr>
+<th>方案与动作</th>
+<th style="text-align: right;">回合</th>
+<th style="text-align: right;">原生成功</th>
+<th style="text-align: right;">曾双指接触</th>
+<th style="text-align: right;">抬升 &gt;2 cm</th>
+<th style="text-align: right;">达目标参考高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法 11 / 确定性</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>课程 / 确定性</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>方法 11 / 采样</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>课程 / 采样</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>正式训练从干净提交 73f69020 启动。357 文件、210,780,990 字节完成 5090 服务器内 SHA256 核验，没有独立第二份副本。固定 seed 701、初态 30–32 的 15 段原始视频和四段 demo，覆盖早/中/最终、直接对照及确定性/采样行为；全部回放使用原始起点，不能将其误标为实际训练回合录像。累计正式研究 333 段原始回放、46 段 demo。</p>
+<p><a href="results/curriculum/final/audit/summary.json">最终证据</a>、<a href="results/curriculum/final/comparison/comparison.json">配对结果</a>、<a href="results/curriculum/final/video_inventory.json">视频索引</a>、<a href="results/curriculum/final/demo_index.json">demo 索引</a>。</p>
 <h2>参考资料</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1707.06347">Schulman 等：Proximal Policy Optimization Algorithms</a>。</li>

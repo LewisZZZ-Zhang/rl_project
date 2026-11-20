@@ -1,0 +1,89 @@
+{
+  "coordinator_pid": 2246715,
+  "phase": "complete",
+  "started_at": 1795144884.9890943,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/curriculum/formal.json",
+        "--output",
+        "outputs/curriculum/formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/compare_kl_experiment.py",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal",
+        "--treatment",
+        "outputs/curriculum/formal",
+        "--output",
+        "outputs/curriculum/formal/comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/formal",
+        "--output",
+        "outputs/curriculum/formal/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/formal",
+        "--output",
+        "outputs/curriculum/formal/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/build_kl_bowl_demo.py",
+        "--budget",
+        "long",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal",
+        "--treatment",
+        "outputs/curriculum/formal",
+        "--curriculum-comparison"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "config_sha256": "b625fddd8b17923c30eb4851cc562ad47cad1b1e4ad6996bcb92443dccff5bf6",
+  "project_commit": "73f69020394aced061b406afdd4485652620c088",
+  "engineering_verification_sha256": "6880d5cf39fd7aefc5260ef62352a4cf6c70a5bd5dab29cb85f20c3ca237fa16",
+  "runner_sha256": "40834749267cb05ae9f1e831bbb63443327648a846b78f095a6f3d8faec31309",
+  "command_index": 4,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/build_kl_bowl_demo.py",
+    "--budget",
+    "long",
+    "--control",
+    "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal",
+    "--treatment",
+    "outputs/curriculum/formal",
+    "--curriculum-comparison"
+  ],
+  "ended_at": 1795154567.2630048,
+  "observed_feasible": false,
+  "stable_pass": false,
+  "summary_sha256": "19b08665b8fc47e15ceb8d8f00ad133970ad8ce62df2e6387326f69a8cc136a0"
+}

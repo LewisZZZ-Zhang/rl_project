@@ -634,7 +634,25 @@
       "column": 3,
       "method": "12  Prefix curriculum (from 11)",
       "task": "Place bowl",
-      "status": "no_final_result"
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/curriculum/final/audit/summary.json": "19b08665b8fc47e15ceb8d8f00ad133970ad8ce62df2e6387326f69a8cc136a0"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/grasp-pose/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
     },
     {
       "row": 12,
