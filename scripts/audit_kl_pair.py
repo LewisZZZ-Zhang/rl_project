@@ -66,6 +66,11 @@ def main():
         trainer = 'siglip_train.py'
         control_target = .02
         change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1':
+        from rl_project.curriculum_train import validate_config as validate
+        trainer = 'curriculum_train.py'
+        control_target = .02
+        change = {'training_initialization': ['original_states',config['curriculum']['kind']]}
     if config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1':
         from rl_project.grasp_pose_train import validate_config as validate
         trainer = 'grasp_pose_train.py'
@@ -108,6 +113,14 @@ def main():
                      'grasp_clearance_train.py':config['grasp_pose']['parent_trainer_sha256']}
             if any(digest(run/'source'/name)!=expected for name,expected in sources.items()):
                 raise ValueError('Grasp pose reward or inherited components changed')
+        if 'curriculum' in config:
+            from rl_project.curriculum_audit import audit_curriculum_run
+            spec=config['curriculum']
+            if any(digest(run/'source'/name)!=expected for name,expected in
+                   [('curriculum_env.py',spec['source_sha256']),('curriculum_audit.py',spec['audit_source_sha256']),
+                    ('grasp_pose_train.py',spec['parent_trainer_sha256'])]):
+                raise ValueError('Curriculum source or control trainer changed')
+            item['training_initialization']=audit_curriculum_run(run,config,seed)
         updates = json.loads((run / 'optimizer_steps.json').read_text())
         maximum = config['steps'] // 1024 * 40
         if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum

@@ -111,6 +111,7 @@ def audit(runs, config_path):
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
                        "bowl_edge_grasp_pose_target_kl_v1": "grasp_pose_train.py",
+                       "bowl_prefix_curriculum_target_kl_v1": "curriculum_train.py",
                        "bowl_frozen_siglip_target_kl_v1": "siglip_train.py",
                        "bowl_gsde_target_kl_v1": "gsde_train.py",
                        "bowl_squashed_gsde_target_kl_v1": "squashed_gsde_train.py",
@@ -201,6 +202,15 @@ def audit(runs, config_path):
             with monitor.open() as stream:
                 next(stream)
                 episodes.extend(csv.DictReader(stream))
+        curriculum=None
+        if 'curriculum' in config:
+            from rl_project.curriculum_audit import audit_curriculum_run
+            spec=config['curriculum']
+            for source,expected in [('curriculum_env.py',spec['source_sha256']),('curriculum_audit.py',spec['audit_source_sha256']),('grasp_pose_train.py',spec['parent_trainer_sha256'])]:
+                if hashlib.sha256((run/'source'/source).read_bytes()).hexdigest()!=expected:
+                    raise ValueError('Curriculum source differs from frozen protocol')
+            curriculum=audit_curriculum_run(run,config,manifest['seed'])
+            artifacts.extend([run/'curriculum_counters.json',*run.glob('train_*.curriculum.jsonl')])
         models = {}
         for filename in ("final_model.zip", "final_vecnormalize.pkl"):
             models[filename] = hashlib.sha256((run / filename).read_bytes()).hexdigest()
@@ -211,6 +221,8 @@ def audit(runs, config_path):
             "goal_gap_unit": final[0]["goal_gap_unit"], "training_episodes": len(episodes),
             "training_successes": sum(r["is_success"] == "True" for r in episodes),
             "checkpoint_sha256": models})
+        if curriculum is not None:
+            summaries[-1]['training_initialization']=curriculum
         artifacts.extend([run / "manifest.json", run / "complete.json", run / "validation.csv",
                           *run.glob("train_*.monitor.csv"), *run.glob("source/*.py")])
     if sorted(s["seed"] for s in summaries) != sorted(reference["seeds"]):

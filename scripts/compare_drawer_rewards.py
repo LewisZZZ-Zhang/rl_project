@@ -52,7 +52,13 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                                  ('grasp_clearance_train.py','parent_trainer_sha256')]:
                     if hashes[prefix+'source/'+name]!=cfg['grasp_pose'][key]:
                         raise ValueError('Inherited grasp reward or trainer changed')
+            if 'curriculum' in cfg:
+                spec=cfg['curriculum']
+                for name,key in [('curriculum_env.py','source_sha256'),('curriculum_audit.py','audit_source_sha256'),('grasp_pose_train.py','parent_trainer_sha256')]:
+                    if hashes[prefix+'source/'+name]!=spec[key]:
+                        raise ValueError('Curriculum or parent trainer differs from frozen source')
             if 'visual_representation' in cfg:
+
                 spec = cfg['visual_representation']
                 sources = [('siglip_features.py',spec['source_sha256']),
                            ('kl_bowl_train.py',cfg['parent_experiment_source_sha256'])]
@@ -72,6 +78,7 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
             if shaped and cfg["observation_mode"] == "proprio8":
                 if hashes[prefix + "source/reward_state_train.py"] != cfg["trainer_source_sha256"]:
                     raise ValueError("State trainer differs from frozen configuration")
+            prefix_groups={str(prefix):dict(episodes=0,successes=0,policy_steps=0) for prefix in (200,160,100,40,0)}
             successes = []
             count = 0
             for worker in range(cfg["envs"]):
@@ -86,6 +93,11 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
                     win = row["is_success"] == "True"
                     if float(row["native_return" if shaped else "r"]) != win:
                         raise ValueError("Native reward and termination predicate disagree")
+                    if 'curriculum' in cfg:
+                        prefix_steps=int(row['curriculum_prefix_steps'])
+                        if str(prefix_steps) not in prefix_groups or (row['curriculum_original_start']=='True')!=(prefix_steps==0):
+                            raise ValueError('Unplanned or mislabeled prefix in training evidence')
+                        g=prefix_groups[str(prefix_steps)];g['episodes']+=1;g['successes']+=int(win);g['policy_steps']+=int(row['l'])
                     if win:
                         successes.append(local_steps * cfg["envs"])
             if (count, len(successes)) != (s["training_episodes"], s["training_successes"]):
@@ -101,6 +113,10 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
             results[s["seed"]] = dict(ppo=manifest["ppo"], training_episodes=count,
                 training_successes=len(successes), first_native_success_step=min(successes, default=None),
                 final={int(r["initial_state_id"]): int(float(r["success"])) for r in final})
+            if 'curriculum' in cfg:
+                if s['training_initialization']['groups']!=prefix_groups:
+                    raise ValueError('Curriculum success breakdown differs from raw episodes')
+                results[s['seed']]['training_initialization']=s['training_initialization']
     if sorted(results) != cfg["seeds"]:
         raise ValueError("Missing seeds")
     return cfg, results

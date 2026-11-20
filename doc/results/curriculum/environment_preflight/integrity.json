@@ -1,0 +1,9 @@
+{
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "files": 10,
+  "bytes": 183423,
+  "verified_sha256": true,
+  "archive_sha256": "8fb4da7023ec321f1e77e2f45d09a066102e33cb3eb3ee2134d57cf004d1bf5c"
+}

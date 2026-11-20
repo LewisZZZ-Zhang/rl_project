@@ -1,0 +1,2436 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "training_steps": 0,
+  "physics_cases": 300,
+  "checks": [
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 0,
+      "snapshot_sha256": "6ddd0e931a884657cd4a57a21e4fb55bd9ac4bef0614e6183fd3459c9469071d",
+      "teacher_steps_total": 200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 1,
+      "snapshot_sha256": "349b92e342fa0db57c5c3cb633da71af54913586d78322602665838845002e8f",
+      "teacher_steps_total": 400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 2,
+      "snapshot_sha256": "a29b73cb656146f694f80ec22761570f8b9a4d6a2e6cfaa7ee2b77f57a496c55",
+      "teacher_steps_total": 600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 3,
+      "snapshot_sha256": "85fff06761356f75cb518ea4a2f62752212756cabc4bd1255ba99ebd3b299ab2",
+      "teacher_steps_total": 800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 4,
+      "snapshot_sha256": "02cae13edd39d45af72725f5d21c8ca6960ec405b32b24e1bbd2a01b70b347a9",
+      "teacher_steps_total": 1000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 5,
+      "snapshot_sha256": "00ae5ab349f583bb306477ca025d79df33ab68badca424f9311bb098bc6421da",
+      "teacher_steps_total": 1200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 6,
+      "snapshot_sha256": "2a7e8fd7c88705f508797ed888b0542228caef7db3783722da182d704e2d57c9",
+      "teacher_steps_total": 1400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 7,
+      "snapshot_sha256": "bf6d53fe60f2dd3702b32e451ebf6917b6300b54cb095769d57bf34e025542d5",
+      "teacher_steps_total": 1600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 8,
+      "snapshot_sha256": "91883f0983c78b2a94b0785f29227b32ae66608584b3826ff439fd69f20de101",
+      "teacher_steps_total": 1800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 9,
+      "snapshot_sha256": "84af5b34f40079783b2830a82d530e3cbe7128eb1fc1bc896080014c56f60451",
+      "teacher_steps_total": 2000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 10,
+      "snapshot_sha256": "9123700d0839f351dacf890f330ca6c5e44424a7c0cbaffd2dac512bb7b0bc4c",
+      "teacher_steps_total": 2200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 11,
+      "snapshot_sha256": "2c12fdcdaf680c46a8076875b8aba515606e06ed4501096a2d54a0e2c787bf4d",
+      "teacher_steps_total": 2400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 12,
+      "snapshot_sha256": "7b89acb4347a897c012452a9d1eec853405e8fc9b85a3a5b08a03deadf281acd",
+      "teacher_steps_total": 2600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 13,
+      "snapshot_sha256": "11edc8da8c6e4e89e9c5b45441078bf574f9c0a839a8b61d43cb2d2995f9f486",
+      "teacher_steps_total": 2800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 14,
+      "snapshot_sha256": "e4c88a8e83510818536737a8039f92d5e720c8ed1cf5d5d2bfba1ffa158cab8d",
+      "teacher_steps_total": 3000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 15,
+      "snapshot_sha256": "d566ec2c10788512193e39abf2c722cf4b37e811d39b757c52bafa4c034b2b51",
+      "teacher_steps_total": 3200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 16,
+      "snapshot_sha256": "19f06f6e801ff83a0b563b05377455560c203ac570ee8a145787931065177f4a",
+      "teacher_steps_total": 3400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 17,
+      "snapshot_sha256": "56b74689d8463de51456bd2619d682710fb6db18942e727b60da26d59746b119",
+      "teacher_steps_total": 3600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 18,
+      "snapshot_sha256": "d69e89b40e391e2434a842db9e28ce79737bee5cc84230493cbbb35bc7c896b6",
+      "teacher_steps_total": 3800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 19,
+      "snapshot_sha256": "80ce9e581d6d8c9f6661c98999efc902bf70896f4c9824a0b4c58fc3dafe7fdf",
+      "teacher_steps_total": 4000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 20,
+      "snapshot_sha256": "239f33d9405a3b2b0271195ec7b2effeec8a90598d7d6c05f3444d63a1243052",
+      "teacher_steps_total": 4200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 21,
+      "snapshot_sha256": "b72e5016dbd221dfff614487735a6382b6b69be8e0af697b079228e1f9e0340b",
+      "teacher_steps_total": 4400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 22,
+      "snapshot_sha256": "f137d93661979adfdf36075a53bc76c4e7af7d5c76308b2a0698c0c637271c77",
+      "teacher_steps_total": 4600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 23,
+      "snapshot_sha256": "e048800b27e06ef6e4dc1667844b3eb9b6ea1bf7ac2dd545bfe8fa6b2535bacc",
+      "teacher_steps_total": 4800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 24,
+      "snapshot_sha256": "5c6560bd9d191291a8f3d0148c93b36e194935021890e4d912a32c045e6cc5e1",
+      "teacher_steps_total": 5000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 25,
+      "snapshot_sha256": "cd89bf293822a90264b814ebcee1ed8eb3a76b6000891a82ae5707e2d4dd06b3",
+      "teacher_steps_total": 5200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 26,
+      "snapshot_sha256": "3dd9a21e931b1788dd48d5b41675e64d1b84374d5f7b745470ce54f7560aebef",
+      "teacher_steps_total": 5400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 27,
+      "snapshot_sha256": "b1e4e2b16bdcaefad88fe1fe3c7a3a15f0baf49d1a1834257e6cf155ab483f33",
+      "teacher_steps_total": 5600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 28,
+      "snapshot_sha256": "4594422db9b561e05fd5fa819efcfac634d5bd63d636e79e2721f5c64322abba",
+      "teacher_steps_total": 5800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 200,
+      "initial_state_id": 29,
+      "snapshot_sha256": "d9cca91bfef4e225c778f0dc77114a5619e8d9b5ac500c5e822f89893d66eaa7",
+      "teacher_steps_total": 6000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 0,
+      "snapshot_sha256": "60b67f245a7e0a92cb1e17a56b37bd6406a6dfec385388d4701dbda5bc8c4b6f",
+      "teacher_steps_total": 6160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 1,
+      "snapshot_sha256": "fe936c3b96512d15631a7fec3510cd6989e2b841dfc80824730c6359543dddf4",
+      "teacher_steps_total": 6320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 2,
+      "snapshot_sha256": "2d28d133a8ff63e0c81897762fe2e8577ee41a567c177b69b28bd5d529e4ac40",
+      "teacher_steps_total": 6480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 3,
+      "snapshot_sha256": "22489fd6576ace8e1693bb1e5bcf9e9d77d0a1a00b1624875f8fd79ecefde1ed",
+      "teacher_steps_total": 6640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 4,
+      "snapshot_sha256": "58339e867be5f2e4951a3f57bde7a286c55083b2c0a3c20ede3cee3f145abde5",
+      "teacher_steps_total": 6800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 5,
+      "snapshot_sha256": "19fabcb421dd465bd41b5f4ef346eb7a391b7cb33d824dde6bcb0e88ed728aa8",
+      "teacher_steps_total": 6960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 6,
+      "snapshot_sha256": "3ea479409f2c5fa0453a2e1805acd14d9aa4cf5e97ad21f233001061d466f470",
+      "teacher_steps_total": 7120,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 7,
+      "snapshot_sha256": "570cdc77cde9a930fcbfb43760a721a95f163ebf60ba1faaa85a0a97ecd775f1",
+      "teacher_steps_total": 7280,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 8,
+      "snapshot_sha256": "172c57b53380a6f9e77f23cd7fad4d84f094cbe37d43ce8823b6b55779c989af",
+      "teacher_steps_total": 7440,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 9,
+      "snapshot_sha256": "52b34ad5dc8949b23112d7312fa768e4a06f758570ddafbe60983416921fbe59",
+      "teacher_steps_total": 7600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 10,
+      "snapshot_sha256": "5459f816e1ad3cfb6f4b5c626b8cba99ebfa7ed488b0e82cf6329c4590de80b3",
+      "teacher_steps_total": 7760,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 11,
+      "snapshot_sha256": "3e552437b103a57b538b7f0b883e6c01e0b42c0d6c206f293e2ae5140955626f",
+      "teacher_steps_total": 7920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 12,
+      "snapshot_sha256": "0bff3392022f6981dd31b1a04a2bf24a0007691cd7fe7d11afbf35321119654c",
+      "teacher_steps_total": 8080,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 13,
+      "snapshot_sha256": "6afadfe7d41542c019ce4fa2e1c6ff9b4be3693d1acaa6dcc414a950799d4b09",
+      "teacher_steps_total": 8240,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 14,
+      "snapshot_sha256": "af868a670b5dadd983375ed4cde6d5dd92963b6eb1148cf8700a2add97b91026",
+      "teacher_steps_total": 8400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 15,
+      "snapshot_sha256": "9642876e864852fbe384848c0c544615922cde00a0983d027bf60f9f1117dea8",
+      "teacher_steps_total": 8560,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 16,
+      "snapshot_sha256": "71173a9035a2bfcf85f5f08058efd89b4c6afa4d97c2ca0d06bce61f4729cf3c",
+      "teacher_steps_total": 8720,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 17,
+      "snapshot_sha256": "9c160b7b5dcab0362a1f6cbd5c9320252bed384724ca0b867471b127d67cb0f6",
+      "teacher_steps_total": 8880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 18,
+      "snapshot_sha256": "492662a7d2b37a575064b16b4ada0f0522a39a94b2bec0ee03ae9b4a975bd4cd",
+      "teacher_steps_total": 9040,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 19,
+      "snapshot_sha256": "779a3cd90808d81491f0760afe44375b7ed35182d923a3dc8ecb2e98da2dc80e",
+      "teacher_steps_total": 9200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 20,
+      "snapshot_sha256": "725cbcfccd38f7f991349a02b4b9d14b43adae6f8037c6f30f00e847b83a3b1d",
+      "teacher_steps_total": 9360,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 21,
+      "snapshot_sha256": "dab8a78181f763f62b7d48fffb0532bd5c7b21adb97ed595912f0f648fd87fbf",
+      "teacher_steps_total": 9520,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 22,
+      "snapshot_sha256": "f94b44edcf58c537e0e46eea38f4adfa39f55f37e1d39abb2ebfbee5fde469a3",
+      "teacher_steps_total": 9680,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 23,
+      "snapshot_sha256": "9ddccd0efe31e56b391b3f5db96676c31ccfa9e3f144680f217dae699127bf18",
+      "teacher_steps_total": 9840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 24,
+      "snapshot_sha256": "7a9cbcafce429927df0d61e5c18c2cc76db8c99b4fe3fa492ba74b90005aeeeb",
+      "teacher_steps_total": 10000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 25,
+      "snapshot_sha256": "1d9fb971db1055c6c3f954f227f4a8e36fc4e1d6dd1e3c48bfab53cafd0706b5",
+      "teacher_steps_total": 10160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 26,
+      "snapshot_sha256": "7cd5a0a13ae8138bc99475715fd22726be0eca47393fab0c73cede1747f16f7f",
+      "teacher_steps_total": 10320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 27,
+      "snapshot_sha256": "1d3ee76bd9432840ca5700e8927be40450dd146b051212d101df91865402c725",
+      "teacher_steps_total": 10480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 28,
+      "snapshot_sha256": "24f37e42acfc6b729456ee49c40e51f0589b43ca2bf26aef30746b3ecf94144d",
+      "teacher_steps_total": 10640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 160,
+      "initial_state_id": 29,
+      "snapshot_sha256": "d830c19a408546dc6efaaf9b58ffa24cc39c46e73d433087b19eea6fd61edad7",
+      "teacher_steps_total": 10800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 0,
+      "snapshot_sha256": "12e5a3f758c6b35ea1f78071dbbe51e8ab662e24d78623bd2dedc5d0d65b8a72",
+      "teacher_steps_total": 10900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 1,
+      "snapshot_sha256": "36845b15b9247869a1fe3f844e89e9faa2a24db5a32f46af9775990198ec4165",
+      "teacher_steps_total": 11000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 2,
+      "snapshot_sha256": "c569137642ce9e9b54c896266699317ca93cd8642d663aed7103e1c8d8fb0f1e",
+      "teacher_steps_total": 11100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 3,
+      "snapshot_sha256": "7f6865b380de05ef908a4f34e190432b5c6a774e3e4f06f2e13bb2462cfe9ebc",
+      "teacher_steps_total": 11200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 4,
+      "snapshot_sha256": "65eeee18a8b1892dbbea93cadedb71df9f6a27f99018a09836e608a81a16b713",
+      "teacher_steps_total": 11300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 5,
+      "snapshot_sha256": "530f083612333e79c27f6c6844c07b8a1447ba49ea7b6c3c013c5fa62172046d",
+      "teacher_steps_total": 11400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 6,
+      "snapshot_sha256": "4ddb62d44c0896b4534b82b23c7e7dd52ad464d908c02cb128c801bac0c1894c",
+      "teacher_steps_total": 11500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 7,
+      "snapshot_sha256": "38a2c85fe9727dd4cd938c5e88f5baa25ab44109394cd9c29e563bba6f679c1d",
+      "teacher_steps_total": 11600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 8,
+      "snapshot_sha256": "65cf4c58a5a8d1d269b12422de4d470c01b03562ca9b5ea6d2f3f407f70174fb",
+      "teacher_steps_total": 11700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 9,
+      "snapshot_sha256": "402c06a2943da2240dab2e7c17bfad129cb2f56cf8e5bcf595772adfa919ab3e",
+      "teacher_steps_total": 11800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 10,
+      "snapshot_sha256": "dcf597e93353ec0cacbeddf25d72191bef317a120575ad6958e21e11e878f11f",
+      "teacher_steps_total": 11900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 11,
+      "snapshot_sha256": "2bed8439b82178ff1ef49290bb6bc526418ad0e6ac944a6ad5f80de8f932ec97",
+      "teacher_steps_total": 12000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 12,
+      "snapshot_sha256": "ef759e348274770af7b25162c2250449702344f68bf134d95a6451a21845058d",
+      "teacher_steps_total": 12100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 13,
+      "snapshot_sha256": "8b250e3b2b51b3a17f594a7b46e6e12ae87103da5a4e4ebc4828180f55219870",
+      "teacher_steps_total": 12200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 14,
+      "snapshot_sha256": "96de29abc84107e2f983fb8d15e5f5a5a937a3a94cdeb0b40e27bbc1fcf2ccf0",
+      "teacher_steps_total": 12300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 15,
+      "snapshot_sha256": "927ab6c15aa0a712c812dfdd6530e43093ff75956d5c65e1634ae74e0baed33e",
+      "teacher_steps_total": 12400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 16,
+      "snapshot_sha256": "6ae4b02a4405b5d546ec1aebd0a938d1db89046c6daf2ef8030f753cfd57da9b",
+      "teacher_steps_total": 12500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 17,
+      "snapshot_sha256": "2f502a62cef5bab22fc1122c487a940b8c134d190350959838d13b5a9d498298",
+      "teacher_steps_total": 12600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 18,
+      "snapshot_sha256": "fb79662f59bb61d46de73e75896e58fe0591d3d2ba1527f77f571dd768ee9536",
+      "teacher_steps_total": 12700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 19,
+      "snapshot_sha256": "f4a8ba4a9197e5831e1c7bce1797c0e05499fb1736ef6d0fc4f5629a10331324",
+      "teacher_steps_total": 12800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 20,
+      "snapshot_sha256": "a5dc250c8f0ee7aaa56c26bd9b46d30a7f72892e4b9c04603e6cec80652ba10c",
+      "teacher_steps_total": 12900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 21,
+      "snapshot_sha256": "361ca8afe7fd8a72bba8af973b6ecb3a513817b338cdc0c71de1669dd42016bd",
+      "teacher_steps_total": 13000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 22,
+      "snapshot_sha256": "97980588c95acbed00eaed50df9d7472696776fbc94ee92e7b14d36287833866",
+      "teacher_steps_total": 13100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 23,
+      "snapshot_sha256": "c1883664b0ac7ecf70ffe12a53ff8f08230374ae91cdd53e53dc9b5c247337b6",
+      "teacher_steps_total": 13200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 24,
+      "snapshot_sha256": "f3e6a3b6ad3d50580d46eea2d170185755400d8a1df249b1f5ea62eddaad1def",
+      "teacher_steps_total": 13300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 25,
+      "snapshot_sha256": "2d47c73d7165c6e3fa309e83f325d2dc64e030e5af8a1c387ee194ba123938eb",
+      "teacher_steps_total": 13400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 26,
+      "snapshot_sha256": "074700fbb5352980a7db9dc085f46d8c39ccb19648cb7955239d48b7c6439fad",
+      "teacher_steps_total": 13500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 27,
+      "snapshot_sha256": "7be5d7264328d668fd480a6c923903f24f9a56042aee6e32180ac7ef79928e9e",
+      "teacher_steps_total": 13600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 28,
+      "snapshot_sha256": "44714f0ed38c283c9c69222dcdb26056d8753a02c60519a15b4d86f2ef437ab8",
+      "teacher_steps_total": 13700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 100,
+      "initial_state_id": 29,
+      "snapshot_sha256": "1ebeedbdcf2ec76afa2cac420f4efc928fb95c4a590bd19390d7f8ba06b4fc27",
+      "teacher_steps_total": 13800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 0,
+      "snapshot_sha256": "a7ddca70f9a73f63b3b4e7c497f3b56377e5844e89f529361abd518665a87485",
+      "teacher_steps_total": 13840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 1,
+      "snapshot_sha256": "304220d3dd331fe65ef4874f7669ba1c1f80939904c545801578b5b9b8edb6d8",
+      "teacher_steps_total": 13880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 2,
+      "snapshot_sha256": "06a7f2e3aeafbde44d7e48a4335decfcf3c7408bbad29a0953c7f23852f1ab63",
+      "teacher_steps_total": 13920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 3,
+      "snapshot_sha256": "e275d04e9b1ab6818436adcd008959b5e455ccd08b76609bd82d548c34181d87",
+      "teacher_steps_total": 13960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 4,
+      "snapshot_sha256": "a2ee5a1504948ac2bac0cb386fbb281921fc7c07660f3d59c6bf58821e0f515e",
+      "teacher_steps_total": 14000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 5,
+      "snapshot_sha256": "924f6ccfc34cae31d1ffe8c895eaae29b2ab5c1da7523676b54b91e5488c021f",
+      "teacher_steps_total": 14040,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 6,
+      "snapshot_sha256": "3b5364b67575a7280b319369197e29bc47c8699ff09cb5aaf89286a9c6b772ad",
+      "teacher_steps_total": 14080,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 7,
+      "snapshot_sha256": "cdca3210043d4e9ec471841a031134b2ad0ffbdba520dbe36438b2c709c9edde",
+      "teacher_steps_total": 14120,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 8,
+      "snapshot_sha256": "4c702e0ea45ab1153ba1a97a1c0b2a94069ad9efe0fab51426ee482871a4fbbd",
+      "teacher_steps_total": 14160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 9,
+      "snapshot_sha256": "a521cdccdcbfba2bab1ef2057d44118056cd688d065a9abca49b1e56431979c5",
+      "teacher_steps_total": 14200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 10,
+      "snapshot_sha256": "a3c328d5304c946b28e4009e10d9ff02f34770b29be970aa2e837033b56fc32e",
+      "teacher_steps_total": 14240,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 11,
+      "snapshot_sha256": "a2b45fc1c674b14e0ecaa35c0da002eefd3ca9cd9895938f1e75159368fcfb4c",
+      "teacher_steps_total": 14280,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 12,
+      "snapshot_sha256": "8de054be1a5b2d5c7e1799497cd38f6f3feff150f9bff30e3bd954557b3eb7e1",
+      "teacher_steps_total": 14320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 13,
+      "snapshot_sha256": "815c7bbf49a1d9d71eca823192aa4c0c55da1550006ed54157d1a7dcf50860e9",
+      "teacher_steps_total": 14360,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 14,
+      "snapshot_sha256": "2ec05cef51118449977fbcecebae1cd48d0e1321044fb9143572284628ffaa6d",
+      "teacher_steps_total": 14400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 15,
+      "snapshot_sha256": "1c7a56f2febcb5956d0c0bcd3975e5d890ac4caeb4ec26db476d01145a05c684",
+      "teacher_steps_total": 14440,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 16,
+      "snapshot_sha256": "29bfe4c7c2d30a63667f329ccbbdce5d135ef5555f6df94b9461f88b7d1bddfc",
+      "teacher_steps_total": 14480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 17,
+      "snapshot_sha256": "aa631c3abb86152453bfe1ceb694da9ee5b98e0d52cfeb35c937f8d7d2157bea",
+      "teacher_steps_total": 14520,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 18,
+      "snapshot_sha256": "23d67849d41cfb5a1a09a95483ab2e13645e2e239c898a4b2e4f51d77b902350",
+      "teacher_steps_total": 14560,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 19,
+      "snapshot_sha256": "90b7867ec37bb589aabb4262708771c489eadaed2dc38d933711d0000992ee33",
+      "teacher_steps_total": 14600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 20,
+      "snapshot_sha256": "7515fbc1d0f7f6af624b8481bc07b9dcec47255be20920f14c04544b593a8e08",
+      "teacher_steps_total": 14640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 21,
+      "snapshot_sha256": "eacbaca583583d7bfb3e09cec77a244fe817e127f436cfb8799e1d1932157c64",
+      "teacher_steps_total": 14680,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 22,
+      "snapshot_sha256": "b52c027994cacfddb19f70b0181a99180486676024a63123316c4dd5f2994071",
+      "teacher_steps_total": 14720,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 23,
+      "snapshot_sha256": "90ffa27749f1da48d119d090551f8b7bb57f410a1d65e06d8f78c999aa123363",
+      "teacher_steps_total": 14760,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 24,
+      "snapshot_sha256": "8319c599cf0e8efeae11e824ea3be66d8af627e4237b3ed4bb0296292a72d9d6",
+      "teacher_steps_total": 14800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 25,
+      "snapshot_sha256": "20abe48c757b984c048e6bafcd5fbefab1111d83277810687c296776ae69eac0",
+      "teacher_steps_total": 14840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 26,
+      "snapshot_sha256": "ae65e70c3eec1c0e0f4ab3f2ede31aea6135aa07206129b1f9321e8fdb87cf85",
+      "teacher_steps_total": 14880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 27,
+      "snapshot_sha256": "16f68bdc5a91a43ed72d098ff0013a61ce4cfb287f9cd139f3977503ef509886",
+      "teacher_steps_total": 14920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 28,
+      "snapshot_sha256": "dffe21e7480857dee094d58d5f69c4216c245eaea8b20209bca32e78e0e2faed",
+      "teacher_steps_total": 14960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 40,
+      "initial_state_id": 29,
+      "snapshot_sha256": "2a51d9eabcb244c439429404f057d8ee9a07ca01cedc44ca8ebf1249b419d1a1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 0,
+      "snapshot_sha256": "fc3a0f117681fcb4a74ccc6daeab2ccedb6db0a5bb6c917902e9a834b3d6f093",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 1,
+      "snapshot_sha256": "a75acb8638727ab61a0250415d14929633c79a1ab767b51f9e949be5436fcf1f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 2,
+      "snapshot_sha256": "473a085722ba2d9fc761c644bc0072e4da0da5759af291f32e455fe8195756c1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 3,
+      "snapshot_sha256": "1b4e39af03a8c76b417975aae27d914739253cda817dda95fe466db849e7975b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 4,
+      "snapshot_sha256": "0999b77e424fe1e95f3d69fbe9b783e4486696c2ae4d5c198f08bb44910308fd",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 5,
+      "snapshot_sha256": "d8f5386ef79a24ac32d8165cbbeea1cd73c49df06e3500feadeaa0584bada490",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 6,
+      "snapshot_sha256": "d9406c651ba3e7975238b0699d44c180b3448af68bf22296858e09daf6a69c1d",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 7,
+      "snapshot_sha256": "f6f9e3969ad253f809c63d083d7caf165c05449f54a23df3cd82dc6519dbc23b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 8,
+      "snapshot_sha256": "dceda4101be0b3c6c554d0129ebe98e3ab0660d803ae792fd0b16d2e3b8e79d0",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 9,
+      "snapshot_sha256": "1b62fec87f3dbb844ddfcc2e46f6e7f10032df73cb260bb366c3cd0b2bc4e2b3",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 10,
+      "snapshot_sha256": "575d7578640e953dd69da829ec998115b8283b8bbcf2e3fc4b17f38dea503ad1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 11,
+      "snapshot_sha256": "20acfa8ba28e2f469042f4f33757aefaf3fdc396ea83e143fef988da9104b69e",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 12,
+      "snapshot_sha256": "6af9cfb506bdd353be779746f1bf87f1336bf17c6ceb2f6ed9421dfba755aa8f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 13,
+      "snapshot_sha256": "659c8bef369c07a08a9120a9f15f8e423a1f6d203b3864d76c979ae306e99331",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 14,
+      "snapshot_sha256": "4a6b5de6f1e273ce99a1cb065fa2a6b1b7b41ae2004c57a2bc44c292c0c6327c",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 15,
+      "snapshot_sha256": "911ffa1bce44f1d01a14003ca2741525b8bb0df2de9c8fb6976c4de8ad898e5e",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 16,
+      "snapshot_sha256": "625b6edd8e82c943d6da11504b14890c50346a2e329fef9f8317119e1b817d22",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 17,
+      "snapshot_sha256": "9abfa5e2b4ffd498439c57157830d530a33c53fac72653cbed6ccb07a40ac780",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 18,
+      "snapshot_sha256": "f7657c73a128e3bbf66a739725731d48820f65f0989626c51d3a4da8b967995f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 19,
+      "snapshot_sha256": "1dbba0e76323b19611f84be83647b275a98febda3a167f28a30db976768ea390",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 20,
+      "snapshot_sha256": "a46139c0ca9761d5cf0544c92f51e453f026e0bc73bb5450904dd799ef7c593b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 21,
+      "snapshot_sha256": "067b78bcf84cfb8d0afdcf18525036dcfbbd392e824cb6a55c5e702e38d3d3db",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 22,
+      "snapshot_sha256": "ee1f2aed3e195c044cbd03470743af59c33d3ee9fcf435cb7fd2a8e7471ce14c",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 23,
+      "snapshot_sha256": "63a869b98afbde9a67fae3bfb555d13003d9ce22c6963483787c6ac1df4805c2",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 24,
+      "snapshot_sha256": "e4c679a25a0db1810be0446844825a8430e6a840e277b103a0072325e36651cb",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 25,
+      "snapshot_sha256": "3eb64fbc59005ae33d9c06fef8c16134033c846510d2ce981d1a81c70670c858",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 26,
+      "snapshot_sha256": "924c91d6039afe44a932dfc766e5b8e370fe2943a50c58c5a92a8b1209955e14",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 27,
+      "snapshot_sha256": "f872d23c0a4eb799a6fcc3a669b326f7a4fa2df2b104062b5b53f611865d2945",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 28,
+      "snapshot_sha256": "f2405087d51eee7a19f5897c46d959d725f8fe28dfb682694afa7863387ecbee",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 0,
+      "prefix": 0,
+      "initial_state_id": 29,
+      "snapshot_sha256": "eeca81f51bc8a99be41c3f8052ab965f181cec3318dc4317b5c130130c534312",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 0,
+      "snapshot_sha256": "6ddd0e931a884657cd4a57a21e4fb55bd9ac4bef0614e6183fd3459c9469071d",
+      "teacher_steps_total": 200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 1,
+      "snapshot_sha256": "349b92e342fa0db57c5c3cb633da71af54913586d78322602665838845002e8f",
+      "teacher_steps_total": 400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 2,
+      "snapshot_sha256": "a29b73cb656146f694f80ec22761570f8b9a4d6a2e6cfaa7ee2b77f57a496c55",
+      "teacher_steps_total": 600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 3,
+      "snapshot_sha256": "85fff06761356f75cb518ea4a2f62752212756cabc4bd1255ba99ebd3b299ab2",
+      "teacher_steps_total": 800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 4,
+      "snapshot_sha256": "02cae13edd39d45af72725f5d21c8ca6960ec405b32b24e1bbd2a01b70b347a9",
+      "teacher_steps_total": 1000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 5,
+      "snapshot_sha256": "00ae5ab349f583bb306477ca025d79df33ab68badca424f9311bb098bc6421da",
+      "teacher_steps_total": 1200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 6,
+      "snapshot_sha256": "2a7e8fd7c88705f508797ed888b0542228caef7db3783722da182d704e2d57c9",
+      "teacher_steps_total": 1400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 7,
+      "snapshot_sha256": "bf6d53fe60f2dd3702b32e451ebf6917b6300b54cb095769d57bf34e025542d5",
+      "teacher_steps_total": 1600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 8,
+      "snapshot_sha256": "91883f0983c78b2a94b0785f29227b32ae66608584b3826ff439fd69f20de101",
+      "teacher_steps_total": 1800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 9,
+      "snapshot_sha256": "84af5b34f40079783b2830a82d530e3cbe7128eb1fc1bc896080014c56f60451",
+      "teacher_steps_total": 2000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 10,
+      "snapshot_sha256": "9123700d0839f351dacf890f330ca6c5e44424a7c0cbaffd2dac512bb7b0bc4c",
+      "teacher_steps_total": 2200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 11,
+      "snapshot_sha256": "2c12fdcdaf680c46a8076875b8aba515606e06ed4501096a2d54a0e2c787bf4d",
+      "teacher_steps_total": 2400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 12,
+      "snapshot_sha256": "7b89acb4347a897c012452a9d1eec853405e8fc9b85a3a5b08a03deadf281acd",
+      "teacher_steps_total": 2600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 13,
+      "snapshot_sha256": "11edc8da8c6e4e89e9c5b45441078bf574f9c0a839a8b61d43cb2d2995f9f486",
+      "teacher_steps_total": 2800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 14,
+      "snapshot_sha256": "e4c88a8e83510818536737a8039f92d5e720c8ed1cf5d5d2bfba1ffa158cab8d",
+      "teacher_steps_total": 3000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 15,
+      "snapshot_sha256": "d566ec2c10788512193e39abf2c722cf4b37e811d39b757c52bafa4c034b2b51",
+      "teacher_steps_total": 3200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 16,
+      "snapshot_sha256": "19f06f6e801ff83a0b563b05377455560c203ac570ee8a145787931065177f4a",
+      "teacher_steps_total": 3400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 17,
+      "snapshot_sha256": "56b74689d8463de51456bd2619d682710fb6db18942e727b60da26d59746b119",
+      "teacher_steps_total": 3600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 18,
+      "snapshot_sha256": "d69e89b40e391e2434a842db9e28ce79737bee5cc84230493cbbb35bc7c896b6",
+      "teacher_steps_total": 3800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 19,
+      "snapshot_sha256": "80ce9e581d6d8c9f6661c98999efc902bf70896f4c9824a0b4c58fc3dafe7fdf",
+      "teacher_steps_total": 4000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 20,
+      "snapshot_sha256": "239f33d9405a3b2b0271195ec7b2effeec8a90598d7d6c05f3444d63a1243052",
+      "teacher_steps_total": 4200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 21,
+      "snapshot_sha256": "b72e5016dbd221dfff614487735a6382b6b69be8e0af697b079228e1f9e0340b",
+      "teacher_steps_total": 4400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 22,
+      "snapshot_sha256": "f137d93661979adfdf36075a53bc76c4e7af7d5c76308b2a0698c0c637271c77",
+      "teacher_steps_total": 4600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 23,
+      "snapshot_sha256": "e048800b27e06ef6e4dc1667844b3eb9b6ea1bf7ac2dd545bfe8fa6b2535bacc",
+      "teacher_steps_total": 4800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 24,
+      "snapshot_sha256": "5c6560bd9d191291a8f3d0148c93b36e194935021890e4d912a32c045e6cc5e1",
+      "teacher_steps_total": 5000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 25,
+      "snapshot_sha256": "cd89bf293822a90264b814ebcee1ed8eb3a76b6000891a82ae5707e2d4dd06b3",
+      "teacher_steps_total": 5200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 26,
+      "snapshot_sha256": "3dd9a21e931b1788dd48d5b41675e64d1b84374d5f7b745470ce54f7560aebef",
+      "teacher_steps_total": 5400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 27,
+      "snapshot_sha256": "b1e4e2b16bdcaefad88fe1fe3c7a3a15f0baf49d1a1834257e6cf155ab483f33",
+      "teacher_steps_total": 5600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 28,
+      "snapshot_sha256": "4594422db9b561e05fd5fa819efcfac634d5bd63d636e79e2721f5c64322abba",
+      "teacher_steps_total": 5800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 200,
+      "initial_state_id": 29,
+      "snapshot_sha256": "d9cca91bfef4e225c778f0dc77114a5619e8d9b5ac500c5e822f89893d66eaa7",
+      "teacher_steps_total": 6000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 0,
+      "snapshot_sha256": "60b67f245a7e0a92cb1e17a56b37bd6406a6dfec385388d4701dbda5bc8c4b6f",
+      "teacher_steps_total": 6160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 1,
+      "snapshot_sha256": "fe936c3b96512d15631a7fec3510cd6989e2b841dfc80824730c6359543dddf4",
+      "teacher_steps_total": 6320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 2,
+      "snapshot_sha256": "2d28d133a8ff63e0c81897762fe2e8577ee41a567c177b69b28bd5d529e4ac40",
+      "teacher_steps_total": 6480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 3,
+      "snapshot_sha256": "22489fd6576ace8e1693bb1e5bcf9e9d77d0a1a00b1624875f8fd79ecefde1ed",
+      "teacher_steps_total": 6640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 4,
+      "snapshot_sha256": "58339e867be5f2e4951a3f57bde7a286c55083b2c0a3c20ede3cee3f145abde5",
+      "teacher_steps_total": 6800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 5,
+      "snapshot_sha256": "19fabcb421dd465bd41b5f4ef346eb7a391b7cb33d824dde6bcb0e88ed728aa8",
+      "teacher_steps_total": 6960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 6,
+      "snapshot_sha256": "3ea479409f2c5fa0453a2e1805acd14d9aa4cf5e97ad21f233001061d466f470",
+      "teacher_steps_total": 7120,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 7,
+      "snapshot_sha256": "570cdc77cde9a930fcbfb43760a721a95f163ebf60ba1faaa85a0a97ecd775f1",
+      "teacher_steps_total": 7280,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 8,
+      "snapshot_sha256": "172c57b53380a6f9e77f23cd7fad4d84f094cbe37d43ce8823b6b55779c989af",
+      "teacher_steps_total": 7440,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 9,
+      "snapshot_sha256": "52b34ad5dc8949b23112d7312fa768e4a06f758570ddafbe60983416921fbe59",
+      "teacher_steps_total": 7600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 10,
+      "snapshot_sha256": "5459f816e1ad3cfb6f4b5c626b8cba99ebfa7ed488b0e82cf6329c4590de80b3",
+      "teacher_steps_total": 7760,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 11,
+      "snapshot_sha256": "3e552437b103a57b538b7f0b883e6c01e0b42c0d6c206f293e2ae5140955626f",
+      "teacher_steps_total": 7920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 12,
+      "snapshot_sha256": "0bff3392022f6981dd31b1a04a2bf24a0007691cd7fe7d11afbf35321119654c",
+      "teacher_steps_total": 8080,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 13,
+      "snapshot_sha256": "6afadfe7d41542c019ce4fa2e1c6ff9b4be3693d1acaa6dcc414a950799d4b09",
+      "teacher_steps_total": 8240,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 14,
+      "snapshot_sha256": "af868a670b5dadd983375ed4cde6d5dd92963b6eb1148cf8700a2add97b91026",
+      "teacher_steps_total": 8400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 15,
+      "snapshot_sha256": "9642876e864852fbe384848c0c544615922cde00a0983d027bf60f9f1117dea8",
+      "teacher_steps_total": 8560,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 16,
+      "snapshot_sha256": "71173a9035a2bfcf85f5f08058efd89b4c6afa4d97c2ca0d06bce61f4729cf3c",
+      "teacher_steps_total": 8720,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 17,
+      "snapshot_sha256": "9c160b7b5dcab0362a1f6cbd5c9320252bed384724ca0b867471b127d67cb0f6",
+      "teacher_steps_total": 8880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 18,
+      "snapshot_sha256": "492662a7d2b37a575064b16b4ada0f0522a39a94b2bec0ee03ae9b4a975bd4cd",
+      "teacher_steps_total": 9040,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 19,
+      "snapshot_sha256": "779a3cd90808d81491f0760afe44375b7ed35182d923a3dc8ecb2e98da2dc80e",
+      "teacher_steps_total": 9200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 20,
+      "snapshot_sha256": "725cbcfccd38f7f991349a02b4b9d14b43adae6f8037c6f30f00e847b83a3b1d",
+      "teacher_steps_total": 9360,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 21,
+      "snapshot_sha256": "dab8a78181f763f62b7d48fffb0532bd5c7b21adb97ed595912f0f648fd87fbf",
+      "teacher_steps_total": 9520,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 22,
+      "snapshot_sha256": "f94b44edcf58c537e0e46eea38f4adfa39f55f37e1d39abb2ebfbee5fde469a3",
+      "teacher_steps_total": 9680,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 23,
+      "snapshot_sha256": "9ddccd0efe31e56b391b3f5db96676c31ccfa9e3f144680f217dae699127bf18",
+      "teacher_steps_total": 9840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 24,
+      "snapshot_sha256": "7a9cbcafce429927df0d61e5c18c2cc76db8c99b4fe3fa492ba74b90005aeeeb",
+      "teacher_steps_total": 10000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 25,
+      "snapshot_sha256": "1d9fb971db1055c6c3f954f227f4a8e36fc4e1d6dd1e3c48bfab53cafd0706b5",
+      "teacher_steps_total": 10160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 26,
+      "snapshot_sha256": "7cd5a0a13ae8138bc99475715fd22726be0eca47393fab0c73cede1747f16f7f",
+      "teacher_steps_total": 10320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 27,
+      "snapshot_sha256": "1d3ee76bd9432840ca5700e8927be40450dd146b051212d101df91865402c725",
+      "teacher_steps_total": 10480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 28,
+      "snapshot_sha256": "24f37e42acfc6b729456ee49c40e51f0589b43ca2bf26aef30746b3ecf94144d",
+      "teacher_steps_total": 10640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 160,
+      "initial_state_id": 29,
+      "snapshot_sha256": "d830c19a408546dc6efaaf9b58ffa24cc39c46e73d433087b19eea6fd61edad7",
+      "teacher_steps_total": 10800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 0,
+      "snapshot_sha256": "12e5a3f758c6b35ea1f78071dbbe51e8ab662e24d78623bd2dedc5d0d65b8a72",
+      "teacher_steps_total": 10900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 1,
+      "snapshot_sha256": "36845b15b9247869a1fe3f844e89e9faa2a24db5a32f46af9775990198ec4165",
+      "teacher_steps_total": 11000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 2,
+      "snapshot_sha256": "c569137642ce9e9b54c896266699317ca93cd8642d663aed7103e1c8d8fb0f1e",
+      "teacher_steps_total": 11100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 3,
+      "snapshot_sha256": "7f6865b380de05ef908a4f34e190432b5c6a774e3e4f06f2e13bb2462cfe9ebc",
+      "teacher_steps_total": 11200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 4,
+      "snapshot_sha256": "65eeee18a8b1892dbbea93cadedb71df9f6a27f99018a09836e608a81a16b713",
+      "teacher_steps_total": 11300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 5,
+      "snapshot_sha256": "530f083612333e79c27f6c6844c07b8a1447ba49ea7b6c3c013c5fa62172046d",
+      "teacher_steps_total": 11400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 6,
+      "snapshot_sha256": "4ddb62d44c0896b4534b82b23c7e7dd52ad464d908c02cb128c801bac0c1894c",
+      "teacher_steps_total": 11500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 7,
+      "snapshot_sha256": "38a2c85fe9727dd4cd938c5e88f5baa25ab44109394cd9c29e563bba6f679c1d",
+      "teacher_steps_total": 11600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 8,
+      "snapshot_sha256": "65cf4c58a5a8d1d269b12422de4d470c01b03562ca9b5ea6d2f3f407f70174fb",
+      "teacher_steps_total": 11700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 9,
+      "snapshot_sha256": "402c06a2943da2240dab2e7c17bfad129cb2f56cf8e5bcf595772adfa919ab3e",
+      "teacher_steps_total": 11800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 10,
+      "snapshot_sha256": "dcf597e93353ec0cacbeddf25d72191bef317a120575ad6958e21e11e878f11f",
+      "teacher_steps_total": 11900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 11,
+      "snapshot_sha256": "2bed8439b82178ff1ef49290bb6bc526418ad0e6ac944a6ad5f80de8f932ec97",
+      "teacher_steps_total": 12000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 12,
+      "snapshot_sha256": "ef759e348274770af7b25162c2250449702344f68bf134d95a6451a21845058d",
+      "teacher_steps_total": 12100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 13,
+      "snapshot_sha256": "8b250e3b2b51b3a17f594a7b46e6e12ae87103da5a4e4ebc4828180f55219870",
+      "teacher_steps_total": 12200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 14,
+      "snapshot_sha256": "96de29abc84107e2f983fb8d15e5f5a5a937a3a94cdeb0b40e27bbc1fcf2ccf0",
+      "teacher_steps_total": 12300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 15,
+      "snapshot_sha256": "927ab6c15aa0a712c812dfdd6530e43093ff75956d5c65e1634ae74e0baed33e",
+      "teacher_steps_total": 12400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 16,
+      "snapshot_sha256": "6ae4b02a4405b5d546ec1aebd0a938d1db89046c6daf2ef8030f753cfd57da9b",
+      "teacher_steps_total": 12500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 17,
+      "snapshot_sha256": "2f502a62cef5bab22fc1122c487a940b8c134d190350959838d13b5a9d498298",
+      "teacher_steps_total": 12600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 18,
+      "snapshot_sha256": "fb79662f59bb61d46de73e75896e58fe0591d3d2ba1527f77f571dd768ee9536",
+      "teacher_steps_total": 12700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 19,
+      "snapshot_sha256": "f4a8ba4a9197e5831e1c7bce1797c0e05499fb1736ef6d0fc4f5629a10331324",
+      "teacher_steps_total": 12800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 20,
+      "snapshot_sha256": "a5dc250c8f0ee7aaa56c26bd9b46d30a7f72892e4b9c04603e6cec80652ba10c",
+      "teacher_steps_total": 12900,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 21,
+      "snapshot_sha256": "361ca8afe7fd8a72bba8af973b6ecb3a513817b338cdc0c71de1669dd42016bd",
+      "teacher_steps_total": 13000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 22,
+      "snapshot_sha256": "97980588c95acbed00eaed50df9d7472696776fbc94ee92e7b14d36287833866",
+      "teacher_steps_total": 13100,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 23,
+      "snapshot_sha256": "c1883664b0ac7ecf70ffe12a53ff8f08230374ae91cdd53e53dc9b5c247337b6",
+      "teacher_steps_total": 13200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 24,
+      "snapshot_sha256": "f3e6a3b6ad3d50580d46eea2d170185755400d8a1df249b1f5ea62eddaad1def",
+      "teacher_steps_total": 13300,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 25,
+      "snapshot_sha256": "2d47c73d7165c6e3fa309e83f325d2dc64e030e5af8a1c387ee194ba123938eb",
+      "teacher_steps_total": 13400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 26,
+      "snapshot_sha256": "074700fbb5352980a7db9dc085f46d8c39ccb19648cb7955239d48b7c6439fad",
+      "teacher_steps_total": 13500,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 27,
+      "snapshot_sha256": "7be5d7264328d668fd480a6c923903f24f9a56042aee6e32180ac7ef79928e9e",
+      "teacher_steps_total": 13600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 28,
+      "snapshot_sha256": "44714f0ed38c283c9c69222dcdb26056d8753a02c60519a15b4d86f2ef437ab8",
+      "teacher_steps_total": 13700,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 100,
+      "initial_state_id": 29,
+      "snapshot_sha256": "1ebeedbdcf2ec76afa2cac420f4efc928fb95c4a590bd19390d7f8ba06b4fc27",
+      "teacher_steps_total": 13800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 0,
+      "snapshot_sha256": "a7ddca70f9a73f63b3b4e7c497f3b56377e5844e89f529361abd518665a87485",
+      "teacher_steps_total": 13840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 1,
+      "snapshot_sha256": "304220d3dd331fe65ef4874f7669ba1c1f80939904c545801578b5b9b8edb6d8",
+      "teacher_steps_total": 13880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 2,
+      "snapshot_sha256": "06a7f2e3aeafbde44d7e48a4335decfcf3c7408bbad29a0953c7f23852f1ab63",
+      "teacher_steps_total": 13920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 3,
+      "snapshot_sha256": "e275d04e9b1ab6818436adcd008959b5e455ccd08b76609bd82d548c34181d87",
+      "teacher_steps_total": 13960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 4,
+      "snapshot_sha256": "a2ee5a1504948ac2bac0cb386fbb281921fc7c07660f3d59c6bf58821e0f515e",
+      "teacher_steps_total": 14000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 5,
+      "snapshot_sha256": "924f6ccfc34cae31d1ffe8c895eaae29b2ab5c1da7523676b54b91e5488c021f",
+      "teacher_steps_total": 14040,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 6,
+      "snapshot_sha256": "3b5364b67575a7280b319369197e29bc47c8699ff09cb5aaf89286a9c6b772ad",
+      "teacher_steps_total": 14080,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 7,
+      "snapshot_sha256": "cdca3210043d4e9ec471841a031134b2ad0ffbdba520dbe36438b2c709c9edde",
+      "teacher_steps_total": 14120,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 8,
+      "snapshot_sha256": "4c702e0ea45ab1153ba1a97a1c0b2a94069ad9efe0fab51426ee482871a4fbbd",
+      "teacher_steps_total": 14160,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 9,
+      "snapshot_sha256": "a521cdccdcbfba2bab1ef2057d44118056cd688d065a9abca49b1e56431979c5",
+      "teacher_steps_total": 14200,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 10,
+      "snapshot_sha256": "a3c328d5304c946b28e4009e10d9ff02f34770b29be970aa2e837033b56fc32e",
+      "teacher_steps_total": 14240,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 11,
+      "snapshot_sha256": "a2b45fc1c674b14e0ecaa35c0da002eefd3ca9cd9895938f1e75159368fcfb4c",
+      "teacher_steps_total": 14280,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 12,
+      "snapshot_sha256": "8de054be1a5b2d5c7e1799497cd38f6f3feff150f9bff30e3bd954557b3eb7e1",
+      "teacher_steps_total": 14320,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 13,
+      "snapshot_sha256": "815c7bbf49a1d9d71eca823192aa4c0c55da1550006ed54157d1a7dcf50860e9",
+      "teacher_steps_total": 14360,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 14,
+      "snapshot_sha256": "2ec05cef51118449977fbcecebae1cd48d0e1321044fb9143572284628ffaa6d",
+      "teacher_steps_total": 14400,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 15,
+      "snapshot_sha256": "1c7a56f2febcb5956d0c0bcd3975e5d890ac4caeb4ec26db476d01145a05c684",
+      "teacher_steps_total": 14440,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 16,
+      "snapshot_sha256": "29bfe4c7c2d30a63667f329ccbbdce5d135ef5555f6df94b9461f88b7d1bddfc",
+      "teacher_steps_total": 14480,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 17,
+      "snapshot_sha256": "aa631c3abb86152453bfe1ceb694da9ee5b98e0d52cfeb35c937f8d7d2157bea",
+      "teacher_steps_total": 14520,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 18,
+      "snapshot_sha256": "23d67849d41cfb5a1a09a95483ab2e13645e2e239c898a4b2e4f51d77b902350",
+      "teacher_steps_total": 14560,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 19,
+      "snapshot_sha256": "90b7867ec37bb589aabb4262708771c489eadaed2dc38d933711d0000992ee33",
+      "teacher_steps_total": 14600,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 20,
+      "snapshot_sha256": "7515fbc1d0f7f6af624b8481bc07b9dcec47255be20920f14c04544b593a8e08",
+      "teacher_steps_total": 14640,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 21,
+      "snapshot_sha256": "eacbaca583583d7bfb3e09cec77a244fe817e127f436cfb8799e1d1932157c64",
+      "teacher_steps_total": 14680,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 22,
+      "snapshot_sha256": "b52c027994cacfddb19f70b0181a99180486676024a63123316c4dd5f2994071",
+      "teacher_steps_total": 14720,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 23,
+      "snapshot_sha256": "90ffa27749f1da48d119d090551f8b7bb57f410a1d65e06d8f78c999aa123363",
+      "teacher_steps_total": 14760,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 24,
+      "snapshot_sha256": "8319c599cf0e8efeae11e824ea3be66d8af627e4237b3ed4bb0296292a72d9d6",
+      "teacher_steps_total": 14800,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 25,
+      "snapshot_sha256": "20abe48c757b984c048e6bafcd5fbefab1111d83277810687c296776ae69eac0",
+      "teacher_steps_total": 14840,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 26,
+      "snapshot_sha256": "ae65e70c3eec1c0e0f4ab3f2ede31aea6135aa07206129b1f9321e8fdb87cf85",
+      "teacher_steps_total": 14880,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 27,
+      "snapshot_sha256": "16f68bdc5a91a43ed72d098ff0013a61ce4cfb287f9cd139f3977503ef509886",
+      "teacher_steps_total": 14920,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 28,
+      "snapshot_sha256": "dffe21e7480857dee094d58d5f69c4216c245eaea8b20209bca32e78e0e2faed",
+      "teacher_steps_total": 14960,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 40,
+      "initial_state_id": 29,
+      "snapshot_sha256": "2a51d9eabcb244c439429404f057d8ee9a07ca01cedc44ca8ebf1249b419d1a1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 0,
+      "snapshot_sha256": "fc3a0f117681fcb4a74ccc6daeab2ccedb6db0a5bb6c917902e9a834b3d6f093",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 1,
+      "snapshot_sha256": "a75acb8638727ab61a0250415d14929633c79a1ab767b51f9e949be5436fcf1f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 2,
+      "snapshot_sha256": "473a085722ba2d9fc761c644bc0072e4da0da5759af291f32e455fe8195756c1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 3,
+      "snapshot_sha256": "1b4e39af03a8c76b417975aae27d914739253cda817dda95fe466db849e7975b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 4,
+      "snapshot_sha256": "0999b77e424fe1e95f3d69fbe9b783e4486696c2ae4d5c198f08bb44910308fd",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 5,
+      "snapshot_sha256": "d8f5386ef79a24ac32d8165cbbeea1cd73c49df06e3500feadeaa0584bada490",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 6,
+      "snapshot_sha256": "d9406c651ba3e7975238b0699d44c180b3448af68bf22296858e09daf6a69c1d",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 7,
+      "snapshot_sha256": "f6f9e3969ad253f809c63d083d7caf165c05449f54a23df3cd82dc6519dbc23b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 8,
+      "snapshot_sha256": "dceda4101be0b3c6c554d0129ebe98e3ab0660d803ae792fd0b16d2e3b8e79d0",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 9,
+      "snapshot_sha256": "1b62fec87f3dbb844ddfcc2e46f6e7f10032df73cb260bb366c3cd0b2bc4e2b3",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 10,
+      "snapshot_sha256": "575d7578640e953dd69da829ec998115b8283b8bbcf2e3fc4b17f38dea503ad1",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 11,
+      "snapshot_sha256": "20acfa8ba28e2f469042f4f33757aefaf3fdc396ea83e143fef988da9104b69e",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 12,
+      "snapshot_sha256": "6af9cfb506bdd353be779746f1bf87f1336bf17c6ceb2f6ed9421dfba755aa8f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 13,
+      "snapshot_sha256": "659c8bef369c07a08a9120a9f15f8e423a1f6d203b3864d76c979ae306e99331",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 14,
+      "snapshot_sha256": "4a6b5de6f1e273ce99a1cb065fa2a6b1b7b41ae2004c57a2bc44c292c0c6327c",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 15,
+      "snapshot_sha256": "911ffa1bce44f1d01a14003ca2741525b8bb0df2de9c8fb6976c4de8ad898e5e",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 16,
+      "snapshot_sha256": "625b6edd8e82c943d6da11504b14890c50346a2e329fef9f8317119e1b817d22",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 17,
+      "snapshot_sha256": "9abfa5e2b4ffd498439c57157830d530a33c53fac72653cbed6ccb07a40ac780",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 18,
+      "snapshot_sha256": "f7657c73a128e3bbf66a739725731d48820f65f0989626c51d3a4da8b967995f",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 19,
+      "snapshot_sha256": "1dbba0e76323b19611f84be83647b275a98febda3a167f28a30db976768ea390",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 20,
+      "snapshot_sha256": "a46139c0ca9761d5cf0544c92f51e453f026e0bc73bb5450904dd799ef7c593b",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 21,
+      "snapshot_sha256": "067b78bcf84cfb8d0afdcf18525036dcfbbd392e824cb6a55c5e702e38d3d3db",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 22,
+      "snapshot_sha256": "ee1f2aed3e195c044cbd03470743af59c33d3ee9fcf435cb7fd2a8e7471ce14c",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 23,
+      "snapshot_sha256": "63a869b98afbde9a67fae3bfb555d13003d9ce22c6963483787c6ac1df4805c2",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 24,
+      "snapshot_sha256": "e4c679a25a0db1810be0446844825a8430e6a840e277b103a0072325e36651cb",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 25,
+      "snapshot_sha256": "3eb64fbc59005ae33d9c06fef8c16134033c846510d2ce981d1a81c70670c858",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 26,
+      "snapshot_sha256": "924c91d6039afe44a932dfc766e5b8e370fe2943a50c58c5a92a8b1209955e14",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 27,
+      "snapshot_sha256": "f872d23c0a4eb799a6fcc3a669b326f7a4fa2df2b104062b5b53f611865d2945",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 28,
+      "snapshot_sha256": "f2405087d51eee7a19f5897c46d959d725f8fe28dfb682694afa7863387ecbee",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    },
+    {
+      "repeat": 1,
+      "prefix": 0,
+      "initial_state_id": 29,
+      "snapshot_sha256": "eeca81f51bc8a99be41c3f8052ab965f181cec3318dc4317b5c130130c534312",
+      "teacher_steps_total": 15000,
+      "learner_steps_total": 0
+    }
+  ],
+  "all_pixels_physics_repeats_exact": true,
+  "original_reset_equal": true,
+  "teacher_matches_frozen_script": true,
+  "terminal": {
+    "policy_steps": 17,
+    "teacher_steps": 200,
+    "native_return": 1.0,
+    "telescoping_error": 1.1102230246251565e-16
+  },
+  "timeout": {
+    "policy_steps": 50,
+    "teacher_steps": 200,
+    "monitor_steps": 50,
+    "physical_steps": 250,
+    "telescoping_error": 0.0
+  },
+  "normalization": {
+    "observation_count": 2.0000999999999998,
+    "teacher_steps": 200,
+    "learner_steps": 1
+  },
+  "source_sha256": {
+    "scripts/check_curriculum_env.py": "6c7448dee627a7a102a8bcf65a392d9aeb32c6fc1214c04b7f67864efec6f4d7",
+    "src/rl_project/curriculum_env.py": "3edd5ab1e7c0351c4cfef8ec78ba62370d1bd27329ee33e4cf7228245f020439",
+    "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540"
+  },
+  "project_commit": "60a5bbfafe18ee0c275ce6ddd51e02a4aa602daa",
+  "project_dirty": true
+}

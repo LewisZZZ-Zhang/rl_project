@@ -19,6 +19,15 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1':
+        from rl_project.curriculum_train import check_protocol
+        check_protocol(control_config,treatment_config)
+        if sorted(control)!=control_config['seeds'] or sorted(treatment)!=sorted(control):
+            raise ValueError('Unpaired curriculum seeds')
+        for seed in control:
+            if treatment[seed]['ppo']!=control[seed]['ppo'] or sorted(control[seed]['final'])!=sorted(treatment[seed]['final']):
+                raise ValueError('PPO or evaluation states changed with curriculum')
+        return
     if treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1':
         from rl_project.siglip_resolution_train import check_protocol
         check_protocol(control_config,treatment_config)
@@ -97,17 +106,20 @@ def main():
         raise ValueError('Wait for all training, audits and videos to finish')
     task = json.loads((args.control / 'audit/summary.json').read_text())['config']['task']
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
+    curriculum_change = treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1'
     pose_change = treatment_config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1'
     ca, control = read_group(args.control / 'audit', True, task,
-        reward_variant='bowl_grasp_clearance_potential_v2' if pose_change else None)
+        reward_variant='bowl_edge_grasp_pose_potential_v3' if curriculum_change else 'bowl_grasp_clearance_potential_v2' if pose_change else None)
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
     vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
     resolution_change = treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1'
     exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     mapping_change = treatment_config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', True, task,
-        reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
+        reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change or curriculum_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
+    if curriculum_change:
+        trainer='curriculum_train.py'
     if reward_change:
         trainer = 'grasp_clearance_train.py'
     if pose_change:
@@ -124,6 +136,8 @@ def main():
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
                        if reward_change else {'target_kl': [None, .02]})
+    if curriculum_change:
+        expected_change={'training_initialization':['original_states',cb['curriculum']['kind']]}
     if pose_change:
         expected_change={'reward':['bowl_grasp_clearance_potential_v2','bowl_edge_grasp_pose_potential_v3']}
     if vision_change:
@@ -217,6 +231,8 @@ def main():
                   diagnostic_note='Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.',
                   control_summary_sha256=hashlib.sha256((args.control / 'audit/summary.json').read_bytes()).hexdigest(),
                   treatment_summary_sha256=hashlib.sha256((args.treatment / 'audit/summary.json').read_bytes()).hexdigest())
+    if curriculum_change:
+        result['curriculum_note']='Training counts mix original and assisted starts; each seed includes an explicit breakdown and extra teacher costs. Primary validation always starts at original states without teacher actions.'
     if exploration_change:
         result['exploration_note'] = ('gSDE train/std is a noise-weight statistic, not marginal action std. '
             'The action-std plot uses analytical marginals on four current training observations at rollout starts and the final endpoint. '

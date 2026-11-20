@@ -145,6 +145,8 @@ def main():
         module = "rl_project.kl_bowl_train"
     elif config.get("experiment") == "bowl_grasp_clearance_target_kl_v1":
         module = "rl_project.grasp_clearance_train"
+    elif config.get("experiment") == "bowl_prefix_curriculum_target_kl_v1":
+        module = "rl_project.curriculum_train"
     elif config.get("experiment") == "bowl_edge_grasp_pose_target_kl_v1":
         module = "rl_project.grasp_pose_train"
     elif config.get("experiment") == "bowl_native224_siglip_target_kl_v1":
