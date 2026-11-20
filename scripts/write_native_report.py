@@ -11,6 +11,7 @@ from write_siglip_report import append_siglip_results
 from write_gsde_report import append_gsde_results
 from write_squashed_gsde_report import append_squashed_gsde_results
 from write_siglip_resolution_report import append_siglip_resolution_results
+from write_grasp_pose_report import append_grasp_pose_results
 
 
 def append_kl_results(text):
@@ -359,7 +360,7 @@ PPO 来自 Stable-Baselines3；环境来自 LIBERO、robosuite 和 MuJoCo。项�
 - [本项目方法、环境参数与控制器说明](METHODS.md)。
 - [全部已冻结研究计划与执行记录](PROJECT_PLAN.md)。
 '''
-    (ROOT / 'doc/REPORT.md').write_text(append_siglip_resolution_results(append_squashed_gsde_results(append_gsde_results(append_siglip_results(append_grasp_results(append_bowl_results(append_kl_results(text))))))))
+    (ROOT / 'doc/REPORT.md').write_text(append_grasp_pose_results(append_siglip_resolution_results(append_squashed_gsde_results(append_gsde_results(append_siglip_results(append_grasp_results(append_bowl_results(append_kl_results(text)))))))))
     print(ROOT / 'doc/REPORT.md')
 
 

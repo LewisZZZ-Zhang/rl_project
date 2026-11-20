@@ -10,9 +10,44 @@ from write_siglip_report import append_siglip_results
 from write_gsde_report import append_gsde_results
 from write_squashed_gsde_report import load_final_evidence, conclusion
 from write_siglip_resolution_report import load_final_evidence as resolution_evidence, conclusion as resolution_conclusion
+from write_grasp_pose_report import load_final_evidence as pose_evidence, conclusion as pose_conclusion
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_grasp_pose_slide(template):
+    data=pose_evidence()
+    if data is None:return template
+    summary=data['summary']
+    rows=''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                 f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in data['comparison']['seeds'])
+    result=(f'最终均值 {100*summary["mean_success_rate"]:.1f}% ± {100*summary["sample_std_success_rate"]:.1f} 个百分点；'
+            f'训练成功 {sum(r["training_successes"] for r in summary["seeds"]):,}/'
+            f'{sum(r["training_episodes"] for r in summary["seeds"]):,} 回合。')
+    message=pose_conclusion(summary)
+    slide='''<section id="s17"><span class="kicker">GRASP POSE REWARD</span>
+<h2>方法 11：从碗底原点到碗边抓取位姿</h2>
+<div class="columns"><div class="card"><p>直接对照方法 6 的抓取/抬升奖励。</p>
+<p>仅替换权重 0.20 的接近项。</p><p>引导到碗边，并对齐向下抓取朝向。</p>
+<p>同 8 维状态、双路 CNN 与 PPO。</p><p>三 seed 各百万步，原生成功条件不变。</p></div>
+<div><table><tr><th>Seed</th><th>原点接近</th><th>碗边位姿</th></tr>'''+rows+'''</table>
+<p class="caption">固定预算最终模型；工程脚本不计入成绩。</p></div></div>
+<p>'''+result+'''</p><p class="caption">位置与朝向共同改变；任务特定奖励，不证明跨布局泛化。</p>
+<details><summary>讲稿 · 50 秒</summary>'''+message+''' 工程脚本只用于确认抓取几何，没有作为 PPO 的示范或策略输入。以最终任务成功和全 seed 行为证据判断方法。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>17 / 18</span></footer></section>
+
+'''
+    template=template.replace('71 次研究训练 · 4,511 万训练步 · 303 段原始回放',
+                              '74 次研究训练 · 4,812 万训练步 · 318 段原始回放')
+    template=template.replace('<span>17 / 17</span>','<span>18 / 18</span>').replace(' / 17</span>',' / 18</span>')
+    before,separator,after=template.partition('<section id="s17">')
+    if not separator:raise ValueError('Expected conclusion after resolution comparison')
+    for old in ('原生 224 SigLIP 达到最终跨 seed 稳定标准，支持继续推进任务难度。',
+                '原生 224 SigLIP 出现预定可行检查点，但最终组尚未稳定通过。',
+                '原生 224 SigLIP 未跨过放碗边界；当前结果不支持仅提高相机分辨率就能解决任务。'):
+        after=after.replace(old,message)
+    return before+slide+'<section id="s18">'+after
 
 
 def append_siglip_resolution_slide(template):
@@ -220,7 +255,7 @@ def formal_content():
 
 def main():
     """Render an offline HTML deck with repository-local figure references."""
-    template = append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text()))))
+    template = append_grasp_pose_slide(append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
