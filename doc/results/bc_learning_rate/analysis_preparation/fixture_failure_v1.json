@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "isolated_fixture_error": [
+    "Failed to execute 'write' on 'Document': Identifier 'slides' has already been declared"
+  ],
+  "actual_training_affected": false,
+  "production_slides_unchanged": true,
+  "fix": "Load a separate fixture document with a base URL, giving JavaScript a fresh execution context."
+}

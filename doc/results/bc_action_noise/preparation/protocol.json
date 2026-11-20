@@ -1,0 +1,103 @@
+{
+  "scope": "Training-only sensitivity diagnosis of saved BC policies",
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "initial_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "conditions": [
+    {
+      "name": "deterministic",
+      "noise_scale": null
+    },
+    {
+      "name": "sampled_scale1",
+      "noise_scale": 1.0
+    },
+    {
+      "name": "sampled_scale03",
+      "noise_scale": 0.3
+    },
+    {
+      "name": "sampled_scale01",
+      "noise_scale": 0.1
+    }
+  ],
+  "horizon": 250,
+  "planned_episodes": 360,
+  "maximum_environment_action_steps": 90000,
+  "new_gradient_updates": 0,
+  "new_ppo_training_transitions": 0,
+  "initial_bc_source": "outputs/bc_initialization/formal/runs",
+  "checkpoint_selection": "saved BC-only before any PPO reset or update",
+  "validation_or_test_initial_states": false,
+  "bc_fitting_states": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29
+  ],
+  "bc_excluded_state": 28,
+  "reset_seed_base": 10000,
+  "action_seed_base": 20261120,
+  "paired_random_seed_per_state": true,
+  "source_sha256": "f91f1bdcc356b7d41b2340871218acc4394d9ed6041991cf6c550b62e0827724",
+  "decision": "Diagnostic evidence only. No conclusion about subsequent PPO training or held-out performance; choose a later intervention only after method15 completes and is audited."
+}

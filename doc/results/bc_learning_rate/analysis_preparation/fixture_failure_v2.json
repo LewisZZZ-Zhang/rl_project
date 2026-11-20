@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "missing_images": [
+    {
+      "src": "results/native_5090_rebaseline/stills/course_ab/A_seed101/state_30_initial.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/stills/course_ab/A_seed101/state_30_initial.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/A_reward.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/A_reward.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/B_reward.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/B_reward.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/A_success_rate.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/A_success_rate.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/B_success_rate.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/B_success_rate.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/A_closure_distance.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/A_closure_distance.png"
+    },
+    {
+      "src": "results/native_5090_rebaseline/course_ab/audit/B_closure_distance.png",
+      "resolved": "file:///home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/analysis_tools_preflight_v2/results/native_5090_rebaseline/course_ab/audit/B_closure_distance.png"
+    }
+  ],
+  "actual_training_affected": false,
+  "production_slides_unchanged": true
+}

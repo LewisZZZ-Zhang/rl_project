@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "seeds": [
+    {
+      "seed": 701,
+      "means_identical": true,
+      "common_random_noise_scales_verified": true,
+      "model_restored": true
+    },
+    {
+      "seed": 702,
+      "means_identical": true,
+      "common_random_noise_scales_verified": true,
+      "model_restored": true
+    },
+    {
+      "seed": 703,
+      "means_identical": true,
+      "common_random_noise_scales_verified": true,
+      "model_restored": true
+    }
+  ],
+  "states_used": [
+    0
+  ],
+  "observations": 4,
+  "gradient_updates": 0,
+  "simulator_steps": 0,
+  "inference_device": "cpu",
+  "source_sha256": "f91f1bdcc356b7d41b2340871218acc4394d9ed6041991cf6c550b62e0827724"
+}

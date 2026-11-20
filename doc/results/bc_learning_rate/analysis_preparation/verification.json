@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "real_historical_moments_self_comparison_has_zero_differences",
+      "passed": true
+    },
+    {
+      "name": "independent_torch_kl_and_raw_demonstration_mse_all_three_seeds_four_conditions",
+      "passed": true
+    },
+    {
+      "name": "reject_gradient_updates",
+      "passed": true
+    },
+    {
+      "name": "reject_simulator_steps",
+      "passed": true
+    },
+    {
+      "name": "reject_source_sha256",
+      "passed": true
+    },
+    {
+      "name": "reject_dataset_summary_sha256",
+      "passed": true
+    },
+    {
+      "name": "reject_changed_moments",
+      "passed": true
+    },
+    {
+      "name": "reject_kl_bc_to_candidate_mean",
+      "passed": true
+    },
+    {
+      "name": "reject_kl_bc_to_candidate_p95",
+      "passed": true
+    },
+    {
+      "name": "reject_teacher_action_mse",
+      "passed": true
+    },
+    {
+      "name": "reject_clipped_mean_teacher_action_mse",
+      "passed": true
+    },
+    {
+      "name": "conditional_integration_leaves_current_slides_byte_identical",
+      "passed": true
+    },
+    {
+      "name": "no_formal_archive_no_method15_slide",
+      "passed": true
+    },
+    {
+      "name": "isolated_engineering_fixture_numbering_cost_and_result_labels",
+      "passed": true
+    },
+    {
+      "name": "all_22_fixture_slides_navigation_images_and_bounds",
+      "passed": true
+    }
+  ],
+  "formal_results_used": false,
+  "historical_formal_drift_only": true,
+  "independent_gaussian_conditions_checked": 12,
+  "observations_per_condition": 6369,
+  "isolated_slide_fixture_uses_engineering_scores": true,
+  "visual_human_review": false,
+  "layout": [
+    {
+      "slide": 1,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 2,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 3,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 4,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 5,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 6,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 7,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 8,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 9,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 10,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 11,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 12,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 13,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 14,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 15,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 16,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 17,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 18,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 19,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 20,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 21,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 22,
+      "height": 842,
+      "horizontal_overflow": false
+    }
+  ],
+  "gradient_updates": 0,
+  "simulator_steps": 0,
+  "source_sha256": {
+    "compare_bc_lr_drift.py": "5a4c588b4ead837dcdbba8081a04cec919529a3d92af3c47698134f75f29634f",
+    "write_bc_lr_slide.py": "a74f1254e4c47c54b2b1b97fe5189492ab1d63e4966f599f22a3ab3d45523303",
+    "build_slides.py": "3e89efeeb56b84e6a6715d7af45bfe7087badf79bc3516ba985518b6b1f3edfb",
+    "check_slides.py": "5a3c5a4b3f618770e3219ea8252379d40652a3625696ed87f1e0fcc3ab1a5b83",
+    "verify_bc_lr_analysis_tools.py": "b44c1abca326c416a68e60ddf87b212d3ec9b79674a7bd935f3d55b897d15706"
+  }
+}
