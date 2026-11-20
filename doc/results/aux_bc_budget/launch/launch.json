@@ -1,0 +1,13 @@
+{
+  "pid": 2610651,
+  "start_ticks": 50333581,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/run_budget_campaign.py",
+    "--output",
+    "outputs/aux_bc_budget"
+  ],
+  "started_at": 1795181708.7847207,
+  "project_commit": "97d03a2851b1d5530e7f6b6349503ce73034fbd5",
+  "config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5"
+}

@@ -1,0 +1,62 @@
+{
+  "verified": true,
+  "verified_at": 1795181754.6537392,
+  "controller": {
+    "pid": 2610651,
+    "start_ticks": 50333581,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_budget_campaign.py --output outputs/aux_bc_budget ",
+    "state": "S"
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2610736,
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 701 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed701 ",
+        "state": "S"
+      },
+      "manifest_sha256": "ae30bbae2975d61aa5662cb3b14ac8021d0d478ba61e9d3bf79a4993ed852e19"
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2610737,
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 702 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed702 ",
+        "state": "R"
+      },
+      "manifest_sha256": "9e9debeb15870bc69db0a7c92046874a822df93014bf6b8eac1256d10c2bbec1"
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2610738,
+        "start_ticks": 50334041,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/formal.json --seed 703 --output /home/lewis/projects/RL/rl_project/outputs/aux_bc_budget/formal/runs/seed703 ",
+        "state": "S"
+      },
+      "manifest_sha256": "96d60e4b0effab59f90aedfcf6d207b6933477216bdeced2eb556e10511f35e6"
+    }
+  ],
+  "project_commit": "97d03a2851b1d5530e7f6b6349503ce73034fbd5",
+  "config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+  "hardware": {
+    "render_backend": "egl",
+    "renderer": "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "parallel_seeds": 3,
+    "environment": {
+      "MUJOCO_GL": "egl",
+      "PYOPENGL_PLATFORM": "egl",
+      "DISPLAY": null,
+      "GALLIUM_DRIVER": null,
+      "MESA_D3D12_DEFAULT_ADAPTER_NAME": null,
+      "LD_LIBRARY_PATH": "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/cv2/../../lib64:/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/cv2/../../lib64:"
+    }
+  },
+  "disk_free_bytes": 113825824768,
+  "frozen_dependencies_verified": 73
+}
