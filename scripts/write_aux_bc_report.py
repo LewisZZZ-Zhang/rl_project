@@ -113,7 +113,24 @@ def load_final_evidence(base=None):
     require(drift['independent_torch_kl_verified'] and drift['gradient_updates']==drift['simulator_steps']==0
         and drift['treatment_summary_sha256']==sha(base/'drift_summary.json')
         and drift_summary['stage_summary_sha256']==sha(base/'audit/summary.json'), 'Wrong offline drift provenance')
-    return dict(summary=summary,comparison=comparison,continued=continued,backup=backup,diagnostics=diagnostics,drift=drift)
+    progress_root=ROOT/'doc/results/aux_bc/learning_progress'
+    for name,digest in read(progress_root/'archive_sha256.json').items():require(sha(progress_root/name)==digest,'Changed learning-progress evidence')
+    progress=read(progress_root/'summary.json')
+    require(progress['source_summary_sha256']==sha(base/'audit/summary.json') and progress['ppo_transitions_added']==progress['gradient_updates_added']==0,
+        'Learning-progress analysis refers to another group')
+    with zipfile.ZipFile(base/'audit/evidence.zip') as z:
+        import io
+        for row in progress['seeds']:
+            seed=row['seed'];totals=[[0,0] for _ in range(4)]
+            for worker in range(4):
+                text=z.read(f'seed{seed}/train_{worker}.monitor.csv').decode()
+                values=csv.DictReader(line for line in text.splitlines() if not line.startswith('#'));length=0
+                for v in values:
+                    length+=int(v['l']);index=(length*4-1)//(cfg['steps']//4)
+                    require(0<=index<4,'Invalid archived episode end')
+                    totals[index][0]+=1;totals[index][1]+=v['is_success']=='True'
+            require(totals==[[q['episodes'],q['successes']] for q in row['native_training_quarters']], 'Quarter trend differs from archived native logs')
+    return dict(summary=summary,comparison=comparison,continued=continued,backup=backup,diagnostics=diagnostics,drift=drift,learning_progress=progress)
 
 
 def conclusion(evidence):
@@ -156,6 +173,10 @@ def render_section(evidence):
         text+=f"| {row['seed']} | {a['kl_bc_to_candidate_mean']:.4f} | {b['kl_bc_to_candidate_mean']:.4f} | {a['teacher_action_mse']:.6f} | {b['teacher_action_mse']:.6f} |\n"
     text+='\n这里的KL是固定训练示范上、环境裁剪前的七维高斯分布变化，不是PPO早停用的近似KL，也不等于闭环成功概率。训练示范上的拟合与原始起点的实际任务成功分别判断。\n\n'
     text+='### 24.5 固定视频与复现范围\n\n新增21段原始视频和7个预定demo，固定首个种子701与初态30–32；demo固定初态30，覆盖四组最终比较、匹配监督对照、训练进度和确定性／采样探索。3条既有来源视频不重复计数。模型和视频保存在5090的outputs/aux_bc，Git保存结果和来源索引；归档为同机SHA校验，没有独立第二副本。\n'
+    text+='\n### 24.6 下一项决策：先检验是否仍受训练预算限制\n\n三个种子的原生训练成功率都随交互四分位持续上升；完整回合按结束时的累计交互位置分组。\n\n| Seed | 第一季度 | 第二季度 | 第三季度 | 第四季度 |\n|---|---:|---:|---:|---:|\n'
+    for row in evidence['learning_progress']['seeds']:
+        text+='| '+str(row['seed'])+' | '+' | '.join(f"{q['successes']}/{q['episodes']}（{q['success_rate']:.1%}）" for q in row['native_training_quarters'])+' |\n'
+    text+='\n训练初态与验证初态不同，以上趋势不是泛化分数。最终原始验证也比半预算点有所提高，但跨种子仍不稳定。下一轮优先只增加训练预算到2,007,040步，保持方法16的初始化、模型、奖励、探索和BC系数，继续配置同示范曝光的纯BC对照。先做工程前缀一致性检查，再冻结三个完整预算种子。增加预算属于训练资源对照，不冒充新模型；目前没有该长预算方案的结果。\n'
     return text
 
 

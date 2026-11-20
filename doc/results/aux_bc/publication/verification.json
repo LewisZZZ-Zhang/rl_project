@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-11-20T21:07:48.324149+08:00",
+  "evidence_commit": "03fba8eea5a80bc6adbd5c8e2a0baeab68f20dc5",
+  "formal_archive_sha256": "017ae51b9257d218b3ec4b441a25782f043852d984629674a60901fc0e0b6d9f",
+  "pdf_checks": {
+    "report": {
+      "page_count": 59,
+      "passed": true,
+      "visual_human_review": false,
+      "pdf_sha256": "4b19027cb2f501f015c5665e7fc812b76d5d9c97a40d045a3e8e65d672ed7437"
+    },
+    "slides": {
+      "page_count": 23,
+      "passed": true,
+      "visual_human_review": false,
+      "pdf_sha256": "4cf4b3607973e17a32bbf21c1aa7667604eddba40cea60f19735919b72385e17"
+    },
+    "matrix": {
+      "page_count": 1,
+      "passed": true,
+      "visual_human_review": false,
+      "pdf_sha256": "20b67884b6ac81ed3276b60c4cb06c7ebfcd57a5af30af8f7794e88e5802c187"
+    }
+  },
+  "file_sha256": {
+    "doc/RESEARCH_STORY.md": "195e8ef0882e8ce468420636cbbc127971fb62d616c44b8c7f5e676bd74ce171",
+    "doc/REPORT.md": "a0db9f188c560093b25e740f717ab31400b88b850844de7224acd7141e4740cd",
+    "doc/REPORT.html": "a253ed55ac3ae1eff693db1269c873f52c8187caa5c99d576c5bec4cd5d76145",
+    "doc/REPORT.pdf": "4b19027cb2f501f015c5665e7fc812b76d5d9c97a40d045a3e8e65d672ed7437",
+    "doc/SLIDES.html": "dcfdd95a5803823477b403d4ced58533a1d1d290b9706ab96683730686a81b74",
+    "doc/SLIDES.pdf": "4cf4b3607973e17a32bbf21c1aa7667604eddba40cea60f19735919b72385e17",
+    "doc/RESEARCH_MATRIX.md": "1bfbb41d01859423916f7d0a51a4a9f89c0f42a7e136686f4f1f2c91c60e7c34",
+    "doc/results/research_matrix/matrix.json": "f99a1928551249f05dec367f61fa7ab45828d8ddf2443e86b0e610c2151388d6",
+    "doc/results/research_matrix/matrix.pdf": "20b67884b6ac81ed3276b60c4cb06c7ebfcd57a5af30af8f7794e88e5802c187",
+    "scripts/write_aux_bc_report.py": "3c67fa253e57b6847c92d2b869ffa5dac10c809a1a843c4487abf2506be9de26",
+    "scripts/build_aux_bc_summary.py": "f7db92334c49b42a08cb905ebc5e857517f9895fa48a9a3f72410b3afb030505",
+    "scripts/write_aux_bc_slide.py": "3d9ce1278b9a185143da261c09121f8ae3654837d614e4c575a5aadf3acec81b"
+  },
+  "single_server_checks": true,
+  "human_visual_review": false
+}

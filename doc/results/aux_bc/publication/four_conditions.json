@@ -1,0 +1,23 @@
+{
+  "means_percent": [
+    36.66666666666667,
+    0.0,
+    53.333333333333336,
+    33.33333333333333
+  ],
+  "seeds": [
+    701,
+    702,
+    703
+  ],
+  "engineering_only": false,
+  "condition_order": [
+    "bc_only",
+    "ppo_only",
+    "ppo_plus_bc",
+    "matched_bc_continuation"
+  ],
+  "text_bounds_checked": true,
+  "human_visual_review": false,
+  "comparison_sha256": "069c1f5ad5b5e3de0fe6a8ef03bef24554038338f547e5b8be302ebc275770c8"
+}

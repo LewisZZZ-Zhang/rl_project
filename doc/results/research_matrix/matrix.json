@@ -9,7 +9,8 @@
     "Same validation states were used repeatedly; this is exploratory, not a fresh held-out test.",
     "Pending cells have no reported final score; untested cells are not failures.",
     "BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.",
-    "Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates."
+    "Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.",
+    "Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions."
   ],
   "cells": [
     {
@@ -793,10 +794,56 @@
       "mean_success_rate": 0.0,
       "steps_per_seed": 1003520,
       "stable_pass": false
+    },
+    {
+      "row": 15,
+      "column": 0,
+      "method": "16  Same BC, PPO + BC loss (from 15)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 15,
+      "column": 1,
+      "method": "16  Same BC, PPO + BC loss (from 15)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 15,
+      "column": 2,
+      "method": "16  Same BC, PPO + BC loss (from 15)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 15,
+      "column": 3,
+      "method": "16  Same BC, PPO + BC loss (from 15)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/aux_bc/final/audit/summary.json": "7485ea19f6158e52347630e3b2c092e78c754b68fa4b74b60f1722b3670eadbc"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/bc-learning-rate/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.7,
+        0.3,
+        0.6
+      ],
+      "mean_success_rate": 0.5333333333333333,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
     }
   ],
   "render_check": {
-    "cell_labels_inside_bounds": 60,
+    "cell_labels_inside_bounds": 64,
     "human_visual_review": false
   }
 }

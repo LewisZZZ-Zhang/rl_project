@@ -1,0 +1,153 @@
+{
+  "pdf": "doc/SLIDES.pdf",
+  "pdf_sha256": "4cf4b3607973e17a32bbf21c1aa7667604eddba40cea60f19735919b72385e17",
+  "verification_host": "nyushrobo5090",
+  "page_count": 23,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 195,
+      "image_objects": 0,
+      "maximum_channel_stddev": 17.455400555549485
+    },
+    {
+      "page": 2,
+      "text_characters": 160,
+      "image_objects": 1,
+      "maximum_channel_stddev": 56.74440912742404
+    },
+    {
+      "page": 3,
+      "text_characters": 250,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.482044298488812
+    },
+    {
+      "page": 4,
+      "text_characters": 277,
+      "image_objects": 0,
+      "maximum_channel_stddev": 18.46534639735872
+    },
+    {
+      "page": 5,
+      "text_characters": 234,
+      "image_objects": 0,
+      "maximum_channel_stddev": 18.576860576778632
+    },
+    {
+      "page": 6,
+      "text_characters": 244,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.43645391328478
+    },
+    {
+      "page": 7,
+      "text_characters": 165,
+      "image_objects": 0,
+      "maximum_channel_stddev": 15.67556504400042
+    },
+    {
+      "page": 8,
+      "text_characters": 155,
+      "image_objects": 2,
+      "maximum_channel_stddev": 21.500314859960092
+    },
+    {
+      "page": 9,
+      "text_characters": 91,
+      "image_objects": 2,
+      "maximum_channel_stddev": 20.24725474615887
+    },
+    {
+      "page": 10,
+      "text_characters": 127,
+      "image_objects": 2,
+      "maximum_channel_stddev": 21.660786955697734
+    },
+    {
+      "page": 11,
+      "text_characters": 232,
+      "image_objects": 0,
+      "maximum_channel_stddev": 17.788258828425388
+    },
+    {
+      "page": 12,
+      "text_characters": 225,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.756894054092005
+    },
+    {
+      "page": 13,
+      "text_characters": 354,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.585577421965638
+    },
+    {
+      "page": 14,
+      "text_characters": 319,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.589930166156893
+    },
+    {
+      "page": 15,
+      "text_characters": 322,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.079148889391867
+    },
+    {
+      "page": 16,
+      "text_characters": 325,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.471890669631662
+    },
+    {
+      "page": 17,
+      "text_characters": 312,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.92506920115769
+    },
+    {
+      "page": 18,
+      "text_characters": 363,
+      "image_objects": 0,
+      "maximum_channel_stddev": 21.382373311001576
+    },
+    {
+      "page": 19,
+      "text_characters": 334,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.33049766728133
+    },
+    {
+      "page": 20,
+      "text_characters": 403,
+      "image_objects": 0,
+      "maximum_channel_stddev": 22.285242055186618
+    },
+    {
+      "page": 21,
+      "text_characters": 429,
+      "image_objects": 0,
+      "maximum_channel_stddev": 22.232950917648076
+    },
+    {
+      "page": 22,
+      "text_characters": 397,
+      "image_objects": 0,
+      "maximum_channel_stddev": 23.084638817590218
+    },
+    {
+      "page": 23,
+      "text_characters": 372,
+      "image_objects": 0,
+      "maximum_channel_stddev": 23.506317750082896
+    }
+  ],
+  "expected_text": [
+    "53.3",
+    "\u65b9\u6cd516"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}
