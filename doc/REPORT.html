@@ -1695,6 +1695,7 @@ agentview RGB → NatureCNN → 128 维 ─────┼→ 264 维特征 → 
 </table>
 <p>四个初态全部触发原生成功，两个独立环境的完整轨迹逐字节一致；重复不当作八个独立初态。所有成功均发生在释放阶段之前，三个回合终止时仍有双指接触，因此没有验证稳定释放。结果说明这四个训练初态上存在可执行的任务路径，不能证明 PPO 已学会、全部训练初态可行或验证泛化。</p>
 <p>四段工程视频为 218/219/219/221 帧，保存在服务器 outputs/bowl_grasp_geometry/full_placement_v1，不计入正式回放总数。20 文件、3,057,335 字节完成服务器内完整性核验，没有独立第二份副本。完整来源见<a href="results/bowl_grasp_geometry/full_placement/summary.json">脚本结果</a>及<a href="results/bowl_grasp_geometry/full_placement/verification.json">核验记录</a>。下一候选为课程初始化或示范预训练配对研究，仍须从原始验证初态报告最终能力；目前未启动新的正式方法。</p>
+<p>固定控制器随后扩展到全部训练初态：原生成功 <strong>29/30</strong>，其中原四初态 4/4、新增初态 25/26。60 条独立重复轨迹完全一致，原四初态的完整轨迹及全部初态抓取前 100 步与既有证据一致。唯一失败初态 28 没有双指抓取；26 次成功在释放前，三次在释放阶段，仍未检查成功后的稳定性。五段工程录像及全部失败保留，73 文件、17,929,399 字节在 5090 内校验。见<a href="results/bowl_grasp_geometry/full_placement_transfer/summary.json">扩展证据</a>。下一轮优先检验课程初始化，最终评估仍从原始验证初态开始，不使用教师前缀。</p>
 <h2>参考资料</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1707.06347">Schulman 等：Proximal Policy Optimization Algorithms</a>。</li>

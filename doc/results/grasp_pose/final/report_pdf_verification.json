@@ -1,6 +1,6 @@
 {
   "pdf": "doc/REPORT.pdf",
-  "pdf_sha256": "be9f4c1b7c9bb4053231c5e744e8e118850c61b6916f422bf0eec6125ddd89c7",
+  "pdf_sha256": "c4515260fe76e9ec39c0fdd2cfd41406d4f36b3545645e79af6d867b340b983a",
   "verification_host": "nyushrobo5090",
   "page_count": 39,
   "pages": [
@@ -234,16 +234,15 @@
     },
     {
       "page": 39,
-      "text_characters": 183,
+      "text_characters": 418,
       "image_objects": 0,
-      "maximum_channel_stddev": 11.615312411936268
+      "maximum_channel_stddev": 17.933473805460917
     }
   ],
   "expected_text": [
     "48,121,856",
-    "19.5",
-    "318",
-    "12,036"
+    "29/30",
+    "19.5"
   ],
   "passed": true,
   "visual_human_review": false,

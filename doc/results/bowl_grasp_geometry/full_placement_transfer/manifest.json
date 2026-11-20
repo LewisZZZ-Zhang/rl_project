@@ -1,0 +1,367 @@
+[
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/diagnose_bowl_policy.py",
+    "bytes": 7693,
+    "sha256": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/env.py",
+    "bytes": 6265,
+    "sha256": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/ladder_env.py",
+    "bytes": 3853,
+    "sha256": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/probe_bowl_full_placement.py",
+    "bytes": 10184,
+    "sha256": "6baf4462484ff4371d172e72fedbb7940a63317ca459b3882643613a40d4b86e"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/probe_bowl_grasp_geometry.py",
+    "bytes": 6972,
+    "sha256": "23afb0bd7f2ee00a7ab183dc5a1ef50d68d337f8061701d56d51b816075a8ac9"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/probe_bowl_grasp_pose_grid.py",
+    "bytes": 6516,
+    "sha256": "c6dfa39a8f1513ff8d4b5bdd777887555b2ce10bee699679d73583f315b47cbc"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/protocol.json",
+    "bytes": 3547,
+    "sha256": "3b1e1de41e63f1f71d4a0cfd615a7854467e3fd09f0c3f447b870e04722995d2"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state0_repeat0.mp4",
+    "bytes": 195613,
+    "sha256": "6fe2ceb60ca15c678706761df06377aa1f74800f017ed4cf077ac6a16286bc40"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state0_repeat0_trajectory.json",
+    "bytes": 272539,
+    "sha256": "752147c78f80fd0843f80ce345651e45ac24f4f591f7a64afd066b91d427d5be"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state0_repeat1_trajectory.json",
+    "bytes": 272539,
+    "sha256": "752147c78f80fd0843f80ce345651e45ac24f4f591f7a64afd066b91d427d5be"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state10_repeat0_trajectory.json",
+    "bytes": 280479,
+    "sha256": "c11d452a84f9ed428de22c7fcf4f2abfcc6e0a3728d7507360306b21a965a2b5"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state10_repeat1_trajectory.json",
+    "bytes": 280479,
+    "sha256": "c11d452a84f9ed428de22c7fcf4f2abfcc6e0a3728d7507360306b21a965a2b5"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state11_repeat0_trajectory.json",
+    "bytes": 301821,
+    "sha256": "1b2749f173a2842fe3bdeb28ff23cd906e4ecadcf907d91edee2d92d40e1dc58"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state11_repeat1_trajectory.json",
+    "bytes": 301821,
+    "sha256": "1b2749f173a2842fe3bdeb28ff23cd906e4ecadcf907d91edee2d92d40e1dc58"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state12_repeat0_trajectory.json",
+    "bytes": 273029,
+    "sha256": "9b553557e27315d363a6e0dc9b4c791c53c1350891118fd2a8a679d6e6fcfebd"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state12_repeat1_trajectory.json",
+    "bytes": 273029,
+    "sha256": "9b553557e27315d363a6e0dc9b4c791c53c1350891118fd2a8a679d6e6fcfebd"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state13_repeat0_trajectory.json",
+    "bytes": 275433,
+    "sha256": "c8ff213e42a7a9bd2d6edb5c423d3f9d0d5e8a92d7ab348bbb13d355ff0c5a1a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state13_repeat1_trajectory.json",
+    "bytes": 275433,
+    "sha256": "c8ff213e42a7a9bd2d6edb5c423d3f9d0d5e8a92d7ab348bbb13d355ff0c5a1a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state14_repeat0_trajectory.json",
+    "bytes": 301092,
+    "sha256": "8cf7694a724948b53e783f7a82549b5e8ba4c6541b7c24c9e099fa2ae8d96749"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state14_repeat1_trajectory.json",
+    "bytes": 301092,
+    "sha256": "8cf7694a724948b53e783f7a82549b5e8ba4c6541b7c24c9e099fa2ae8d96749"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state15_repeat0_trajectory.json",
+    "bytes": 274179,
+    "sha256": "068217bbd6aaad3d2ff33836407fed9c87d1caa2b962b08975716454f8515b3a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state15_repeat1_trajectory.json",
+    "bytes": 274179,
+    "sha256": "068217bbd6aaad3d2ff33836407fed9c87d1caa2b962b08975716454f8515b3a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state16_repeat0_trajectory.json",
+    "bytes": 280599,
+    "sha256": "b70651172e021ad5f254a6fcd1ea8772ad91023876f61f0167d7869711f6af8a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state16_repeat1_trajectory.json",
+    "bytes": 280599,
+    "sha256": "b70651172e021ad5f254a6fcd1ea8772ad91023876f61f0167d7869711f6af8a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state17_repeat0_trajectory.json",
+    "bytes": 280577,
+    "sha256": "0737a9a1478dd5b3d7c6a15d899b164e2a83c59aace7633f3be43ebf3c09816d"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state17_repeat1_trajectory.json",
+    "bytes": 280577,
+    "sha256": "0737a9a1478dd5b3d7c6a15d899b164e2a83c59aace7633f3be43ebf3c09816d"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state18_repeat0_trajectory.json",
+    "bytes": 275388,
+    "sha256": "3316d2254a1727d20fd0ca6fafbaf5fe7054d74a6e19d6167207dda5d64ddc01"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state18_repeat1_trajectory.json",
+    "bytes": 275388,
+    "sha256": "3316d2254a1727d20fd0ca6fafbaf5fe7054d74a6e19d6167207dda5d64ddc01"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state19_repeat0_trajectory.json",
+    "bytes": 279151,
+    "sha256": "b792867c59c9a79f3436314d5fe565298124475bcfd5baabd53f4d83b6202729"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state19_repeat1_trajectory.json",
+    "bytes": 279151,
+    "sha256": "b792867c59c9a79f3436314d5fe565298124475bcfd5baabd53f4d83b6202729"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state1_repeat0.mp4",
+    "bytes": 200983,
+    "sha256": "ccc914f6f9d59b37b44c9148360376eb4315f522c79da115b96bb3ce5182cf97"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state1_repeat0_trajectory.json",
+    "bytes": 282654,
+    "sha256": "8122d16ab8f84818f357e2230ba0552c5cae6a285e2350438d1753eaa229f9a9"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state1_repeat1_trajectory.json",
+    "bytes": 282654,
+    "sha256": "8122d16ab8f84818f357e2230ba0552c5cae6a285e2350438d1753eaa229f9a9"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state20_repeat0_trajectory.json",
+    "bytes": 274566,
+    "sha256": "7c640bcbceee174348014dbbaf68c81d97dba83dff72cdf3c17e7c6c0ddde7d9"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state20_repeat1_trajectory.json",
+    "bytes": 274566,
+    "sha256": "7c640bcbceee174348014dbbaf68c81d97dba83dff72cdf3c17e7c6c0ddde7d9"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state21_repeat0_trajectory.json",
+    "bytes": 274893,
+    "sha256": "cb2ea990706375d2ee9e1b4d847faef89e174745af42a1e3f4e17ff4faa3fc95"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state21_repeat1_trajectory.json",
+    "bytes": 274893,
+    "sha256": "cb2ea990706375d2ee9e1b4d847faef89e174745af42a1e3f4e17ff4faa3fc95"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state22_repeat0_trajectory.json",
+    "bytes": 281645,
+    "sha256": "07ec4868040c03acd3c6fbf211f60bfe2650b1c74ece8da88e54dac6fa72a092"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state22_repeat1_trajectory.json",
+    "bytes": 281645,
+    "sha256": "07ec4868040c03acd3c6fbf211f60bfe2650b1c74ece8da88e54dac6fa72a092"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state23_repeat0_trajectory.json",
+    "bytes": 271466,
+    "sha256": "d04ef7f1d5c29ea5a1074b064e15998e762267fe82b2364c2408ffbf1c2960ca"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state23_repeat1_trajectory.json",
+    "bytes": 271466,
+    "sha256": "d04ef7f1d5c29ea5a1074b064e15998e762267fe82b2364c2408ffbf1c2960ca"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state24_repeat0_trajectory.json",
+    "bytes": 282362,
+    "sha256": "b431a815c46a6d4119660f6d3391b6f2e656cf1db52f467eed5acedb2f9960fa"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state24_repeat1_trajectory.json",
+    "bytes": 282362,
+    "sha256": "b431a815c46a6d4119660f6d3391b6f2e656cf1db52f467eed5acedb2f9960fa"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state25_repeat0_trajectory.json",
+    "bytes": 282044,
+    "sha256": "4294fb42e5957c18f6ef64c27d349b1eafd58681acf9f94359a332a825d3eaa6"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state25_repeat1_trajectory.json",
+    "bytes": 282044,
+    "sha256": "4294fb42e5957c18f6ef64c27d349b1eafd58681acf9f94359a332a825d3eaa6"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state26_repeat0_trajectory.json",
+    "bytes": 274910,
+    "sha256": "2de37d1a24349f5602f0dc5d04b12aea99c553f11d7d5e4cb2b3ac9cfc964e4e"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state26_repeat1_trajectory.json",
+    "bytes": 274910,
+    "sha256": "2de37d1a24349f5602f0dc5d04b12aea99c553f11d7d5e4cb2b3ac9cfc964e4e"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state27_repeat0_trajectory.json",
+    "bytes": 284512,
+    "sha256": "c570270ba4ef7a8d716a0458806c9778359e2c97c2794be90b8b6b859d1ceb09"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state27_repeat1_trajectory.json",
+    "bytes": 284512,
+    "sha256": "c570270ba4ef7a8d716a0458806c9778359e2c97c2794be90b8b6b859d1ceb09"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state28_repeat0.mp4",
+    "bytes": 174345,
+    "sha256": "a6241e7706e4f1b8a6a12202e5bda2b4fa5951b9b73526673782ebb708f56b1c"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state28_repeat0_trajectory.json",
+    "bytes": 313056,
+    "sha256": "a6e3a239e9e328b3e04db09e1fee400937d1c92ae3efa6d53d4082453d6d4497"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state28_repeat1_trajectory.json",
+    "bytes": 313056,
+    "sha256": "a6e3a239e9e328b3e04db09e1fee400937d1c92ae3efa6d53d4082453d6d4497"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state29_repeat0_trajectory.json",
+    "bytes": 281354,
+    "sha256": "cbe50dc3e427f50261aee99699aa710a35149e34f7a94456a7c2604397cbd834"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state29_repeat1_trajectory.json",
+    "bytes": 281354,
+    "sha256": "cbe50dc3e427f50261aee99699aa710a35149e34f7a94456a7c2604397cbd834"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state2_repeat0.mp4",
+    "bytes": 196955,
+    "sha256": "23f9fc0239ffab330b6975cf0bee4bde027f515b03e18dd1635c7a7a0d5b968a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state2_repeat0_trajectory.json",
+    "bytes": 273523,
+    "sha256": "e4a5ebcee3b6dbb6505aa99d3062a40e8fb7729b33ee356edab21103eba60d15"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state2_repeat1_trajectory.json",
+    "bytes": 273523,
+    "sha256": "e4a5ebcee3b6dbb6505aa99d3062a40e8fb7729b33ee356edab21103eba60d15"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state3_repeat0.mp4",
+    "bytes": 203369,
+    "sha256": "363a85f4613189bf1db9519028161b2dba7459d03ff14abd7a957b20fe1ae37f"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state3_repeat0_trajectory.json",
+    "bytes": 276333,
+    "sha256": "ccb3a3700948aee6f6d7d9648c21c3c0a85b3b34ef22a85d4e4f4eb1ff03e7e3"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state3_repeat1_trajectory.json",
+    "bytes": 276333,
+    "sha256": "ccb3a3700948aee6f6d7d9648c21c3c0a85b3b34ef22a85d4e4f4eb1ff03e7e3"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state4_repeat0_trajectory.json",
+    "bytes": 276178,
+    "sha256": "434cb8bbbd368f210bbcab1ad0d4fe0246c0e5756be4f938b6d3d0d2f42972e2"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state4_repeat1_trajectory.json",
+    "bytes": 276178,
+    "sha256": "434cb8bbbd368f210bbcab1ad0d4fe0246c0e5756be4f938b6d3d0d2f42972e2"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state5_repeat0_trajectory.json",
+    "bytes": 273289,
+    "sha256": "6284efa0218e347b7f629eb1c7440756d30ae0beba75eaae0dbec131a4b016dd"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state5_repeat1_trajectory.json",
+    "bytes": 273289,
+    "sha256": "6284efa0218e347b7f629eb1c7440756d30ae0beba75eaae0dbec131a4b016dd"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state6_repeat0_trajectory.json",
+    "bytes": 300854,
+    "sha256": "443c3694af005e6323fbc1cf94a20a623f4e0d0d4e5f2ebfc78a737ee89b05a2"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state6_repeat1_trajectory.json",
+    "bytes": 300854,
+    "sha256": "443c3694af005e6323fbc1cf94a20a623f4e0d0d4e5f2ebfc78a737ee89b05a2"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state7_repeat0_trajectory.json",
+    "bytes": 281958,
+    "sha256": "076b5dd83b9ebc083eee1d705b792da39db34e652e061a4adb65d89f0e6a1d75"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state7_repeat1_trajectory.json",
+    "bytes": 281958,
+    "sha256": "076b5dd83b9ebc083eee1d705b792da39db34e652e061a4adb65d89f0e6a1d75"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state8_repeat0_trajectory.json",
+    "bytes": 275103,
+    "sha256": "4bdf69ef22c77dff411f616706a30742dee9f9181b6b9d1aaf304a2e0a4eac10"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state8_repeat1_trajectory.json",
+    "bytes": 275103,
+    "sha256": "4bdf69ef22c77dff411f616706a30742dee9f9181b6b9d1aaf304a2e0a4eac10"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state9_repeat0_trajectory.json",
+    "bytes": 284335,
+    "sha256": "c9c57e01788e09a69670fdf29f73a02ba3af26d042fca4d480c60908e151fb39"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state9_repeat1_trajectory.json",
+    "bytes": 284335,
+    "sha256": "c9c57e01788e09a69670fdf29f73a02ba3af26d042fca4d480c60908e151fb39"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/summary.json",
+    "bytes": 34460,
+    "sha256": "bbb1df65030f57bca387cfabc17c21d10c214f3ae99d8ba029818f2cbdb513d5"
+  }
+]

@@ -778,6 +778,8 @@ Seed 701 首次训练原生成功出现在第 591,352 个转移，全程共 1 �
 
 四段工程视频为 218/219/219/221 帧，保存在服务器 outputs/bowl_grasp_geometry/full_placement_v1，不计入正式回放总数。20 文件、3,057,335 字节完成服务器内完整性核验，没有独立第二份副本。完整来源见[脚本结果](results/bowl_grasp_geometry/full_placement/summary.json)及[核验记录](results/bowl_grasp_geometry/full_placement/verification.json)。下一候选为课程初始化或示范预训练配对研究，仍须从原始验证初态报告最终能力；目前未启动新的正式方法。
 
+固定控制器随后扩展到全部训练初态：原生成功 **29/30**，其中原四初态 4/4、新增初态 25/26。60 条独立重复轨迹完全一致，原四初态的完整轨迹及全部初态抓取前 100 步与既有证据一致。唯一失败初态 28 没有双指抓取；26 次成功在释放前，三次在释放阶段，仍未检查成功后的稳定性。五段工程录像及全部失败保留，73 文件、17,929,399 字节在 5090 内校验。见[扩展证据](results/bowl_grasp_geometry/full_placement_transfer/summary.json)。下一轮优先检验课程初始化，最终评估仍从原始验证初态开始，不使用教师前缀。
+
 ## 参考资料
 
 - [Schulman 等：Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)。

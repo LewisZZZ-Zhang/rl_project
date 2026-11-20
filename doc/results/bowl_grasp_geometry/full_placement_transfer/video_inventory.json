@@ -1,0 +1,32 @@
+[
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state0_repeat0.mp4",
+    "initial_state_id": 0,
+    "frames": 218,
+    "sha256": "6fe2ceb60ca15c678706761df06377aa1f74800f017ed4cf077ac6a16286bc40"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state1_repeat0.mp4",
+    "initial_state_id": 1,
+    "frames": 219,
+    "sha256": "ccc914f6f9d59b37b44c9148360376eb4315f522c79da115b96bb3ce5182cf97"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state2_repeat0.mp4",
+    "initial_state_id": 2,
+    "frames": 219,
+    "sha256": "23f9fc0239ffab330b6975cf0bee4bde027f515b03e18dd1635c7a7a0d5b968a"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state3_repeat0.mp4",
+    "initial_state_id": 3,
+    "frames": 221,
+    "sha256": "363a85f4613189bf1db9519028161b2dba7459d03ff14abd7a957b20fe1ae37f"
+  },
+  {
+    "path": "outputs/bowl_grasp_geometry/full_placement_transfer_v1/state28_repeat0.mp4",
+    "initial_state_id": 28,
+    "frames": 251,
+    "sha256": "a6241e7706e4f1b8a6a12202e5bda2b4fa5951b9b73526673782ebb708f56b1c"
+  }
+]
