@@ -1,7 +1,10 @@
 """Append native camera resolution results only after the complete archive exists."""
+import csv
 import hashlib
+import io
 import json
 from pathlib import Path
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,8 +66,27 @@ def load_final_evidence():
                 raise ValueError('Final deterministic diagnosis disagrees with primary score')
     if config['ppo_parameters']!=control['config']['ppo_parameters']:
         raise ValueError('Resolution comparison must keep PPO parameters')
+    timing = {}
+    with zipfile.ZipFile(base/'comparison/optimizer_evidence.zip') as archive:
+        hashes = json.loads(archive.read('sha256.json'))
+        for name,digest in hashes.items():
+            if hashlib.sha256(archive.read(name)).hexdigest()!=digest:
+                raise ValueError('Optimizer evidence archive changed')
+        for seed in config['seeds']:
+            timing[seed] = {}
+            for group in ('control','treatment'):
+                name=f'{group}/seed{seed}/progress.csv'
+                if name not in hashes:
+                    raise ValueError('Unverified timing source')
+                rows=list(csv.DictReader(io.StringIO(archive.read(name).decode())))
+                timed=[r for r in rows if r.get('time/total_timesteps') and r.get('time/time_elapsed')]
+                last=timed[-1]
+                steps,seconds=int(last['time/total_timesteps']),float(last['time/time_elapsed'])
+                if steps!=config['steps'] or seconds<=0:
+                    raise ValueError('Incomplete final timing coverage')
+                timing[seed][group]=dict(steps=steps,seconds=seconds,fps=steps/seconds)
     return dict(base=base,summary=summary,control=control,campaign=campaign,comparison=comparison,
-                backup=backup,behavior=behavior,actions=actions)
+                backup=backup,behavior=behavior,actions=actions,timing=timing)
 
 
 def conclusion(summary):
@@ -121,6 +143,12 @@ def append_siglip_resolution_results(text):
     section += (f"\n最终均值 **{100*summary['mean_success_rate']:.1f}% ± {100*summary['sample_std_success_rate']:.1f} 个百分点**；"
                 f"与配对对照的平均差为 {comparison['mean_difference_pp']:.1f} 个百分点。误差为三个训练 seed 的样本标准差，非置信区间。\n\n")
     section += conclusion(summary)+' 最终模型是主成绩，采样命中和中途峰值不能替代。\n\n'
+    for row in comparison['seeds']:
+        trial=row['treatment']
+        if trial['training_successes']:
+            section += (f"Seed {row['seed']} 首次训练原生成功出现在第 {trial['first_native_success_step']:,} 个转移，"
+                        f"全程共 {trial['training_successes']} 次；未形成最终验证能力。"
+                        "原训练未逐回合录像，事后模型回放不能冒充该次成功轨迹。\n\n")
     section += '''![SigLIP 原生相机分辨率的配对曲线](results/siglip_resolution/final/comparison/paired_curves.png)
 
 | Seed | 对照末 100 次更新 KL 中位数 | 原生 224 KL 中位数 | 对照末次动作 std | 原生 224 末次动作 std |
@@ -132,6 +160,16 @@ def append_siglip_resolution_results(text):
                     f"{old['last_logged_action_std']:.3f} | {new['last_logged_action_std']:.3f} |\n")
     section += '''
 这些是训练日志诊断；target_kl 为提前停止条件，不能保证每次更新的 KL 小于 0.02。动作 std 为裁剪前高斯参数，不是执行动作的实际标准差。访问的状态不同，不能单独用价值损失或 KL 的跨组差异证明更好的感知。
+
+| Seed | 对照累计日志分钟 | 原生 224 累计日志分钟 | 对照转移/秒 | 原生 224 转移/秒 |
+|---|---:|---:|---:|---:|
+'''
+    for seed,row in data['timing'].items():
+        old,new=row['control'],row['treatment']
+        section += (f"| {seed} | {old['seconds']/60:.1f} | {new['seconds']/60:.1f} | "
+                    f"{old['fps']:.1f} | {new['fps']:.1f} |\n")
+    section += '''
+计时取各 seed 最后一个带有完整预算步数的训练日志行，包含采样和期间验证，不等于整个 campaign 的墙钟时间，也不包含后续独立诊断、录像和备份。两组均三个 seed 并行、每 seed 四环境；组间是顺序运行，未做随机化微基准，不能将速度差全归因于分辨率。编码器两组都处理 224×224 图像，原生像素数增加不会等比例增加编码器计算量。
 
 ### 18.3 最终模型的行为与动作
 

@@ -1,0 +1,84 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "230a0803e0d49b29a953745ff55383141c73e23dafb9eec6e55ef5929781a0b1",
+      "normalization_sha256": "953642ba8ff9490c9be9a7625cccae632204c0bd6aaf3c2d95764bc845196e3c"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "1537cde918ccbd171c84c9fed6757dd46a43122ee5e29ae44edde4b482752467",
+      "normalization_sha256": "ffcd476bb802848c801dde363eca87560c381087a1f3d6d92cf230e43cfd0684"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "2b2570b93b3ea0a0eab7c2fd4c41dbe29d51728c49eefcb741a6283e541abf97",
+      "normalization_sha256": "38c2cedd0dfe03722a3ce42315510d7fd7fdf276dfe403bcdfaf16d6c66cbd3f"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "8b86ebbcc954c6c4efcafeeb7de99d5c4b752beeb6c24041637070fdd4bec80f",
+      "normalization_sha256": "9af9bfa5c08325f0018868a47cd6fd34e6a73ff0924a9a9d6fc43c2f1336c811",
+      "encoder_checks_sha256": "b7dd8b7ba34239d844b2348d489b4418ab34e254dc5129ce133c79c9b8591d6f",
+      "updates": {
+        "optimizer_steps": 10479,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 3227
+      }
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "d883596fbec5556d94855c498aeb57d05941d64a07ae3743a91b6146c5cc18c1",
+      "normalization_sha256": "0ccc150aefd3e7d47ee1e79152275d997f107db130dfcfbb5f1499e71866eb51",
+      "encoder_checks_sha256": "35dcacda666c89fcf40877611453443866bcdd1c83cee939d6fbcbfbefbd177e",
+      "updates": {
+        "optimizer_steps": 11199,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 3400
+      }
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "7d45a3df1b49c233765e6c4c42df550d17d93f6c4e2a34ab8ca8ad0324609665",
+      "normalization_sha256": "fdce3470b63790214357b605d1b174d89ae5aa8a3049417a7df8a1bd91512c88",
+      "encoder_checks_sha256": "90ef4f054835838bc5e08098fb6149812fdafce41fcc0d729e555eddb5c043e2",
+      "updates": {
+        "optimizer_steps": 10981,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 39200,
+        "sb3_epoch_counter": 3342
+      }
+    }
+  ],
+  "engineering_smoke": false,
+  "algorithm_change": {
+    "camera_render_shape": [
+      [
+        3,
+        84,
+        84
+      ],
+      [
+        3,
+        224,
+        224
+      ]
+    ]
+  }
+}

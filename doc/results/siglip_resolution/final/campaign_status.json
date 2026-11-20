@@ -1,0 +1,89 @@
+{
+  "coordinator_pid": 2077358,
+  "phase": "complete",
+  "started_at": 1795127041.4143555,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/siglip-resolution/formal.json",
+        "--output",
+        "outputs/siglip_resolution/formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/compare_kl_experiment.py",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/siglip/formal",
+        "--treatment",
+        "outputs/siglip_resolution/formal",
+        "--output",
+        "outputs/siglip_resolution/formal/comparison"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/siglip_resolution/formal",
+        "--output",
+        "outputs/siglip_resolution/formal/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/siglip_resolution/formal",
+        "--output",
+        "outputs/siglip_resolution/formal/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/build_kl_bowl_demo.py",
+        "--budget",
+        "long",
+        "--control",
+        "/home/lewis/projects/RL/rl_project/outputs/siglip/formal",
+        "--treatment",
+        "outputs/siglip_resolution/formal",
+        "--resolution-comparison"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "config_sha256": "3e50968a1ca233be6c6c0d0732047a6006427477535479acee15fc43a4c28df3",
+  "project_commit": "135a619fa7a5e3203e63113b631916e9ca86a371",
+  "engineering_verification_sha256": "9be025332ab9abb32fc67614ca9a9268f0330a8cbd02156621f94ebb7f3c2859",
+  "runner_sha256": "39af71faf27306386a91aaf4626c48b41e05c6281b9962839098f25dbf676b99",
+  "command_index": 4,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+    "scripts/build_kl_bowl_demo.py",
+    "--budget",
+    "long",
+    "--control",
+    "/home/lewis/projects/RL/rl_project/outputs/siglip/formal",
+    "--treatment",
+    "outputs/siglip_resolution/formal",
+    "--resolution-comparison"
+  ],
+  "ended_at": 1795135870.3518028,
+  "observed_feasible": false,
+  "stable_pass": false,
+  "summary_sha256": "d7bb923fe38b6d22e75c582b22ee66e45ad2c5c90a36a6019b76322e890b0245"
+}

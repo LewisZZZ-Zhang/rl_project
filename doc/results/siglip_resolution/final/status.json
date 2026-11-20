@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 2077366,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/siglip-resolution/formal.json",
+        "--runs",
+        "outputs/siglip_resolution/formal/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/siglip-resolution/formal.json",
+        "--runs",
+        "outputs/siglip_resolution/formal/runs",
+        "--output",
+        "outputs/siglip_resolution/formal/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/siglip-resolution/formal.json",
+        "--runs",
+        "outputs/siglip_resolution/formal/runs",
+        "--output",
+        "outputs/siglip_resolution/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip_resolution/formal/runs/seed701",
+        "--output",
+        "outputs/siglip_resolution/formal/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip_resolution/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/siglip_resolution/formal/rollouts/step100352_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip_resolution/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/siglip_resolution/formal/rollouts/step100352_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip_resolution/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/siglip_resolution/formal/rollouts/step501760_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/siglip_resolution/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/siglip_resolution/formal/rollouts/step501760_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795127041.4432528,
+  "config_sha256": "3e50968a1ca233be6c6c0d0732047a6006427477535479acee15fc43a4c28df3",
+  "runner_sha256": "ad9bb59d21ec8bcfb162129187d6876c7f80d32a2b11f56e814587ec29d34e06",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/siglip_resolution/formal/runs/seed701/checkpoints/step501760",
+    "--intermediate-step",
+    "501760",
+    "--output",
+    "outputs/siglip_resolution/formal/rollouts/step501760_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795135563.7588825
+}
