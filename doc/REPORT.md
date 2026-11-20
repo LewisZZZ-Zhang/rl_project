@@ -618,9 +618,9 @@ tanh 组没有预定检查点达到可行性门槛，放碗边界仍未突破。
 
 | 原生 84×84（对照） | 原生 224×224（新组） |
 |---|---|
-| ![相同物理状态的 84 图像](results/siglip_resolution/preflight/agentview_native_84.png) | ![相同物理状态的 224 图像](results/siglip_resolution/preflight/agentview_native_224.png) |
+| <img src="results/siglip_resolution/preflight/agentview_native_84.png" alt="相同物理状态的 84 图像" width="224"> | <img src="results/siglip_resolution/preflight/agentview_native_224.png" alt="相同物理状态的 224 图像" width="224"> |
 
-上图是工程配对观察，不是成功案例。像素细节变化不能替代任务能力验证；编码器容量和读出方式未变。两个分辨率仍可能分别限制定位精度，单个场景也不能说明所有视觉任务的结论。
+上图是工程配对观察，不是成功案例；统一显示尺寸，左图放大不增加原始细节。像素细节变化不能替代任务能力验证；编码器容量和读出方式未变。两个分辨率仍可能分别限制定位精度，单个场景也不能说明所有视觉任务的结论。
 
 ### 18.2 固定预算最终成绩
 
