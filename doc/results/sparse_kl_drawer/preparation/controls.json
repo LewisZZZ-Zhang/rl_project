@@ -1,0 +1,57 @@
+{
+  "kind": "cpu_only_control_checkpoint_audit",
+  "engineering_training_started": false,
+  "formal_training_started": false,
+  "controls": {
+    "shaped_kl": [
+      {
+        "seed": 601,
+        "target_kl": 0.02,
+        "steps": 1003520,
+        "model_sha256": "2855695f42507b9df854399baa6f3a7048c8c1c07cf46b80b8ee5e02a5ddada5",
+        "normalization_sha256": "3abfe0bc0e32630a4d24af5bb2edde461906adef4dc715a10e57c73334cc3e53"
+      },
+      {
+        "seed": 602,
+        "target_kl": 0.02,
+        "steps": 1003520,
+        "model_sha256": "01fe91170c1ab5a4f2cbfb75715ea886d6c4fea66b4a2b4ee9947c7cc9e2c13e",
+        "normalization_sha256": "cf78d71d45d2f2cd1c2412121c063eaebb514a4390f34b53b13e623888f7761c"
+      },
+      {
+        "seed": 603,
+        "target_kl": 0.02,
+        "steps": 1003520,
+        "model_sha256": "deff1eaa2160657e3794b9ed09ae82453147b55f62db71f6cc2367f467321935",
+        "normalization_sha256": "04f16628f6f3a56a489c109891043bc37dab1ee178b56c69afd0376c0dda1963"
+      }
+    ],
+    "sparse_no_kl": [
+      {
+        "seed": 601,
+        "target_kl": null,
+        "steps": 1003520,
+        "model_sha256": "f9291e570c58c7793fa45e2f9eefb23b0580836a745a1fd80c2ade57aa7562fe",
+        "normalization_sha256": "b8da108ffc3f9c64e56f58f83cd565aa10fbf174a5d0d8baa1d468778cdefe62"
+      },
+      {
+        "seed": 602,
+        "target_kl": null,
+        "steps": 1003520,
+        "model_sha256": "e86ed0411fec73ccdff7e8d9524b99d031123d39ddfc9bff1102bd28e25f19d3",
+        "normalization_sha256": "6e46a61d3053541f13137144d319c88e6ef4292170dcb28a91c26f3da279b1a3"
+      },
+      {
+        "seed": 603,
+        "target_kl": null,
+        "steps": 1003520,
+        "model_sha256": "74f2032542cd41c2b85dfbd2ae88df4aee4fafad8f1310b4a16c4af844a6db5e",
+        "normalization_sha256": "538b6bd9bb61646fb73824b85f449bf3a386b4056076145643513568e8b86d41"
+      }
+    ]
+  },
+  "config_sha256": {
+    "formal": "a5eabeb829b682e3115a1728c5b56b4324adc627d66929f00fd5a0bf31227bd9",
+    "smoke": "42e2c138bd7dcadc4021583fbcde21d3b7e88e20f3c6352a82d6a96f6b856a82"
+  }
+}
