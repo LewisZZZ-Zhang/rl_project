@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "protocol_tests_passed": 67,
+  "tests": [
+    "test_bc_lr_protocol.py",
+    "test_bc_protocol.py",
+    "test_sparse_kl_protocol.py",
+    "test_curriculum_protocol.py",
+    "test_grasp_pose_protocol.py"
+  ],
+  "actual_cuda_initializers": [
+    {
+      "seed": 701,
+      "policy_tensor_sha256": "3af345c9e099f32ee4253b1028c63edda927d8341a4fa44aa484952e9ca93158",
+      "optimizer_empty": true,
+      "learning_rate": 3e-05,
+      "optimizer_learning_rates": [
+        3e-05
+      ],
+      "num_timesteps": 0,
+      "n_updates": 0,
+      "norm_count": 6369.0001,
+      "observation_shape": [
+        8
+      ],
+      "action_shape": [
+        7
+      ]
+    },
+    {
+      "seed": 702,
+      "policy_tensor_sha256": "f8986bfc1cf98843cc275264253c743c06ca642e0c9e990b542903ffe53dae5a",
+      "optimizer_empty": true,
+      "learning_rate": 3e-05,
+      "optimizer_learning_rates": [
+        3e-05
+      ],
+      "num_timesteps": 0,
+      "n_updates": 0,
+      "norm_count": 6369.0001,
+      "observation_shape": [
+        8
+      ],
+      "action_shape": [
+        7
+      ]
+    },
+    {
+      "seed": 703,
+      "policy_tensor_sha256": "483dfc0bb0aa95df957b6b0980a0a963ba69fd39017e3a611bc8ce1fc744d0be",
+      "optimizer_empty": true,
+      "learning_rate": 3e-05,
+      "optimizer_learning_rates": [
+        3e-05
+      ],
+      "num_timesteps": 0,
+      "n_updates": 0,
+      "norm_count": 6369.0001,
+      "observation_shape": [
+        8
+      ],
+      "action_shape": [
+        7
+      ]
+    }
+  ],
+  "legacy_bc_comparison_byte_identical": true,
+  "legacy_comparison_sha256": "eeddd7ab3184f556a76c0a90854d76e04122258299125dba1e41a9752df9890a",
+  "config_sha256": {
+    "smoke": "659e0216db153b80186a45f99b292f3f49ddf20d10bdf6de4e3b89e356742c8c",
+    "formal": "c8eac589bbefbd73b2f19b3b008c8af8bc83919abf1344f6dc6529ee2e1b1a95"
+  },
+  "source_sha256": {
+    "src/rl_project/bc_lr_train.py": "19ecdcc5cb032a3a3a30e0139ae5a2dd4bfce5c9f73c4e9e3064b6ce4b51c861",
+    "src/rl_project/bc_lr_audit.py": "7edb1ddb02b2febd00ee9b64912ce2a41f62d9556758cebcef41ac43796f9179",
+    "tests/test_bc_lr_protocol.py": "a89b7e7da8eee335ff49680d1180459c5ea0b981e21696c3399442d84be47e6d",
+    "scripts/compare_kl_experiment.py": "76e38b977fefa2f0fd9ce867fb19cf8e015d53d5ba1c8c0544980c127eba0ccd",
+    "scripts/audit_kl_pair.py": "11a80bae587e46cfdde327183af52079c5467004225c2e061300cef4ac042ec5",
+    "scripts/summarize_ladder.py": "6c567bc1ad7597d4f30afdfaf9f18ea9a25b4caef0431d6952e9c93802ff9928"
+  },
+  "checked_at": 1795168427.602287,
+  "new_supervised_updates": 0,
+  "simulator_steps": 0
+}

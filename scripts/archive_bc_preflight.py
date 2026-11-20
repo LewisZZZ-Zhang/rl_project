@@ -21,7 +21,11 @@ def read(p):return json.loads(p.read_text())
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage',type=Path,required=True);parser.add_argument('--checks',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    summary=read(args.stage/'audit/summary.json');cfg=summary['config'];validate_config(cfg)
+    summary=read(args.stage/'audit/summary.json');cfg=summary['config']
+    validate=validate_config
+    if 'bc_reuse' in cfg:
+        from rl_project.bc_lr_train import validate_config as validate
+    validate(cfg)
     status=read(args.stage/'status.json');checks_status=read(args.checks/'status.json');verify=read(args.checks/'verification.json')
     if (not cfg['engineering_smoke'] or cfg['steps']!=2048 or cfg['horizon']!=250 or cfg['seeds']!=[997,998,999]
             or status['phase']!='complete' or len(status['completed'])!=6 or any(r['exit_code'] for r in status['completed'])
@@ -88,6 +92,8 @@ def main():
         run=args.stage/'runs'/f'seed{seed}';target=staging/f'seed{seed}';target.mkdir()
         for name in ('manifest.json','optimizer_steps.json','bc_initialization.json','bc_validation.csv','bc_metrics.jsonl','progress.csv'):
             shutil.copy2(run/name,target/name)
+        if 'bc_reuse' in cfg:
+            for name in ('initialization_reuse.json','bc_revalidation.csv'):shutil.copy2(run/name,target/name)
     with zipfile.ZipFile(staging/'repeated_trajectories.zip','x',zipfile.ZIP_DEFLATED) as z:
         hashes={}
         for name,p in sorted(trajectory_sources.items()):z.writestr(name,p.read_bytes());hashes[name]=sha(p)
@@ -99,6 +105,11 @@ def main():
         if p.stat().st_size!=row['bytes'] or sha(p)!=row['sha256']:raise ValueError('Source changed during archive')
     result=dict(files=len(manifest),bytes=sum(r['bytes'] for r in manifest),verified_sha256=True,engineering_only=True,
         storage_scope='single_host',independent_second_copy=False,verification_host=socket.gethostname(),raw_videos=15,demos=4)
+    if 'bc_reuse' in cfg:
+        if not all(r['bc_reuse']['verified'] and r['bc_reuse']['new_supervised_updates']==0 for r in summary['seeds']):
+            raise ValueError('Missing actual reuse accounting')
+        result['new_supervised_updates']=0
+        result['initialization_reused']=True
     (staging/'backup_verified.json').write_text(json.dumps(result,indent=2)+'\n');staging.rename(args.output);print(json.dumps(result))
 
 
