@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "actual complete archive accepted",
+    "reject backup_verified.json:continued_bc_optimizer_steps",
+    "reject backup_verified.json:raw_videos",
+    "reject backup_verified.json:new_initialization_updates",
+    "reject verification.json:total_exact_pairs",
+    "actual formal config accepted",
+    "reject changed auxiliary coefficient",
+    "reject second PPO-rate intervention"
+  ],
+  "check_count": 8,
+  "verified_at": 1795175510.225885,
+  "engineering_archive_sha256": "59f702aca241ac05ebe6d758668ab2bb16ce96576933eebaf3e951f68b742d41",
+  "formal_config_sha256": "0b0ae6c7e2b141156043c23084b86018c6b6b01eea7adb5bde07117caf7f2ea4",
+  "source_sha256": {
+    "scripts/run_aux_bc_campaign.py": "645e5645d253490339581122e38b5de6a4c839aa2eaefb6cd2e3bc4ea8cf9874",
+    "scripts/archive_aux_bc_preflight.py": "af7f59e18215e9ac00f7782f3228ab35ff8a9c33cef52ec8022d91284f44ab83",
+    "scripts/archive_aux_bc_results.py": "ec6c5708866ae1e86a991c49cd0530ef9d39bef0e2a7b59f33eaa838fce57056",
+    "scripts/build_aux_bc_formal_demo.py": "ed738e6ee9c1a0963618a04b70ae41af392584821b24777fbf7b6235a49b249d"
+  }
+}

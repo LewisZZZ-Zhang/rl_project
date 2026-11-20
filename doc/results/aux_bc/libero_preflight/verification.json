@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "continued_bc_repeated_episodes": 120,
+  "continued_bc_exact_pairs": 60,
+  "prior_bc_ppo_repeated_episodes": 240,
+  "total_repeated_policy_episodes": 360,
+  "total_exact_pairs": 180,
+  "continued_bc_models": [
+    {
+      "seed": 997,
+      "model_sha256": "0034d23ee0b0bfe73c5094434006c60aab7faef97e2e328ba30d8771d67c66c1",
+      "normalization_sha256": "78d39b0261c17296c615d9aec1e4435ddaeb300e58e08edb8bdd4019f34c33eb",
+      "frozen_logprob_approx_kl_4_to_256": 0.0
+    },
+    {
+      "seed": 998,
+      "model_sha256": "f24cc01a6888a6b3f9382a3a84b97c20368cfd3ae13caec0b38af46fbef0fe3c",
+      "normalization_sha256": "5772c66ab41729b13ee2100462028258338f313016d16e15dbf89806fe3780da",
+      "frozen_logprob_approx_kl_4_to_256": 0.0
+    },
+    {
+      "seed": 999,
+      "model_sha256": "2d84bada589065ab53d8f9fa92ea967540b702f0af507ece6dd7b75a8cbe4b1f",
+      "normalization_sha256": "b3b21a0db79513390ab42ec37fb9c4dd554d55209f9606e015a50241c87f4518",
+      "frozen_logprob_approx_kl_4_to_256": 0.0
+    }
+  ],
+  "continued_bc_repeats": [
+    {
+      "mode": "deterministic",
+      "episodes": 30,
+      "summary_sha256": "87fc3fdd2ddc19bc4403a853ee3ecdb3763b342b048c461bbd0cf72bd4e2ef91",
+      "trajectory_sha256": {
+        "seed997_state30_trajectory.json": "46fccb70ab013bf688b5d7310a5b86818c8cec70e14909ad9ab4de3998e334d5",
+        "seed997_state31_trajectory.json": "ebaf161004812a7012b542cba17df864c6276c25227745be3257e4b5c6b2285e",
+        "seed997_state32_trajectory.json": "2186229170e3d38a8be62ef31081eb791b27e416b226b8cc8f3e3db83a7207b3",
+        "seed997_state33_trajectory.json": "bd30f4684dc08d3c7cbf0720d61ff25100d7563b84aeb7fcbd9d45e955571f54",
+        "seed997_state34_trajectory.json": "9a8f1ea5ba0709126307e14fdf432d3c0bb990e6e5c056cac2bf558e0a95d62b",
+        "seed997_state35_trajectory.json": "0f4fad87f764c45dbb203922dde51d525597e8f0526ba026eb0e0a32fe9e69bb",
+        "seed997_state36_trajectory.json": "b7a89572e266f5d3677bc31e4838fbb0e833f9514e28eade36719204578cf6cb",
+        "seed997_state37_trajectory.json": "4811fb5a59b215830398effa17dab40bacc57b88bd7be49315cb8ecb62573333",
+        "seed997_state38_trajectory.json": "72316d8a1ce12334855572f862168bd17cdb15c70ca73d9b6981068f9ab4ca46",
+        "seed997_state39_trajectory.json": "65411c94335dfb37007bf15a552182f34657a56446007c03a4e2ea52730ec1a1",
+        "seed998_state30_trajectory.json": "f399e84e88c424ed7c2578fa8a6e095ed9d0ee515e187afe32ece5410fc91b20",
+        "seed998_state31_trajectory.json": "35a43f277fa20141f674691e7f088f9226fd313adb09a0514b1220097837702d",
+        "seed998_state32_trajectory.json": "814cd5c4f9a181ff9da62294103f0f30521c94913da84d82bb240f792778b9c4",
+        "seed998_state33_trajectory.json": "bd1d97fd6edae98338231a1c0f3e886dcb0a206825a1c6600af530c0d2bbcfc3",
+        "seed998_state34_trajectory.json": "d5864748eb7606cac37e1a09f9620379eab714cb20c44b747fe8678204cfb347",
+        "seed998_state35_trajectory.json": "ee3f5168b6499e6f854b616d3f2778fef136eb719e950f9d4dc4a1cc89dcc6be",
+        "seed998_state36_trajectory.json": "aa533151750950fc817e4ea1210ba34091926b113a01fa04aae1bac7d259ad59",
+        "seed998_state37_trajectory.json": "ccfbc4776d4f20f0229a97c91294acceeecf09d8f2014783dbf55343f0b011bd",
+        "seed998_state38_trajectory.json": "843e46e2006714eb1f22b619629f4a2c6a4df3ca7d527ee1dd6c9bc9fe997194",
+        "seed998_state39_trajectory.json": "3f0f243334b8722ef09be2501fb7da19b52d9eebc2e0361571c9087d3ca3a66c",
+        "seed999_state30_trajectory.json": "16baab07cbcddb28c6366f0dc519baf408493196bb9fa90724f71d3d8027a221",
+        "seed999_state31_trajectory.json": "3aa3b6c3addc69ca2393f7478c02e6c20fa487ec03cd417968236d4a4283165c",
+        "seed999_state32_trajectory.json": "148bced0a4f791addad671c797166f861ad2baa21925b625d6380365b4d92691",
+        "seed999_state33_trajectory.json": "599bf5926b9bacabae5390d23c7e39cdc22dcabf5b7bc4212ac5416a8994d340",
+        "seed999_state34_trajectory.json": "f68296bb6c0d4db8e5934b41a3e5cb8e7653da40deaddef3bdee887e9120cc44",
+        "seed999_state35_trajectory.json": "0d0309e5d0caf7596ec034be09b52d96cea5bbc5240e4d64a97bf96bda9cf193",
+        "seed999_state36_trajectory.json": "dba85b7baeb31449dbd2a34a23415267b495ff4bc1f6c54f6e4306eca3c8fcef",
+        "seed999_state37_trajectory.json": "71a53d72e68ee09acb287b2ce0f9fb7a33de2c21542a375942ebbc87723fad55",
+        "seed999_state38_trajectory.json": "38422a0b54b39d7d539f0968ae25e1c1cf1594401b96be46a3be73f1742a7ea9",
+        "seed999_state39_trajectory.json": "fba9aadde5b476e558044b8d9d5091fdd1e1a6354df651f0fb541f01a53974b5"
+      }
+    },
+    {
+      "mode": "sampled",
+      "episodes": 30,
+      "summary_sha256": "b44363eca83311ade36d137dc8cc1391e10c0b99bb799b1ced17849d28d0caeb",
+      "trajectory_sha256": {
+        "seed997_state30_trajectory.json": "a8729d9fc6d0c463fd4904287f04a49109b3106c529bc301faee00406080d6b4",
+        "seed997_state31_trajectory.json": "7674dbcd5086e31bf4dc42c95fab4937e20798ae75abb8b605307893f78e9e61",
+        "seed997_state32_trajectory.json": "e0342d90e814a4127766fd0f8cb2a5f5ff54a4fc52ef268cb6098982a67af1f7",
+        "seed997_state33_trajectory.json": "c1070735f3a2a69abc94b1b657cbbb7cfb37543512dc29531ed6939dda31f1c8",
+        "seed997_state34_trajectory.json": "25057aaf5b5da0daa2d93ac5ad9114523bc8f46b262007b56ceee8d0eab29a1f",
+        "seed997_state35_trajectory.json": "abee7a9e7664e8b287954d55aca57d3cd8199d501c504cd3678315f91bf377da",
+        "seed997_state36_trajectory.json": "4f27e6c270279cb4d31e4d358da4202f6e5c233588e8342ae4596d17e51e5043",
+        "seed997_state37_trajectory.json": "107106ad2b472f01ebfa05a82c4c513864755ad4bdac4a3e2ad246964a2bb994",
+        "seed997_state38_trajectory.json": "942c764003ba294e42b9eb8c952667e502a2ce6dc871c4aaff3a9816e2e654ad",
+        "seed997_state39_trajectory.json": "6d716f22299312e2872e74aad5b760c1f152346485e7de04ea86a69892732a17",
+        "seed998_state30_trajectory.json": "b7d86a4d1953cae3cb123dbb54bf4b41d1db8de8793311f3977eaf7bd8f16d87",
+        "seed998_state31_trajectory.json": "0b068d1b8cb8b725df58f2c4a7e5875d8bc5039cb100e930338ce56e86a9e298",
+        "seed998_state32_trajectory.json": "093dba4dd7e9643b98214cb3a339458a5a5620918e52039e9fd46a214473f12b",
+        "seed998_state33_trajectory.json": "18b21ff64c8b2acfe2fc9306762e1c8e7d26f103186c992370365b6ed7a4e369",
+        "seed998_state34_trajectory.json": "f8ae8e7d6a843778e369af85e9f280d887682473ae8071ab452fbaa6cfccb853",
+        "seed998_state35_trajectory.json": "83e76561145c1c1b1e1b9bc1ee02d15a5677cf404268e494aedecfb163324ba5",
+        "seed998_state36_trajectory.json": "1d42f129b7487efb1af398001f4a825fd9eec9e0516b15b537b79a7de41578e4",
+        "seed998_state37_trajectory.json": "b49a181528e35afb2a2535bb0108f54cad06210aa98baf74ea4819564825a5c6",
+        "seed998_state38_trajectory.json": "d853f8901d6b645a5838006b336899841345647cbab320c8cb2073526ace9d11",
+        "seed998_state39_trajectory.json": "f1dc69b2d9b0fbf64f5387837411a1bbc666cb92861db72cf0e10677eb746a95",
+        "seed999_state30_trajectory.json": "f18b2145f658e6172a31b9564c0174037f4951ac1af953a467867be173ee596b",
+        "seed999_state31_trajectory.json": "6d620fe48d6b994fb8d88e4d66017107ce4911a2fbadeed396ecf758ffa7b095",
+        "seed999_state32_trajectory.json": "643a7abab242402bf3462ab19289a0cfcfce8e15097e6a809f73801bd8d153da",
+        "seed999_state33_trajectory.json": "bd734360af95987621a0756cb1ed50fbc1eabf78b40b16dba7c3a7809588b168",
+        "seed999_state34_trajectory.json": "96fb21aeaf462480d787fe94a562fdffca416a51fd1b5e1ee793c29a1025d881",
+        "seed999_state35_trajectory.json": "da435388cc92323996aa901f6dbcec61a7be03243e9fff5af34cd944e6ec3c36",
+        "seed999_state36_trajectory.json": "30758732be2c0276db45cabb845230b651b6b7bca1d77f3b5e839f2bb79cc2fc",
+        "seed999_state37_trajectory.json": "bc293538418ec272e77c58690e95d53809b9e31e2990a9a16ce2ca4324e925bd",
+        "seed999_state38_trajectory.json": "fe829a9566b1618bc1330ad8e9692f29bf78831b9507b7caba42fb0c23c1991a",
+        "seed999_state39_trajectory.json": "abefe49b4e19ffdf9f8331e68f9d1258d6de265feba36d0f2879b00eb8a0da7a"
+      }
+    }
+  ],
+  "original_verification_sha256": "705be9b9de9db50825269a30f98bf1cfb57b586c34cbfbe25cb19e0789eca925",
+  "comparison_sha256": "fa3fd8cd1c1fef8016bf0ce71214defd5791ec19c345b924267b414aa1523e40",
+  "source_sha256": "0601cc723b395f138a74a6dfb24bba9430d7e70c2f35806ec1ef00894abbf8aa",
+  "new_initialization_updates": 0,
+  "engineering_ppo_transitions": 6144
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/libero_preflight/replay/state_30.mp4",
+    "sha256": "6c173cd47fa136b255c1ae0ff0f84c00d1fd4e4272ddb506e6e89391ca31627b",
+    "model_sha256": "e29cf3ecb55f93f0e6757c32211267aea81b98ca7b75a49a27ed44f90f6bcb9d",
+    "replay_sha256": "27767ed5589c3b444a3e3a888de33b73a136c37d3e2fa98284acb4dcb1bcd203",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  }
+]

@@ -1,0 +1,11 @@
+evaluation,step,episode,return,success,goal_gap,goal_gap_unit,initial_state_id
+0,0,0,0.0,0.0,0.29105710059140283,m_to_region_center,30
+0,0,1,0.0,0.0,0.3012644256025293,m_to_region_center,31
+0,0,2,1.0,1.0,0.030554472542283207,m_to_region_center,32
+0,0,3,0.0,0.0,0.3239874364984011,m_to_region_center,33
+0,0,4,1.0,1.0,0.032790839257045845,m_to_region_center,34
+0,0,5,0.0,0.0,0.2014766377737462,m_to_region_center,35
+0,0,6,1.0,1.0,0.04332894233149423,m_to_region_center,36
+0,0,7,1.0,1.0,0.02937591451209608,m_to_region_center,37
+0,0,8,0.0,0.0,0.31537678383945733,m_to_region_center,38
+0,0,9,1.0,1.0,0.043748705688375925,m_to_region_center,39
