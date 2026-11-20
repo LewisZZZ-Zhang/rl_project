@@ -23,6 +23,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument("--all-training", action="store_true", help="Extend unchanged controller to all 30 training states")
     args = parser.parse_args()
     config = json.loads((ROOT/'configs/native-5090/grasp-pose/formal.json').read_text())
     if config['fingerprint'] != fingerprint() or '5090' not in torch.cuda.get_device_name(0):
@@ -76,7 +77,7 @@ def main():
                 lift=grip.copy(); lift[2]=initial_z+protocol['lift_height_m']
                 transport_offset=None; transfer_height=None; trace=[]
                 name=f'state{state}_repeat{repeat}'
-                writer=imageio.get_writer(args.output/f'{name}.mp4',fps=20) if repeat==0 else None
+                writer=imageio.get_writer(args.output/f'{name}.mp4',fps=20) if repeat==0 and state in (0,1,2,3,28) else None
                 try:
                     if writer is not None: writer.append_data(env.render())
                     for step in range(protocol['horizon']):
@@ -116,6 +117,8 @@ def main():
                 path=args.output/f'{name}_trajectory.json';path.write_text(raw)
                 if repeat and raw!=(args.output/f'state{state}_repeat0_trajectory.json').read_text():
                     raise ValueError(f'Independent physics repeat differs for state {state}')
+                if args.all_training and state<4 and raw!=(reference/f"state{state}_repeat{repeat}_trajectory.json").read_text():
+                    raise ValueError(f"Extension changed discovery trajectory for state {state}")
                 row=dict(initial_state_id=state,repeat=repeat,steps=len(trace),
                     success=trace[-1]['is_success'],terminal_phase=trace[-1]['phase'],
                     grasp_at_terminal=trace[-1]['grasp_contact'],ever_grasp=any(r['grasp_contact'] for r in trace),
@@ -131,7 +134,9 @@ def main():
     summary=dict(protocol=protocol,all_repeats_exact=True,episodes=episodes,
         unique_training_states=len(unique),native_successes=sum(r['success'] for r in unique),
         successes_before_release=sum(r['success'] and r['terminal_phase']!='release' for r in unique),
-        stable_release_verified=False)
+        stable_release_verified=False,
+        discovery_successes=sum(r[success] for r in unique if r[initial_state_id]<4),
+        additional_successes=sum(r[success] for r in unique if r[initial_state_id]>=4))
     (args.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps({k:v for k,v in summary.items() if k not in ('protocol','episodes')}),flush=True)
 
