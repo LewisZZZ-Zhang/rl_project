@@ -1,0 +1,34 @@
+{
+  "title": "Post-hoc illustration: partial BC ability lost after PPO",
+  "seed": 701,
+  "task": "place_bowl",
+  "state": 31,
+  "fps": 20,
+  "frames": 251,
+  "sources": [
+    {
+      "label": "From-scratch PPO",
+      "video": "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal/replay/state_31.mp4",
+      "initial_sha256": "66a676198bc00d9793e3a847049dd810909a4032974701573ba22e8da936781a",
+      "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+      "steps": 250,
+      "native_success": false
+    },
+    {
+      "label": "BC only",
+      "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_31.mp4",
+      "initial_sha256": "66a676198bc00d9793e3a847049dd810909a4032974701573ba22e8da936781a",
+      "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+      "steps": 212,
+      "native_success": true
+    },
+    {
+      "label": "BC + PPO",
+      "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_31.mp4",
+      "initial_sha256": "66a676198bc00d9793e3a847049dd810909a4032974701573ba22e8da936781a",
+      "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+      "steps": 250,
+      "native_success": false
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "b78b6cce70fe820c1f9e292070eb6c5a9d900f56bdce5db28804c1a701261193",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 213,
+    "sha256": "38edb055332ff3592524d3fd3e5eea4482e0f9993d619cc1f4fde21dbae3625e",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "677c86e45a3a25f64c2da6fda57d2cf3eff47d5711817d1326fc1348caa517c4",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "deterministic",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_sampled/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "bd2b8d6a9374f168a4e5317972b6f4e8a48480e04ab827a04372c7fc74e5cf0a",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_sampled/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "e36e212f086550a0fd51606f073f791cb62b38f8bd365b8d559a0b8f2323ee88",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_sampled/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "be197f5cde98d1541060872a79206f27381cb02e12c4416238b24195dc21be01",
+    "checkpoint_kind": "bc",
+    "checkpoint_steps": 0,
+    "action_mode": "sampled",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "96441621e33cbf79cec28dcb43c10a4a649ad96ee295298f264115932af7a169",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 1003520,
+    "action_mode": "deterministic",
+    "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "0d8d2d274e49c7c84b9e7e3a840c9fea1928fbf0f9ef0e898927377c57f6f619",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 1003520,
+    "action_mode": "deterministic",
+    "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "5aea0b4cf14dbf1c75cf7c9cdd04656b793588e1e0c964d319af1cc1ab8ce4f0",
+    "checkpoint_kind": "final",
+    "checkpoint_steps": 1003520,
+    "action_mode": "deterministic",
+    "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "8a31e58bb70f002450fde261b216de65b5d8f25810f098aaca6929e93ccf82d6",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "deterministic",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "1d0a7f7c5138f4d9101169d653b2420e30ddd6481428ea2355a585b88d47bfbf",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "deterministic",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "621282055abd3e30108d8d67c93261284440041ea74b588de4fc84fd8dd5f84a",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "deterministic",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "cdcb3e62b73a55fbaddc0d0d0fb782004c60c7b7664c80ea0812c5b38cb46441",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "sampled",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "b7a4fbe82f35f65afed99d5539554c572d04583b78649db1d2655e767d7728b7",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "sampled",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step100352_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "ac32a534189ad675e37d62634c9047c2258d2963776c79ccd5ec1aca379db4e4",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 100352,
+    "action_mode": "sampled",
+    "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_deterministic/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "bf13011521a29621486f07ab297b5d6e4513702baf431f5c700b7a3e933698ec",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "deterministic",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_deterministic/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "1e4da4cc8a20735d92a5af6bad9151fbd695669441daf02896641cdd5c1e580f",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "deterministic",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_deterministic/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "f200fd607112fa5548aaf201389640c80dc9d3e8c89ce869e539dbf3f608c011",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "deterministic",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_sampled/state_30.mp4",
+    "seed": 701,
+    "initial_state_id": 30,
+    "frames": 251,
+    "sha256": "b2d0945e29cea5c9e9b05d1f043ab9d663f49fd0b5d18154d0296177615ebe4e",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "sampled",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_sampled/state_31.mp4",
+    "seed": 701,
+    "initial_state_id": 31,
+    "frames": 251,
+    "sha256": "e5ab7d506b62e93e7ddf32b8b4a5152e37f937b8eb0f7b9d52605316e4f217a9",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "sampled",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/rollouts/step501760_sampled/state_32.mp4",
+    "seed": 701,
+    "initial_state_id": 32,
+    "frames": 251,
+    "sha256": "5019baef050ee5ac76128188815be45b8f97c5eb18df26a4aef4b4365e246fd4",
+    "checkpoint_kind": "latest",
+    "checkpoint_steps": 501760,
+    "action_mode": "sampled",
+    "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321"
+  }
+]

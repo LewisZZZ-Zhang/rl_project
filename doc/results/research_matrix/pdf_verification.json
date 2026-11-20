@@ -1,19 +1,18 @@
 {
   "pdf": "doc/results/research_matrix/matrix.pdf",
-  "pdf_sha256": "674123b94cfdfff57d30c66bd16446adc16c5d4e977df88d1f797698074a53cb",
+  "pdf_sha256": "e8ceeac8e9a714199e3d8256552ba2db1eea94bf8597a312209e8dd73fe9fb28",
   "verification_host": "nyushrobo5090",
   "page_count": 1,
   "pages": [
     {
       "page": 1,
-      "text_characters": 2199,
+      "text_characters": 2218,
       "image_objects": 0,
-      "maximum_channel_stddev": 23.984206966027376
+      "maximum_channel_stddev": 23.789496756280286
     }
   ],
   "expected_text": [
-    "BC init",
-    "No final result"
+    "BC init"
   ],
   "passed": true,
   "visual_human_review": false,

@@ -1,0 +1,141 @@
+{
+  "pdf": "doc/SLIDES.pdf",
+  "pdf_sha256": "b39920e95913fcea30649ec2a795dea4660389996cdc94d4bf5b1f02b7ee1837",
+  "verification_host": "nyushrobo5090",
+  "page_count": 21,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 195,
+      "image_objects": 0,
+      "maximum_channel_stddev": 17.4480485248953
+    },
+    {
+      "page": 2,
+      "text_characters": 160,
+      "image_objects": 1,
+      "maximum_channel_stddev": 56.74467216002673
+    },
+    {
+      "page": 3,
+      "text_characters": 250,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.482385298134997
+    },
+    {
+      "page": 4,
+      "text_characters": 277,
+      "image_objects": 0,
+      "maximum_channel_stddev": 18.465707631076185
+    },
+    {
+      "page": 5,
+      "text_characters": 234,
+      "image_objects": 0,
+      "maximum_channel_stddev": 18.57713498543263
+    },
+    {
+      "page": 6,
+      "text_characters": 244,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.436829380869916
+    },
+    {
+      "page": 7,
+      "text_characters": 165,
+      "image_objects": 0,
+      "maximum_channel_stddev": 15.675835422817922
+    },
+    {
+      "page": 8,
+      "text_characters": 155,
+      "image_objects": 2,
+      "maximum_channel_stddev": 21.50050730062902
+    },
+    {
+      "page": 9,
+      "text_characters": 91,
+      "image_objects": 2,
+      "maximum_channel_stddev": 20.24759889583326
+    },
+    {
+      "page": 10,
+      "text_characters": 127,
+      "image_objects": 2,
+      "maximum_channel_stddev": 21.661131289790593
+    },
+    {
+      "page": 11,
+      "text_characters": 232,
+      "image_objects": 0,
+      "maximum_channel_stddev": 17.788537003725935
+    },
+    {
+      "page": 12,
+      "text_characters": 225,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.757175876293008
+    },
+    {
+      "page": 13,
+      "text_characters": 354,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.58592289900565
+    },
+    {
+      "page": 14,
+      "text_characters": 319,
+      "image_objects": 0,
+      "maximum_channel_stddev": 19.590279163436513
+    },
+    {
+      "page": 15,
+      "text_characters": 322,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.079494786620092
+    },
+    {
+      "page": 16,
+      "text_characters": 325,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.47223473464006
+    },
+    {
+      "page": 17,
+      "text_characters": 312,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.925413064319688
+    },
+    {
+      "page": 18,
+      "text_characters": 363,
+      "image_objects": 0,
+      "maximum_channel_stddev": 21.38272079902532
+    },
+    {
+      "page": 19,
+      "text_characters": 334,
+      "image_objects": 0,
+      "maximum_channel_stddev": 20.330845993636487
+    },
+    {
+      "page": 20,
+      "text_characters": 403,
+      "image_objects": 0,
+      "maximum_channel_stddev": 22.285578856436548
+    },
+    {
+      "page": 21,
+      "text_characters": 350,
+      "image_objects": 0,
+      "maximum_channel_stddev": 22.83008993883348
+    }
+  ],
+  "expected_text": [
+    "\u65b9\u6cd5 14",
+    "BC-only"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "title": "PPO contribution after supervised initialization",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "BC only: 10,000 updates",
+        "video": "outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "After PPO",
+        "video": "outputs/bc_initialization/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/bc_vs_bc_ppo_state30.mp4",
+    "sha256": "b779514d8a4a4b1b3af68b5d07d08b3aef8adf97745a97a64355b64beb35ea7d"
+  },
+  {
+    "title": "Exploration replay of the same BC-only policy",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/bc_initialization/formal/bc_sampled/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/exploration_bc_state30.mp4",
+    "sha256": "efd8e3e44122e4087859682b8b6fb6e3814437497f0fb844b5a4f36c6a775865"
+  },
+  {
+    "title": "Exploration replay at 100,352 PPO steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/bc_initialization/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "68040a8f4afe059d9701fe45fe4f9779c7f7cd84af20a555ab57cc94d8249ff6"
+  },
+  {
+    "title": "Exploration replay at 501,760 PPO steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/bc_initialization/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/bc_initialization/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "c975bacd7f349d7804802764f8da04338388b23bf144117f472b465816881910"
+  },
+  {
+    "title": "BC initialization and subsequent PPO progress",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "BC only",
+        "video": "outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "100,352 PPO steps",
+        "video": "outputs/bc_initialization/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "2dcece15f072bad2cf898233af59d7d1d2b708cba3c74bb1c49549b5c7a603d2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 PPO steps",
+        "video": "outputs/bc_initialization/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "58194fece919d61e342235dffdc73a6937db8f590399445f226a5739e1b21321",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 PPO steps",
+        "video": "outputs/bc_initialization/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/progress_state30.mp4",
+    "sha256": "a23ada545741779034d56087d988a5c37241c12c5dedff12be947daabffab1ad"
+  },
+  {
+    "title": "Initialization comparison at fixed PPO budget",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "From-scratch PPO",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "BC-initialized PPO",
+        "video": "outputs/bc_initialization/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/demo/scratch_vs_bc_ppo_state30.mp4",
+    "sha256": "bc9ab6eaea7a47f9bc355c7f3cd6b8e48aa4048538e036c06d4976df58580315"
+  }
+]

@@ -319,7 +319,8 @@ def append_sparse_kl_slide(template):
 def main():
     """Render an offline HTML deck with repository-local figure references."""
     template = append_grasp_pose_slide(append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))))
-    template=append_sparse_kl_slide(append_curriculum_slide(template))
+    from write_bc_slide import append_bc_slide
+    template=append_bc_slide(append_sparse_kl_slide(append_curriculum_slide(template)))
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:

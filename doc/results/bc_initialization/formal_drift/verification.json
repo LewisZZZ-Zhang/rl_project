@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "post_hoc": true,
+  "checks": [
+    {
+      "seed": 701,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    },
+    {
+      "seed": 702,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    },
+    {
+      "seed": 703,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    }
+  ],
+  "gradient_updates": 0,
+  "simulator_steps": 0,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "verified_at": 1795167492.4926052,
+  "files": {
+    "outputs/bc_initialization/formal_drift_v1/summary.json": {
+      "bytes": 130637,
+      "sha256": "17113e8c59b8c493f8548f46258d32d69754c7c72d3797b50c8d02f0873b07ea"
+    },
+    "outputs/bc_initialization/formal_drift_v1/seed703_moments.npz": {
+      "bytes": 733412,
+      "sha256": "23b981adb463e69cd4ca6b42d248e915af05274aeaccb6b4f1fda9dfe3639aff"
+    },
+    "outputs/bc_initialization/formal_drift_v1/seed702_moments.npz": {
+      "bytes": 761666,
+      "sha256": "b6225253c95717dd6d96d86a80c4f0d45f401431e73903cff46ac756f6d6f3f2"
+    },
+    "outputs/bc_initialization/formal_drift_v1/seed701_moments.npz": {
+      "bytes": 762848,
+      "sha256": "224e292ad08b1009bbd164683835a79c4753dac3e4efdd5c84a58be71727eabf"
+    }
+  }
+}

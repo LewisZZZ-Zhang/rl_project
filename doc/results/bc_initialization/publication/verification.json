@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "formal_archive_manifest_sha256": "21e9e4bfa3b08ae93b4e94ff6fc6f880fb00221baadb08d289b1ee82d6f4fa1c",
+  "research_runs": 83,
+  "ppo_transitions": 57153536,
+  "supervised_initializations": 3,
+  "supervised_updates": 30000,
+  "raw_research_videos": 369,
+  "prespecified_demos": 57,
+  "post_hoc_illustration_videos": 1,
+  "matrix_completed_configurations": 19,
+  "matrix_training_runs": 57,
+  "source_sha256": {
+    "scripts/write_bc_report.py": "3a2d2e7aa88caaf8120569482225d4d4a40cf02a4aca4ae0aedfa9bb5c4aaec0",
+    "scripts/write_native_report.py": "d652c0656a54302e66cdde73ed99597e4247003d09d7db76c8ba3e32fd49c47f",
+    "scripts/build_bc_summary.py": "2c50f5cf8cfc579b1dc1348588d7e8240755a79a006a36fb1536dc1655ff3abd",
+    "scripts/build_research_matrix.py": "a3f4fe55dae46edb5437bad0e63cf58b63294572de11c2f1f95fa54fca4d3a97",
+    "scripts/build_slides.py": "1054562224575af90c5e23414d8526e6dacda733c01604f38b7bd49250fd9a54",
+    "scripts/write_bc_slide.py": "f56cee02b8a270ed76a68880e1b8b8841b33936aa5ec39d6bcff701b76330d29",
+    "scripts/build_report.py": "415b4b14b1092048cc0b1213b13ada6d1af2ce65f8849926ce93d69bb806bf6f",
+    "scripts/check_slides.py": "2cd412f5ef1ebd8870de7c83941eaf284acabf1ba744db7366034113d78137e3",
+    "scripts/check_report_pdf.py": "27abf49ea34656acd9ea99f0b523d07f587e8bc556f81ac9e38409cc2743c339"
+  },
+  "human_visual_review": false,
+  "source_commit_before_publication": "c9ebc1d12b20b85d12eadb60383509d79610ca9c"
+}

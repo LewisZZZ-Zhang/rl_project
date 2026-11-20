@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "post_hoc": true,
+  "selection": "Lowest state ID among the already-prespecified first-seed raw videos where BC succeeded and final PPO failed",
+  "seed": 701,
+  "initial_state_id": 31,
+  "candidate_state_ids": [
+    31
+  ],
+  "new_raw_videos": 0,
+  "new_simulator_steps": 0,
+  "supplemental_demos": 1,
+  "primary_scores_unchanged": true,
+  "video": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/illustration_v1/bc_retention_state31.mp4",
+  "frames": 251,
+  "video_sha256": "37a17d93f195eab096ae7eb01e199ec07b96e262026d2613db069c400282e005",
+  "source_videos_sha256": {
+    "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal/replay/state_31.mp4": "ae4fbdb7803fe5d4c2b0fcafffe6b1825bfaccd188b8e5e495f3d9910729ec0b",
+    "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_31.mp4": "38edb055332ff3592524d3fd3e5eea4482e0f9993d619cc1f4fde21dbae3625e",
+    "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/replay/state_31.mp4": "0d8d2d274e49c7c84b9e7e3a840c9fea1928fbf0f9ef0e898927377c57f6f619"
+  },
+  "source_sha256": "5e0f417fd7a9e341abfea02ecb3934fa0700686df275445af1db216b6a5d4cdf",
+  "composer_sha256": "047270af1f5dd5b955b61ca85431477d850177de10c911296e59bd90781039bf",
+  "formal_comparison_sha256": "98fa6389cbf0ec306f766652f0ae42162ddd13bbaea00dd0da6d813d86c09f25",
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verified_at": 1795167436.44564
+}

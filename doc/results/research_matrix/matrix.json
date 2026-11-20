@@ -727,7 +727,25 @@
       "column": 3,
       "method": "14  BC init + PPO (from 11)",
       "task": "Place bowl",
-      "status": "no_final_result"
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/bc_initialization/final/audit/summary.json": "b18782eaddd7bb99a5acf1cdc322c8412eb1d8b8a5fd34e2e1b93d6f2c2d1aab"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/grasp-pose/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success_rate": 0.0,
+      "steps_per_seed": 1003520,
+      "stable_pass": false
     }
   ],
   "render_check": {

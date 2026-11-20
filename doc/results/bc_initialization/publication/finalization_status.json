@@ -1,0 +1,16 @@
+{
+  "phase": "error",
+  "pid": 2441599,
+  "started_at": 1795166790.109126,
+  "source_sha256": "c64dcbb56619b9840a3c9ea7fcb3cec25d1bebd71e24793b44e5c91b26573e0b",
+  "expected_controller": {
+    "pid": 2409256,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 48463470,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -u scripts/run_bc_campaign.py --output outputs/bc_initialization "
+  },
+  "archive_source_sha256": "ac49e0a5a85ec2fb63f7bbeb4c45ceac6bf491e3961c8f54e26579dcaf0dde20",
+  "error": "module 'os' has no attribute 'pidfd_open'",
+  "ended_at": 1795166790.1092393
+}

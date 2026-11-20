@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 2409265,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+        "--runs",
+        "outputs/bc_initialization/formal/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+        "--runs",
+        "outputs/bc_initialization/formal/runs",
+        "--output",
+        "outputs/bc_initialization/formal/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+        "--runs",
+        "outputs/bc_initialization/formal/runs",
+        "--output",
+        "outputs/bc_initialization/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/formal/runs/seed701",
+        "--output",
+        "outputs/bc_initialization/formal/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/bc_initialization/formal/rollouts/step100352_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/bc_initialization/formal/rollouts/step100352_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/bc_initialization/formal/rollouts/step501760_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/bc_initialization/formal/rollouts/step501760_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795163008.501777,
+  "config_sha256": "9067628492543cf537cfe812f7ca69155141f4b1a1bab7440eb5ea5651443036",
+  "runner_sha256": "895baba4dacfb643a8b5e0019e469418ba378f4a6d09fd8ea85607192b5f989d",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+    "--intermediate-step",
+    "501760",
+    "--output",
+    "outputs/bc_initialization/formal/rollouts/step501760_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795166676.0164304
+}

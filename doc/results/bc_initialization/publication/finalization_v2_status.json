@@ -1,0 +1,26 @@
+{
+  "phase": "complete",
+  "pid": 2445651,
+  "started_at": 1795166998.9192262,
+  "source_sha256": "152c2ca7561ccd47aa265de14882264c5f374dd9b8a2c16b4147369f9f8ec9c3",
+  "watch_python": "/usr/bin/python3",
+  "archive_python": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+  "expected_controller": {
+    "pid": 2409256,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 48463470,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -u scripts/run_bc_campaign.py --output outputs/bc_initialization "
+  },
+  "archive_source_sha256": "ac49e0a5a85ec2fb63f7bbeb4c45ceac6bf491e3961c8f54e26579dcaf0dde20",
+  "controller_already_ended": true,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "/home/lewis/projects/RL/rl_project/scripts/archive_bc_results.py"
+  ],
+  "campaign_ended_at": 1795166939.0253606,
+  "active_pid": null,
+  "exit_code": 0,
+  "ended_at": 1795167003.4510186,
+  "archive_sha256": "21e9e4bfa3b08ae93b4e94ff6fc6f880fb00221baadb08d289b1ee82d6f4fa1c"
+}

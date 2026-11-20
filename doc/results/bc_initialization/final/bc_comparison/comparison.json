@@ -1,0 +1,47 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "from_scratch_ppo": 0.0,
+      "bc_only": 0.5,
+      "bc_then_ppo": 0.0,
+      "ppo_after_bc_difference_pp": -50.0,
+      "initialized_vs_scratch_difference_pp": 0.0,
+      "supervised_gradient_steps": 10000,
+      "bc_seconds": 62.79926815896761,
+      "ppo_transitions": 1003520
+    },
+    {
+      "seed": 702,
+      "from_scratch_ppo": 0.0,
+      "bc_only": 0.2,
+      "bc_then_ppo": 0.0,
+      "ppo_after_bc_difference_pp": -20.0,
+      "initialized_vs_scratch_difference_pp": 0.0,
+      "supervised_gradient_steps": 10000,
+      "bc_seconds": 62.80800725502195,
+      "ppo_transitions": 1003520
+    },
+    {
+      "seed": 703,
+      "from_scratch_ppo": 0.0,
+      "bc_only": 0.4,
+      "bc_then_ppo": 0.0,
+      "ppo_after_bc_difference_pp": -40.0,
+      "initialized_vs_scratch_difference_pp": 0.0,
+      "supervised_gradient_steps": 10000,
+      "bc_seconds": 62.814228695002384,
+      "ppo_transitions": 1003520
+    }
+  ],
+  "mean_ppo_after_bc_difference_pp": -36.666666666666664,
+  "mean_initialized_vs_scratch_difference_pp": 0.0,
+  "mean_bc_only_success_rate": 0.3666666666666667,
+  "mean_bc_then_ppo_success_rate": 0.0,
+  "dataset_summary_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+  "shared_demonstration_transitions": 6369,
+  "teacher_collection_physical_steps": 13238,
+  "treatment_summary_sha256": "b18782eaddd7bb99a5acf1cdc322c8412eb1d8b8a5fd34e2e1b93d6f2c2d1aab",
+  "control_summary_sha256": "f65fc3d89686208687d2b6cb74d310328ba57e4d0f46c09bdba03f37565ae14a",
+  "note": "BC-only and BC+PPO are paired snapshots of the same supervised initialization, not six independent BC fits. Three PPO research runs plus three supervised initialization phases; supervised updates and teacher work are extra costs. Validation reuse is exploratory; no test-state generalization claim."
+}

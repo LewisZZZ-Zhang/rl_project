@@ -87,7 +87,18 @@ def load_final_evidence(base=None):
     for aggregate,field in [('mean_bc_only_success_rate','bc_only'),('mean_bc_then_ppo_success_rate','bc_then_ppo'),
                             ('mean_ppo_after_bc_difference_pp','ppo_after_bc_difference_pp'),('mean_initialized_vs_scratch_difference_pp','initialized_vs_scratch_difference_pp')]:
         require(triple[aggregate] == statistics.mean(r[field] for r in triple['seeds']),'Wrong paired aggregate')
-    return dict(summary=summary,primary=primary,triple=triple,diagnostics=diagnostics,backup=backup)
+    illustration=None
+    extra=ROOT/'doc/results/bc_initialization/illustration/verification.json'
+    if extra.exists():
+        illustration=json.loads(extra.read_text())
+        require(illustration['passed'] and illustration['post_hoc'] and illustration['new_simulator_steps']==0
+                and illustration['new_raw_videos']==0 and illustration['supplemental_demos']==1
+                and illustration['formal_comparison_sha256']==sha(base/'bc_comparison/comparison.json')
+                and sha(Path(illustration['video']))==illustration['video_sha256']
+                and sha(extra.parent/'source.py')==illustration['source_sha256'], 'Invalid supplemental illustration')
+        for name,digest in illustration['source_videos_sha256'].items():
+            require(sha(Path(name))==digest,'Illustration raw video changed')
+    return dict(summary=summary,primary=primary,triple=triple,diagnostics=diagnostics,backup=backup,illustration=illustration)
 
 
 def append_bc_results(text):
@@ -132,7 +143,9 @@ BC-only 和 BC＋PPO 是三个相同初始化的前后快照，不是六次独�
         section += '接续 PPO 的平均成绩提高，但完整方案尚未跨 seed 稳定通过。下一步应定位改善发生在哪个行为阶段，并分别检验预算或优化稳定性，不把单个有利 seed 当作稳定成功。\n\n'
     else:
         section += '本轮未证明接续 PPO 带来平均成功率提升，也未达到稳定门槛。后续先分析闭环失败阶段，再选择示范覆盖、历史信息或动作序列中的一个因素做对照。不能仅凭低成功率认定视觉编码器不足。\n\n'
-    section += '''![同 PPO 预算下的初始化对照曲线](results/bc_initialization/final/comparison/paired_curves.png)
+    section += '''![独立 BC-only 与最终 PPO 的三方比较](results/bc_initialization/publication/bc_contribution.png)
+
+![同 PPO 预算下的初始化对照曲线](results/bc_initialization/final/comparison/paired_curves.png)
 
 ### 22.3 单列额外数据、先验与计算成本
 
@@ -152,5 +165,13 @@ BC-only 和 BC＋PPO 是三个相同初始化的前后快照，不是六次独�
                 '固定 seed701、初态 30–32 保存 21 段原始视频；六段 demo 包含初始化对照、BC 前后对照、训练进度以及 BC、早期和中期 PPO 的确定性/随机探索对比。\n\n'
                 '模型与录像留在 5090 的 outputs/bc_initialization/formal；Git 保存审计、配对表、轨迹及视频索引。'
                 '完整性校验为单服务器 SHA256 检查，没有独立第二副本。\n')
+    if evidence['illustration'] is not None:
+        extra=evidence['illustration']
+        text=text.replace('全部研究现有 369 段原始回放和 57 段并排 demo；',
+            '全部研究现有 369 段原始回放和 57 段预定并排 demo，另有一段事后选例说明视频；',1)
+        section += (f"\n另用已有原始录像制作一段事后选例说明视频：seed{extra['seed']}、初态 {extra['initial_state_id']}，"
+                    '并排展示从零 PPO 失败、BC-only 成功、接续 PPO 后失败。选择规则为预定第一 seed 原始录像中满足该条件的最小初态编号；'
+                    '不新增模拟器交互，不改变主成绩，也不替代六段预定 demo。'
+                    '文件位于 outputs/bc_initialization/illustration_v1，来源和哈希见 results/bc_initialization/illustration/verification.json。\n')
     marker = '## 参考资料'
     return text.replace(marker,section+'\n'+marker,1) if marker in text else text+'\n'+section

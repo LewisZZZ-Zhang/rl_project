@@ -1,0 +1,532 @@
+{
+  "checked_at": 1795166759.1833348,
+  "checked_at_local": "2026-11-20T17:25:59.183335",
+  "next_training_check_at": 1795168559.1833348,
+  "controller": {
+    "pid": 2409256,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 48463470,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -u scripts/run_bc_campaign.py --output outputs/bc_initialization ",
+    "identity_matches": true
+  },
+  "campaign": {
+    "phase": "running",
+    "coordinator_pid": 2409256,
+    "started_at": 1795163008.4719763,
+    "completed": [
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/run_kl_experiment.py",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+          "--output",
+          "outputs/bc_initialization/formal"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/compare_kl_experiment.py",
+          "--control",
+          "/home/lewis/projects/RL/rl_project/outputs/grasp_pose/formal",
+          "--treatment",
+          "outputs/bc_initialization/formal",
+          "--output",
+          "outputs/bc_initialization/formal/comparison"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/compare_bc_initialization.py",
+          "--stage",
+          "outputs/bc_initialization/formal",
+          "--output",
+          "outputs/bc_initialization/formal/bc_comparison"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_bc_initialization.py",
+          "--stage",
+          "outputs/bc_initialization/formal",
+          "--output",
+          "outputs/bc_initialization/formal/bc_deterministic",
+          "--video"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "config_sha256": "9067628492543cf537cfe812f7ca69155141f4b1a1bab7440eb5ea5651443036",
+    "project_commit": "6c1ea645eaa8cd73b11d73f45f8f79b2be626fc7",
+    "engineering_verification_sha256": "e284e7d27cc42300a411cabe76434244637f047d9d10cc8e2fb511874d125819",
+    "runner_sha256": "e582103ac1e86910d091b17508105a4af95a993c57a9fa0c4cd6e866f88a50c8",
+    "command_index": 4,
+    "active_pid": 2440892,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/replay_bc_initialization.py",
+      "--stage",
+      "outputs/bc_initialization/formal",
+      "--output",
+      "outputs/bc_initialization/formal/bc_sampled",
+      "--sampled",
+      "--video"
+    ]
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2409292,
+        "exists": false
+      },
+      "progress": {
+        "time/time_elapsed": "3479",
+        "time/fps": "288",
+        "time/iterations": "980",
+        "time/total_timesteps": "1003520"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 4012,
+      "native_training_successes": 1,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.79926815896761,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 5.0,
+        "episodes": 10
+      },
+      "complete": {
+        "timesteps": 1003520
+      }
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2409293,
+        "exists": false
+      },
+      "progress": {
+        "time/fps": "286",
+        "time/total_timesteps": "1003520",
+        "time/time_elapsed": "3498",
+        "time/iterations": "980"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 4012,
+      "native_training_successes": 1,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.80800725502195,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 2.0,
+        "episodes": 10
+      },
+      "complete": {
+        "timesteps": 1003520
+      }
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2409294,
+        "exists": false
+      },
+      "progress": {
+        "time/fps": "293",
+        "time/total_timesteps": "1003520",
+        "time/iterations": "980",
+        "time/time_elapsed": "3421"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 6,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 7,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 8,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 9,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 10,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 11,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 4012,
+      "native_training_successes": 0,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.814228695002384,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 4.0,
+        "episodes": 10
+      },
+      "complete": {
+        "timesteps": 1003520
+      }
+    }
+  ],
+  "formal/status.json": {
+    "coordinator_pid": 2409265,
+    "phase": "complete",
+    "completed": [
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/run_visual_pilots.py",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+          "--runs",
+          "outputs/bc_initialization/formal/runs"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/audit_kl_pair.py",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+          "--runs",
+          "outputs/bc_initialization/formal/runs",
+          "--output",
+          "outputs/bc_initialization/formal/paired_protocol.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/summarize_ladder.py",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+          "--runs",
+          "outputs/bc_initialization/formal/runs",
+          "--output",
+          "outputs/bc_initialization/formal/audit"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_ladder.py",
+          "--run",
+          "outputs/bc_initialization/formal/runs/seed701",
+          "--output",
+          "outputs/bc_initialization/formal/replay",
+          "--video"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_ladder.py",
+          "--run",
+          "outputs/bc_initialization/formal/runs/seed701/checkpoints/step100352",
+          "--intermediate-step",
+          "100352",
+          "--output",
+          "outputs/bc_initialization/formal/rollouts/step100352_deterministic",
+          "--video"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_ladder.py",
+          "--run",
+          "outputs/bc_initialization/formal/runs/seed701/checkpoints/step100352",
+          "--intermediate-step",
+          "100352",
+          "--output",
+          "outputs/bc_initialization/formal/rollouts/step100352_sampled",
+          "--video",
+          "--action-seed",
+          "20261119"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_ladder.py",
+          "--run",
+          "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+          "--intermediate-step",
+          "501760",
+          "--output",
+          "outputs/bc_initialization/formal/rollouts/step501760_deterministic",
+          "--video"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+          "scripts/replay_ladder.py",
+          "--run",
+          "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+          "--intermediate-step",
+          "501760",
+          "--output",
+          "outputs/bc_initialization/formal/rollouts/step501760_sampled",
+          "--video",
+          "--action-seed",
+          "20261119"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "started_at": 1795163008.501777,
+    "config_sha256": "9067628492543cf537cfe812f7ca69155141f4b1a1bab7440eb5ea5651443036",
+    "runner_sha256": "895baba4dacfb643a8b5e0019e469418ba378f4a6d09fd8ea85607192b5f989d",
+    "command_index": 7,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/replay_ladder.py",
+      "--run",
+      "outputs/bc_initialization/formal/runs/seed701/checkpoints/step501760",
+      "--intermediate-step",
+      "501760",
+      "--output",
+      "outputs/bc_initialization/formal/rollouts/step501760_sampled",
+      "--video",
+      "--action-seed",
+      "20261119"
+    ],
+    "active_pid": null,
+    "ended_at": 1795166676.0164304
+  },
+  "formal/runs/status.json": {
+    "coordinator_pid": 2409266,
+    "phase": "complete",
+    "active": {},
+    "exit_codes": {
+      "seed703": 0,
+      "seed701": 0,
+      "seed702": 0
+    },
+    "pending": [],
+    "parallel_seeds": 3
+  },
+  "active_processes": [
+    {
+      "pid": 2440892,
+      "exists": true,
+      "state": "R",
+      "start_ticks": 48836055,
+      "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/replay_bc_initialization.py --stage outputs/bc_initialization/formal --output outputs/bc_initialization/formal/bc_sampled --sampled --video ",
+      "command_matches_status": true
+    }
+  ]
+}

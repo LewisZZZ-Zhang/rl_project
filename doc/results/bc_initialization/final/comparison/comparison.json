@@ -1,0 +1,155 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027705534,
+        "last_logged_action_std": 0.9126835465431213,
+        "last_logged_clip_fraction": 0.10267857142857142
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 968,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0257916375,
+        "last_logged_action_std": 0.09853588044643402,
+        "last_logged_clip_fraction": 0.19453125,
+        "optimizer_steps": {
+          "optimizer_steps": 4290,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 1650
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.5,
+          "bc_model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+          "bc_normalization_sha256": "0edd9b0921f01e837223873014ae1250f5a413eb00a41b4946037433ea6cefb0",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.79926815896761,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028654039,
+        "last_logged_action_std": 0.9010688662528992,
+        "last_logged_clip_fraction": 0.09326171875
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 1,
+        "first_native_success_step": 1996,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0266744075,
+        "last_logged_action_std": 0.09359404444694519,
+        "last_logged_clip_fraction": 0.17578125,
+        "optimizer_steps": {
+          "optimizer_steps": 12979,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 3726
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.2,
+          "bc_model_sha256": "53e91a0499f07d7adc3f193624d3698be5b6858dc4b674d9ca0e977349f90e27",
+          "bc_normalization_sha256": "b960c93dc31b5ff4e8f542a821b7a734546a0424cbf3abe99264704884c0f8c7",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.80800725502195,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0280400105,
+        "last_logged_action_std": 0.9085280895233154,
+        "last_logged_clip_fraction": 0.12434895833333333
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0291627155,
+        "last_logged_action_std": 0.09711883962154388,
+        "last_logged_clip_fraction": 0.16462053571428573,
+        "optimizer_steps": {
+          "optimizer_steps": 4823,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 1803
+        },
+        "bc_initialization": {
+          "verified": true,
+          "supervised_gradient_steps": 10000,
+          "demonstration_transitions": 6369,
+          "ppo_transitions": 1003520,
+          "bc_success_rate": 0.4,
+          "bc_model_sha256": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+          "bc_normalization_sha256": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14",
+          "initial_action_std": [
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552,
+            0.09999999403953552
+          ],
+          "bc_seconds": 62.814228695002384,
+          "final_norm_observation_count": 1009893.0001000001
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "f65fc3d89686208687d2b6cb74d310328ba57e4d0f46c09bdba03f37565ae14a",
+  "treatment_summary_sha256": "b18782eaddd7bb99a5acf1cdc322c8412eb1d8b8a5fd34e2e1b93d6f2c2d1aab",
+  "bc_initialization_note": "Treatment includes supervised actor/visual-feature/distribution initialization and training-demonstration normalization. BC-only evaluation uses the separately saved pre-PPO checkpoint; the curve at PPO step zero follows the first training reset. Supervised updates and teacher data/collection work are additional costs, not PPO transitions."
+}
