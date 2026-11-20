@@ -108,6 +108,7 @@ def audit(runs, config_path):
                 raise ValueError("Native training source differs from the hardware profile")
         if "experiment_source_sha256" in config:
             trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
+                       "drawer_visual_sparse_target_kl_v1": "sparse_kl_train.py",
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
                        "bowl_edge_grasp_pose_target_kl_v1": "grasp_pose_train.py",

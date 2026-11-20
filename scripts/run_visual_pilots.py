@@ -139,7 +139,9 @@ def main():
               "bowl_edge_grasp_pose_potential_v3": "rl_project.grasp_pose_train"}[config["reward"]]
     if "native_source_sha256" in config:
         module = "rl_project.native_train"
-    if config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
+    if config.get("experiment") == "drawer_visual_sparse_target_kl_v1":
+        module = "rl_project.sparse_kl_train"
+    elif config.get("experiment") == "drawer_visual_shaped_target_kl_v1":
         module = "rl_project.kl_train"
     elif config.get("experiment") == "bowl_visual_shaped_target_kl_v1":
         module = "rl_project.kl_bowl_train"

@@ -19,6 +19,19 @@ EXPERIMENT_FIELDS = {
 
 def check_pair(control_config, treatment_config, control, treatment):
     """Compare every remaining protocol field and every explicit PPO parameter."""
+    if treatment_config.get('experiment') == 'drawer_visual_sparse_target_kl_v1':
+        from rl_project.sparse_kl_train import validate_config
+        from rl_project.paths import ROOT
+        validate_config(treatment_config)
+        if (treatment_config['engineering_smoke']
+                or control_config!=json.loads((ROOT/treatment_config['control_config']).read_text())
+                or sorted(control)!=control_config['seeds'] or sorted(treatment)!=sorted(control)):
+            raise ValueError('Unpaired or engineering sparse reward experiment')
+        for seed in control:
+            if (treatment[seed]['ppo']!=control[seed]['ppo']
+                    or sorted(control[seed]['final'])!=sorted(treatment[seed]['final'])):
+                raise ValueError('PPO or evaluation states changed with sparse reward')
+        return
     if treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1':
         from rl_project.curriculum_train import check_protocol
         check_protocol(control_config,treatment_config)
@@ -106,6 +119,7 @@ def main():
         raise ValueError('Wait for all training, audits and videos to finish')
     task = json.loads((args.control / 'audit/summary.json').read_text())['config']['task']
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
+    sparse_reward_change = treatment_config.get('experiment') == 'drawer_visual_sparse_target_kl_v1'
     curriculum_change = treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1'
     pose_change = treatment_config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1'
     ca, control = read_group(args.control / 'audit', True, task,
@@ -115,9 +129,11 @@ def main():
     resolution_change = treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1'
     exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     mapping_change = treatment_config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
-    cb, treatment = read_group(args.treatment / 'audit', True, task,
+    cb, treatment = read_group(args.treatment / 'audit', not sparse_reward_change, task,
         reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change or curriculum_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
+    if sparse_reward_change:
+        trainer='sparse_kl_train.py'
     if curriculum_change:
         trainer='curriculum_train.py'
     if reward_change:
@@ -136,6 +152,8 @@ def main():
     paired = json.loads((args.treatment / 'paired_protocol.json').read_text())
     expected_change = ({'reward': ['bowl_reach_place_potential_v1', 'bowl_grasp_clearance_potential_v2']}
                        if reward_change else {'target_kl': [None, .02]})
+    if sparse_reward_change:
+        expected_change={'reward':['drawer_reach_pull_potential_v1','original_sparse']}
     if curriculum_change:
         expected_change={'training_initialization':['original_states',cb['curriculum']['kind']]}
     if pose_change:
@@ -260,7 +278,8 @@ def main():
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
          marginal_noise=marginal_noise, mapping_noise=mapping_noise,
-         labels=(('Origin reach + grasp/lift', 'Edge pose + grasp/lift') if pose_change else
+         labels=(('Shaped + KL', 'Sparse + KL') if sparse_reward_change else
+                 ('Origin reach + grasp/lift', 'Edge pose + grasp/lift') if pose_change else
                  ('SigLIP from 84', 'SigLIP native 224') if resolution_change else
                  ('gSDE hard clip', 'gSDE tanh') if mapping_change else
                  ('Independent Gaussian', 'gSDE refresh=8') if exploration_change else

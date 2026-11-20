@@ -56,6 +56,12 @@ def main():
         trainer = 'kl_bowl_train.py'
     control_target = None
     change = {'target_kl': [None, .02]}
+    sparse_reward_change = config.get('experiment') == 'drawer_visual_sparse_target_kl_v1'
+    if sparse_reward_change:
+        from rl_project.sparse_kl_train import validate_config as validate
+        trainer = 'sparse_kl_train.py'
+        control_target = .02
+        change = {'reward': ['drawer_reach_pull_potential_v1','original_sparse']}
     if config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1':
         from rl_project.grasp_clearance_train import validate_config as validate
         trainer = 'grasp_clearance_train.py'
@@ -107,6 +113,8 @@ def main():
                 or (manifest['project_dirty'] and not config['engineering_smoke'])):
             raise ValueError('Intervention manifest/source mismatch')
         item = check_model(run, config, manifest['ppo'], seed, 0.02)
+        if sparse_reward_change and digest(run/'source/kl_train.py')!=config['parent_experiment_source_sha256']:
+            raise ValueError('Sparse ablation parent learner source changed')
         if 'grasp_pose' in config:
             sources={'grasp_pose_reward.py':config['reward_source_sha256'],
                      'grasp_clearance_reward.py':config['grasp_pose']['parent_reward_sha256'],
@@ -151,9 +159,18 @@ def main():
                     or digest(run/'source'/parent) != config['parent_experiment_source_sha256']):
                 raise ValueError('Exploration helper or parent trainer changed')
         treatment.append(item)
+    result=dict(controls=controls, treatment=treatment,
+                engineering_smoke=config['engineering_smoke'], algorithm_change=change)
+    if sparse_reward_change:
+        secondary=json.loads((ROOT/config['secondary_control_config']).read_text())
+        result['secondary_controls']=[]
+        for seed in secondary['seeds']:
+            run=ROOT/config['secondary_control_runs']/f'seed{seed}'
+            params=json.loads((run/'manifest.json').read_text())['ppo']
+            result['secondary_controls'].append(check_model(run,secondary,params,seed,None))
+        result['secondary_algorithm_change']={'target_kl':[None,.02]}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(dict(controls=controls, treatment=treatment,
-        engineering_smoke=config['engineering_smoke'], algorithm_change=change), indent=2)+'\n')
+    args.output.write_text(json.dumps(result, indent=2)+'\n')
 
 
 if __name__ == '__main__':
