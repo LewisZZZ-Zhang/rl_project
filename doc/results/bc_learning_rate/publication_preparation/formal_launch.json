@@ -1,0 +1,12 @@
+{
+  "pid": 2472795,
+  "start_ticks": 49074775,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/run_bc_lr_campaign.py",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/bc_learning_rate"
+  ],
+  "started_at": 1795169120.7182217,
+  "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790"
+}

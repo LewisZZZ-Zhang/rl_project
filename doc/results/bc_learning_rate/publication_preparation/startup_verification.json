@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checked_at": 1795169161.3686457,
+  "controller": {
+    "pid": 2472795,
+    "start_ticks": 49074775,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_bc_lr_campaign.py --output /home/lewis/projects/RL/rl_project/outputs/bc_learning_rate ",
+    "state": "S"
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2472831,
+        "start_ticks": 49075180,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_lr_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-learning-rate/formal.json --seed 701 --output /home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/runs/seed701 ",
+        "state": "R"
+      },
+      "manifest_sha256": "14e438460bf31d7006a0633b09db8c42ea62b461cb65a3d7881d621c1bebb78b",
+      "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790",
+      "project_dirty": false
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2472832,
+        "start_ticks": 49075181,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_lr_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-learning-rate/formal.json --seed 702 --output /home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/runs/seed702 ",
+        "state": "R"
+      },
+      "manifest_sha256": "7d1067e791258aaa0f6309e919e25b726560fc70561a4081aca9b1172b430b3d",
+      "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790",
+      "project_dirty": false
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2472833,
+        "start_ticks": 49075181,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_lr_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-learning-rate/formal.json --seed 703 --output /home/lewis/projects/RL/rl_project/outputs/bc_learning_rate/formal/runs/seed703 ",
+        "state": "R"
+      },
+      "manifest_sha256": "c3b6f1908e658c8f0213761ff10daf05bf1f9e8b650f0bdddf0d32b365b52a6a",
+      "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790",
+      "project_dirty": false
+    }
+  ],
+  "project_commit": "a212f4a3db5b3cc7223179b92a463ab7b9bcf790",
+  "config_sha256": "c8eac589bbefbd73b2f19b3b008c8af8bc83919abf1344f6dc6529ee2e1b1a95",
+  "next_training_check_at": 1795170961.3686457
+}

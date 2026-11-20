@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "system_python": "/usr/bin/python3",
+  "pidfd_notification": true,
+  "elapsed_seconds": 0.208415026019793,
+  "child_exit_code": 0,
+  "source_sha256": "73b96c48e97e170537ab7ace88e8d0a1f0b1f858d9a9179a3ca0186e8f6d1137",
+  "note": "Standalone subprocess exit notification check; no inspection or control of training processes."
+}

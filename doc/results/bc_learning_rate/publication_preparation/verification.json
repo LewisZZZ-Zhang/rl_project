@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "formal_group_not_yet_validated": true,
+  "checks": [
+    {
+      "name": "actual_three_condition_comparison_30_paired_states",
+      "passed": true
+    },
+    {
+      "name": "actual_shared_cost_groups",
+      "passed": true
+    },
+    {
+      "name": "reject_new_supervised_updates",
+      "passed": true
+    },
+    {
+      "name": "reject_inherited_supervised_updates",
+      "passed": true
+    },
+    {
+      "name": "reject_ppo_transitions_per_rate",
+      "passed": true
+    },
+    {
+      "name": "reject_bc_only",
+      "passed": true
+    },
+    {
+      "name": "reject_bc_ppo_lr_3e5",
+      "passed": true
+    },
+    {
+      "name": "reject_lower_lr_vs_bc_difference_pp",
+      "passed": true
+    },
+    {
+      "name": "reject_lower_lr_vs_original_lr_difference_pp",
+      "passed": true
+    },
+    {
+      "name": "reject_original_lr_vs_bc_difference_pp",
+      "passed": true
+    },
+    {
+      "name": "reject_missing_seed",
+      "passed": true
+    },
+    {
+      "name": "actual_nine_ppo_raw_videos_and_final_scores",
+      "passed": true
+    },
+    {
+      "name": "actual_four_engineering_demos_and_references",
+      "passed": true
+    },
+    {
+      "name": "actual_bc_deterministic_30_diagnostic_episodes",
+      "passed": true
+    },
+    {
+      "name": "actual_bc_sampled_30_diagnostic_episodes",
+      "passed": true
+    },
+    {
+      "name": "actual_ppo_deterministic_30_diagnostic_episodes",
+      "passed": true
+    },
+    {
+      "name": "actual_ppo_sampled_30_diagnostic_episodes",
+      "passed": true
+    },
+    {
+      "name": "reject_raw_model_hash",
+      "passed": true
+    },
+    {
+      "name": "reject_raw_checkpoint_step",
+      "passed": true
+    },
+    {
+      "name": "reject_raw_missing_state",
+      "passed": true
+    },
+    {
+      "name": "reject_raw_frame_count",
+      "passed": true
+    },
+    {
+      "name": "reject_demo_truncation",
+      "passed": true
+    },
+    {
+      "name": "reject_demo_wrong_model",
+      "passed": true
+    },
+    {
+      "name": "reject_demo_wrong_seed",
+      "passed": true
+    },
+    {
+      "name": "no_results_without_archive",
+      "passed": true
+    },
+    {
+      "name": "reject_active_campaign",
+      "passed": true
+    },
+    {
+      "name": "reject_failed_phase",
+      "passed": true
+    },
+    {
+      "name": "unfinished_formal_group_does_not_change_report",
+      "passed": true
+    },
+    {
+      "name": "rendering_and_separated_cost_ledgers_fixture_only",
+      "passed": true
+    },
+    {
+      "name": "all_result_decision_branches",
+      "passed": true
+    },
+    {
+      "name": "plot_means_from_all_actual_engineering_seeds",
+      "passed": true
+    }
+  ],
+  "compared_engineering_states": 30,
+  "diagnostic_episodes_checked": 120,
+  "raw_ppo_videos_checked": 9,
+  "engineering_demos_checked": 4,
+  "source_sha256": {
+    "archive_bc_lr_results.py": "2d157767da6b338ae4445a4eb4287f9b396f9325ea7ab5f7f8d13cbd6b48631f",
+    "write_bc_lr_report.py": "a58116f7f863f45dcfdd5576b9fb1c1bf60624721a91fd57134452df93aafb2c",
+    "build_bc_lr_summary.py": "6c0f1c3a8ec8649f7a7a24e856d7663784cc92af4e542bf0c44b098d5f9851bb",
+    "verify_bc_lr_publication_tools.py": "4357bbdeda3d6bb5113f7a18fba31f5502c1743dc7ff3ffbbd34e2a48d15f981"
+  },
+  "note": "Uses completed engineering data and temporary fault injection. Report rendering is a test fixture, not a formal outcome. No training or simulator interaction."
+}
