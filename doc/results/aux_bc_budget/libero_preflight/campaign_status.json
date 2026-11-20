@@ -1,0 +1,102 @@
+{
+  "phase": "complete",
+  "coordinator_pid": 2596115,
+  "started_at": 1795180813.4206471,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_kl_experiment.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/smoke.json",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/verify_budget_prefix.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/prefix_checks"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/verify_budget_preflight.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/checks"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/build_bc_demo.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage",
+        "--bc-deterministic",
+        "outputs/aux_bc_budget/libero_preflight_v2/checks/bc_deterministic_repeat0/replay",
+        "--bc-sampled",
+        "outputs/aux_bc_budget/libero_preflight_v2/checks/bc_sampled_repeat0/replay"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_budget_bc_controls.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/continued_bc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/continued_bc",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/continued_bc/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/aux_bc_budget/libero_preflight_v2/continued_bc",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/continued_bc/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "config_sha256": "2198d8a1968667cc5f478aa8047bbe64a1059ed95838b64d00690e1a053e65f7",
+  "runner_sha256": "585660614156f566792565ca1da7db31a0fd3d6cbf5777bfefa95c3ddd2f7ecd",
+  "project_commit": "f73baa2fa24474cee4e4fbe88399df408a27e0b7",
+  "command_index": 6,
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/diagnose_bowl_policy.py",
+    "--stage",
+    "outputs/aux_bc_budget/libero_preflight_v2/continued_bc",
+    "--output",
+    "outputs/aux_bc_budget/libero_preflight_v2/continued_bc/diagnosis_sampled",
+    "--sampled"
+  ],
+  "ended_at": 1795181460.7528443
+}

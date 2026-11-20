@@ -1,0 +1,61 @@
+{
+  "engineering_only": true,
+  "formal_research_runs_added": 0,
+  "attempts": [
+    {
+      "directory": "outputs/aux_bc_budget/libero_preflight_v1/stage/runs",
+      "seeds": [
+        {
+          "seed": 997,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "2e60ebdb0f23605e70baf58bf87c18cb929a69e7ee3302aa047e60425833ce40",
+          "model_sha256": "25d345e85991101ae4e60ba112eb251d3ea5d45a30d0c87dd34bb32ddb7df3b5"
+        },
+        {
+          "seed": 998,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "6bb94c091811533e151b867633fea39afbae973f67d501d3c44725755e997f5c",
+          "model_sha256": "e43f61e8379d79ca8300a0661775ddae49280c1479e8d0b2652c28691a68a680"
+        },
+        {
+          "seed": 999,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "ea5158c5644a618c6a5ef0dd0daad74bfbd0cfcf8b6a0756448caf0b71fcaf70",
+          "model_sha256": "9de9da9f37729b70a9e1ebbaf745706102684fc46273e92dab834e0e6aabe53b"
+        }
+      ],
+      "ppo_transitions": 12288
+    },
+    {
+      "directory": "outputs/aux_bc_budget/libero_preflight_v2/stage/runs",
+      "seeds": [
+        {
+          "seed": 997,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "60afc749fde9790f16cbef15c023f45432ec3bdc97f0924762c3da78b4d45adf",
+          "model_sha256": "13e3bd83802a9c8dc5dcd5228977421e1268520a811564fd526dabbfd20279fe"
+        },
+        {
+          "seed": 998,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "c87ca3bc2b1325ec672c85668b72ef18d8a3cc4776f67bba6a77bad133af78d2",
+          "model_sha256": "f66368ba3d1dcf602dbacb00e0c748b4ea2917a53806ca28f2e2db8eaa2560df"
+        },
+        {
+          "seed": 999,
+          "steps": 4096,
+          "completion_sha256": "d5dceefcd86eb6984dad78121c8779774c303c29c2a8b691c2bd7b26180d89bd",
+          "manifest_sha256": "0b011faa11bbfeda2621172c5432f362022e27c40f31efd6a0476e7561fb1e6f",
+          "model_sha256": "b50240f6c557a2c62f33693fd03a783ce7271b69015b7db0dd5a109a6782edde"
+        }
+      ],
+      "ppo_transitions": 12288
+    }
+  ],
+  "total_engineering_ppo_transitions": 24576
+}

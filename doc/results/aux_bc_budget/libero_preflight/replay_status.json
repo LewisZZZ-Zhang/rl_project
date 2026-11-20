@@ -1,0 +1,41 @@
+{
+  "phase": "complete",
+  "pid": 2599507,
+  "started_at": 1795181071.9587145,
+  "completed": [
+    {
+      "name": "bc_deterministic_repeat0",
+      "exit_code": 0
+    },
+    {
+      "name": "bc_deterministic_repeat1",
+      "exit_code": 0
+    },
+    {
+      "name": "bc_sampled_repeat0",
+      "exit_code": 0
+    },
+    {
+      "name": "bc_sampled_repeat1",
+      "exit_code": 0
+    },
+    {
+      "name": "ppo_deterministic_repeat0",
+      "exit_code": 0
+    },
+    {
+      "name": "ppo_deterministic_repeat1",
+      "exit_code": 0
+    },
+    {
+      "name": "ppo_sampled_repeat0",
+      "exit_code": 0
+    },
+    {
+      "name": "ppo_sampled_repeat1",
+      "exit_code": 0
+    }
+  ],
+  "active": [],
+  "ended_at": 1795181311.2636228
+}

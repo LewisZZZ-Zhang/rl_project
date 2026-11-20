@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "positive_gate_passed": true,
+  "rejected_cases": [
+    "prefix_seeds_exact",
+    "independent_prefix_evaluation_episodes",
+    "exact_trajectory_pairs",
+    "matched_bc_controls_verified",
+    "probability_models_checked",
+    "new_initialization_updates",
+    "steps_per_seed",
+    "changed_archive_bytes",
+    "formal_steps",
+    "formal_seeds"
+  ],
+  "source_sha256": "5b9d4ff9d85d6bcddbaf04ebc4d1ae0d271cf51d69f2ab7afc1aebe77534795d",
+  "engineering_archive_sha256": "452f56f9293fe5f98f3ec40ec8531a20ba63fcbd4f12ca30684e537d9b578d8a",
+  "formal_config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+  "ppo_transitions_added": 0,
+  "gradient_updates_added": 0
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/aux_bc/libero_preflight_v1/stage/replay/state_30.mp4",
+    "sha256": "f29ab79f48d8a882d19fdb5a2e87a0517a6043299ed92a8c144ce0ca8f8fcb92",
+    "model_sha256": "0863fc6ae7195d00cc405271842239b1a3ab5a3fadbc07e04c7bea9731716cd9",
+    "replay_sha256": "015401c5cde2b24dbc2c991d0d59b3c0488e3ab814277ab908273d0a4e501f1d",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/aux_bc/libero_preflight_v1/continued_bc/replay/state_30.mp4",
+    "sha256": "57a63bacb299a1f80b83de6070bd643553fed28409f00613724c802b846d6fd4",
+    "model_sha256": "0034d23ee0b0bfe73c5094434006c60aab7faef97e2e328ba30d8771d67c66c1",
+    "replay_sha256": "48be2289fdf5722cbeb3689981fdbcf4f3a3c95defa7286d27b03cf809be51d2",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  }
+]

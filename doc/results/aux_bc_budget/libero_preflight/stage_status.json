@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 2596131,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/smoke.json",
+        "--runs",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/smoke.json",
+        "--runs",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/auxiliary-bc-budget/smoke.json",
+        "--runs",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/rollouts/step1024_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997/checkpoints/step1024",
+        "--intermediate-step",
+        "1024",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/rollouts/step1024_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997/checkpoints/step3072",
+        "--intermediate-step",
+        "3072",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/rollouts/step3072_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997/checkpoints/step3072",
+        "--intermediate-step",
+        "3072",
+        "--output",
+        "outputs/aux_bc_budget/libero_preflight_v2/stage/rollouts/step3072_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795180813.4510732,
+  "config_sha256": "2198d8a1968667cc5f478aa8047bbe64a1059ed95838b64d00690e1a053e65f7",
+  "runner_sha256": "425e504ca881bea31201799b1875bcb2d6152eee7714032f3135ab0cfe1a5fec",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/aux_bc_budget/libero_preflight_v2/stage/runs/seed997/checkpoints/step3072",
+    "--intermediate-step",
+    "3072",
+    "--output",
+    "outputs/aux_bc_budget/libero_preflight_v2/stage/rollouts/step3072_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795181014.9690948
+}
