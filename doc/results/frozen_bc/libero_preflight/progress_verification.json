@@ -1,0 +1,259 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "seed": 997,
+  "episodes": [
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_deterministic_state30.json",
+      "trace_sha256": "61fbf2113367a440bc0608f82be86492c397f0c47f08e7c0ba884406c7af2fbe",
+      "video_file": "step1024_deterministic_state30.mp4",
+      "video_sha256": "d78103a1d6967d1efb2dcfe5022c0ec83ba2eb27924bf4d3eb26c13078db399e",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_deterministic_state31.json",
+      "trace_sha256": "a9617206d3133c66fd09537303c628a0dbd824af8b861489c5c05014f3c56ae0",
+      "video_file": "step1024_deterministic_state31.mp4",
+      "video_sha256": "7fa2dbcb03681450dee004de90e27e26928766d41198a0f3015d6ccd1490f01d",
+      "frames": 236,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 235,
+      "success": true
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_deterministic_state32.json",
+      "trace_sha256": "fa831a666d74aa86ddaa8aab9202f052a2239a16a75ea6f10f01d8839126b4a4",
+      "video_file": "step1024_deterministic_state32.mp4",
+      "video_sha256": "7dc6ea5a82e400921f9cd3f34dae5ab6ef4a798f01062530b22c79c5eb46dccc",
+      "frames": 227,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 226,
+      "success": true
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_sampled_state30.json",
+      "trace_sha256": "43772778c4f52efc3dcbbda7bcdecbef50f99d0fd0776e808bccd6442c7a0622",
+      "video_file": "step1024_sampled_state30.mp4",
+      "video_sha256": "3b9d6b59f58400b7adb1007c7dd21fba2dcef213aaecb8c938eb47e800d17c4f",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_sampled_state31.json",
+      "trace_sha256": "7c091e929333b6471aef1b3b1e4b8b085f6ae2dc0cb3ddad18fd584fa6ccbc40",
+      "video_file": "step1024_sampled_state31.mp4",
+      "video_sha256": "39f9535ccff9c43be50c064112cdb04b2fb3dbab57dca2982c60670a4d2f679f",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "model_sha256": "45bc8d99951f1e3f59ea83a8932dfe3f301158e17bddc874a74ed7daec972d81",
+      "normalization_sha256": "0139062ba8a906968ea52fdab20d48f10b5cce0656495ff6d93a4835b4c9c177",
+      "trace_file": "step1024_sampled_state32.json",
+      "trace_sha256": "e43890f9d213ebc988e2269530360aec50e465f08daeade0b9c385aa0837f0e2",
+      "video_file": "step1024_sampled_state32.mp4",
+      "video_sha256": "c1997e5cf096973f2a6e0ecdde62a83089bf90540cb4f6aef02369da3377f031",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    }
+  ],
+  "physical_action_steps": 1461,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "source_sha256": "9a583fce79db4565df20572c0173d3273d684724f9ead4539869e6ee8ef89e68",
+  "visual_input_contract": {
+    "visual_representation": {
+      "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+      "asset_manifest": "doc/results/siglip/preflight/assets.json",
+      "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+      "model": "google/siglip-base-patch16-224",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+      "precision": "bfloat16",
+      "policy_precision": "float32",
+      "fixed_image_batch": 8,
+      "camera_render_shape": [
+        3,
+        224,
+        224
+      ],
+      "model_input_shape": [
+        3,
+        224,
+        224
+      ],
+      "spatial_pool": [
+        2,
+        2
+      ],
+      "encoded_features_per_camera": 3072,
+      "projection_per_camera": 128,
+      "frozen_parameter_count": 92884224,
+      "trainable_policy_parameter_count": 829455,
+      "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "transformers": "4.51.3",
+        "huggingface-hub": "0.30.2",
+        "safetensors": "0.5.3",
+        "tokenizers": "0.21.1",
+        "numpy": "1.23.5",
+        "pillow": "12.3.0"
+      },
+      "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+    },
+    "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+    "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+    "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+    "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+    "robot_state_dim": 8,
+    "raw_camera_shape": [
+      3,
+      224,
+      224
+    ],
+    "encoded_camera_dim": 3072,
+    "projection_per_camera": 128,
+    "selected_state_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29
+    ],
+    "samples": 6369,
+    "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+  },
+  "stage_summary_sha256": "1eb5349ed223d4cc28973f91372df509b18d338fc8d192043f15ce901bdf71d2",
+  "encoder_unchanged": true,
+  "completed_at": 1795202818.922692
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "independent_replay_episodes": 360,
+  "exact_replay_pairs": 180,
+  "probability_checked_models": 9,
+  "raw_final_videos": 18,
+  "full_formal_gate_ready": false,
+  "remaining": [
+    "Intermediate learning-progress videos and comparison demos",
+    "Independent complete engineering archive and launch rejection checks"
+  ],
+  "source_sha256": "cb25a8ca2f3f9ae5381c10e5e97ae0a92f51570fb8c7e840baeb959cfdc75c0d",
+  "training_audit_sha256": "1eb5349ed223d4cc28973f91372df509b18d338fc8d192043f15ce901bdf71d2",
+  "continued_audit_sha256": "3d6db0b3f3bcae75ce20b0aea713d7f196bdaad41f27c274f3e77d90ee656961",
+  "replay_verification_sha256": {
+    "997": "7e8fa0c73bf032af720b48509ceee0981daf83f39d403a07d77cd564806222ac",
+    "998": "84df0c24bc87b579179e9d7b1250aa80b633facbf960c5ddf29496b261b6d52f",
+    "999": "c42d988cc8d85c59e899205110cd3651a78a1c7fd7603f114745cbb755c890e3"
+  }
+}

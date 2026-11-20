@@ -1,0 +1,1 @@
+{"passed": true, "positive_actual_archive": true, "negative_cases": ["missing complete archive", "missing replay pair", "missing demo", "missing raw video", "changed formal config binding", "changed model", "changed postprocessing code", "changed learning protocol", "dropped formal seed"], "source_sha256": "e4d981f46a92af0ad7ca0cde6d350b80fd0a1a50dfce302fb10ea3133d5d6fea"}
