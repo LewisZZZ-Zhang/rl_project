@@ -38,7 +38,8 @@ def main():
     for source in sources:
         (args.output/source.name).write_bytes(source.read_bytes())
     protocol = dict(engineering_only=True, privileged_scripted_actions=True, learned_policy=False,
-        training_steps=0, initial_state_split='train', initial_state_ids=list(range(4)), repeats=2,
+        training_steps=0, initial_state_split='train', initial_state_ids=list(range(30 if args.all_training else 4)), repeats=2,
+        discovery_state_ids=list(range(4)), additional_state_ids=list(range(4,30)) if args.all_training else [],
         horizon=250, phases=[['hover',40],['descend',40],['close',20],['lift',60],
             ['transfer',40],['lower',30],['release',20]],
         grasp_offset_m=[.04,0,.015], hover_height_m=.15, lift_height_m=.35,
@@ -54,6 +55,13 @@ def main():
         'unchanged and may occur before release; success does not imply stable release. '
         'All failures retained. Two independent environments must reproduce complete trajectories exactly. '
         'No validation or test state, PPO update, demonstration training or formal research score.')
+    reference=ROOT/'outputs/bowl_grasp_geometry/full_placement_v1'
+    if args.all_training:
+        previous=json.loads((reference/'summary.json').read_text())
+        if not previous['all_repeats_exact'] or previous['unique_training_states']!=4:
+            raise ValueError('Require completed four-state discovery')
+        protocol['discovery_summary_sha256']=digest(reference/'summary.json')
+        protocol['note']='Fixed-controller extension to all 30 training states, with original four states reported separately. '+protocol['note'].replace('on the four previously used discovery training states only','on training states only')
     (args.output/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')
     torch.set_num_threads(1)
     episodes = []
@@ -135,8 +143,8 @@ def main():
         unique_training_states=len(unique),native_successes=sum(r['success'] for r in unique),
         successes_before_release=sum(r['success'] and r['terminal_phase']!='release' for r in unique),
         stable_release_verified=False,
-        discovery_successes=sum(r[success] for r in unique if r[initial_state_id]<4),
-        additional_successes=sum(r[success] for r in unique if r[initial_state_id]>=4))
+        discovery_successes=sum(r['success'] for r in unique if r['initial_state_id']<4),
+        additional_successes=sum(r['success'] for r in unique if r['initial_state_id']>=4))
     (args.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps({k:v for k,v in summary.items() if k not in ('protocol','episodes')}),flush=True)
 
