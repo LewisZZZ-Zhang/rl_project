@@ -1,0 +1,1 @@
+{"auxiliary_minibatch": 1, "ppo_timesteps": 0, "nll": 6.683394432067871, "weighted_nll": 0.6683394312858582, "coefficient": 0.1, "norm_count": 6369.0001, "batch_indices_sha256": "d096b48464088ac6dd0a6df96dd02839e5b5e8f8481fa66234691b0b3d832147", "cumulative_indices_sha256": "d096b48464088ac6dd0a6df96dd02839e5b5e8f8481fa66234691b0b3d832147"}

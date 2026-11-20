@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checked_at": 1795201995.2961445,
+  "negative_cases": [
+    "learning_rate",
+    "reward",
+    "budget",
+    "seeds",
+    "resolution",
+    "auxiliary_coefficient",
+    "supervised_budget",
+    "demonstration_selection",
+    "policy_arch",
+    "normalization_contract",
+    "missing_complete_real_environment_gate"
+  ],
+  "nonvisual_ppo_parameters_unchanged": true,
+  "formal_config_sha256": "492b4fd75f0e675615e9cedd15fd9e1543d8e8c1dec53198583fe2cc01b66a1b",
+  "smoke_config_sha256": "47e37eaf4eefc6b7ce758054b719f93528ec468674a93534474d8d047771dbbb",
+  "formal_launch_blocked_until_full_engineering": true,
+  "new_bc_initialization_updates_per_seed": 10000,
+  "retained_reward": "bowl_edge_grasp_pose_potential_v3",
+  "visual_branch_changes": [
+    "pretrained frozen encoder",
+    "native224 images",
+    "new downstream BC initialization"
+  ]
+}

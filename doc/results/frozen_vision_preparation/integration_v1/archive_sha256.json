@@ -1,0 +1,7 @@
+{
+  "bc_metrics.jsonl": "56561e1ebf4a949d134ca8de22dc941e240d6f887c838a39fe66629fceb901f8",
+  "protocol.json": "1401390b12f4af3c46978f714287a387c4536ad5510df14645e65049773bf59c",
+  "auxiliary_batches.jsonl": "3b567eae2d27d7c10c2e34bd571ee13bc5e6fab31ff9f4c02c85a53f48760e71",
+  "independent_readback.json": "99478caa228fc7d1ad6e964c60ed9a5ace7ee65b7f7f12904b9d0999f7d999a5",
+  "verification.json": "38d441778542d1650373b24cc14ce61fdc49a28308e6bdd40afcc79c6edac6ff"
+}
