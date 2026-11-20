@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "seed": 997,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    },
+    {
+      "seed": 998,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    },
+    {
+      "seed": 999,
+      "conditions": 4,
+      "observations": 6369,
+      "independent_torch_kl_recomputed": true
+    }
+  ],
+  "formal_result": false,
+  "verified_at": 1795164228.7190306,
+  "verification_host": "nyushrobo5090",
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "files": {
+    "outputs/bc_initialization/engineering_drift_v1/summary.json": {
+      "bytes": 132534,
+      "sha256": "a8d769d47644683010c881246190349750ab4a17a2f2eb1ddc7bd8e4d73a5a9c"
+    },
+    "outputs/bc_initialization/engineering_drift_v1/seed998_moments.npz": {
+      "bytes": 767185,
+      "sha256": "a9c0563e33dd7b015359c421fc7bd091cbae74ca94a415874ec74305ae665011"
+    },
+    "outputs/bc_initialization/engineering_drift_v1/seed999_moments.npz": {
+      "bytes": 761696,
+      "sha256": "9395b90369c8cf43372d74d23727f6f09fee43802e85f304084b7a0f2c8f808a"
+    },
+    "outputs/bc_initialization/engineering_drift_v1/seed997_moments.npz": {
+      "bytes": 761290,
+      "sha256": "7d692c3d22b7f1c82a750d2338130e496b721cacdc9914a57c533c9b92132e01"
+    }
+  }
+}
