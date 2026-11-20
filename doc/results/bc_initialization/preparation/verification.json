@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+      "normalization_sha256": "7f52dbaab4983ac611a892448941bf7d21143977535aa65a7f42d9c78db8623d"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "5b0ba695bcb9bdd81e3c477d60e482894740d6b2d4a33a4f68f6f642368f39a5",
+      "normalization_sha256": "f8485fb58001f1e2a640fa1df04165f5893ec58b23579cb594d3af3bf385cf62"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "34e4638b4f0c9066837df4692e7c6fafa0b12c515fe36ea1f39f6a6b5a4032b8",
+      "normalization_sha256": "e78ee8de12337718c23ec8ea8b063337b75ae99cef7c813b65c7f3cd3d5dd37c"
+    }
+  ],
+  "protocol_tests_passed": 50,
+  "old_sparse_comparison_byte_identical": true
+}

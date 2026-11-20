@@ -59,7 +59,7 @@ def fit_actor(model,norm,training,development,*,steps,seed,log_path):
     norm.obs_rms['state'].update(training['state'])
     norm.training=False
     train,actions=tensor_data(training,norm,model.device)
-    dev,dev_actions=tensor_data(development,norm,model.device)
+    dev,dev_actions=tensor_data(development,norm,model.device) if development is not None else (None,None)
     old_value=value_head_hash(model.policy)
     parameters=list(model.policy.features_extractor.parameters())+list(model.policy.mlp_extractor.policy_net.parameters())+list(model.policy.action_net.parameters())+[model.policy.log_std]
     if len({id(p) for p in parameters})!=len(parameters):raise ValueError('Duplicated actor parameter')
@@ -78,7 +78,7 @@ def fit_actor(model,norm,training,development,*,steps,seed,log_path):
     with Path(log_path).open('x') as log:
         for step in range(steps+1):
             if step in {0,100,500,steps}:
-                row=dict(gradient_steps=step,training=metrics(train,actions),development=metrics(dev,dev_actions),
+                row=dict(gradient_steps=step,training=metrics(train,actions),development=metrics(dev,dev_actions) if dev is not None else None,
                          action_std=model.policy.log_std.detach().exp().cpu().tolist())
                 rows.append(row);log.write(json.dumps(row)+'\n');log.flush()
             if step==steps:break
@@ -92,6 +92,6 @@ def fit_actor(model,norm,training,development,*,steps,seed,log_path):
     if (value_head_hash(model.policy)!=old_value or model.num_timesteps!=0 or model._n_updates!=0
             or model.policy.optimizer.state or not np.isclose(norm.obs_rms['state'].count,len(actions)+1e-4)):
         raise ValueError('BC changed PPO counters/optimizer, critic heads or normalization scope')
-    return dict(gradient_steps=steps,batch_size=256,training_samples=len(actions),development_samples=len(dev_actions),
+    return dict(gradient_steps=steps,batch_size=256,training_samples=len(actions),development_samples=len(dev_actions) if dev_actions is not None else 0,
                 metrics=rows,value_heads_unchanged=True,shared_visual_features_trained=True,
                 ppo_optimizer_empty=True,ppo_transitions=0,norm_observation_count=float(norm.obs_rms['state'].count)),optimizer.state_dict()

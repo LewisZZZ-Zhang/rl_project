@@ -30,7 +30,7 @@ def check_model(run, config, params, seed, target):
         raise ValueError('Unplanned PPO option')
     with (run / 'final_vecnormalize.pkl').open('rb') as stream:
         norm = pickle.load(stream)
-    if (set(norm.obs_rms) != {'state'} or round(norm.obs_rms['state'].count) != config['steps'] + config['envs']
+    if (set(norm.obs_rms) != {'state'} or round(norm.obs_rms['state'].count) != config['steps'] + config['envs'] + config.get('bc_initialization',{}).get('selected_transitions',0)
             or norm.norm_reward or not norm.norm_obs):
         raise ValueError('Observation normalization or checkpoint pairing differs')
     if 'visual_representation' in config:
@@ -72,6 +72,11 @@ def main():
         trainer = 'siglip_train.py'
         control_target = .02
         change = {'visual_representation': ['scratch_naturecnn_84', 'frozen_siglip_base16_224_from84_bf16_grid2x2']}
+    if config.get('experiment') == 'bowl_bc_initialized_ppo_v1':
+        from rl_project.bc_train import validate_config as validate
+        trainer = 'bc_train.py'
+        control_target = .02
+        change = {'policy_initialization':['random',config['bc_initialization']['kind']]}
     if config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1':
         from rl_project.curriculum_train import validate_config as validate
         trainer = 'curriculum_train.py'
@@ -129,6 +134,9 @@ def main():
                     ('grasp_pose_train.py',spec['parent_trainer_sha256'])]):
                 raise ValueError('Curriculum source or control trainer changed')
             item['training_initialization']=audit_curriculum_run(run,config,seed)
+        if 'bc_initialization' in config:
+            from rl_project.bc_audit import audit_bc_run
+            item['bc_initialization']=audit_bc_run(run,config,seed)
         updates = json.loads((run / 'optimizer_steps.json').read_text())
         maximum = config['steps'] // 1024 * 40
         if (updates['target_kl'] != .02 or updates['maximum_without_early_stop'] != maximum

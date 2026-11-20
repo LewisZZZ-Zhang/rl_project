@@ -32,6 +32,16 @@ def check_pair(control_config, treatment_config, control, treatment):
                     or sorted(control[seed]['final'])!=sorted(treatment[seed]['final'])):
                 raise ValueError('PPO or evaluation states changed with sparse reward')
         return
+    if treatment_config.get('experiment') == 'bowl_bc_initialized_ppo_v1':
+        from rl_project.bc_train import check_protocol,validate_config
+        validate_config(treatment_config)
+        check_protocol(control_config,treatment_config)
+        if treatment_config['engineering_smoke'] or sorted(control)!=control_config['seeds'] or sorted(treatment)!=sorted(control):
+            raise ValueError('Unpaired or engineering BC comparison')
+        for seed in control:
+            if treatment[seed]['ppo']!=control[seed]['ppo'] or sorted(control[seed]['final'])!=sorted(treatment[seed]['final']):
+                raise ValueError('PPO or evaluation states changed with BC')
+        return
     if treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1':
         from rl_project.curriculum_train import check_protocol
         check_protocol(control_config,treatment_config)
@@ -121,21 +131,24 @@ def main():
     treatment_config = json.loads((args.treatment / 'audit/summary.json').read_text())['config']
     sparse_reward_change = treatment_config.get('experiment') == 'drawer_visual_sparse_target_kl_v1'
     curriculum_change = treatment_config.get('experiment') == 'bowl_prefix_curriculum_target_kl_v1'
+    bc_change = treatment_config.get('experiment') == 'bowl_bc_initialized_ppo_v1'
     pose_change = treatment_config.get('experiment') == 'bowl_edge_grasp_pose_target_kl_v1'
     ca, control = read_group(args.control / 'audit', True, task,
-        reward_variant='bowl_edge_grasp_pose_potential_v3' if curriculum_change else 'bowl_grasp_clearance_potential_v2' if pose_change else None)
+        reward_variant='bowl_edge_grasp_pose_potential_v3' if curriculum_change or bc_change else 'bowl_grasp_clearance_potential_v2' if pose_change else None)
     reward_change = treatment_config.get('experiment') == 'bowl_grasp_clearance_target_kl_v1'
     vision_change = treatment_config.get('experiment') == 'bowl_frozen_siglip_target_kl_v1'
     resolution_change = treatment_config.get('experiment') == 'bowl_native224_siglip_target_kl_v1'
     exploration_change = treatment_config.get('experiment') == 'bowl_gsde_target_kl_v1'
     mapping_change = treatment_config.get('experiment') == 'bowl_squashed_gsde_target_kl_v1'
     cb, treatment = read_group(args.treatment / 'audit', not sparse_reward_change, task,
-        reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change or curriculum_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
+        reward_variant='bowl_edge_grasp_pose_potential_v3' if pose_change or curriculum_change or bc_change else 'bowl_grasp_clearance_potential_v2' if reward_change else None)
     trainer = 'kl_train.py' if task == 'open_drawer' else 'kl_bowl_train.py'
     if sparse_reward_change:
         trainer='sparse_kl_train.py'
     if curriculum_change:
         trainer='curriculum_train.py'
+    if bc_change:
+        trainer='bc_train.py'
     if reward_change:
         trainer = 'grasp_clearance_train.py'
     if pose_change:
@@ -154,6 +167,8 @@ def main():
                        if reward_change else {'target_kl': [None, .02]})
     if sparse_reward_change:
         expected_change={'reward':['drawer_reach_pull_potential_v1','original_sparse']}
+    if bc_change:
+        expected_change={'policy_initialization':['random',cb['bc_initialization']['kind']]}
     if curriculum_change:
         expected_change={'training_initialization':['original_states',cb['curriculum']['kind']]}
     if pose_change:
@@ -264,6 +279,12 @@ def main():
         result['camera_resolution_note'] = ('Only native camera resolution changes from 84 to 224; SigLIP still receives 224 pixels in both groups. '
             'Frozen weights, fixed image batch, precision, 2x2 readout, trainable projections and all PPO parameters remain matched. '
             'This is a native image resolution comparison, not a separate estimate of pretraining benefit.')
+    if bc_change:
+        result['bc_initialization_note']=('Treatment includes supervised actor/visual-feature/distribution initialization and training-demonstration normalization. '
+            'BC-only evaluation uses the separately saved pre-PPO checkpoint; the curve at PPO step zero follows the first training reset. '
+            'Supervised updates and teacher data/collection work are additional costs, not PPO transitions.')
+        for row in seeds:
+            row['treatment']['bc_initialization']=next(r['bc_initialization'] for r in paired['treatment'] if r['seed']==row['seed'])
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'comparison.json').write_text(json.dumps(result, indent=2)+'\n')
     with (args.output / 'paired.csv').open('w', newline='') as stream:
@@ -278,7 +299,8 @@ def main():
         archive.writestr('sha256.json', json.dumps(hashes, indent=2))
     plot(ca['seeds'], curves, diagnostics, args.output / 'paired_curves.png',
          marginal_noise=marginal_noise, mapping_noise=mapping_noise,
-         labels=(('Shaped + KL', 'Sparse + KL') if sparse_reward_change else
+         labels=(('From-scratch PPO', 'BC-initialized PPO') if bc_change else
+                 ('Shaped + KL', 'Sparse + KL') if sparse_reward_change else
                  ('Origin reach + grasp/lift', 'Edge pose + grasp/lift') if pose_change else
                  ('SigLIP from 84', 'SigLIP native 224') if resolution_change else
                  ('gSDE hard clip', 'gSDE tanh') if mapping_change else

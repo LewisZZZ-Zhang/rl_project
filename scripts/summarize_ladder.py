@@ -107,7 +107,8 @@ def audit(runs, config_path):
             if hashlib.sha256((run / "source/native_train.py").read_bytes()).hexdigest() != config["native_source_sha256"]:
                 raise ValueError("Native training source differs from the hardware profile")
         if "experiment_source_sha256" in config:
-            trainer = {"drawer_visual_shaped_target_kl_v1": "kl_train.py",
+            trainer = {"bowl_bc_initialized_ppo_v1": "bc_train.py",
+                       "drawer_visual_shaped_target_kl_v1": "kl_train.py",
                        "drawer_visual_sparse_target_kl_v1": "sparse_kl_train.py",
                        "bowl_visual_shaped_target_kl_v1": "kl_bowl_train.py",
                        "bowl_grasp_clearance_target_kl_v1": "grasp_clearance_train.py",
@@ -212,6 +213,11 @@ def audit(runs, config_path):
                     raise ValueError('Curriculum source differs from frozen protocol')
             curriculum=audit_curriculum_run(run,config,manifest['seed'])
             artifacts.extend([run/'curriculum_counters.json',*run.glob('train_*.curriculum.jsonl')])
+        bc=None
+        if 'bc_initialization' in config:
+            from rl_project.bc_audit import audit_bc_run
+            bc=audit_bc_run(run,config,manifest['seed'])
+            artifacts.extend([run/'bc_initialization.json',run/'bc_validation.csv',run/'bc_metrics.jsonl'])
         models = {}
         for filename in ("final_model.zip", "final_vecnormalize.pkl"):
             models[filename] = hashlib.sha256((run / filename).read_bytes()).hexdigest()
@@ -222,6 +228,8 @@ def audit(runs, config_path):
             "goal_gap_unit": final[0]["goal_gap_unit"], "training_episodes": len(episodes),
             "training_successes": sum(r["is_success"] == "True" for r in episodes),
             "checkpoint_sha256": models})
+        if bc is not None:
+            summaries[-1]['bc_initialization']=bc
         if curriculum is not None:
             summaries[-1]['training_initialization']=curriculum
         artifacts.extend([run / "manifest.json", run / "complete.json", run / "validation.csv",
