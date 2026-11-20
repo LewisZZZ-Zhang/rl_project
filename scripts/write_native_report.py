@@ -362,7 +362,11 @@ PPO 来自 Stable-Baselines3；环境来自 LIBERO、robosuite 和 MuJoCo。项�
 - [全部已冻结研究计划与执行记录](PROJECT_PLAN.md)。
 '''
     text=append_grasp_pose_results(append_siglip_resolution_results(append_squashed_gsde_results(append_gsde_results(append_siglip_results(append_grasp_results(append_bowl_results(append_kl_results(text))))))))
-    (ROOT / 'doc/REPORT.md').write_text(append_curriculum_results(text))
+    text=append_curriculum_results(text)
+    story=(ROOT/'doc/RESEARCH_STORY.md').read_text().strip()
+    story='\n'.join('#'+line if line.startswith('#') else line for line in story.splitlines())
+    text=text.replace('## 摘要',story+'\n\n## 摘要',1)
+    (ROOT / 'doc/REPORT.md').write_text(text)
     print(ROOT / 'doc/REPORT.md')
 
 

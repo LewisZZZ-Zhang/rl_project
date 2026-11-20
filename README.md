@@ -33,6 +33,7 @@
 
 ## 报告与证据
 
+- [先读整体研究思路：任务推进、失败诊断与方法迭代](doc/RESEARCH_STORY.md)。
 - [当前研究报告](doc/REPORT.md)、[HTML](doc/REPORT.html)、[PDF](doc/REPORT.pdf)。
 - [任务难度 × 方法配置总览](doc/RESEARCH_MATRIX.md)、[单页矩阵 PDF](doc/results/research_matrix/matrix.pdf)。
 - [方法说明](doc/METHODS.md)、[研究计划](doc/PROJECT_PLAN.md)、[执行记录](doc/RESEARCH_LOG.md)。
