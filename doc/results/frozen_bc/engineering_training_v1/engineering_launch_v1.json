@@ -1,0 +1,12 @@
+{
+  "pid": 2777593,
+  "start_ticks": 52364095,
+  "command": [
+    "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+    "scripts/run_frozen_bc_engineering.py",
+    "--output",
+    "outputs/frozen_bc/libero_preflight_v1"
+  ],
+  "started_at": 1795202013.9278493,
+  "project_commit": "5b72e4fe502b8b34fc2c3e5e777525e5333f3a3a"
+}

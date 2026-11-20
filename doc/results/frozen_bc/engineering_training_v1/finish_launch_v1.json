@@ -1,0 +1,16 @@
+{
+  "pid": 2781408,
+  "start_ticks": 52407629,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/finish_frozen_bc_engineering.py",
+    "--stage",
+    "outputs/frozen_bc/libero_preflight_v1",
+    "--output",
+    "outputs/frozen_bc/engineering_finish_v1",
+    "--launch",
+    "outputs/frozen_bc/engineering_launch_v1.json"
+  ],
+  "started_at": 1795202449.2672167,
+  "project_commit": "b539068bf23100abbf70455656914b991043b85e"
+}

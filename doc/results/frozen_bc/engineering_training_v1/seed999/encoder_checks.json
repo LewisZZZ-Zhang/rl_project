@@ -1,0 +1,12 @@
+{
+  "weights_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+  "buffers_sha256": "fbf4e278f1512909d0a55c1b7c2e58d824a02c039cc0b9e3c7538a5e71a7342c",
+  "weights_and_buffers_unchanged": true,
+  "no_encoder_optimizer_parameters": true,
+  "no_encoder_gradients": true,
+  "trainable_policy_parameters": 829455,
+  "frozen_parameters": 92884224,
+  "encoding_calls": 12356,
+  "encoded_images": 27796,
+  "training_seconds": 248.89344334602356
+}

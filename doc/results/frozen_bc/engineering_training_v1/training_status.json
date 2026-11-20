@@ -1,0 +1,62 @@
+{
+  "phase": "complete",
+  "coordinator_pid": 2777593,
+  "started_at": 1795202014.7252142,
+  "jobs": [
+    {
+      "seed": 997,
+      "pid": 2777625,
+      "start_ticks": 52364175,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/smoke.json",
+        "--seed",
+        "997",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/libero_preflight_v1/runs/seed997"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 998,
+      "pid": 2777626,
+      "start_ticks": 52364175,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/smoke.json",
+        "--seed",
+        "998",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/libero_preflight_v1/runs/seed998"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 999,
+      "pid": 2777627,
+      "start_ticks": 52364176,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/smoke.json",
+        "--seed",
+        "999",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/libero_preflight_v1/runs/seed999"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "project_commit": "5b72e4fe502b8b34fc2c3e5e777525e5333f3a3a",
+  "config_sha256": "47e37eaf4eefc6b7ce758054b719f93528ec468674a93534474d8d047771dbbb",
+  "note": "Only initial BC+PPO engineering training; matched controls and full formal gates remain separate",
+  "ended_at": 1795202355.7630436
+}
