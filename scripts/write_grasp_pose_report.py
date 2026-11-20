@@ -136,6 +136,11 @@ def append_grasp_pose_results(text):
     if data is None:return text
     summary,control,comparison=data['summary'],data['control'],data['comparison']
     backup,behavior,actions=data['backup'],data['behavior'],data['actions']
+    scope=backup.get('storage_scope')
+    if scope not in ('single_host','two_hosts'):
+        raise ValueError('Explicit storage scope required for new grasp-pose results')
+    storage_note=('5090 服务器内 SHA256 完整性校验；未建立独立第二份副本'
+                  if scope=='single_host' else '两机 SHA256 校验')
     geometry=geometry_evidence()
     text=text.replace('累计 **71 次研究训练、45,111,296 个训练转移**。',
                       '再加入方法 11 三次抓取位姿奖励对照，累计 **74 次研究训练、48,121,856 个训练转移**。')
@@ -216,7 +221,7 @@ def append_grasp_pose_results(text):
     for seed,times in data['timing'].items():
         a,b=times['control'],times['treatment']
         section+=f"| {seed} | {a['seconds']/60:.1f} | {b['seconds']/60:.1f} | {a['fps']:.1f} | {b['fps']:.1f} |\n"
-    section+=(f"\n本组 {backup['files']:,} 文件、{backup['bytes']:,} 字节完成两机 SHA256 校验。"
+    section+=(f"\n本组 {backup['files']:,} 文件、{backup['bytes']:,} 字节完成{storage_note}。"
               '累计 318 段原始研究回放和 42 段 demo；抓取脚本与 PPO 短测视频单独保存，不计入正式数量。'
               '计时来自完整预算日志行，包含期间评估，不包含后续独立诊断与备份；顺序运行不等于随机化吞吐基准。\n\n'
               '[备份核验](results/grasp_pose/final/backup_verified.json)、'

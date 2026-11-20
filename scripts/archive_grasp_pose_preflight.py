@@ -1,9 +1,10 @@
-"""Verify the two-machine engineering backup and archive small PPO evidence."""
+"""Verify server-local engineering integrity and archive small PPO evidence."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import shutil
+import socket
 import zipfile
 
 import imageio_ffmpeg
@@ -68,7 +69,8 @@ def main():
         archive.writestr('manifest.json',args.manifest.read_bytes())
     (args.output/'video_inventory.json').write_text(json.dumps(videos,indent=2)+'\n')
     result=dict(files=len(files),bytes=sum(r['bytes'] for r in files.values()),verified_sha256=True,
-                engineering_only=True,raw_videos=len(videos))
+                engineering_only=True,raw_videos=len(videos),storage_scope='single_host',
+                independent_second_copy=False,verification_host=socket.gethostname())
     (args.output/'backup_verified.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
 

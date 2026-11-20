@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import socket
 import zipfile
 
 import imageio_ffmpeg
@@ -15,6 +16,8 @@ def main():
     parser.add_argument('--stage', type=Path, required=True)
     parser.add_argument('--backup-manifest', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--storage-scope', choices=('single_host', 'two_hosts'), default='single_host',
+                        help='Single-server SHA256 verification is not an independent backup')
     args = parser.parse_args()
     status = json.loads((args.stage / 'status.json').read_text())
     summary = json.loads((args.stage / 'audit/summary.json').read_text())
@@ -109,6 +112,9 @@ def main():
     with zipfile.ZipFile(args.output / 'backup_manifest.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         archive.writestr('manifest.json', args.backup_manifest.read_bytes())
     verified = dict(files=len(backup), bytes=sum(e['bytes'] for e in backup), verified_sha256=True,
+                    storage_scope=args.storage_scope, verification_host=socket.gethostname(),
+                    independent_second_copy=args.storage_scope=='two_hosts',
+                    manifest_sha256=hashlib.sha256(args.backup_manifest.read_bytes()).hexdigest(),
                     steps_per_seed=config['steps'], research_training_runs=3, raw_videos=15, demos=len(demos))
     (args.output / 'backup_verified.json').write_text(json.dumps(verified, indent=2)+'\n')
     print(json.dumps(verified))
