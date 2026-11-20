@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/aux_bc/formal/replay/state_30.mp4",
+    "sha256": "4940232452929245a72cbcb9c32e3a05aa4c7da9f6f8817f9432dace11e6ac3f",
+    "model_sha256": "0a4d22d9b4f5eecfc735829a3914f4a8337636354f4acbadbd2e99350cf48982",
+    "replay_sha256": "028aa987232c0deba0c7b8462d5056cbe083a31ba2652e2a4cea11a1a8f55a78",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/aux_bc/continued_bc/replay/state_30.mp4",
+    "sha256": "8ec41f332353172b85e4a21be433c2042a12317718a8c2667c1323bf1b4f8a24",
+    "model_sha256": "a0406ffb00a5743fb4e94c5e8dcda2be989279e0836d33e282469d83a45814a4",
+    "replay_sha256": "7c8a16a49b3964e186f87e288737d5befe739c8cf0206f8f218f4f187cefe816",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  },
+  {
+    "path": "/home/lewis/projects/RL/rl_project/outputs/bc_initialization/formal/bc_deterministic/replay/state_30.mp4",
+    "sha256": "b78b6cce70fe820c1f9e292070eb6c5a9d900f56bdce5db28804c1a701261193",
+    "model_sha256": "66d99191e78609989dda6e574d063705f917fceae5b8764ce39a352ac2c44f00",
+    "replay_sha256": "20ad6d89df92a076d53b1a6ade2e7fb6eca867a01466ae7b2e6ace7a57e343f5",
+    "reused_existing_video": true,
+    "new_raw_video": false
+  }
+]

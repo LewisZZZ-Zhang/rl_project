@@ -1,0 +1,21 @@
+{
+  "pdf": "doc/results/research_matrix/matrix.pdf",
+  "pdf_sha256": "06910207e60cbebc4cba2ee00cecf7401916ef8f64b145ee406c6a7eaa0830ab",
+  "verification_host": "nyushrobo5090",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 2532,
+      "image_objects": 0,
+      "maximum_channel_stddev": 24.851460127303582
+    }
+  ],
+  "expected_text": [
+    "90/50/60",
+    "17"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}

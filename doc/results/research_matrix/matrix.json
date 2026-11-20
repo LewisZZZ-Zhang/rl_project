@@ -1,6 +1,6 @@
 {
   "scope": "5090 robot-state/vision progression; original-start final validation only",
-  "excluded": "4070 results, 87D course A/B, engineering teachers, shorter repeat budgets, intermediate checkpoints",
+  "excluded": "4070 results, 87D course A/B, engineering teachers, unselected shorter pilot repeats, intermediate checkpoints",
   "caveats": [
     "Task order is the research schedule, not a universal difficulty ranking.",
     "Each task and seed trains independently; shaping is task-specific.",
@@ -10,7 +10,8 @@
     "Pending cells have no reported final score; untested cells are not failures.",
     "BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.",
     "Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.",
-    "Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions."
+    "Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.",
+    "Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change."
   ],
   "cells": [
     {
@@ -840,10 +841,56 @@
       "mean_success_rate": 0.5333333333333333,
       "steps_per_seed": 1003520,
       "stable_pass": false
+    },
+    {
+      "row": 16,
+      "column": 0,
+      "method": "17  Same method, doubled budget (from 16)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 16,
+      "column": 1,
+      "method": "17  Same method, doubled budget (from 16)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 16,
+      "column": 2,
+      "method": "17  Same method, doubled budget (from 16)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 16,
+      "column": 3,
+      "method": "17  Same method, doubled budget (from 16)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/aux_bc_budget/final/audit/summary.json": "6070bee93532bff8433cd12be15bd32326cbf7c60ccb18fd5772d40b5e6d5bf7"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/auxiliary-bc/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.9,
+        0.5,
+        0.6
+      ],
+      "mean_success_rate": 0.6666666666666666,
+      "steps_per_seed": 2007040,
+      "stable_pass": false
     }
   ],
   "render_check": {
-    "cell_labels_inside_bounds": 64,
+    "cell_labels_inside_bounds": 68,
     "human_visual_review": false
   }
 }

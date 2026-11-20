@@ -1,0 +1,21 @@
+{
+  "pdf": "doc/results/aux_bc_budget/publication/five_conditions.pdf",
+  "pdf_sha256": "18b76660b6540a2de440c041afa3e497e7362f32d36c902b81827ddd84a49153",
+  "verification_host": "nyushrobo5090",
+  "page_count": 1,
+  "pages": [
+    {
+      "page": 1,
+      "text_characters": 683,
+      "image_objects": 0,
+      "maximum_channel_stddev": 39.124255445031224
+    }
+  ],
+  "expected_text": [
+    "66.7",
+    "Method 17"
+  ],
+  "passed": true,
+  "visual_human_review": false,
+  "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+}

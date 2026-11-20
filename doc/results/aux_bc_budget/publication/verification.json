@@ -1,0 +1,33 @@
+{
+  "verified_at": 1795189460.3828125,
+  "formal_positive_reader_passed": true,
+  "training_and_archival_sources_unchanged": true,
+  "controller_ended": true,
+  "finalization_phase": "complete",
+  "completed_research_runs": 92,
+  "ppo_transitions": 69195776,
+  "raw_videos": 432,
+  "prespecified_demos": 78,
+  "report_pages": 62,
+  "slides": 24,
+  "matrix_cells": 68,
+  "matrix_completed_configurations": 22,
+  "matrix_selected_seed_runs": 66,
+  "human_visual_review": false,
+  "artifact_sha256": {
+    "doc/RESEARCH_STORY.md": "429d406ed7cb02b6e4be2e79849f0ec646155983c7c99f76266b108199c0df47",
+    "doc/REPORT.md": "2175e596df60d4719a7c3fdfc0dadba302f501f011d47146680ebc70dbe36959",
+    "doc/REPORT.html": "d1fea409b5f5b58b912295b693f791bd571c1abe3fae285ce6d5144f0cf2d7ac",
+    "doc/REPORT.pdf": "6c57d24ea01dea0826ec198204f1799b32ffddb456c48c5e0eda901db601c2db",
+    "doc/SLIDES.html": "dd5a8a4e8d06f8aee59c613720cb61f7e863b0dd8ca747850d6a4c7041cd4fcc",
+    "doc/SLIDES.pdf": "75292c3f68b7af272291bee7bba879dda56422356533d9a72879929b0f59a411",
+    "doc/RESEARCH_MATRIX.md": "68aa0decb84d662b7143af810da6599c37bcb35340b01df514a6c480a7562bb4",
+    "doc/results/research_matrix/matrix.json": "9f7816f37b24f335d986f50d7eaf328f7332d17e83ed522ff451db1d82b75a91",
+    "doc/results/research_matrix/matrix.png": "1c4512f4ef67f8d9056360ceac22181ed395b190e8a6199be089f2b8c3c94f77",
+    "doc/results/research_matrix/matrix.pdf": "06910207e60cbebc4cba2ee00cecf7401916ef8f64b145ee406c6a7eaa0830ab",
+    "scripts/write_budget_report.py": "96fc4cfd2066907d05111d2e27fef8803754a450b966757e48706131860d4a3d",
+    "scripts/write_budget_slide.py": "c5e251b6a5d8db50aa0a6d9918e1dfc8e130ad8baa1e4229f5bc5a252dce463e",
+    "scripts/build_budget_summary.py": "4596a7ae71e61c5146664e0d63422e7d827b349b5d40bb8258be7afdfb60a017",
+    "doc/results/aux_bc_budget/final/archive_sha256.json": "28c9b1657a17dacc0a32ce2b89cedb8ebbf15a79e741419da8dbfea3898ff1bd"
+  }
+}
