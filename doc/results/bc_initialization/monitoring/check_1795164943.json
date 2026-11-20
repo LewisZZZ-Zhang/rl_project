@@ -1,0 +1,287 @@
+{
+  "checked_at": 1795164943.1956544,
+  "checked_at_local": "2026-11-20T16:55:43.195654",
+  "next_training_check_at": 1795166743.1956544,
+  "controller": {
+    "pid": 2409256,
+    "exists": true,
+    "state": "S",
+    "start_ticks": 48463470,
+    "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -u scripts/run_bc_campaign.py --output outputs/bc_initialization ",
+    "identity_matches": true
+  },
+  "campaign": {
+    "phase": "running",
+    "coordinator_pid": 2409256,
+    "started_at": 1795163008.4719763,
+    "completed": [],
+    "config_sha256": "9067628492543cf537cfe812f7ca69155141f4b1a1bab7440eb5ea5651443036",
+    "project_commit": "6c1ea645eaa8cd73b11d73f45f8f79b2be626fc7",
+    "engineering_verification_sha256": "e284e7d27cc42300a411cabe76434244637f047d9d10cc8e2fb511874d125819",
+    "runner_sha256": "e582103ac1e86910d091b17508105a4af95a993c57a9fa0c4cd6e866f88a50c8",
+    "command_index": 0,
+    "active_pid": 2409265,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/run_kl_experiment.py",
+      "--config",
+      "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+      "--output",
+      "outputs/bc_initialization/formal"
+    ]
+  },
+  "seeds": [
+    {
+      "seed": 701,
+      "process": {
+        "pid": 2409292,
+        "exists": true,
+        "state": "S",
+        "start_ticks": 48463856,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json --seed 701 --output outputs/bc_initialization/formal/runs/seed701 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/time_elapsed": "1844",
+        "time/fps": "293",
+        "time/iterations": "529",
+        "time/total_timesteps": "541696"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 5.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 2168,
+      "native_training_successes": 1,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.79926815896761,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 5.0,
+        "episodes": 10
+      }
+    },
+    {
+      "seed": 702,
+      "process": {
+        "pid": 2409293,
+        "exists": true,
+        "state": "S",
+        "start_ticks": 48463857,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json --seed 702 --output outputs/bc_initialization/formal/runs/seed702 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/fps": "320",
+        "time/total_timesteps": "590848",
+        "time/time_elapsed": "1842",
+        "time/iterations": "577"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 2364,
+      "native_training_successes": 1,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.80800725502195,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 2.0,
+        "episodes": 10
+      }
+    },
+    {
+      "seed": 703,
+      "process": {
+        "pid": 2409294,
+        "exists": true,
+        "state": "R",
+        "start_ticks": 48463857,
+        "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python -m rl_project.bc_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json --seed 703 --output outputs/bc_initialization/formal/runs/seed703 ",
+        "identity_matches": true
+      },
+      "progress": {
+        "time/fps": "297",
+        "time/total_timesteps": "548864",
+        "time/iterations": "536",
+        "time/time_elapsed": "1843"
+      },
+      "validations": [
+        {
+          "evaluation": 0,
+          "successes": 3.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 1,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 2,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 3,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 4,
+          "successes": 0.0,
+          "episodes": 10
+        },
+        {
+          "evaluation": 5,
+          "successes": 0.0,
+          "episodes": 10
+        }
+      ],
+      "native_training_episodes": 2196,
+      "native_training_successes": 0,
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "training_samples": 6369,
+        "seconds": 62.814228695002384,
+        "action_std": [
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "norm_observation_count": 6369.0001,
+        "successes": 4.0,
+        "episodes": 10
+      }
+    }
+  ],
+  "formal/status.json": {
+    "coordinator_pid": 2409265,
+    "phase": "running",
+    "completed": [],
+    "started_at": 1795163008.501777,
+    "config_sha256": "9067628492543cf537cfe812f7ca69155141f4b1a1bab7440eb5ea5651443036",
+    "runner_sha256": "895baba4dacfb643a8b5e0019e469418ba378f4a6d09fd8ea85607192b5f989d",
+    "command_index": 0,
+    "command": [
+      "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+      "scripts/run_visual_pilots.py",
+      "--config",
+      "/home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json",
+      "--runs",
+      "outputs/bc_initialization/formal/runs"
+    ],
+    "active_pid": 2409266
+  },
+  "formal/runs/status.json": {
+    "coordinator_pid": 2409266,
+    "phase": "training",
+    "active": {
+      "seed701": 2409292,
+      "seed702": 2409293,
+      "seed703": 2409294
+    },
+    "exit_codes": {},
+    "pending": [],
+    "parallel_seeds": 3
+  },
+  "active_processes": [
+    {
+      "pid": 2409265,
+      "exists": true,
+      "state": "S",
+      "start_ticks": 48463550,
+      "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_kl_experiment.py --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json --output outputs/bc_initialization/formal ",
+      "command_matches_status": true
+    },
+    {
+      "pid": 2409266,
+      "exists": true,
+      "state": "S",
+      "start_ticks": 48463553,
+      "cmdline": "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python scripts/run_visual_pilots.py --config /home/lewis/projects/RL/rl_project/configs/native-5090/bc-initialization/formal.json --runs outputs/bc_initialization/formal/runs ",
+      "command_matches_status": true
+    }
+  ]
+}
