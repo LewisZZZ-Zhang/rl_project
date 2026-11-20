@@ -1,0 +1,39 @@
+{
+  "checked_at": 1795205279.7152364,
+  "seeds": [
+    {
+      "seed": 701,
+      "steps": 208896,
+      "progress_percent": 10.41,
+      "average_fps": 119.4,
+      "estimated_remaining_training_hours": 4.18,
+      "bc_successes": 6.0,
+      "intermediate_validation_step": 200704,
+      "intermediate_successes": 8.0
+    },
+    {
+      "seed": 702,
+      "steps": 204800,
+      "progress_percent": 10.2,
+      "average_fps": 117.3,
+      "estimated_remaining_training_hours": 4.27,
+      "bc_successes": 5.0,
+      "intermediate_validation_step": 200704,
+      "intermediate_successes": 3.0
+    },
+    {
+      "seed": 703,
+      "steps": 205824,
+      "progress_percent": 10.26,
+      "average_fps": 118.1,
+      "estimated_remaining_training_hours": 4.24,
+      "bc_successes": 4.0,
+      "intermediate_validation_step": 200704,
+      "intermediate_successes": 7.0
+    }
+  ],
+  "next_check_at": 1795207079.7152364,
+  "gpu": "39 %, 5 %, 9404 MiB, 32607 MiB, 268.95 W",
+  "estimated_remaining_scope": "Training only, extrapolated from elapsed PPO time including scheduled validation; excludes controls/replays/report",
+  "final_results": false
+}
