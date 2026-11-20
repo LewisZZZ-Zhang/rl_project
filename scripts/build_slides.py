@@ -11,9 +11,44 @@ from write_gsde_report import append_gsde_results
 from write_squashed_gsde_report import load_final_evidence, conclusion
 from write_siglip_resolution_report import load_final_evidence as resolution_evidence, conclusion as resolution_conclusion
 from write_grasp_pose_report import load_final_evidence as pose_evidence, conclusion as pose_conclusion
+from write_curriculum_report import load_final_evidence as curriculum_evidence, conclusion as curriculum_conclusion
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def append_curriculum_slide(template):
+    data=curriculum_evidence()
+    if data is None:return template
+    summary=data['summary'];message=curriculum_conclusion(summary)
+    rows=''.join(f'<tr><td>{r["seed"]}</td><td>{r["control"]["final_success_rate"]:.0%}</td>'
+                 f'<td>{r["treatment"]["final_success_rate"]:.0%}</td></tr>' for r in data['comparison']['seeds'])
+    extra=sum(r['training_initialization']['teacher_steps'] for r in summary['seeds'])
+    original=sum(r['training_initialization']['original_start_successes'] for r in summary['seeds'])
+    assisted=sum(r['training_initialization']['assisted_start_successes'] for r in summary['seeds'])
+    slide='''<section id="s18"><span class="kicker">TRAINING INITIALIZATION</span>
+<h2>方法 12：从辅助起点退回完整任务</h2>
+<div class="columns"><div class="card"><p>直接对照方法 11，保持 CNN、奖励与 PPO。</p>
+<p>前缀：200 → 160 → 100 → 40 → 0 步。</p><p>前四段每次重置保留 20% 原始起点。</p>
+<p>最后一段全部原始起点；不筛除失败初态。</p><p>最终验证与录像始终没有教师前缀。</p></div>
+<div><table><tr><th>Seed</th><th>方法 11</th><th>课程初始化</th></tr>'''+rows+'''</table>
+<p class="caption">原始验证初态上的固定预算最终成功率。</p></div></div>
+<p>'''+f'最终均值 {100*summary["mean_success_rate"]:.1f}%；原始起点训练成功 {original:,}，辅助起点 {assisted:,}。'+'''</p>
+<p class="caption">'''+f'额外教师动作 {extra:,} 步，不计入 PPO 转移；相同 learner 预算不等于相同仿真成本。'+'''</p>
+<details><summary>讲稿 · 50 秒</summary>'''+message+''' 课程起点使用物体真值，教师动作仅在 reset 中执行。辅助起点成功、额外成本与完整任务验证分开报告；不能仅由成功数判断学习迁移。</details>
+<footer><span>Native 5090 · PPO × LIBERO</span><span>18 / 19</span></footer></section>
+
+'''
+    template=template.replace('74 次研究训练 · 4,812 万训练步 · 318 段原始回放',
+                              '77 次研究训练 · 5,113 万 PPO 步 · 333 段原始回放')
+    template=template.replace('<span>18 / 18</span>','<span>19 / 19</span>').replace(' / 18</span>',' / 19</span>')
+    before,separator,after=template.partition('<section id="s18">')
+    if not separator:raise ValueError('Expected conclusion after method-11 comparison')
+    for old in ('碗边抓取位姿奖励达到最终跨 seed 稳定标准，支持继续推进任务难度。',
+                '碗边抓取位姿奖励出现预定可行检查点，但最终组尚未稳定通过。',
+                '碗边抓取位姿奖励未跨过放碗边界；可执行的脚本抓取没有自动转化为 PPO 放置能力。'):
+        after=after.replace(old,message)
+    return before+slide+'<section id="s19">'+after
 
 
 def append_grasp_pose_slide(template):
@@ -256,6 +291,7 @@ def formal_content():
 def main():
     """Render an offline HTML deck with repository-local figure references."""
     template = append_grasp_pose_slide(append_siglip_resolution_slide(append_squashed_gsde_slide(append_gsde_slide(append_siglip_slide((ROOT / "doc/SLIDES.template.html").read_text())))))
+    template=append_curriculum_slide(template)
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:
