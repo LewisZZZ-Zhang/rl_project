@@ -1,0 +1,22 @@
+{
+  "launch": {
+    "pid": 2825693,
+    "start_ticks": 52724643,
+    "command": [
+      "/usr/bin/python3",
+      "scripts/monitor_frozen_bc_campaign.py",
+      "--output",
+      "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/scheduled_monitor_v1"
+    ],
+    "started_at": 1795205619.399035,
+    "project_commit": "cd8b2c4e6d7e677fc545da94fd6c302b574092ec"
+  },
+  "initial_status": {
+    "phase": "waiting",
+    "pid": 2825693,
+    "started_at": 1795205619.4146724,
+    "next_check_at": 1795207079.7152364,
+    "checks": 0
+  },
+  "identity_verified": true
+}
