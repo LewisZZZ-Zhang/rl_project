@@ -1,0 +1,12 @@
+{
+  "pid": 2544057,
+  "start_ticks": 49721170,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/run_aux_bc_campaign.py",
+    "--output",
+    "outputs/aux_bc"
+  ],
+  "started_at": 1795175584.6692197,
+  "project_commit": "9010353b08b8bc59868507cfddaf7ef608a20000"
+}
