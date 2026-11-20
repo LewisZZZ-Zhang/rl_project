@@ -9,3 +9,4 @@ doc/results/task_ladder/open_drawer_visual_interim/**/*.csv -text
 doc/results/sparse_kl_drawer/final/** -text
 doc/results/bc_initialization/** -text
 doc/results/bc_learning_rate/** -text
+doc/results/bc_action_noise/** -text

@@ -1,0 +1,67 @@
+{
+  "seed": 703,
+  "training_only": true,
+  "initial_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "conditions": [
+    [
+      "deterministic",
+      null
+    ],
+    [
+      "sampled_scale1",
+      1.0
+    ],
+    [
+      "sampled_scale03",
+      0.3
+    ],
+    [
+      "sampled_scale01",
+      0.1
+    ]
+  ],
+  "source_sha256": "f91f1bdcc356b7d41b2340871218acc4394d9ed6041991cf6c550b62e0827724",
+  "source_summary_sha256": "b18782eaddd7bb99a5acf1cdc322c8412eb1d8b8a5fd34e2e1b93d6f2c2d1aab",
+  "checkpoint_sha256": {
+    "bc_model.zip": "c10db88955ded4287109475c4569ebe7c191acd69ff64a19eb584318f6b0e807",
+    "bc_vecnormalize.pkl": "5577f346884da5b36accdb310d9b6187acbf2edab437ffb5d3bd839fe5f4dd14"
+  },
+  "gradient_updates": 0,
+  "ppo_training_transitions": 0,
+  "reset_seed_base": 10000,
+  "action_seed_base": 20261120,
+  "project_commit": "a4bcaef8f7e601b328e011c4e7a5027546555e79",
+  "project_dirty": false,
+  "note": "Same frozen BC mean network; only temporary log standard deviation changes. Training states 0-29, including BC-excluded state28; no validation/test states."
+}

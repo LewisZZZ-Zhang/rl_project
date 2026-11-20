@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "files": 370,
+  "bytes": 87010494,
+  "episodes": 360,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "source_sha256": "7280a9e441a615cbed17c59a655ad7dfa35fcbaf599cdabc76c0e6186e48517d",
+  "verified_at": 1795171959.5790827,
+  "note": "Compact trajectory-derived results in Git; all 360 full trajectories retained in server outputs with file hashes."
+}

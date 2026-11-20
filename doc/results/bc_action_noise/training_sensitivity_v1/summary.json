@@ -1,0 +1,188 @@
+{
+  "training_only": true,
+  "engineering_only": true,
+  "formal_ppo_research_runs": 0,
+  "gradient_updates": 0,
+  "ppo_training_transitions": 0,
+  "episodes": 360,
+  "environment_action_steps": 84475,
+  "seeds": [
+    {
+      "seed": 701,
+      "conditions": [
+        {
+          "condition": "deterministic",
+          "successes": 15,
+          "episodes": 30,
+          "environment_action_steps": 6641
+        },
+        {
+          "condition": "sampled_scale1",
+          "successes": 4,
+          "episodes": 30,
+          "environment_action_steps": 7269
+        },
+        {
+          "condition": "sampled_scale03",
+          "successes": 13,
+          "episodes": 30,
+          "environment_action_steps": 6794
+        },
+        {
+          "condition": "sampled_scale01",
+          "successes": 12,
+          "episodes": 30,
+          "environment_action_steps": 6860
+        }
+      ],
+      "environment_action_steps": 27564,
+      "manifest_sha256": "0f0f6b74f4943f1d37dbcdd538e793b2fab24147b344b1572cbf30fb2bb9d00b",
+      "summary_sha256": "0e12c4f3027a014555480c4b27ae5d9d62ff8b30e60fe59bab8d61e0c2a3cd41"
+    },
+    {
+      "seed": 702,
+      "conditions": [
+        {
+          "condition": "deterministic",
+          "successes": 11,
+          "episodes": 30,
+          "environment_action_steps": 7206
+        },
+        {
+          "condition": "sampled_scale1",
+          "successes": 6,
+          "episodes": 30,
+          "environment_action_steps": 7300
+        },
+        {
+          "condition": "sampled_scale03",
+          "successes": 8,
+          "episodes": 30,
+          "environment_action_steps": 7225
+        },
+        {
+          "condition": "sampled_scale01",
+          "successes": 9,
+          "episodes": 30,
+          "environment_action_steps": 7193
+        }
+      ],
+      "environment_action_steps": 28924,
+      "manifest_sha256": "555d77a04b88767d02cfa1862885d3d22b2b98d7b5b04472c5c52b6acd292c99",
+      "summary_sha256": "aacebfc991a5ed8a132ec642e07d806e44c446450dc865cfd02fb25724e29890"
+    },
+    {
+      "seed": 703,
+      "conditions": [
+        {
+          "condition": "deterministic",
+          "successes": 16,
+          "episodes": 30,
+          "environment_action_steps": 6693
+        },
+        {
+          "condition": "sampled_scale1",
+          "successes": 2,
+          "episodes": 30,
+          "environment_action_steps": 7423
+        },
+        {
+          "condition": "sampled_scale03",
+          "successes": 10,
+          "episodes": 30,
+          "environment_action_steps": 6922
+        },
+        {
+          "condition": "sampled_scale01",
+          "successes": 14,
+          "episodes": 30,
+          "environment_action_steps": 6949
+        }
+      ],
+      "environment_action_steps": 27987,
+      "manifest_sha256": "c4756e6b3c7fd38a9f5c6073e934dfabc5058cadf56fd946879abcfb0bc0633a",
+      "summary_sha256": "befcc837199f433b0bbab04933aa11a183016570a0e5bc74f1827e00c26c5e5c"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "deterministic",
+      "noise_scale": null,
+      "successes": 42,
+      "episodes": 90,
+      "per_seed_success_rate": [
+        0.5,
+        0.36666666666666664,
+        0.5333333333333333
+      ],
+      "mean_success_rate": 0.4666666666666667,
+      "sample_std_success_rate": 0.0881917103688197,
+      "environment_action_steps": 20540,
+      "fitted_states_successes": 41,
+      "fitted_states_episodes": 87,
+      "excluded_state28_successes": 1,
+      "excluded_state28_episodes": 3
+    },
+    {
+      "condition": "sampled_scale1",
+      "noise_scale": 1.0,
+      "successes": 12,
+      "episodes": 90,
+      "per_seed_success_rate": [
+        0.13333333333333333,
+        0.2,
+        0.06666666666666667
+      ],
+      "mean_success_rate": 0.13333333333333333,
+      "sample_std_success_rate": 0.06666666666666668,
+      "environment_action_steps": 21992,
+      "fitted_states_successes": 12,
+      "fitted_states_episodes": 87,
+      "excluded_state28_successes": 0,
+      "excluded_state28_episodes": 3
+    },
+    {
+      "condition": "sampled_scale03",
+      "noise_scale": 0.3,
+      "successes": 31,
+      "episodes": 90,
+      "per_seed_success_rate": [
+        0.43333333333333335,
+        0.26666666666666666,
+        0.3333333333333333
+      ],
+      "mean_success_rate": 0.34444444444444444,
+      "sample_std_success_rate": 0.08388704928078612,
+      "environment_action_steps": 20941,
+      "fitted_states_successes": 30,
+      "fitted_states_episodes": 87,
+      "excluded_state28_successes": 1,
+      "excluded_state28_episodes": 3
+    },
+    {
+      "condition": "sampled_scale01",
+      "noise_scale": 0.1,
+      "successes": 35,
+      "episodes": 90,
+      "per_seed_success_rate": [
+        0.4,
+        0.3,
+        0.4666666666666667
+      ],
+      "mean_success_rate": 0.3888888888888889,
+      "sample_std_success_rate": 0.08388704928078612,
+      "environment_action_steps": 21002,
+      "fitted_states_successes": 35,
+      "fitted_states_episodes": 87,
+      "excluded_state28_successes": 0,
+      "excluded_state28_episodes": 3
+    }
+  ],
+  "protocol_sha256": "904f6674d752c1cdba1bec2d690f97cc52e40531e2d44227b486960ded175fee",
+  "source_sha256": "f91f1bdcc356b7d41b2340871218acc4394d9ed6041991cf6c550b62e0827724",
+  "limitations": [
+    "Training initial states only; no validation/test/generalization claim.",
+    "One fixed noise RNG per state, shared across scales. This tests execution sensitivity, not later PPO learning.",
+    "Executed concurrently with the end of method15; wall times are not isolated speed benchmarks."
+  ]
+}
