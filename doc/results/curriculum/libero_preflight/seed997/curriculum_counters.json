@@ -1,0 +1,36 @@
+{
+  "workers": [
+    {
+      "learner_steps": 512,
+      "teacher_steps": 1160,
+      "teacher_seconds": 6.390133447013795,
+      "resets": 8,
+      "physical_action_steps": 1672
+    },
+    {
+      "learner_steps": 512,
+      "teacher_steps": 1040,
+      "teacher_seconds": 5.913677594042383,
+      "resets": 7,
+      "physical_action_steps": 1552
+    },
+    {
+      "learner_steps": 512,
+      "teacher_steps": 1220,
+      "teacher_seconds": 6.993198232026771,
+      "resets": 8,
+      "physical_action_steps": 1732
+    },
+    {
+      "learner_steps": 512,
+      "teacher_steps": 300,
+      "teacher_seconds": 1.7249280979740433,
+      "resets": 4,
+      "physical_action_steps": 812
+    }
+  ],
+  "policy_steps": 2048,
+  "teacher_steps": 3720,
+  "teacher_worker_seconds": 21.021937371056993,
+  "note": "Extra scripted reset work; worker seconds are summed, not wall time. Includes automatic resets at rollout end."
+}

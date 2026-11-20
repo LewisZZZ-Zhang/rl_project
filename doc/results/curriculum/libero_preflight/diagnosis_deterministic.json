@@ -1,0 +1,662 @@
+{
+  "scope": "Post-hoc diagnosis on all planned validation states and seeds; no training or test states",
+  "action_mode": "deterministic",
+  "action_seed_base": null,
+  "model_sha256": {
+    "997": "d7d880581eb6328a6f300501b2995ba66f05b1d4a643ffb2443408790f86150b",
+    "998": "e77254b5991661bfe92501ba9689ba60ee3ed44304020bc70f9c0744dae11942",
+    "999": "2145c9e5a063045374eddb573b8ea113b23e6204a8260c1b77594671fae5a564"
+  },
+  "config": {
+    "phase": "engineering",
+    "task": "place_bowl",
+    "seeds": [
+      997,
+      998,
+      999
+    ],
+    "steps": 2048,
+    "envs": 4,
+    "horizon": 250,
+    "learning_rate": 0.0003,
+    "eval_every": 1024,
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "reward": "bowl_edge_grasp_pose_potential_v3",
+    "observation_dim": 8,
+    "observation_mode": "proprio8_rgb",
+    "device": "cuda",
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "retained_steps": [
+      1024
+    ],
+    "reward_source_sha256": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "terminal_reward_source_sha256": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "source_config": "configs/reward-place-bowl-visual-long.json",
+    "source_config_sha256": "ca50e231581f66bf6ff546225e7bd701967d0e4ed3aa54318b5a0d60c10e0228",
+    "source_fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.5.1+cu124",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "native_source_sha256": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "engineering_smoke": true,
+    "experiment": "bowl_prefix_curriculum_target_kl_v1",
+    "target_kl": 0.02,
+    "control_config": "configs/native-5090/grasp-pose/formal.json",
+    "control_config_sha256": "bf2613cfc5182b9e1d7493c0db7b7faf8e16141caaf1bd0c633af7f060f12e2f",
+    "control_runs": "outputs/grasp_pose/formal/runs",
+    "control_manifest_sha256": {
+      "701": "d269b6b1c32725e0951590f324e857d8d900940bca052f0f87a88e689c69ea59",
+      "702": "e2da9aaf8707e14342dcd2db7053d93fa58e7127e8a856205cc0e23e07a42d35",
+      "703": "f8198d415d852afd0bef675ecf9041d640ac3686ba5a5920de8d0cb583f628ff"
+    },
+    "ppo_parameters": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_kwargs": {
+          "cnn_output_dim": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "experiment_source_sha256": "1836c55e59661f49b00eae80ca55a04b426ee36630162db7f67e8547eb6fa510",
+    "base_reward_source_sha256": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+    "parent_experiment_source_sha256": "f72b4cfc949ddcc491eefd04873e6126c561de009f2ad6d42183e9516296c3d6",
+    "grasp_pose": {
+      "kind": "world_edge_position_and_symmetric_downward_orientation",
+      "world_offset_m": [
+        0.04,
+        0.0,
+        0.015
+      ],
+      "target_rotations": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      ],
+      "orientation_score": "(1+max_cosine_to_equivalent_target)/2",
+      "reach_scale_m": 0.18,
+      "component_weights": {
+        "reach": 0.2,
+        "grasp": 0.25,
+        "clearance": 0.25,
+        "place": 0.3
+      },
+      "parent_reward_sha256": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "parent_trainer_sha256": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322"
+    },
+    "curriculum": {
+      "kind": "fixed_scripted_prefix_reverse_curriculum_v1",
+      "prefix_steps": [
+        200,
+        160,
+        100,
+        40,
+        0
+      ],
+      "progress": "worker_learner_steps / (total_policy_steps / envs)",
+      "equal_budget_stages": 5,
+      "original_start_probability_before_final_stage": 0.2,
+      "final_stage_original_start_probability": 1.0,
+      "stage_update": "at_episode_reset",
+      "original_training_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "filter_failed_teacher_states": false,
+      "teacher_actions_in_ppo_rollout": false,
+      "teacher_rewards_in_training_return": false,
+      "physical_horizon_includes_prefix": true,
+      "validation_prefix_steps": 0,
+      "teacher_camera_observations_discarded": true,
+      "source_sha256": "3edd5ab1e7c0351c4cfef8ec78ba62370d1bd27329ee33e4cf7228245f020439",
+      "audit_source_sha256": "90633d51c14933e2055046edad13afa75040731df2142bd646707607006712ff",
+      "parent_trainer_sha256": "1b99561572a6acfdd0491e171e70c26405cf7935da4f5020b8888ef47220ba07",
+      "scripted_reference_sha256": "bbb1df65030f57bca387cfabc17c21d10c214f3ae99d8ba029818f2cbdb513d5"
+    }
+  },
+  "diagnostic_source_sha256": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+  "episodes": [
+    {
+      "seed": 997,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.2877315563931377,
+      "initial_bowl_target_distance": 0.2785886373895117,
+      "min_bowl_target_distance": 0.2784614568076652,
+      "final_bowl_target_distance": 0.2784614568076652
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 31,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.2933643215691541,
+      "initial_bowl_target_distance": 0.2821425378711996,
+      "min_bowl_target_distance": 0.2820169599855645,
+      "final_bowl_target_distance": 0.2820169599855645
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 32,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.303545649824797,
+      "initial_bowl_target_distance": 0.25070701835508796,
+      "min_bowl_target_distance": 0.2505656867643054,
+      "final_bowl_target_distance": 0.2505656867643054
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 33,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.28576608847245344,
+      "initial_bowl_target_distance": 0.3003231276149784,
+      "min_bowl_target_distance": 0.30020515491613675,
+      "final_bowl_target_distance": 0.30020515491613675
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 34,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.287643632302299,
+      "initial_bowl_target_distance": 0.27297662334069,
+      "min_bowl_target_distance": 0.2728468269195732,
+      "final_bowl_target_distance": 0.2728468269195732
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 35,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.29514634497818965,
+      "initial_bowl_target_distance": 0.27335724829014124,
+      "min_bowl_target_distance": 0.2732276330811163,
+      "final_bowl_target_distance": 0.2732276330811163
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.29347592403107026,
+      "initial_bowl_target_distance": 0.26038240001051255,
+      "min_bowl_target_distance": 0.2602463220473242,
+      "final_bowl_target_distance": 0.2602463220473242
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.0001395303686483329,
+      "min_eef_bowl_distance": 0.3079383651236226,
+      "initial_bowl_target_distance": 0.2778809210776662,
+      "min_bowl_target_distance": 0.27779240774564384,
+      "final_bowl_target_distance": 0.278049749990425
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00027109722739160347,
+      "min_eef_bowl_distance": 0.27899229772243805,
+      "initial_bowl_target_distance": 0.287025470790657,
+      "min_bowl_target_distance": 0.28684315612842354,
+      "final_bowl_target_distance": 0.28684315612842354
+    },
+    {
+      "seed": 997,
+      "initial_state_id": 39,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.287939829877302,
+      "initial_bowl_target_distance": 0.26169469787166766,
+      "min_bowl_target_distance": 0.2615593025929152,
+      "final_bowl_target_distance": 0.2615593025929152
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.18152193539224096,
+      "initial_bowl_target_distance": 0.2785886373895117,
+      "min_bowl_target_distance": 0.2784614568076652,
+      "final_bowl_target_distance": 0.34693751219920543
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 31,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.19871975770057063,
+      "initial_bowl_target_distance": 0.2821425378711996,
+      "min_bowl_target_distance": 0.2820169599855645,
+      "final_bowl_target_distance": 0.34383840554277323
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 32,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.19743431640582576,
+      "initial_bowl_target_distance": 0.25070701835508796,
+      "min_bowl_target_distance": 0.2505656867643054,
+      "final_bowl_target_distance": 0.3215126669564211
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 33,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20286235556618193,
+      "initial_bowl_target_distance": 0.3003231276149784,
+      "min_bowl_target_distance": 0.30020515491613675,
+      "final_bowl_target_distance": 0.3449058808361849
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 34,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20244231702501184,
+      "initial_bowl_target_distance": 0.27297662334069,
+      "min_bowl_target_distance": 0.2728468269195732,
+      "final_bowl_target_distance": 0.33491252169541996
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 35,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.21629969639606925,
+      "initial_bowl_target_distance": 0.27335724829014124,
+      "min_bowl_target_distance": 0.2732276330811163,
+      "final_bowl_target_distance": 0.3473919806078296
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.1734415004729988,
+      "initial_bowl_target_distance": 0.26038240001051255,
+      "min_bowl_target_distance": 0.2602463220473242,
+      "final_bowl_target_distance": 0.3163042258137157
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.017692713319986342,
+      "min_eef_bowl_distance": 0.15621950918816463,
+      "initial_bowl_target_distance": 0.2778809210776662,
+      "min_bowl_target_distance": 0.27779241763625995,
+      "final_bowl_target_distance": 0.285808146166846
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00027109722739160347,
+      "min_eef_bowl_distance": 0.19284070161986247,
+      "initial_bowl_target_distance": 0.287025470790657,
+      "min_bowl_target_distance": 0.28684315612842354,
+      "final_bowl_target_distance": 0.33414795889447285
+    },
+    {
+      "seed": 998,
+      "initial_state_id": 39,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.18158279164175106,
+      "initial_bowl_target_distance": 0.26169469787166766,
+      "min_bowl_target_distance": 0.2615593025929152,
+      "final_bowl_target_distance": 0.31311821720364497
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 30,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.2091952910154815,
+      "initial_bowl_target_distance": 0.2785886373895117,
+      "min_bowl_target_distance": 0.26764338463819753,
+      "final_bowl_target_distance": 0.26770580612899514
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 31,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.2052922037559543,
+      "initial_bowl_target_distance": 0.2821425378711996,
+      "min_bowl_target_distance": 0.27377854945135727,
+      "final_bowl_target_distance": 0.2738094773857779
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 32,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.21687425843954625,
+      "initial_bowl_target_distance": 0.25070701835508796,
+      "min_bowl_target_distance": 0.24959937300553026,
+      "final_bowl_target_distance": 0.24961991397688923
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 33,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20246798569833288,
+      "initial_bowl_target_distance": 0.3003231276149784,
+      "min_bowl_target_distance": 0.2893235306684628,
+      "final_bowl_target_distance": 0.29272049919350784
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 34,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.19933633739951137,
+      "initial_bowl_target_distance": 0.27297662334069,
+      "min_bowl_target_distance": 0.2681186449612936,
+      "final_bowl_target_distance": 0.2681254990678784
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 35,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20669649444000168,
+      "initial_bowl_target_distance": 0.27335724829014124,
+      "min_bowl_target_distance": 0.2720023634150244,
+      "final_bowl_target_distance": 0.27201527441636
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 36,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20413330970721294,
+      "initial_bowl_target_distance": 0.26038240001051255,
+      "min_bowl_target_distance": 0.25363577034610335,
+      "final_bowl_target_distance": 0.2536430551071449
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 37,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00013953035669522773,
+      "min_eef_bowl_distance": 0.20614464762081144,
+      "initial_bowl_target_distance": 0.2778809210776662,
+      "min_bowl_target_distance": 0.26991358699985757,
+      "final_bowl_target_distance": 0.27143374014010563
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 38,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00027109722739160347,
+      "min_eef_bowl_distance": 0.19781055521864452,
+      "initial_bowl_target_distance": 0.287025470790657,
+      "min_bowl_target_distance": 0.27477054665426504,
+      "final_bowl_target_distance": 0.27480401138739846
+    },
+    {
+      "seed": 999,
+      "initial_state_id": 39,
+      "steps": 250,
+      "success": false,
+      "native_return": 0.0,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "min_eef_bowl_distance": 0.20119780767669299,
+      "initial_bowl_target_distance": 0.26169469787166766,
+      "min_bowl_target_distance": 0.2608073968244943,
+      "final_bowl_target_distance": 0.26081890952705267
+    }
+  ],
+  "note": "grasp_contact is the upstream two-finger contact predicate, not a proof of secure grasp or force closure"
+}

@@ -1,0 +1,71 @@
+{
+  "coordinator_pid": 2242228,
+  "phase": "complete",
+  "started_at": 1795144425.459145,
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/libero_preflight",
+        "--output",
+        "outputs/curriculum/libero_preflight/diagnosis_deterministic"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/libero_preflight",
+        "--output",
+        "outputs/curriculum/libero_preflight/diagnosis_deterministic_repeat"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/libero_preflight",
+        "--output",
+        "outputs/curriculum/libero_preflight/diagnosis_sampled",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/diagnose_bowl_policy.py",
+        "--stage",
+        "outputs/curriculum/libero_preflight",
+        "--output",
+        "outputs/curriculum/libero_preflight/diagnosis_sampled_repeat",
+        "--sampled"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/verify_curriculum_preflight.py",
+        "--stage",
+        "outputs/curriculum/libero_preflight"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "command_index": 4,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/verify_curriculum_preflight.py",
+    "--stage",
+    "outputs/curriculum/libero_preflight"
+  ],
+  "active_pid": null,
+  "ended_at": 1795144653.5368655
+}

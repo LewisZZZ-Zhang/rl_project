@@ -59,7 +59,7 @@ def main():
     if len(videos)!=9:raise ValueError('Expected all nine engineering videos')
     args.output.mkdir(parents=True,exist_ok=False)
     shutil.copytree(stage/'audit',args.output/'audit')
-    for name in ('status.json','paired_protocol.json','verification.json','training_observations.npz'):
+    for name in ('status.json','verification_status.json','paired_protocol.json','verification.json','training_observations.npz'):
         shutil.copy2(stage/name,args.output/name)
     for seed in config['seeds']:
         destination=args.output/f'seed{seed}';destination.mkdir()

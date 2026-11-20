@@ -1,0 +1,47 @@
+[
+  {
+    "path": "replay/state_30.mp4",
+    "frames": 251,
+    "sha256": "8e2cbed04e076cce151e0b1fcf9322755c8190e144e5098647b81951b37f7176"
+  },
+  {
+    "path": "replay/state_31.mp4",
+    "frames": 251,
+    "sha256": "725d00d36ad43784be0c37582afb552855e4916f72f0be2e0871c55fa35775f9"
+  },
+  {
+    "path": "replay/state_32.mp4",
+    "frames": 251,
+    "sha256": "4851ace9fa522e3e95444fcfd2056be56a7dd679efa7de505d34617200dd4258"
+  },
+  {
+    "path": "rollouts/step1024_deterministic/state_30.mp4",
+    "frames": 251,
+    "sha256": "397d2c46f2c38a3c2081e6dfb12544c9538d37e1011b58305ae9599584c2729f"
+  },
+  {
+    "path": "rollouts/step1024_deterministic/state_31.mp4",
+    "frames": 251,
+    "sha256": "ab36cc42617078ed0a26f4752e1c3a38a5ee8612f333e5e6a6c4aeec3c0c0331"
+  },
+  {
+    "path": "rollouts/step1024_deterministic/state_32.mp4",
+    "frames": 251,
+    "sha256": "62302d2e8a2f42d568e3a52fa3b743ce3478525f165e5d09d1fb414a975d67d2"
+  },
+  {
+    "path": "rollouts/step1024_sampled/state_30.mp4",
+    "frames": 251,
+    "sha256": "7dd31f197510eda6a50dab3127acf5e254f8c1bec63009a9c9e21d1bb7efe11a"
+  },
+  {
+    "path": "rollouts/step1024_sampled/state_31.mp4",
+    "frames": 251,
+    "sha256": "b5fa1c5d51cf0b0fac4effa4d4750c767e9e0fce3f28f852f0d86973e09799d1"
+  },
+  {
+    "path": "rollouts/step1024_sampled/state_32.mp4",
+    "frames": 251,
+    "sha256": "bc64d458aea118f63c875dba0f05e895e800e69d95eac86812592727606b0cde"
+  }
+]
