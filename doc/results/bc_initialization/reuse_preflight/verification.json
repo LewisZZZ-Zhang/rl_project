@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "controller_verified_ended": true,
+  "seeds": [
+    {
+      "seed": 997,
+      "policy_parameters_exact": true,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "optimizer_steps": 2,
+      "ppo_steps": 2048,
+      "new_supervised_updates": 0,
+      "validation_rows": 40,
+      "training_episodes": 8,
+      "final_model_sha256": "84d4a46d9eaa65341ab6432e6bc636ecb61a7f71fc8b5e280f2eb50e4ef21dc0",
+      "reference_final_model_sha256": "c7834bb846433ded08839961c9e253d6c63507aa00d0f836a20ec5117e4dd008",
+      "policy_tensor_sha256": "e4d6542b0aa0a5c5ad69869a924de1974736f34bdbe81f151c4b5b50e9d59b38"
+    },
+    {
+      "seed": 998,
+      "policy_parameters_exact": true,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "optimizer_steps": 2,
+      "ppo_steps": 2048,
+      "new_supervised_updates": 0,
+      "validation_rows": 40,
+      "training_episodes": 8,
+      "final_model_sha256": "99691d7b02122a7fcb27622e17cf2ac6e376c34ce901cde01d0df9b568452a5e",
+      "reference_final_model_sha256": "cb0a68fb5910035474e4869b4671164ca2a491c129846716310c081c2316967a",
+      "policy_tensor_sha256": "f5b6590610c6844e337c78e2dc767c85d34b293d8e1a87f9892ea59a901df648"
+    },
+    {
+      "seed": 999,
+      "policy_parameters_exact": true,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "optimizer_steps": 2,
+      "ppo_steps": 2048,
+      "new_supervised_updates": 0,
+      "validation_rows": 40,
+      "training_episodes": 8,
+      "final_model_sha256": "bad39bc91fd5382b6b8315802edd5489e2c1c5cb3bde502c92ceeeca8dd773ab",
+      "reference_final_model_sha256": "2b0fcb4d16c67e55c1e846d50392b6331621dcd58b5b54707fb7850328655ce2",
+      "policy_tensor_sha256": "98581b3609b578bcc7ca64eec4781162563bd0a7de7ceb30761361b3a7e29862"
+    }
+  ],
+  "engineering_ppo_transitions": 6144,
+  "new_supervised_updates": 0,
+  "validation_rows_matched": 120,
+  "training_episodes_matched": 24,
+  "stage_source_sha256": "f6b4c57e516a415c356b2fa3ef0982ee865b5248f3a16915a60c0cdbc8d43a28",
+  "verified_at": 1795165599.678451,
+  "verification_host": "nyushrobo5090",
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "limitation": "Exact reproduction verified for the completed 2,048-step engineering controls, not a formal low-learning-rate outcome."
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "complete",
+  "pid": 2427569,
+  "started_at": 1795165198.4349778,
+  "completed": [
+    {
+      "seed": 997,
+      "exit_code": 0
+    },
+    {
+      "seed": 998,
+      "exit_code": 0
+    },
+    {
+      "seed": 999,
+      "exit_code": 0
+    }
+  ],
+  "active_pid": null,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "/home/lewis/projects/RL/rl_project/scripts/probe_bc_reuse.py",
+    "--seed",
+    "999",
+    "--output",
+    "outputs/bc_initialization/reuse_preflight_v1/seed999"
+  ],
+  "ended_at": 1795165534.4874275
+}
