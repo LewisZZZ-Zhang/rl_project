@@ -1,0 +1,13 @@
+{
+  "files": 562,
+  "bytes": 201348410,
+  "verified_sha256": true,
+  "engineering_only": true,
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "raw_videos": 15,
+  "demos": 4,
+  "new_supervised_updates": 0,
+  "initialization_reused": true
+}

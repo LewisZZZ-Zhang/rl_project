@@ -1,0 +1,122 @@
+[
+  {
+    "title": "PPO contribution after supervised initialization",
+    "seed": 997,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "BC only: 10,000 updates",
+        "video": "outputs/bc_learning_rate/libero_preflight_checks/bc_deterministic_repeat0/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "After PPO",
+        "video": "outputs/bc_learning_rate/libero_preflight/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "e29cf3ecb55f93f0e6757c32211267aea81b98ca7b75a49a27ed44f90f6bcb9d",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/bc_learning_rate/libero_preflight/demo/bc_vs_bc_ppo_state30.mp4",
+    "sha256": "0bb757df25cdefc76b18bf08bc1d1306f749ea95ed792e280066ad0f28bdcac6"
+  },
+  {
+    "title": "Exploration replay of the same BC-only policy",
+    "seed": 997,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/bc_learning_rate/libero_preflight_checks/bc_deterministic_repeat0/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/bc_learning_rate/libero_preflight_checks/bc_sampled_repeat0/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/bc_learning_rate/libero_preflight/demo/exploration_bc_state30.mp4",
+    "sha256": "2dfb342187f128d5262b24542cb63f7076b903f10156951f2c7f19feff1c3980"
+  },
+  {
+    "title": "Exploration replay at 1,024 PPO steps",
+    "seed": 997,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic",
+        "video": "outputs/bc_learning_rate/libero_preflight/rollouts/step1024_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b3b16bd447b33d0a954bc28567d712ba2cce2c20093d17c098cc60a237c3469e",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled",
+        "video": "outputs/bc_learning_rate/libero_preflight/rollouts/step1024_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b3b16bd447b33d0a954bc28567d712ba2cce2c20093d17c098cc60a237c3469e",
+        "steps": 231,
+        "native_success": true
+      }
+    ],
+    "path": "outputs/bc_learning_rate/libero_preflight/demo/exploration_step1024_state30.mp4",
+    "sha256": "128d3abec57280fcdf737b647d6bde1f7cc49c84733190b6cf8a32f4b45ef95e"
+  },
+  {
+    "title": "BC initialization and subsequent PPO progress",
+    "seed": 997,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "BC only",
+        "video": "outputs/bc_learning_rate/libero_preflight_checks/bc_deterministic_repeat0/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,024 PPO steps",
+        "video": "outputs/bc_learning_rate/libero_preflight/rollouts/step1024_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "b3b16bd447b33d0a954bc28567d712ba2cce2c20093d17c098cc60a237c3469e",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "2,048 PPO steps",
+        "video": "outputs/bc_learning_rate/libero_preflight/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "e29cf3ecb55f93f0e6757c32211267aea81b98ca7b75a49a27ed44f90f6bcb9d",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/bc_learning_rate/libero_preflight/demo/progress_state30.mp4",
+    "sha256": "c718b64fac1e79897c1199d05d76ce6b0ce5e80918f13fb8363027820ef34266"
+  }
+]

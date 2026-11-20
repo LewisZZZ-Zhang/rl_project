@@ -1,0 +1,10 @@
+{
+  "optimizer_steps": 7,
+  "target_kl": 0.02,
+  "maximum_without_early_stop": 80,
+  "sb3_epoch_counter": 3,
+  "checked_learning_rate_steps": 7,
+  "observed_learning_rates": [
+    3e-05
+  ]
+}

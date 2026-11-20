@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "actual_engineering_comparison": {
+    "seeds": [
+      {
+        "seed": 997,
+        "bc_only": 0.4,
+        "bc_ppo_lr_3e4": 0.0,
+        "bc_ppo_lr_3e5": 0.0,
+        "lower_lr_vs_original_lr_difference_pp": 0.0,
+        "lower_lr_vs_bc_difference_pp": -40.0,
+        "original_lr_vs_bc_difference_pp": -40.0,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_transitions_per_rate": 2048,
+        "initial_policy_tensor_sha256": "a021eed81211719fab9f94b22f1526795885dd8bd3d28ad811b5c1882d5ef0e9",
+        "shared_bc_model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "shared_bc_norm_sha256": "3ad545b5e982b86fe7f3fadbc02bf713a3b75721030d645a2f9d1feb97f0a60e"
+      },
+      {
+        "seed": 998,
+        "bc_only": 0.1,
+        "bc_ppo_lr_3e4": 0.4,
+        "bc_ppo_lr_3e5": 0.2,
+        "lower_lr_vs_original_lr_difference_pp": -20.0,
+        "lower_lr_vs_bc_difference_pp": 10.0,
+        "original_lr_vs_bc_difference_pp": 30.000000000000004,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_transitions_per_rate": 2048,
+        "initial_policy_tensor_sha256": "e939c41051ed1e687c941579906eea45d0820195e2478f8b1fda59136057e8ea",
+        "shared_bc_model_sha256": "f16973b59f14977c90a8f66d1d3eb7fd561b3dff71144476ec6d695e900baefa",
+        "shared_bc_norm_sha256": "208ee2b0d81f5b17cdcaa3fa492e2d75bab2c01c48f3a5d6d9f494ca10227031"
+      },
+      {
+        "seed": 999,
+        "bc_only": 0.5,
+        "bc_ppo_lr_3e4": 0.0,
+        "bc_ppo_lr_3e5": 0.4,
+        "lower_lr_vs_original_lr_difference_pp": 40.0,
+        "lower_lr_vs_bc_difference_pp": -9.999999999999998,
+        "original_lr_vs_bc_difference_pp": -50.0,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "ppo_transitions_per_rate": 2048,
+        "initial_policy_tensor_sha256": "182314e7e4cb92a0a526eaee1da565860bc2791a7f2857f0d49562c0b1b4b678",
+        "shared_bc_model_sha256": "727ff9ac343d7af6f57076dab30a85f2fd6229f3130bdc4a13a2773899ec6ed6",
+        "shared_bc_norm_sha256": "59498906a0aaa8e982f040a334b8d1598fe06bbec2f414a10b2062a28b19d122"
+      }
+    ],
+    "engineering_only": true,
+    "new_supervised_updates": 0,
+    "mean_bc_only_success_rate": 0.33333333333333337,
+    "mean_original_lr_success_rate": 0.13333333333333333,
+    "mean_lower_lr_success_rate": 0.2,
+    "mean_lower_lr_vs_original_lr_difference_pp": 6.666666666666667,
+    "mean_lower_lr_vs_bc_difference_pp": -13.333333333333332,
+    "treatment_summary_sha256": "0adce784085be3855026f316f82d93c0246a532ec137f41046c3088d760ea244",
+    "control_summary_sha256": "943e94d3408a1bd68334793dd622304fec9f59a1015e48b082c4c49ae02236e8",
+    "source_sha256": "2c89ab12f87bc7739d0865ee6d532cffa91a8f8c3906f8a4709a5015404fa37a",
+    "dataset_summary_sha256": "5bcd74865b36ffe94321dd02271981e147b2996a649371d46579f27d14ab0fa9",
+    "shared_demonstration_transitions": 6369,
+    "shared_historical_supervised_updates": 30000,
+    "shared_historical_teacher_collection_physical_steps": 13238,
+    "note": "All three conditions share the identical saved BC initializer per seed. Method 15 adds three PPO runs and zero BC fits. Demonstrations and supervised updates are historical shared costs, not free data or new training. Fixed-budget final original-state validation, reused exploratory validation states; no test generalization claim. Changing learning rate can change KL early stopping, optimizer update counts and elapsed time."
+  },
+  "paired_validation_episodes": 30,
+  "formal_demo_names": [
+    "learning_rate",
+    "bc_vs_low_lr",
+    "progress",
+    "exploration_step100352",
+    "exploration_step501760",
+    "learning_rate_step100352"
+  ],
+  "source_sha256": {
+    "compare_bc_lr": "2c89ab12f87bc7739d0865ee6d532cffa91a8f8c3906f8a4709a5015404fa37a",
+    "build_bc_lr_demo": "b7f694363a335f9f2a290bf310f3c133a6a2273c0b6b22d131218c0b58d5e9b7",
+    "run_bc_lr_campaign": "b4debcd1b4dfdac4a9b48e99b952ce7d0ae865d026c0005e4e6e620859d52fc7",
+    "monitor_bc_lr": "fb22491170f426d34eacb5bdd5abbb1cef1c2508da50ac4ae896df814cd6d81f"
+  }
+}

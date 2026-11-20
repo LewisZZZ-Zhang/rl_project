@@ -1,0 +1,187 @@
+{
+  "controls": [
+    {
+      "seed": 701,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "d1ae147b7f6f188addb3827e6e7b50c27f53bc8da6f5c70f41736b718d355bf1",
+      "normalization_sha256": "556c00be9bf4adaa0370d9c708867c1ef4eeb56f8d066eba872ca63f43394df5"
+    },
+    {
+      "seed": 702,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "3f765ee62b646b9ba6bb0905a3948ea681dbb604c9ed402033e3274939256dc5",
+      "normalization_sha256": "22e226fb8c49ed429e8bf6c99c200c60565d695205dc95eb6ef5fc883436ce7f"
+    },
+    {
+      "seed": 703,
+      "target_kl": 0.02,
+      "steps": 1003520,
+      "model_sha256": "423ff7fcdfd458a882faf03dec13b22b5959463ea52f779203bdebf6bc8a3a08",
+      "normalization_sha256": "b119743a570ba8da91086b4cf75a6b29271444b4d5b107b6dc32931f0864ce68"
+    }
+  ],
+  "treatment": [
+    {
+      "seed": 997,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "e29cf3ecb55f93f0e6757c32211267aea81b98ca7b75a49a27ed44f90f6bcb9d",
+      "normalization_sha256": "34e856e603de69a44379a240d7d75d14d3e79ca5e6caf739a28bfa97ff8f018e",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.4,
+        "bc_model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "bc_normalization_sha256": "3ad545b5e982b86fe7f3fadbc02bf713a3b75721030d645a2f9d1feb97f0a60e",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.853828882973175,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/libero_preflight/runs/seed997",
+        "source_bc_model_sha256": "da95dc6e6270e91c8e68453132c49e117ee6022377faaf07476af1026be5848c",
+        "source_bc_normalization_sha256": "3ad545b5e982b86fe7f3fadbc02bf713a3b75721030d645a2f9d1feb97f0a60e",
+        "initial_policy_tensor_sha256": "a021eed81211719fab9f94b22f1526795885dd8bd3d28ad811b5c1882d5ef0e9",
+        "bc_revalidation_sha256": "718ee61913c63f7b8df4f9d5df5b3a234cf83f3f6e455ff87061f305ab7867e2",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 12,
+        "optimizer_steps": 12
+      },
+      "updates": {
+        "optimizer_steps": 12,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 5,
+        "checked_learning_rate_steps": 12,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    },
+    {
+      "seed": 998,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "fd9addff733201c78758c97c93edcb69479c38a16e4c47873a55f9d17c0f4ad7",
+      "normalization_sha256": "cc01a2195620cae5c482b5cf95b17c06ca1cf8b0768e38efc48f0ffe2eb8a14b",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.1,
+        "bc_model_sha256": "f16973b59f14977c90a8f66d1d3eb7fd561b3dff71144476ec6d695e900baefa",
+        "bc_normalization_sha256": "208ee2b0d81f5b17cdcaa3fa492e2d75bab2c01c48f3a5d6d9f494ca10227031",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.848859128018375,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/libero_preflight/runs/seed998",
+        "source_bc_model_sha256": "f16973b59f14977c90a8f66d1d3eb7fd561b3dff71144476ec6d695e900baefa",
+        "source_bc_normalization_sha256": "208ee2b0d81f5b17cdcaa3fa492e2d75bab2c01c48f3a5d6d9f494ca10227031",
+        "initial_policy_tensor_sha256": "e939c41051ed1e687c941579906eea45d0820195e2478f8b1fda59136057e8ea",
+        "bc_revalidation_sha256": "7a568ad0ab30d9425a48626e9f2b6abc0784e64e990d09726bf8c0bb7fbdd7f7",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 7,
+        "optimizer_steps": 7
+      },
+      "updates": {
+        "optimizer_steps": 7,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 3,
+        "checked_learning_rate_steps": 7,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    },
+    {
+      "seed": 999,
+      "target_kl": 0.02,
+      "steps": 2048,
+      "model_sha256": "9727efdf8156e4452233b62921ac77db6ea71e4c675c103815b67150cc5d8289",
+      "normalization_sha256": "aa302eb8e1381ddc1705babb3653bdbb80149b75f503703c7bbf19ffdfebcff0",
+      "bc_initialization": {
+        "verified": true,
+        "supervised_gradient_steps": 10000,
+        "demonstration_transitions": 6369,
+        "ppo_transitions": 2048,
+        "bc_success_rate": 0.5,
+        "bc_model_sha256": "727ff9ac343d7af6f57076dab30a85f2fd6229f3130bdc4a13a2773899ec6ed6",
+        "bc_normalization_sha256": "59498906a0aaa8e982f040a334b8d1598fe06bbec2f414a10b2062a28b19d122",
+        "initial_action_std": [
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552
+        ],
+        "bc_seconds": 62.85062255099183,
+        "final_norm_observation_count": 8421.000100000001
+      },
+      "bc_reuse": {
+        "verified": true,
+        "new_supervised_updates": 0,
+        "inherited_supervised_updates": 10000,
+        "initial_ppo_evaluation_matches_control": true,
+        "source_run": "outputs/bc_initialization/libero_preflight/runs/seed999",
+        "source_bc_model_sha256": "727ff9ac343d7af6f57076dab30a85f2fd6229f3130bdc4a13a2773899ec6ed6",
+        "source_bc_normalization_sha256": "59498906a0aaa8e982f040a334b8d1598fe06bbec2f414a10b2062a28b19d122",
+        "initial_policy_tensor_sha256": "182314e7e4cb92a0a526eaee1da565860bc2791a7f2857f0d49562c0b1b4b678",
+        "bc_revalidation_sha256": "69ff8b383d87d9b837eea3b4b903049069e252f6170acce0926ec8094b07b2ba",
+        "learning_rate": 3e-05,
+        "checked_learning_rate_steps": 12,
+        "optimizer_steps": 12
+      },
+      "updates": {
+        "optimizer_steps": 12,
+        "target_kl": 0.02,
+        "maximum_without_early_stop": 80,
+        "sb3_epoch_counter": 5,
+        "checked_learning_rate_steps": 12,
+        "observed_learning_rates": [
+          3e-05
+        ]
+      }
+    }
+  ],
+  "engineering_smoke": true,
+  "algorithm_change": {
+    "learning_rate": [
+      0.0003,
+      3e-05
+    ]
+  }
+}
