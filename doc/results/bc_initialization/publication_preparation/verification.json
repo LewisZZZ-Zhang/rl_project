@@ -32,9 +32,9 @@
   "limitation": "Final model/video/complete formal archive validation remains pending campaign completion.",
   "source_sha256": {
     "archive_bc_results.py": "ac49e0a5a85ec2fb63f7bbeb4c45ceac6bf491e3961c8f54e26579dcaf0dde20",
-    "write_bc_report.py": "ccc0b23abab6da115e59dfbebb2ffa7879101ed409145cf635e3b58976b9f8c5",
+    "write_bc_report.py": "a2aebf9f0220e67cd009c80b4df6f7fc944b1010592e4d9f93d13dcc92830e02",
     "verify_bc_publication_tools.py": "a5e083e64e547f6494a05d1029df9fe5b60473aa87085567ce763f68f594a449"
   },
   "engineering_summary_sha256": "943e94d3408a1bd68334793dd622304fec9f59a1015e48b082c4c49ae02236e8",
-  "checked_at": 1795163823.3383548
+  "checked_at": 1795166265.4909234
 }
