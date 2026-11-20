@@ -318,7 +318,7 @@
     "parent_config_sha256": "0b0ae6c7e2b141156043c23084b86018c6b6b01eea7adb5bde07117caf7f2ea4",
     "parent_trainer_sha256": "0220f570661ef9b17a3c8988b90fe174af641106446e05b72616f85fed87f05a",
     "capture_source_sha256": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
-    "audit_source_sha256": "2d2435c74ea0a7c09dfdb73b769390b381487f7becfcc16a80f90a62e60ff625",
+    "audit_source_sha256": "f1bad110b105b21b6d942480120ee3e2572445ccd089d2993b93c523fcafe020",
     "initialization": "fresh replay of the exact shared BC initializer; no resume",
     "capture": "post-update model and normalization; no extra evaluation or RNG use",
     "evaluation": "unchanged absolute interval; fixed final model primary",

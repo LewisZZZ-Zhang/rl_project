@@ -48,8 +48,11 @@ def audit_prefix(run,config,seed):
     with (prefix/'latest_vecnormalize.pkl').open('rb') as f:b=pickle.load(f)
     require(exact(vars(a.obs_rms['state']),vars(b.obs_rms['state'])) and exact(vars(a.ret_rms),vars(b.ret_rms)),
             'Prefix observation or return RMS differs')
-    for key in ('norm_obs','norm_reward','clip_obs','clip_reward','gamma','epsilon','norm_obs_keys','training','returns'):
-        require(exact(getattr(a,key),getattr(b,key)),'Prefix normalization mode/state differs: '+key)
+    for key in ('norm_obs','norm_reward','clip_obs','clip_reward','gamma','epsilon','norm_obs_keys','training'):
+        require(key in vars(a) and key in vars(b) and exact(vars(a)[key],vars(b)[key]),'Prefix normalization mode/state differs: '+key)
+    # SB3 deliberately removes transient per-environment returns when serializing.
+    # Their running mean/variance/count (ret_rms) are checked above.
+    require('returns' not in vars(a) and 'returns' not in vars(b),'Unexpected persisted transient returns')
     require(info['rng_unchanged'] and info['demonstration_rng_unchanged'] and info['extra_simulator_steps']==0
             and info['normalization_count']==float(a.obs_rms['state'].count), 'Boundary capture affected the learning process')
     # Only the parent's final, post-update evaluation is absent from the live prefix.
