@@ -70,7 +70,7 @@ def main():
     model = PPO.load(args.run / f"{prefix}_model.zip", device=device)
     if prefix == "latest":
         state_rms = env.obs_rms["state"] if vision else env.obs_rms
-        if round(state_rms.count) != step + config["envs"]:
+        if round(state_rms.count) != step + config["envs"] + config.get("bc_initialization",{}).get("selected_transitions",0):
             raise ValueError("Intermediate normalization and model steps differ")
     if model.num_timesteps != step:
         raise ValueError("Checkpoint budget mismatch")
