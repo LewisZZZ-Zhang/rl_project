@@ -1,9 +1,11 @@
 """Wait on the exact BC campaign process, then archive once; never restart jobs."""
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import select
+import shlex
 import subprocess
 import sys
 import time
@@ -17,8 +19,14 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     base=ROOT/'outputs/bc_initialization';startup=read(base/'startup_verification.json')['controller']
-    folder=base/'finalization';folder.mkdir(exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=base/'finalization')
+    args=parser.parse_args()
+    if not hasattr(os,'pidfd_open'):raise RuntimeError('Use system Python 3.9+ for process notification')
+    archive_python=shlex.split(startup['cmdline'])[0]
+    folder=args.output;folder.mkdir(parents=True,exist_ok=False)
     state=dict(phase='starting',pid=os.getpid(),started_at=time.time(),source_sha256=sha(Path(__file__)),
+        watch_python=sys.executable,archive_python=archive_python,
         expected_controller=startup,archive_source_sha256=sha(ROOT/'scripts/archive_bc_results.py'))
     def record():
         temp=folder/'status.tmp';temp.write_text(json.dumps(state,indent=2)+'\n');temp.replace(folder/'status.json')
@@ -34,7 +42,7 @@ def main():
                 raise ValueError('Controller process identity differs; refuse to wait on an unrelated job')
             state.update(phase='waiting_on_exact_process',controller_identity_verified=True);record()
             select.select([descriptor],[],[])
-        except ProcessLookupError:
+        except (ProcessLookupError,FileNotFoundError):
             state['controller_already_ended']=True
         finally:
             if descriptor is not None:os.close(descriptor)
@@ -44,7 +52,7 @@ def main():
             raise ValueError('Campaign ended without all eight successful phases; no archive/restart')
         if sha(ROOT/'scripts/archive_bc_results.py')!=state['archive_source_sha256']:
             raise ValueError('Finalizer source changed while waiting')
-        command=[sys.executable,str(ROOT/'scripts/archive_bc_results.py')]
+        command=[archive_python,str(ROOT/'scripts/archive_bc_results.py')]
         state.update(phase='archiving',command=command,campaign_ended_at=campaign['ended_at']);record()
         with (folder/'archive.log').open('x') as log:
             child=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
