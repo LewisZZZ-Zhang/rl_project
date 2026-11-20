@@ -1,0 +1,250 @@
+{
+  "checked_at": 1795216080.0483835,
+  "training_phase": "running",
+  "coordinator": {
+    "live": true,
+    "state": "S",
+    "pid": 2801093
+  },
+  "waiters": {
+    "formal_finish": {
+      "live": true,
+      "state": "S",
+      "pid": 2801095,
+      "phase": "waiting",
+      "error": null
+    },
+    "formal_delivery": {
+      "live": true,
+      "state": "S",
+      "pid": 2808948,
+      "phase": "waiting",
+      "error": null
+    }
+  },
+  "gpu": "43 %, 6 %, 9404 MiB, 32607 MiB, 270.89 W",
+  "cpu": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 8  0   2560 5304916 3600912 27078508    0    0     3    14    2    1  5  0 94  0  0\n 4  0   2560 5326920 3600912 27078512    0    0     0     0 21821 14233 19  0 81  0  0",
+  "alerts": [],
+  "estimate_scope": "Training only; extrapolated from elapsed PPO time including evaluation; controls and replays excluded",
+  "seeds": [
+    {
+      "seed": 701,
+      "live": true,
+      "state": "R",
+      "pid": 2801111,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 1553408,
+      "progress_percent": 77.39795918367346,
+      "average_fps": 123.81699346405229,
+      "estimated_remaining_training_hours": 1.0177027027027026,
+      "intermediate_validation_step": 1505280,
+      "intermediate_success_rate": 0.8,
+      "bc_success_rate": 0.6
+    },
+    {
+      "seed": 702,
+      "live": true,
+      "state": "R",
+      "pid": 2801112,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 1540096,
+      "progress_percent": 76.73469387755102,
+      "average_fps": 122.77551020408163,
+      "estimated_remaining_training_hours": 1.05645390070922,
+      "intermediate_validation_step": 1505280,
+      "intermediate_success_rate": 0.7,
+      "bc_success_rate": 0.5
+    },
+    {
+      "seed": 703,
+      "live": true,
+      "state": "R",
+      "pid": 2801113,
+      "exit_code": null,
+      "bc_complete": true,
+      "final_complete": false,
+      "nonfinite_metrics": [],
+      "steps": 1540096,
+      "progress_percent": 76.73469387755102,
+      "average_fps": 122.77551020408163,
+      "estimated_remaining_training_hours": 1.05645390070922,
+      "intermediate_validation_step": 1505280,
+      "intermediate_success_rate": 0.9,
+      "bc_success_rate": 0.4
+    }
+  ],
+  "source": "outputs/frozen_bc/scheduled_monitor_v1/1795216080.json",
+  "source_sha256": "5943d167030f02f76b3b181f2bcdd5f4689875ad1de11ea12f0f6d3e05b71e5d",
+  "next_check_at": 1795217880.0483835,
+  "retained_checkpoint_files": [
+    {
+      "seed": 701,
+      "step": 100352,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11829998,
+          "sha256": "8091a43997fe4369be24c63105f49bca3e8e5e8f7d8be7d0953054df7ec0c565"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411189,
+          "sha256": "4596901039396fd85f3d94209f70b785f358d2493fc4ac83db774b3b727ebe2a"
+        },
+        "validation.csv": {
+          "bytes": 1264,
+          "sha256": "3eb2774d89ea76af8d1f199dd86692f42957ddc446b61227b4cfff528b3bb4be"
+        }
+      }
+    },
+    {
+      "seed": 701,
+      "step": 501760,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11829999,
+          "sha256": "dc4bd938d1eed9df565626b99a9b3fd48294629675dd2b964a919b749b3999e8"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411189,
+          "sha256": "bf02cb0fe79cb17daebf265057bd1739e911e83801a6cc6eb11de75bd3df0c3d"
+        },
+        "validation.csv": {
+          "bytes": 3745,
+          "sha256": "6c61d46ffd424f057927d4dc24896c8b86345c9818d58cd6f96f49fb7d844e6e"
+        }
+      }
+    },
+    {
+      "seed": 701,
+      "step": 1505280,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11830002,
+          "sha256": "aef9a187ecbefd6cf04990edb9a004b4487f78afb48dddb991edf68c72fab5ac"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411189,
+          "sha256": "e1eec251168460f4b0477bd7c4468a3718fa22db152df8e95004c8ef81d7a3f1"
+        },
+        "validation.csv": {
+          "bytes": 10089,
+          "sha256": "0904d15e93327b3490697297ef0bad76828c8c30d07fdde6a87dbd1c2716a129"
+        }
+      }
+    },
+    {
+      "seed": 702,
+      "step": 100352,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11830002,
+          "sha256": "78e43d0330a790b721a1e524a4956da511ab9b8bf01dddc5fbe09db200266b71"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "bdff201f5ade6d84aa545d6a9dd3aafae178c352ce10444d99e9d1b1873917c3"
+        },
+        "validation.csv": {
+          "bytes": 1268,
+          "sha256": "b0be3d72f61036a825ff096d9af10efe0523b64b449fa597b1a00ef540a5c191"
+        }
+      }
+    },
+    {
+      "seed": 702,
+      "step": 501760,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11829990,
+          "sha256": "e0730479f70ed914ad9609734502479912510b7d057a68567f8e514f59e8c7df"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "a862ab0d55261fab9000c53a472bd4a6df7ddaa76781c694226be1c8807d16f1"
+        },
+        "validation.csv": {
+          "bytes": 3748,
+          "sha256": "207975e0274efd4ff256ff916c2a78577ec59a86c1a08b4354637e947943212e"
+        }
+      }
+    },
+    {
+      "seed": 702,
+      "step": 1505280,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11829996,
+          "sha256": "8df7587fbe195f8d065077aca6c4c0ef99477c3153cbcc481883b2b3835a38ac"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "fd25c191c07d73516cc4b80c750c3219816b377b9acd56b6cbc029d87c747310"
+        },
+        "validation.csv": {
+          "bytes": 10091,
+          "sha256": "8f4b4ddc544a9b1fa3fd98be484fd48100cf67b4d96c6806a778a82e623ebe31"
+        }
+      }
+    },
+    {
+      "seed": 703,
+      "step": 100352,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11829993,
+          "sha256": "f5975345ed01c0fd174ff936868963fcd97e20f153560ee99bf07636b8fd1b7c"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "e27b087ee8a603f3661c04e6932edd74f6b1c3f0aa7e094429e606fc308c2bec"
+        },
+        "validation.csv": {
+          "bytes": 1270,
+          "sha256": "19cd9e538237f45e14ab1faa88a40166780d4c5124d79eb12b5bf637c6f4ff5b"
+        }
+      }
+    },
+    {
+      "seed": 703,
+      "step": 501760,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11830004,
+          "sha256": "1e031bc86f31e02c34d149bbc080bfe8dd72748f05c8b35e29277e65e4db79b1"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "944a4689fde4971f71e4514867af28fce2f431aa14072c225431cf45c33f7175"
+        },
+        "validation.csv": {
+          "bytes": 3754,
+          "sha256": "4eecd61c60c076eb66e83e3b4e10167005c65b56edc8939fa07275d2da7ba0e2"
+        }
+      }
+    },
+    {
+      "seed": 703,
+      "step": 1505280,
+      "files": {
+        "latest_model.zip": {
+          "bytes": 11830065,
+          "sha256": "2af1ac46f7f098ee75b1114fc403a8b9f04445401e377f418cfbae8d9eca56df"
+        },
+        "latest_vecnormalize.pkl": {
+          "bytes": 2411188,
+          "sha256": "9de5ff8084e1c83298be0e1c170581d3d3ae64e6582adc778a4e271ef3832be5"
+        },
+        "validation.csv": {
+          "bytes": 10097,
+          "sha256": "9d044cf56d14ff5815229468b1e9db1b25b291fb259e4d94997a3baa59f2903f"
+        }
+      }
+    }
+  ],
+  "final_results": false
+}
