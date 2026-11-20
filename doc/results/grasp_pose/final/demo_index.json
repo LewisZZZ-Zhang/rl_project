@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Exploration replay  |  Bowl placement at 100,352 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/grasp_pose/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "5a8d14d02ebe566461766904eaef83b99a43c76a5aeb0b10d00e241c4ed42546",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/grasp_pose/formal/rollouts/step100352_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "5a8d14d02ebe566461766904eaef83b99a43c76a5aeb0b10d00e241c4ed42546",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/grasp_pose/formal/demo/exploration_step100352_state30.mp4",
+    "sha256": "2d2b640106ff78a538908a370308cc2f2909423b1b51dd1a5e9d451f23423981"
+  },
+  {
+    "title": "Exploration replay  |  Bowl placement at 501,760 steps",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Deterministic action",
+        "video": "outputs/grasp_pose/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "aa2a96c20645028e78e2073adf695b7bcc691dd52c46ed30f4f78b96f4b41f1a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Sampled action",
+        "video": "outputs/grasp_pose/formal/rollouts/step501760_sampled/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "aa2a96c20645028e78e2073adf695b7bcc691dd52c46ed30f4f78b96f4b41f1a",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/grasp_pose/formal/demo/exploration_step501760_state30.mp4",
+    "sha256": "acf8705efabf82e95a5eda528c9a2dcf12dfb0bd21408228f07c75bf6ee53ff8"
+  },
+  {
+    "title": "Bowl placement  |  long budget, fixed seed and state",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "Origin reach + grasp/lift",
+        "video": "/home/lewis/projects/RL/rl_project/outputs/grasp_clearance/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "5170e4bf93fc2364e304a024ecb517a43be060c97bb2ecc6d3db64569c0e915e",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "Edge pose + grasp/lift",
+        "video": "outputs/grasp_pose/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/grasp_pose/formal/demo/paired_state30.mp4",
+    "sha256": "3f727adea95612b39b836c6856a420c50233a2e3b4fb4e69b1828ddf929c1473"
+  },
+  {
+    "title": "Bowl placement progress  |  long budget",
+    "seed": 701,
+    "task": "place_bowl",
+    "state": 30,
+    "fps": 20,
+    "frames": 251,
+    "sources": [
+      {
+        "label": "100,352 steps",
+        "video": "outputs/grasp_pose/formal/rollouts/step100352_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "5a8d14d02ebe566461766904eaef83b99a43c76a5aeb0b10d00e241c4ed42546",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "501,760 steps",
+        "video": "outputs/grasp_pose/formal/rollouts/step501760_deterministic/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "aa2a96c20645028e78e2073adf695b7bcc691dd52c46ed30f4f78b96f4b41f1a",
+        "steps": 250,
+        "native_success": false
+      },
+      {
+        "label": "1,003,520 steps",
+        "video": "outputs/grasp_pose/formal/replay/state_30.mp4",
+        "initial_sha256": "869b6cecac05ed6e4f9fb5cf712a51b8e3a14478f48393e1716015e3b1f03f94",
+        "model_sha256": "3bc7f888879a5ac4071913e96f8fcd954261a78b92b70cb3908c8ee35e19eda2",
+        "steps": 250,
+        "native_success": false
+      }
+    ],
+    "path": "outputs/grasp_pose/formal/demo/progress_state30.mp4",
+    "sha256": "cd1111c3891e054d9943a0e24198e31773eb2b96fd770d3bc56a510a921f6486"
+  }
+]

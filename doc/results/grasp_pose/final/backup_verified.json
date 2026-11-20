@@ -1,0 +1,13 @@
+{
+  "files": 333,
+  "bytes": 194031185,
+  "verified_sha256": true,
+  "storage_scope": "single_host",
+  "verification_host": "nyushrobo5090",
+  "independent_second_copy": false,
+  "manifest_sha256": "f7377569f14e27152f66a1b3c879d3e7c4c84d65b3a421efe1fb8cdf3474af60",
+  "steps_per_seed": 1003520,
+  "research_training_runs": 3,
+  "raw_videos": 15,
+  "demos": 4
+}

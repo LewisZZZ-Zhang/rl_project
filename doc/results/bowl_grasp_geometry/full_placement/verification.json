@@ -1,0 +1,17 @@
+{
+  "storage_scope": "single_host",
+  "independent_second_copy": false,
+  "verification_host": "nyushrobo5090",
+  "verified_sha256": true,
+  "files": 20,
+  "bytes": 3057335,
+  "raw_videos": 4,
+  "unique_training_states": 4,
+  "independent_repeats": 2,
+  "all_repeats_exact": true,
+  "first_100_steps_equal_previous_grasp_probe": true,
+  "native_successes": 4,
+  "successes_before_release": 4,
+  "stable_release_verified": false,
+  "archive_sha256": "23a3624b3d177c09d772269bbc38c5ae313bd507c5f08f7e3ec1b1d9ceb74d68"
+}

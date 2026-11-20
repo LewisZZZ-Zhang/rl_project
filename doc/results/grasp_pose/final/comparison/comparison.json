@@ -1,0 +1,94 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027828455000000002,
+        "last_logged_action_std": 0.9175994396209717,
+        "last_logged_clip_fraction": 0.1449652777777778
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.027705534,
+        "last_logged_action_std": 0.9126835465431213,
+        "last_logged_clip_fraction": 0.10267857142857142,
+        "optimizer_steps": {
+          "optimizer_steps": 9054,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2863
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 702,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028886679499999998,
+        "last_logged_action_std": 0.9406371116638184,
+        "last_logged_clip_fraction": 0.1480034722222222
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.028654039,
+        "last_logged_action_std": 0.9010688662528992,
+        "last_logged_clip_fraction": 0.09326171875,
+        "optimizer_steps": {
+          "optimizer_steps": 9481,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2970
+        }
+      },
+      "difference_pp": 0
+    },
+    {
+      "seed": 703,
+      "control": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.029969285,
+        "last_logged_action_std": 0.902678370475769,
+        "last_logged_clip_fraction": 0.15266927083333334
+      },
+      "treatment": {
+        "training_episodes": 4012,
+        "training_successes": 0,
+        "first_native_success_step": null,
+        "final_success_rate": 0,
+        "median_last_100_approx_kl": 0.0280400105,
+        "last_logged_action_std": 0.9085280895233154,
+        "last_logged_clip_fraction": 0.12434895833333333,
+        "optimizer_steps": {
+          "optimizer_steps": 8593,
+          "target_kl": 0.02,
+          "maximum_without_early_stop": 39200,
+          "sb3_epoch_counter": 2768
+        }
+      },
+      "difference_pp": 0
+    }
+  ],
+  "mean_difference_pp": 0,
+  "sample_sd_difference_pp": 0.0,
+  "primary": "All fixed-budget final checkpoints; native validation states 30\u201339",
+  "diagnostic_note": "Include the final callback dump without a repeated time field. Ordinary logs refer to the preceding rollout update; the plot aligns each of the verified complete rollout updates to its consumed transitions. Logged approximate KL is not a recomputation of final-policy KL. Early stopping changes how many minibatches contribute to it and is not a hard KL bound.",
+  "control_summary_sha256": "7b9afabebfde1d7fa24590ce2fba7b5b3375fa2aa8927597b1e37973a4b06865",
+  "treatment_summary_sha256": "f65fc3d89686208687d2b6cb74d310328ba57e4d0f46c09bdba03f37565ae14a"
+}

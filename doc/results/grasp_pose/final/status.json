@@ -1,0 +1,134 @@
+{
+  "coordinator_pid": 2179173,
+  "phase": "complete",
+  "completed": [
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/run_visual_pilots.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/grasp-pose/formal.json",
+        "--runs",
+        "outputs/grasp_pose/formal/runs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/audit_kl_pair.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/grasp-pose/formal.json",
+        "--runs",
+        "outputs/grasp_pose/formal/runs",
+        "--output",
+        "outputs/grasp_pose/formal/paired_protocol.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/summarize_ladder.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/grasp-pose/formal.json",
+        "--runs",
+        "outputs/grasp_pose/formal/runs",
+        "--output",
+        "outputs/grasp_pose/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/grasp_pose/formal/runs/seed701",
+        "--output",
+        "outputs/grasp_pose/formal/replay",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/grasp_pose/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/grasp_pose/formal/rollouts/step100352_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/grasp_pose/formal/runs/seed701/checkpoints/step100352",
+        "--intermediate-step",
+        "100352",
+        "--output",
+        "outputs/grasp_pose/formal/rollouts/step100352_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/grasp_pose/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/grasp_pose/formal/rollouts/step501760_deterministic",
+        "--video"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+        "scripts/replay_ladder.py",
+        "--run",
+        "outputs/grasp_pose/formal/runs/seed701/checkpoints/step501760",
+        "--intermediate-step",
+        "501760",
+        "--output",
+        "outputs/grasp_pose/formal/rollouts/step501760_sampled",
+        "--video",
+        "--action-seed",
+        "20261119"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "started_at": 1795138460.0392075,
+  "config_sha256": "bf2613cfc5182b9e1d7493c0db7b7faf8e16141caaf1bd0c633af7f060f12e2f",
+  "runner_sha256": "c010f7139ad8225bc5821cf865c0ea8cd021f106465aead73f0210df0b7f4ce7",
+  "command_index": 7,
+  "command": [
+    "/home/lewis/miniconda3/envs/rl-ppo-5090/bin/python",
+    "scripts/replay_ladder.py",
+    "--run",
+    "outputs/grasp_pose/formal/runs/seed701/checkpoints/step501760",
+    "--intermediate-step",
+    "501760",
+    "--output",
+    "outputs/grasp_pose/formal/rollouts/step501760_sampled",
+    "--video",
+    "--action-seed",
+    "20261119"
+  ],
+  "active_pid": null,
+  "ended_at": 1795142525.1099145
+}

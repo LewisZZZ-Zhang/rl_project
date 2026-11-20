@@ -230,5 +230,50 @@ def append_grasp_pose_results(text):
               '[行为比较](results/grasp_pose/final/behavior_summary.json)与'
               '[动作统计](results/grasp_pose/final/action_continuity.json)保留证据来源。'
               '后续按原生成功、夹持、抬升与放置阶段证据选择迭代，保留所有负结果。\n\n')
+    section += full_placement_engineering_section()
     return text.replace('## 参考资料',section+'## 参考资料',1)
 
+
+def full_placement_engineering_section():
+    base=ROOT/'doc/results/bowl_grasp_geometry/full_placement'
+    if not (base/'summary.json').exists():
+        return ''
+    data=json.loads((base/'summary.json').read_text())
+    verification=json.loads((base/'verification.json').read_text())
+    protocol=data['protocol']
+    if (not protocol['engineering_only'] or protocol['learned_policy'] or protocol['training_steps']!=0
+            or protocol['initial_state_split']!='train' or protocol['initial_state_ids']!=[0,1,2,3]
+            or protocol['project_dirty'] or protocol['horizon']!=250
+            or not data['all_repeats_exact'] or len(data['episodes'])!=8
+            or verification['archive_sha256']!=hashlib.sha256((base/'evidence.zip').read_bytes()).hexdigest()
+            or verification['storage_scope']!='single_host' or verification['independent_second_copy']):
+        raise ValueError('Incomplete full-placement engineering evidence')
+    with zipfile.ZipFile(base/'evidence.zip') as archive:
+        hashes=json.loads(archive.read('sha256.json'))
+        for name,digest in hashes.items():
+            if hashlib.sha256(archive.read(name)).hexdigest()!=digest:
+                raise ValueError('Full-placement evidence changed')
+        if json.loads(archive.read('summary.json'))!=data:
+            raise ValueError('Full-placement summary differs from archived source')
+        for state in range(4):
+            if archive.read(f'state{state}_repeat0_trajectory.json')!=archive.read(f'state{state}_repeat1_trajectory.json'):
+                raise ValueError('Full-placement independent repeat differs')
+    rows=[r for r in data['episodes'] if r['repeat']==0]
+    if [r['initial_state_id'] for r in rows]!=[0,1,2,3]:
+        raise ValueError('Full-placement training state coverage differs')
+    text='''### 19.5 完整脚本放置诊断：可达性与学习能力分开
+
+方法 11 结束后，从干净提交 e52efb2d 运行固定脚本，仅使用此前四个发现训练初态 0–3。抓取前 100 步与原碗边探针逐项一致，之后提高抬升目标，再搬运、下降和尝试释放；总时限仍为 250 步，原生 In 成功终止不变。脚本使用物体真值，不属于 PPO 或正式验证成绩。
+
+| 训练初态 | 原生成功 | 终止步 | 终止阶段 | 终止时双指接触 |
+|---|---:|---:|---|---:|
+'''
+    for r in rows:
+        text+=f"| {r['initial_state_id']} | {int(r['success'])} | {r['steps']} | {r['terminal_phase']} | {int(r['grasp_at_terminal'])} |\n"
+    text+='''
+四个初态全部触发原生成功，两个独立环境的完整轨迹逐字节一致；重复不当作八个独立初态。所有成功均发生在释放阶段之前，三个回合终止时仍有双指接触，因此没有验证稳定释放。结果说明这四个训练初态上存在可执行的任务路径，不能证明 PPO 已学会、全部训练初态可行或验证泛化。
+
+四段工程视频为 218/219/219/221 帧，保存在服务器 outputs/bowl_grasp_geometry/full_placement_v1，不计入正式回放总数。20 文件、3,057,335 字节完成服务器内完整性核验，没有独立第二份副本。完整来源见[脚本结果](results/bowl_grasp_geometry/full_placement/summary.json)及[核验记录](results/bowl_grasp_geometry/full_placement/verification.json)。下一候选为课程初始化或示范预训练配对研究，仍须从原始验证初态报告最终能力；目前未启动新的正式方法。
+
+'''
+    return text
