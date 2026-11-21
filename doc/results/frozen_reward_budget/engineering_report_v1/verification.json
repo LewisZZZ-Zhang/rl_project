@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+  "parent_archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+  "source_sha256": "00dec74bcfc52aff807c2628895423abbf22503665aa38f81622a5c470ff5b23",
+  "parent_loader_source_sha256": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+  "archive_schema_source_sha256": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054",
+  "artifacts": {
+    "learning_curves.png": "192d188a6c4c607bec723d753bba0066ad0d7b15489aeddb253fbbbf3b567965",
+    "comparison.json": "d63d7c769b778c662f9f127fe9b44d78967ada56a2c655572719b4b76d98437d",
+    "final_comparison.pdf": "5b9003cc757bfdd69a489556966362aa6ecfc30a401b7308d2bad83ddb54d8d8",
+    "learning_curves.pdf": "7244c5deab4e8a51ff5e88d56a599ec918e6743e24440442a348b6a93fc6fb18",
+    "final_comparison.png": "b1467bad3127325021141d0731d0404a586104915ef198a4f278851816e6061a",
+    "section.md": "b58fb001ff62203fc8cef51a083c986427cdf9fcec5669eff9c9082d8f9e572f"
+  },
+  "human_visual_review": false
+}

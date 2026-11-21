@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+  "report_verification_sha256": "18e0b078159f6097a82ccf8ec7bc40a21b93fb46582d41aa76baced0496d6a3e",
+  "five_groups_verified": true,
+  "paired_states": 30,
+  "prefix_scores": {
+    "997": 0.2,
+    "998": 0.4,
+    "999": 0.3
+  },
+  "figures": [
+    {
+      "name": "final_comparison",
+      "png_sha256": "b1467bad3127325021141d0731d0404a586104915ef198a4f278851816e6061a",
+      "pdf_sha256": "5b9003cc757bfdd69a489556966362aa6ecfc30a401b7308d2bad83ddb54d8d8",
+      "pixel_std": 47.81530550754011,
+      "shape": [
+        864,
+        1800,
+        3
+      ],
+      "pages": 1,
+      "labels": [
+        "Engineering validation only",
+        "Short PPO + BC",
+        "Long PPO + BC",
+        "Final native success"
+      ]
+    },
+    {
+      "name": "learning_curves",
+      "png_sha256": "192d188a6c4c607bec723d753bba0066ad0d7b15489aeddb253fbbbf3b567965",
+      "pdf_sha256": "7244c5deab4e8a51ff5e88d56a599ec918e6743e24440442a348b6a93fc6fb18",
+      "pixel_std": 41.11009217911963,
+      "shape": [
+        666,
+        2160,
+        3
+      ],
+      "pages": 1,
+      "labels": [
+        "Short budget",
+        "Double budget",
+        "Prefix post-update",
+        "final points post-update"
+      ]
+    }
+  ],
+  "engineering_as_formal_rejected": "Wrong result scope",
+  "source_sha256": "4fc50ceee97e34a30ed755a606ad2718d7b3551411e3d39f2e8951a1f0b692c1",
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "human_visual_review": false,
+  "verified_at": 1795244018.729706
+}

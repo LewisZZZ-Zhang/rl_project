@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "positive": {
+    "passed": true,
+    "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+    "formal_config_sha256": "7c5bc11db081306c49d57fed94d58ee9abbed3b53ab5c05133ff9f4d13d46b90",
+    "gate_source_sha256": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054",
+    "parent_reward_gate": {
+      "passed": true,
+      "archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+      "formal_config_sha256": "d9f5e09b2e7fd70c11ac5230c921233812a113eab46205204be36fbfc8d352b3",
+      "gate_source_sha256": "cb67742fc0b63e9c69a1f80bfd8a73f1ae2c9c47800dd9512817d2bcf41f45db",
+      "reuse_proof_sha256": "54549e18aa460ff69fe165a8ee83fcc1f115a1c93af46798de89e9589eca28f5",
+      "transition_proof_sha256": "a56382f9d5aa8a1745e3205c21d8beb04b2a0089a183e85ccc1520b723b7f3a0",
+      "actual_inventory_files": 725,
+      "actual_protected_artifacts": 25
+    },
+    "actual_inventory_files": 809,
+    "actual_protected_artifacts": 37,
+    "required_portable_files": 109
+  },
+  "negative_cases": [
+    {
+      "name": "missing_complete_archive",
+      "rejected": true,
+      "reason": "Complete M20 engineering archive is required"
+    },
+    {
+      "name": "missing_portable_validation",
+      "rejected": true,
+      "reason": "Required archive coverage differs"
+    },
+    {
+      "name": "changed_archived_validation",
+      "rejected": true,
+      "reason": "Changed engineering evidence: ppo/seed997/validation.csv"
+    },
+    {
+      "name": "missing_repeat_pair",
+      "rejected": true,
+      "reason": "Incomplete final or boundary replay/media evidence"
+    },
+    {
+      "name": "missing_raw_video",
+      "rejected": true,
+      "reason": "Incomplete final or boundary replay/media evidence"
+    },
+    {
+      "name": "missing_budget_demo",
+      "rejected": true,
+      "reason": "Incomplete final or boundary replay/media evidence"
+    },
+    {
+      "name": "missing_prefix_replay",
+      "rejected": true,
+      "reason": "Incomplete final or boundary replay/media evidence"
+    },
+    {
+      "name": "unverified_prefix",
+      "rejected": true,
+      "reason": "Missing exact-prefix evidence"
+    },
+    {
+      "name": "different_prefix_adam",
+      "rejected": true,
+      "reason": "Prefix mismatch"
+    },
+    {
+      "name": "unmatched_supervision",
+      "rejected": true,
+      "reason": "Unmatched supervision ledger"
+    },
+    {
+      "name": "unexpected_new_bc_fit",
+      "rejected": true,
+      "reason": "Incorrect engineering learning cost"
+    },
+    {
+      "name": "incomplete_independent_prefix_scores",
+      "rejected": true,
+      "reason": "Archived prefix summaries disagree"
+    },
+    {
+      "name": "changed_actual_boundary_model",
+      "rejected": true,
+      "reason": "Actual model or normalization changed: outputs/frozen_reward_budget/engineering_v1/stage/runs/seed997/post_update_prefix/latest_model.zip"
+    },
+    {
+      "name": "changed_seed",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "name": "changed_budget",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "name": "changed_visual_input",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "name": "missing_parent_physical_reward_check",
+      "rejected": true,
+      "reason": "Missing reward-transition proof"
+    }
+  ],
+  "gate_source_sha256": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054",
+  "check_source_sha256": "bb4495b03bbcb6b18939cb0a4232e0a649677d5fd1422d3a5b4aec5999b3513b",
+  "verified_at": 1795244024.5182295,
+  "isolation": "Probes change in-process reads/digests only; actual models, source, media and archives remain unchanged."
+}
