@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "formal_launch_rejected_before_archive": "Complete M20 engineering archive is required",
+  "required_portable_files": 109,
+  "source_sha256": {
+    "scripts/archive_frozen_reward_budget_results.py": "5763c42895df50d7e1a1bfa947130a1be1779907795d651e8e42441673bfc1af",
+    "src/rl_project/frozen_reward_budget_gate.py": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054",
+    "scripts/check_frozen_reward_budget_launch_gate.py": "bb4495b03bbcb6b18939cb0a4232e0a649677d5fd1422d3a5b4aec5999b3513b",
+    "scripts/write_frozen_reward_budget_report.py": "2e8651ae8cd0f82bf011f89dfea361f9ccdd49831c01cc1cab76fbcfdf047598",
+    "scripts/check_frozen_reward_budget_report.py": "4fc50ceee97e34a30ed755a606ad2718d7b3551411e3d39f2e8951a1f0b692c1",
+    "scripts/finalize_frozen_reward_budget_engineering.py": "b5cca3597fa8688718d4a6cd6c8c80eeee8e2eeceab9257eccf01fce84107108"
+  },
+  "current_postprocessing_dependencies_unchanged": true,
+  "verified_at": 1795243022.4415677,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "limitations": [
+    "Syntax, source-binding and missing-evidence rejection only; actual archiver/report/positive gate checks remain pending."
+  ]
+}
