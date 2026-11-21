@@ -1,0 +1,103 @@
+{
+  "training_complete": true,
+  "training_model_audit_passed": true,
+  "matched_controls_complete": true,
+  "independent_full_archive_complete": false,
+  "training_ended_at": 1795219882.3720703,
+  "training_commit": "6c84b3833d64be55d027d69578ece91ddb97bf84",
+  "seeds": [
+    {
+      "seed": 701,
+      "ppo_steps": 2007040,
+      "bc_success_rate": 0.6,
+      "ppo_success_rate": 0.6,
+      "matched_bc_success_rate": 0.6,
+      "auxiliary_batches": 18883,
+      "sample_exposures": 4834048,
+      "matched_indices_sha256": "aca777cf3f3660a4d4fed139e4eccb8a66e318e09d71f479720fee0ec0d399a1",
+      "last_evaluations": [
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "successes": 8.0
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "successes": 7.0
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "successes": 6.0
+        }
+      ]
+    },
+    {
+      "seed": 702,
+      "ppo_steps": 2007040,
+      "bc_success_rate": 0.5,
+      "ppo_success_rate": 0.9,
+      "matched_bc_success_rate": 0.7,
+      "auxiliary_batches": 20639,
+      "sample_exposures": 5283584,
+      "matched_indices_sha256": "a99d7ba0790cbe6115579d01cf997ce4559f05f2c5889710db46c7a9ffc3f7a2",
+      "last_evaluations": [
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "successes": 8.0
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "successes": 8.0
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "successes": 9.0
+        }
+      ]
+    },
+    {
+      "seed": 703,
+      "ppo_steps": 2007040,
+      "bc_success_rate": 0.4,
+      "ppo_success_rate": 0.8,
+      "matched_bc_success_rate": 0.4,
+      "auxiliary_batches": 19721,
+      "sample_exposures": 5048576,
+      "matched_indices_sha256": "54e34bb38056d2c654f59e07ebe03717853bed16f27693fd5e512cbc961fe1c7",
+      "last_evaluations": [
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "successes": 9.0
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "successes": 7.0
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "successes": 8.0
+        }
+      ]
+    }
+  ],
+  "ppo_mean": 0.7666666666666667,
+  "matched_bc_mean": 0.5666666666666667,
+  "stable_pass": false,
+  "ppo_transitions": 6021120,
+  "new_bc_initialization_updates": 30000,
+  "actual_auxiliary_batches": 59243,
+  "matched_pure_bc_updates": 59243,
+  "stage_sha256": {
+    "outputs/frozen_bc/formal/audit/summary.json": "926b078c4d6a5eb210e33425fb0e37be694d72d0da4287baced05e7bc74baec7",
+    "outputs/frozen_bc/formal_finish/continued_bc/audit/summary.json": "1e2f5549b6b7918b86df25280393958dbe01c99c8302841ea4024313c56e9057"
+  },
+  "postprocessing_phase_at_record": "independent_replays"
+}
