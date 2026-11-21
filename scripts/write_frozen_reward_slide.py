@@ -6,11 +6,13 @@ from write_frozen_reward_report import load_evidence
 
 
 def load_final_evidence():
+    """Validate the complete formal M19 archive, returning None only when its directory is absent."""
     base=ROOT/'doc/results/frozen_reward/final'
     return load_evidence(base,False) if base.exists() else None
 
 
 def append_frozen_reward_slide(template,evidence=None,engineering_fixture=False):
+    """Insert the shared-BC reward comparison, permitting engineering evidence only in an explicitly marked fixture."""
     if evidence is None:evidence=load_final_evidence()
     if evidence is None:return template
     require(evidence['engineering_only']==engineering_fixture,'Engineering evidence cannot enter the formal deck')

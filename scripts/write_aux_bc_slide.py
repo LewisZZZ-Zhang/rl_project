@@ -4,6 +4,7 @@ from write_aux_bc_report import load_final_evidence,conclusion,KEYS
 
 
 def append_aux_bc_slide(template):
+    """Return a template containing the verified M16 four-condition comparison, ledger, and conclusion."""
     evidence=load_final_evidence()
     if evidence is None:return template
     s=evidence['summary'];c=evidence['comparison'];cfg=s['config']

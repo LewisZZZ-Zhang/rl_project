@@ -1577,3 +1577,8 @@ GPU瞬时56%、约9.4GB显存、282W，vmstat短窗口CPU空闲约81%；这些�
 ### 首批报告工具函数文档补齐
 
 补齐build_slides、build_research_matrix、build_research_workflow、check_report_pdf中的16个函数说明。解析后去除docstring的AST逐文件与修改前一致，语法编译通过；当前训练／后处理／交付冻结依赖及已发布报告／展示稿／矩阵文本保持原字节。没有运行或声称新的训练／回归测试。缺失docstring从868降到852，仍不是课程代码文档全部完成；证据见results/delivery_readiness/publication_docstrings_v1.json。
+
+
+### 第二批历史报告与展示工具文档补齐
+
+补齐六个展示模块与五个历史结果报告模块中的30个函数说明，包括嵌套JSON读取、完整归档加载、最终稳定／中途可行的区别和工程数据隔离。逐文件去除docstring后的AST与修改前一致，语法编译通过；当前冻结流程静态可解析的53个本地依赖及已发布报告保持原字节。未重新生成研究结果或声称新增运行测试。累计补齐46个函数，当前缺失822个；证据见results/delivery_readiness/publication_docstrings_v2.json。

@@ -11,16 +11,21 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMAL_COMMIT = 'a9dc2ce3ac15866b73fb20ced75dc67b2d3246df'
 
 
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def sha(path):
+    """Return the SHA256 hexadecimal digest of the artifact bytes at path."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_final_evidence(base=None):
+    """Validate hashes, fixed-final outcomes, and both controls for the sparse-KL archive, or return None if absent."""
     base = Path(base) if base is not None else ROOT/'doc/results/sparse_kl_drawer/final'
     if not base.exists():return None
     hashes = json.loads((base/'archive_sha256.json').read_text())
     for name,digest in hashes.items():
         if sha(base/name) != digest:raise ValueError('Archived sparse-KL evidence changed: '+name)
-    def read(name):return json.loads((base/name).read_text())
+    def read(name):
+        """Decode a JSON artifact relative to the selected sparse-KL archive directory."""
+        return json.loads((base/name).read_text())
     summary = read('audit/summary.json');cfg = summary['config'];campaign = read('campaign_status.json')
     backup = read('backup_verified.json');primary = read('comparison/comparison.json');secondary = read('secondary_comparison/comparison.json')
     config_path = ROOT/'configs/native-5090/sparse-kl-drawer/formal.json'
@@ -76,6 +81,7 @@ def load_final_evidence(base=None):
 
 
 def append_sparse_kl_results(text):
+    """Update report accounting and insert the completed open-drawer reward-deletion comparison."""
     evidence = load_final_evidence()
     if evidence is None:return text
     summary = evidence['summary']

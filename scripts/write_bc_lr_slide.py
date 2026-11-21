@@ -4,6 +4,7 @@ from write_bc_lr_report import load_final_evidence,conclusion
 
 
 def append_bc_lr_slide(template):
+    """Insert the final shared-initialization learning-rate comparison and revise the presentation ledger and conclusion."""
     evidence=load_final_evidence()
     if evidence is None:return template
     s=evidence['summary'];t=evidence['triple']

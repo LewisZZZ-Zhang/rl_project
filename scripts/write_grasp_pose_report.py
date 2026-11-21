@@ -10,11 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_final_evidence():
+    """Validate archived grasp-pose outcomes, controls, behavior, and timing, or return None before the final summary exists."""
     base = ROOT/'doc/results/grasp_pose/final'
     path = base/'audit/summary.json'
     if not path.exists():
         return None
     def read(name):
+        """Decode a JSON artifact relative to this experiment archive directory."""
         return json.loads((base/name).read_text())
     summary = read('audit/summary.json')
     config = summary['config']
@@ -90,6 +92,7 @@ def load_final_evidence():
 
 
 def geometry_evidence():
+    """Validate repeated training-state grasp-geometry trials and return per-variant outcome counts."""
     base=ROOT/'doc/results/bowl_grasp_geometry/transfer'
     summaries=json.loads((base/'summaries.json').read_text())
     backup=json.loads((base/'backup_verified.json').read_text())
@@ -124,6 +127,7 @@ def geometry_evidence():
 
 
 def conclusion(summary):
+    """Describe final grasp-pose stability separately from intermediate feasibility or failure."""
     if summary['stable_pass']:
         return '碗边抓取位姿奖励达到最终跨 seed 稳定标准，支持继续推进任务难度。'
     if summary['observed_feasible']:
@@ -132,6 +136,7 @@ def conclusion(summary):
 
 
 def append_grasp_pose_results(text):
+    """Update report accounting and insert the validated grasp-pose results with their engineering context."""
     data=load_final_evidence()
     if data is None:return text
     summary,control,comparison=data['summary'],data['control'],data['comparison']
@@ -235,6 +240,7 @@ def append_grasp_pose_results(text):
 
 
 def full_placement_engineering_section():
+    """Validate scripted-placement diagnostics and format their engineering-only report section."""
     base=ROOT/'doc/results/bowl_grasp_geometry/full_placement'
     if not (base/'summary.json').exists():
         return ''

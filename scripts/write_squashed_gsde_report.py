@@ -10,11 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_final_evidence():
+    """Validate final tanh-versus-clipped gSDE results and diagnostic coverage, or return None before the final summary exists."""
     base = ROOT/'doc/results/squashed_gsde/final'
     path = base/'audit/summary.json'
     if not path.exists():
         return None
     def read(name):
+        """Decode a JSON artifact relative to this experiment archive directory."""
         return json.loads((base/name).read_text())
     summary = read('audit/summary.json')
     config = summary['config']
@@ -63,6 +65,7 @@ def load_final_evidence():
 
 
 def conclusion(summary):
+    """Describe final tanh-policy stability separately from intermediate feasibility or failure."""
     if summary['stable_pass']:
         return 'tanh 组满足最终跨 seed 稳定标准，支持继续推进任务难度。'
     if summary['observed_feasible']:
@@ -71,6 +74,7 @@ def conclusion(summary):
 
 
 def append_squashed_gsde_results(text):
+    """Update report accounting and insert the completed action-mapping comparison with behavior and numerical diagnostics."""
     data = load_final_evidence()
     if data is None:
         return text

@@ -61,10 +61,13 @@ def curriculum_distribution(archive,seed,config,accounting):
 
 
 def load_final_evidence(base=None):
+    """Validate original-state curriculum results and teacher-cost accounting, or return None before the final summary exists."""
     base=Path(base) if base is not None else ROOT/'doc/results/curriculum/final'
     summary_path=base/'audit/summary.json'
     if not summary_path.exists():return None
-    def read(name):return json.loads((base/name).read_text())
+    def read(name):
+        """Decode a JSON artifact relative to the selected curriculum archive directory."""
+        return json.loads((base/name).read_text())
     summary=read('audit/summary.json');config=summary['config'];campaign=read('campaign_status.json')
     comparison=read('comparison/comparison.json');backup=read('backup_verified.json')
     behavior=read('behavior_summary.json');actions=read('action_continuity.json')
@@ -142,12 +145,14 @@ def load_final_evidence(base=None):
 
 
 def conclusion(summary):
+    """Describe final original-state stability separately from intermediate curriculum feasibility or failure."""
     if summary['stable_pass']:return '课程初始化达到原始初态上的最终跨 seed 稳定标准，支持继续推进任务难度。'
     if summary['observed_feasible']:return '课程初始化出现原始初态上的预定可行检查点，但最终组尚未稳定通过。'
     return '课程初始化未突破原始初态的放碗边界；辅助起点成功没有转化为预定的完整任务能力。'
 
 
 def append_curriculum_results(text):
+    """Update report accounting and insert completed curriculum results, initial-state coverage, and extra teacher costs."""
     data=load_final_evidence()
     if data is None:return text
     summary,control=data['summary'],data['control']

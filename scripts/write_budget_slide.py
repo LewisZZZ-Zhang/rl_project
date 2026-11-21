@@ -4,6 +4,7 @@ from write_budget_report import load_final_evidence,conclusion,KEYS
 
 
 def append_budget_slide(template):
+    """Insert the verified five-condition budget comparison and account for all repeated training prefixes."""
     evidence=load_final_evidence()
     if evidence is None:return template
     s=evidence['summary'];c=evidence['comparison'];cfg=s['config'];rows=''

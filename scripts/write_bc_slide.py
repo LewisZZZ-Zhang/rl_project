@@ -3,6 +3,7 @@ from write_bc_report import load_final_evidence
 
 
 def append_bc_slide(template):
+    """Insert the completed from-scratch PPO, BC-only, and BC-then-PPO comparison before the conclusion."""
     evidence=load_final_evidence()
     if evidence is None:return template
     rows=''.join(f'<tr><td>{r["seed"]}</td><td>{r["from_scratch_ppo"]:.0%}</td><td>{r["bc_only"]:.0%}</td><td>{r["bc_then_ppo"]:.0%}</td></tr>' for r in evidence['triple']['seeds'])
