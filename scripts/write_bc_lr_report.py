@@ -12,6 +12,7 @@ FORMAL_COMMIT='a212f4a3db5b3cc7223179b92a463ab7b9bcf790'
 
 
 def validate_groups(groups,seeds,states,steps):
+    """Validate paired seed scores, shared-initialization costs, and reported differences at the fixed PPO budget."""
     require([r['seed'] for r in groups]==seeds,'Missing paired seeds')
     for row in groups:
         require(row['new_supervised_updates']==0 and row['inherited_supervised_updates']==10000
@@ -24,6 +25,7 @@ def validate_groups(groups,seeds,states,steps):
 
 
 def conclusion(summary,triple):
+    """Describe final stability and improvement relative to the shared BC initialization as separate findings."""
     if summary['stable_pass']:
         return '完整方案达到预定稳定门槛，可以推进下一任务，同时检查新增组件的必要性。是否优于模仿初始化仍以上表配对差值单独判断。'
     if triple['mean_lower_lr_vs_bc_difference_pp']<0:
@@ -34,12 +36,15 @@ def conclusion(summary,triple):
 
 
 def load_final_evidence(base=None):
+    """Validate the complete shared-BC learning-rate archive and its paired controls, or return None if absent."""
     base=Path(base) if base is not None else ROOT/'doc/results/bc_learning_rate/final'
     if not base.exists():return None
     hashes=json.loads((base/'archive_sha256.json').read_text())
     require(set(hashes)=={str(p.relative_to(base)) for p in base.rglob('*') if p.is_file()}-{'archive_sha256.json'},'Incomplete method15 archive coverage')
     for name,digest in hashes.items():require(sha(base/name)==digest,'Changed method15 archive member: '+name)
-    def read(name):return json.loads((base/name).read_text())
+    def read(name):
+        """Decode a JSON artifact relative to the selected learning-rate archive directory."""
+        return json.loads((base/name).read_text())
     summary=read('audit/summary.json');cfg=summary['config'];campaign=read('campaign_status.json');backup=read('backup_verified.json')
     triple=read('lr_comparison/comparison.json');primary=read('comparison/comparison.json')
     config=ROOT/'configs/native-5090/bc-learning-rate/formal.json';control=ROOT/'doc/results/bc_initialization/final'
@@ -120,6 +125,7 @@ def load_final_evidence(base=None):
 
 
 def diagnostic_sections(evidence):
+    """Validate available drift and training-state action-noise evidence and format supplementary report sections."""
     noise=ROOT/'doc/results/bc_action_noise/training_sensitivity_v1'
     drift=ROOT/'doc/results/bc_learning_rate/formal_drift'
     if not noise.exists() or not drift.exists():return ''
@@ -158,6 +164,7 @@ def diagnostic_sections(evidence):
 
 
 def append_bc_lr_results(text):
+    """Update research accounting and insert the verified shared-BC learning-rate study and available diagnostics."""
     evidence=load_final_evidence()
     if evidence is None:return text
     s=evidence['summary'];t=evidence['triple']

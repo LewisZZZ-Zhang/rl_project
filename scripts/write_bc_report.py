@@ -12,15 +12,18 @@ FORMAL_COMMIT = '6c1ea645eaa8cd73b11d73f45f8f79b2be626fc7'
 
 
 def sha(path):
+    """Return the SHA256 hexadecimal digest of the artifact bytes at path."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def require(condition, reason):
+    """Raise ValueError with the supplied message when the evidence condition is false."""
     if not condition:
         raise ValueError(reason)
 
 
 def load_final_evidence(base=None):
+    """Validate the complete BC/PPO archive, paired results, and optional post-hoc illustration, or return None if absent."""
     base = Path(base) if base is not None else ROOT/'doc/results/bc_initialization/final'
     if not base.exists(): return None
     hashes = json.loads((base/'archive_sha256.json').read_text())
@@ -28,7 +31,9 @@ def load_final_evidence(base=None):
             'Incomplete BC archive hash coverage')
     for name,digest in hashes.items():
         require(sha(base/name) == digest,'Changed BC archive: '+name)
-    def read(name): return json.loads((base/name).read_text())
+    def read(name):
+        """Decode a JSON artifact relative to the selected BC/PPO archive directory."""
+        return json.loads((base/name).read_text())
     summary = read('audit/summary.json'); cfg = summary['config']; campaign = read('campaign_status.json')
     backup = read('backup_verified.json'); primary = read('comparison/comparison.json'); triple = read('bc_comparison/comparison.json')
     config_path = ROOT/'configs/native-5090/bc-initialization/formal.json'
@@ -102,6 +107,7 @@ def load_final_evidence(base=None):
 
 
 def append_bc_results(text):
+    """Update research accounting and insert the complete BC/PPO contribution study with separately labeled extra illustration."""
     evidence = load_final_evidence()
     if evidence is None: return text
     summary = evidence['summary']; triple = evidence['triple']

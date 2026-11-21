@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def append_bowl_results(text):
+    """Insert the audited historical short/long-bowl progression and update cumulative research counts."""
     base = ROOT / 'doc/results/kl_bowl'
     if not (base / 'long/audit/summary.json').exists():
         return text

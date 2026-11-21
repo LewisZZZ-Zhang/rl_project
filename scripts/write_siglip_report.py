@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def append_siglip_results(text):
+    """Append the completed frozen-SigLIP comparison, behavior summaries, and next-step context."""
     base = ROOT / 'doc/results/siglip/final'
     summary_path = base / 'audit/summary.json'
     if not summary_path.exists():

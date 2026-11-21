@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def append_gsde_results(text):
+    """Validate final gSDE evidence and append the exploration comparison, diagnostics, and cost ledger."""
     base = ROOT/'doc/results/gsde/final'
     summary_path = base/'audit/summary.json'
     if not summary_path.exists():

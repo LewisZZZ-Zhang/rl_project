@@ -7,11 +7,16 @@ from pathlib import Path
 import time
 
 
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def read(p):return json.loads(p.read_text())
+def sha(p):
+    """Return the SHA256 hexadecimal digest of the file bytes at p."""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):
+    """Decode the JSON artifact at p."""
+    return json.loads(p.read_text())
 
 
 def analyze(stage):
+    """Summarize completed four-worker training by episode-end quartile and retain all scheduled validation groups."""
     summary=read(stage/'audit/summary.json');cfg=summary['config']
     if read(stage/'status.json')['phase']!='complete' or cfg['envs']!=4:raise ValueError('Require a completed four-environment stage')
     width=cfg['steps']//4
@@ -49,6 +54,7 @@ def analyze(stage):
 
 
 def main():
+    """Parse a completed stage and new output directory, then save the offline learning-progress analysis."""
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stage',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     result=analyze(args.stage);args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'summary.json').write_text(json.dumps(dict(result,verified_at=time.time()),indent=2)+'\n')

@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def append_grasp_results(text):
+    """Append the completed grasp-and-clearance reward comparison and its behavior discussion."""
     base = ROOT / 'doc/results/grasp_clearance/final'
     if not (base / 'audit/summary.json').exists():
         return text

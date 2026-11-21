@@ -103,6 +103,7 @@ def main():
     assert data['training_runs'] == 47 and data['training_steps'] == 23435264 and data['video_count'] == 147
     records = data['seeds']
     def group(name):
+        """Select the archived run records belonging to the named experimental stage."""
         return [x for x in records if x['stage'] == name]
     expected_rates = {
         'course_ab': [1, 1, 1, 1, 1, .8, .1, 0, 1, .9],
@@ -116,11 +117,14 @@ def main():
                  'bowl_visual_shaped_short', 'bowl_visual_shaped_long'):
         assert [r['final_success_rate'] for r in group(name)] == [0, 0, 0]
     def rates(name):
+        """Format the selected stage final per-seed success percentages in their recorded order."""
         return ' / '.join(f"{100*x['final_success_rate']:.0f}%" for x in group(name))
     def mean_sd(name):
+        """Format the selected stage across-seed mean and sample standard deviation in percentage points."""
         values = [100*x['final_success_rate'] for x in group(name)]
         return f'{statistics.mean(values):.1f} ± {statistics.stdev(values):.1f}'
     def fig(path, title):
+        """Return Markdown for a figure under the native-platform replication results directory."""
         return f'\n![{title}](results/native_5090_rebaseline/{path})\n'
     text = '''# PPO 在机器人操作中的学习边界：5090 平台复现
 
