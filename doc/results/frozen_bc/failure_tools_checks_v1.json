@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "archive_sha256": "da8dd839e56bc4f9a1160e5a0e65242360f5857e72fa8a87db0e79b638b073db",
+  "source_sha256": "0399cd050bdf7085a9533be8602cdcd88f800c1e6ad178753b580d77d5811682",
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "artifacts": {
+    "summary.json": "d38353270fc2d24877c6a4cb46fbb2e07e583216ef9b85cab9bd757a2048dc1d",
+    "failure_stages.pdf": "18d6e3571e343d562b41fd368ea70d7d1811b79e5f88d8324261ae29119c00e0",
+    "failure_stages.png": "bcf98bd882ebf647c83603e934a97013f882a6ac26c3f1c6c92e8f2ba990c8c9",
+    "README.md": "aa2caa157cd70d971d53e1b9d80d8d3bf5abef1319c20e0f213312912feffa8a"
+  },
+  "human_visual_review": false,
+  "unique_episodes": 180,
+  "groups": 6,
+  "stage_counts_sum_to_30": true,
+  "pdf_pages": 1,
+  "validation_directory": "outputs/frozen_bc/failure_diagnosis_validation_v2"
+}
