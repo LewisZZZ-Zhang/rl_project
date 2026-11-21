@@ -1,0 +1,18 @@
+{
+  "pid": 2995976,
+  "start_ticks": 54524801,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/finish_frozen_reward_stage.py",
+    "--stage",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/formal",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/formal_finish",
+    "--launch",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/formal_launch_v1.json",
+    "--config",
+    "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward/formal.json"
+  ],
+  "started_at": 1795223620.9794664,
+  "project_commit": "feb25f28be037731dcff7b86adcb4e10c05b8f8c"
+}

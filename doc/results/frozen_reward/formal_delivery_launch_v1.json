@@ -1,0 +1,12 @@
+{
+  "pid": 2995980,
+  "start_ticks": 54524851,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/finalize_frozen_reward_formal.py",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/formal_delivery"
+  ],
+  "started_at": 1795223621.4805803,
+  "project_commit": "feb25f28be037731dcff7b86adcb4e10c05b8f8c"
+}

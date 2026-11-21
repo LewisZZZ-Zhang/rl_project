@@ -1,0 +1,12 @@
+{
+  "pid": 2995988,
+  "start_ticks": 54524901,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/monitor_frozen_reward_campaign.py",
+    "--output",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/scheduled_monitor_v1"
+  ],
+  "started_at": 1795223621.9815862,
+  "project_commit": "feb25f28be037731dcff7b86adcb4e10c05b8f8c"
+}
