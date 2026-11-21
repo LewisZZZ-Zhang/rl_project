@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "verified_at": 1795244221.4833977,
+  "scope": "Actual startup identities, saved manifests and source hashes; no training curves inspected",
+  "project_commit": "1ac022d68e819ea47da32a69ea4770c1a26f9190",
+  "config_sha256": "7c5bc11db081306c49d57fed94d58ee9abbed3b53ab5c05133ff9f4d13d46b90",
+  "seeds": [
+    {
+      "seed": 701,
+      "pid": 3194238,
+      "start_ticks": 56573738,
+      "live": true,
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python -m rl_project.frozen_reward_budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/formal.json --seed 701 --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal/runs/seed701 ",
+      "project_commit": "1ac022d68e819ea47da32a69ea4770c1a26f9190",
+      "project_dirty": false,
+      "manifest_sha256": "832dbe2de416e038f9973cc885e1fd17a5b82399f2e18ca8cb1b7d6fb3b012a9",
+      "frozen_source_files_verified": 25
+    },
+    {
+      "seed": 702,
+      "pid": 3194239,
+      "start_ticks": 56573738,
+      "live": true,
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python -m rl_project.frozen_reward_budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/formal.json --seed 702 --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal/runs/seed702 ",
+      "project_commit": "1ac022d68e819ea47da32a69ea4770c1a26f9190",
+      "project_dirty": false,
+      "manifest_sha256": "7ed7b0bd15b6bd29d40b0f570f9c71ca01370e1cd6d6f9d5ac5199eb1b0b8c4a",
+      "frozen_source_files_verified": 25
+    },
+    {
+      "seed": 703,
+      "pid": 3194240,
+      "start_ticks": 56573739,
+      "live": true,
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python -m rl_project.frozen_reward_budget_train --config /home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/formal.json --seed 703 --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal/runs/seed703 ",
+      "project_commit": "1ac022d68e819ea47da32a69ea4770c1a26f9190",
+      "project_dirty": false,
+      "manifest_sha256": "b0c6bb8c2fbd9633560dc4fc8ec5119d7348b6aa5eeee7196273765ea04ada08",
+      "frozen_source_files_verified": 25
+    }
+  ],
+  "controllers": [
+    {
+      "name": "formal",
+      "pid": 3194221,
+      "start_ticks": 56573573,
+      "live": true,
+      "command": "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python scripts/run_frozen_reward_budget_stage.py --config /home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/formal.json --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal "
+    },
+    {
+      "name": "formal_finish",
+      "pid": 3194242,
+      "start_ticks": 56573753,
+      "live": true,
+      "command": "/usr/bin/python3 scripts/finish_frozen_reward_budget_stage.py --stage /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal_finish --launch /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal_launch_v1.json --config /home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/formal.json "
+    },
+    {
+      "name": "formal_delivery",
+      "pid": 3194245,
+      "start_ticks": 56573773,
+      "live": true,
+      "command": "/usr/bin/python3 scripts/finalize_frozen_reward_budget_formal.py --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/formal_delivery "
+    },
+    {
+      "name": "scheduled_monitor",
+      "pid": 3194253,
+      "start_ticks": 56573793,
+      "live": true,
+      "command": "/usr/bin/python3 scripts/monitor_frozen_reward_budget_campaign.py --output /home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/scheduled_monitor_v1 "
+    }
+  ],
+  "schedule": {
+    "interval_seconds": 1800,
+    "started_at": 1795244108.6983905,
+    "next_training_check_at": 1795245908.6983905,
+    "training_launch_sha256": "38edfc264dcd59345264264cfcd844bc2ab1ca24d054f5c2d90f863b7adce831"
+  },
+  "steps_per_seed": 4014080,
+  "new_ppo_transitions_planned": 12042240,
+  "formal_result_available": false
+}
