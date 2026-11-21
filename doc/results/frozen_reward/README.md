@@ -13,3 +13,14 @@
 
 
 [出版物工具检查](publication_tools_checks_v1.json)使用真实工程数据在隔离目录验证26页展示稿和76格矩阵。已发布正式文件保持不变；方法19在没有完整正式归档时不显示最终分数。
+
+
+[跨奖励失败配对工具检查](paired_failure_tools_checks_v1.json)已通过实际工程归档：180对唯一seed／初态／策略／动作模式，60对共享BC完整轨迹一致；六组配对表与原生成败计数吻合，PNG非空和单页PDF文字检查通过。正式归档完成后，执行：
+
+```bash
+.runtime/envs/rl-siglip-5090/bin/python scripts/compare_frozen_reward_failures.py \
+  --archive doc/results/frozen_reward/final \
+  --output doc/results/frozen_reward/paired_failure_diagnosis
+```
+
+输出包含全部初态CSV、逐轨迹摘要及塑形／稀疏失败阶段矩阵。只读取存量轨迹，0新增模拟动作、0梯度更新。阶段不是有序优劣评分，仍须以原生成功和全部固定最终模型判定结果；工程分数不纳入研究。此独立分析在正式交付后运行，不修改当前冻结的训练或交付脚本。

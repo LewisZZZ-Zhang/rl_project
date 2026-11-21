@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "actual_episode_pairs": 180,
+  "shared_bc_exact_trajectory_pairs": 60,
+  "conditions": 6,
+  "archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+  "parent_archive_sha256": "da8dd839e56bc4f9a1160e5a0e65242360f5857e72fa8a87db0e79b638b073db",
+  "engineering_rejected_as_formal": true,
+  "csv_matches_native_outcomes": true,
+  "plot_nonblank": true,
+  "pdf_pages": 1,
+  "pdf_labels_checked": true,
+  "human_visual_review": false,
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "dependencies_sha256": {
+    "scripts/compare_frozen_reward_failures.py": "c1e5cee6a004361733d26c67d2e1688fe27c351a7a2fcb28855bc8884ff6f18e",
+    "scripts/diagnose_frozen_reward_failures.py": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+    "scripts/write_frozen_reward_report.py": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+    "scripts/write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd"
+  },
+  "check_script_sha256": "b512d79c555f4571c86704b342b96e745df7a3bec7bc66487a48c9db91268ef2",
+  "artifacts": {
+    "summary.json": "7ddc8137d60920a5b1e716caa579918a2374eba9d78957072fae399f73182759",
+    "paired_states.csv": "02e21aec5e0af2b2c4f91d53608a577bd05e54ea1aa9e0caf9b563320c709f8f",
+    "README.md": "2869226e022146b738ee0dbf8a58479ebc28c327b7bc48256336ca11a62ff69c",
+    "paired_failure_stages.pdf": "4124f42bc96af6b384d398cc6d2ad53a520c3d8ff84837702ed6c2d137cf196f",
+    "paired_failure_stages.png": "450a7a45cd4ce1aee1534ce2782f08362f079f766e24c9605e1abd2b1ce346a1",
+    "verification.json": "5ba7facdbc7f3933ed816d6ab3fd630b8fa2d42a77ba4d28e47f6f3511618acc"
+  }
+}
