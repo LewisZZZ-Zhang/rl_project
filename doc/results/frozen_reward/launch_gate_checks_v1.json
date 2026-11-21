@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "positive": {
+    "passed": true,
+    "archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+    "formal_config_sha256": "d9f5e09b2e7fd70c11ac5230c921233812a113eab46205204be36fbfc8d352b3",
+    "gate_source_sha256": "cb67742fc0b63e9c69a1f80bfd8a73f1ae2c9c47800dd9512817d2bcf41f45db",
+    "reuse_proof_sha256": "54549e18aa460ff69fe165a8ee83fcc1f115a1c93af46798de89e9589eca28f5",
+    "transition_proof_sha256": "a56382f9d5aa8a1745e3205c21d8beb04b2a0089a183e85ccc1520b723b7f3a0",
+    "actual_inventory_files": 725,
+    "actual_protected_artifacts": 25
+  },
+  "negative_cases": [
+    {
+      "name": "missing_complete_archive",
+      "rejected": true,
+      "reason": "Complete sparse engineering archive is required"
+    },
+    {
+      "name": "missing_repeat_pair",
+      "rejected": true,
+      "reason": "Incomplete independent replay/media gate"
+    },
+    {
+      "name": "missing_raw_video",
+      "rejected": true,
+      "reason": "Incomplete independent replay/media gate"
+    },
+    {
+      "name": "missing_reward_demo",
+      "rejected": true,
+      "reason": "Incomplete independent replay/media gate"
+    },
+    {
+      "name": "unmatched_supervision",
+      "rejected": true,
+      "reason": "Matched supervision ledger differs"
+    },
+    {
+      "name": "unexpected_new_bc_fit",
+      "rejected": true,
+      "reason": "Engineering initialization/interaction budget differs"
+    },
+    {
+      "name": "changed_actual_initializer",
+      "rejected": true,
+      "reason": "Actual model or normalization changed: outputs/frozen_reward/engineering_recovery_v1/sparse/runs/seed997/bc_model.zip"
+    },
+    {
+      "name": "changed_seed",
+      "rejected": true,
+      "reason": "Frozen reward-ablation protocol changed"
+    },
+    {
+      "name": "changed_budget",
+      "rejected": true,
+      "reason": "Frozen reward-ablation protocol changed"
+    },
+    {
+      "name": "changed_visual_input",
+      "rejected": true,
+      "reason": "Frozen reward-ablation protocol changed"
+    },
+    {
+      "name": "missing_physical_reward_check",
+      "rejected": true,
+      "reason": "Missing reward-transition proof"
+    }
+  ],
+  "gate_source_sha256": "cb67742fc0b63e9c69a1f80bfd8a73f1ae2c9c47800dd9512817d2bcf41f45db",
+  "check_source_sha256": "d093b7dae43f4bd32cfc98d70740b3c85c2b796d94f175b5f1e21deaa0e8031d",
+  "verified_at": 1795223437.4604442,
+  "isolation": "Negative probes alter function reads or digest results in this process only; real source and evidence files remain unchanged."
+}

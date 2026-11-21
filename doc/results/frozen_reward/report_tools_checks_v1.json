@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "source_sha256": "70c5f8cc411867fd20b9a4553ad9b7bb6858e6bc6148c41e9176c40d5eb3d28e",
+  "report_source_sha256": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+  "engineering_archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+  "parent_archive_sha256": "da8dd839e56bc4f9a1160e5a0e65242360f5857e72fa8a87db0e79b638b073db",
+  "comparison_conditions": 5,
+  "paired_initial_states": 30,
+  "artifacts": [
+    {
+      "file": "learning_curves.png",
+      "dimensions": [
+        2160,
+        666
+      ],
+      "nonblank": true
+    },
+    {
+      "file": "final_comparison.pdf",
+      "pages": 1,
+      "text_checked": true
+    },
+    {
+      "file": "learning_curves.pdf",
+      "pages": 1,
+      "text_checked": true
+    },
+    {
+      "file": "final_comparison.png",
+      "dimensions": [
+        1800,
+        864
+      ],
+      "nonblank": true
+    }
+  ],
+  "engineering_as_formal_rejected": "Wrong result scope",
+  "report_verification_sha256": "895c8ba30926fa7d5ee542933cfc654428c0dcdd5077f90bee7478c459c87b69",
+  "human_visual_review": false
+}

@@ -1,0 +1,357 @@
+{
+  "passed": true,
+  "seed": 997,
+  "initial_state_id": 30,
+  "demos": [
+    {
+      "name": "bc_to_ppo",
+      "title": "BC initialization and online learning",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Initial BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.mp4",
+          "video_sha256": "340a5eea095fb791c581b8c5b7c266e29e0a79de85e276c7c319367c4a062455",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.json",
+          "trace_sha256": "5968d3048f34a286233675a915617cfe7122c36cf7d5d69fbe435963766b534a",
+          "model_sha256": "1465b0102f43afce6fd7f67a49c44daa3bd8e02f1a6b67aa1dee2b283bbd991a",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "PPO + BC final",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "2b0684314fd66fb0e3ec96f0c5c0871ee02f4be09c4818a8c7bf5703a3cc13ed",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "matched_supervision",
+      "title": "Equal demonstration exposure",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "PPO + BC final",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Matched pure BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/pure_bc_deterministic_state30_repeat0.mp4",
+          "video_sha256": "b9a38e4822b6855b939bac29270a51abfc62aff10146637b0876ebdc041091f9",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/pure_bc_deterministic_state30_repeat0.json",
+          "trace_sha256": "72d70a9f5bd7690f6c1808e2ebe26479317c942062577017efe8c3c39230d0e5",
+          "model_sha256": "616dfa79a9c820cc81616d60fd10e2f64fbe6c5209e8895f5e31848b6a2b0adf",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "1d445133bd20db8841f64449024f678bbb3248512dbe47c668a0d16eb597b30c",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "bc_to_pure",
+      "title": "Initial and continued imitation",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Initial BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.mp4",
+          "video_sha256": "340a5eea095fb791c581b8c5b7c266e29e0a79de85e276c7c319367c4a062455",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.json",
+          "trace_sha256": "5968d3048f34a286233675a915617cfe7122c36cf7d5d69fbe435963766b534a",
+          "model_sha256": "1465b0102f43afce6fd7f67a49c44daa3bd8e02f1a6b67aa1dee2b283bbd991a",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Matched pure BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/pure_bc_deterministic_state30_repeat0.mp4",
+          "video_sha256": "b9a38e4822b6855b939bac29270a51abfc62aff10146637b0876ebdc041091f9",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/pure_bc_deterministic_state30_repeat0.json",
+          "trace_sha256": "72d70a9f5bd7690f6c1808e2ebe26479317c942062577017efe8c3c39230d0e5",
+          "model_sha256": "616dfa79a9c820cc81616d60fd10e2f64fbe6c5209e8895f5e31848b6a2b0adf",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "a5ee971990e2387d1f0c192ad249fd3dc8da094a6166421d517cdba2cbbb879c",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "progress",
+      "title": "Fixed checkpoint learning progression",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Initial BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.mp4",
+          "video_sha256": "340a5eea095fb791c581b8c5b7c266e29e0a79de85e276c7c319367c4a062455",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/bc_deterministic_state30_repeat0.json",
+          "trace_sha256": "5968d3048f34a286233675a915617cfe7122c36cf7d5d69fbe435963766b534a",
+          "model_sha256": "1465b0102f43afce6fd7f67a49c44daa3bd8e02f1a6b67aa1dee2b283bbd991a",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "1,024 pre-update",
+          "video": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_deterministic_state30.mp4",
+          "video_sha256": "d78103a1d6967d1efb2dcfe5022c0ec83ba2eb27924bf4d3eb26c13078db399e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_deterministic_state30.json",
+          "trace_sha256": "61fbf2113367a440bc0608f82be86492c397f0c47f08e7c0ba884406c7af2fbe",
+          "model_sha256": "70479b3c2e79877466e5243c0bef2d4cb77448e7ae01929860582dc12cf4aeab",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "PPO + BC final",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "0e7973244d61dfb8c808c3add2ce13c01184157b88210a6f04b146945e13d48e",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "final_actions",
+      "title": "Same final policy: deterministic vs sampled",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "PPO + BC final",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Sampled | fixed RNG",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.mp4",
+          "video_sha256": "b9f99b23f6a6e0c88ac64d2a55cbfe3cb1f734757d41c1eb1b4ed1b3b8aee026",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.json",
+          "trace_sha256": "77079d79628ced7172d51983f971ccc47b533e35b266dd7765b800a58f9b4e1c",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "6a61b90bc1440c1d63502e57a01b0e5f7b9f2d3a95ddbbc60f6cd6c76ecac39e",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "actions_1024",
+      "title": "Same 1,024-step policy: action modes",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Deterministic",
+          "video": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_deterministic_state30.mp4",
+          "video_sha256": "d78103a1d6967d1efb2dcfe5022c0ec83ba2eb27924bf4d3eb26c13078db399e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_deterministic_state30.json",
+          "trace_sha256": "61fbf2113367a440bc0608f82be86492c397f0c47f08e7c0ba884406c7af2fbe",
+          "model_sha256": "70479b3c2e79877466e5243c0bef2d4cb77448e7ae01929860582dc12cf4aeab",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Sampled | fixed RNG",
+          "video": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_sampled_state30.mp4",
+          "video_sha256": "3b9d6b59f58400b7adb1007c7dd21fba2dcef213aaecb8c938eb47e800d17c4f",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/progress_videos/step1024_sampled_state30.json",
+          "trace_sha256": "43772778c4f52efc3dcbbda7bcdecbef50f99d0fd0776e808bccd6442c7a0622",
+          "model_sha256": "70479b3c2e79877466e5243c0bef2d4cb77448e7ae01929860582dc12cf4aeab",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "42c8a16c30788410100bb9588c5022eb7f4e603faadf09948a5fbca5c3a0deb1",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "reward_deterministic",
+      "title": "Same BC initialization: reward ablation (deterministic)",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Shaped reward | same BC",
+          "video": "outputs/frozen_bc/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "c685661e535164fe308e87c40556076e0949eb6f79b8dd44667c260d78885737",
+          "trace": "outputs/frozen_bc/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "819a63dd80a37bb8610c6574782ca18fa98209ee9f894e80e1ed21e783fb4e0c",
+          "model_sha256": "b0516dd9c32c0af7f9d678d1faaabc90480134ac7a9b29c36aff516fee20e691",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Native sparse reward | same BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.mp4",
+          "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_deterministic_state30_repeat0.json",
+          "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "494da896d1774383ff9472fafaaa8b21fd4717acac43b0311871101d608e01e9",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    },
+    {
+      "name": "reward_sampled",
+      "title": "Same BC initialization: reward ablation (sampled)",
+      "seed": 997,
+      "initial_state_id": 30,
+      "frames": 251,
+      "fps": 20,
+      "sources": [
+        {
+          "label": "Shaped reward | same BC",
+          "video": "outputs/frozen_bc/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.mp4",
+          "video_sha256": "c60708c77f53fe0b9fc38504575ca4793abb8f7c8c02a12862737c7a4d256d61",
+          "trace": "outputs/frozen_bc/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.json",
+          "trace_sha256": "f81b943a2f07725e622cfcd769b2df844ab5da045327739b7206e3166e4a5ebc",
+          "model_sha256": "b0516dd9c32c0af7f9d678d1faaabc90480134ac7a9b29c36aff516fee20e691",
+          "frames": 251,
+          "success": false
+        },
+        {
+          "label": "Native sparse reward | same BC",
+          "video": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.mp4",
+          "video_sha256": "b9f99b23f6a6e0c88ac64d2a55cbfe3cb1f734757d41c1eb1b4ed1b3b8aee026",
+          "trace": "outputs/frozen_reward/engineering_finish_v1/replays_seed997/ppo_sampled_state30_repeat0.json",
+          "trace_sha256": "77079d79628ced7172d51983f971ccc47b533e35b266dd7765b800a58f9b4e1c",
+          "model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "frames": 251,
+          "success": false
+        }
+      ],
+      "sha256": "45b3ef827851fd3b82400a66b7db0646e3a9ff8124e53b0c9f3c2a3504bf39e1",
+      "initial_physical_measurements_equal": true,
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "display_panel_shape": [
+        360,
+        480
+      ],
+      "note": "Panels resize display videos only. The recorded policies used native224 plus the shared frozen encoder. No claim of useful exploration from motion alone."
+    }
+  ],
+  "source_sha256": "118d1b0dd5cf00ea8d66856790cc75a9cba7907c951577f891bb7f9d71b658a7",
+  "compose_source_sha256": "201f159e679b47de942fe57e68fd70fa0661480beed6c8a437d2c428d3784aa9",
+  "historical_replay_verification": "outputs/frozen_bc/engineering_finish_v1/replays_seed997/verification.json",
+  "historical_replay_verification_sha256": "7e8fa0c73bf032af720b48509ceee0981daf83f39d403a07d77cd564806222ac"
+}

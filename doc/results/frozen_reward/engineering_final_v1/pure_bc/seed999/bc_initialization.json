@@ -1,0 +1,132 @@
+{
+  "gradient_steps": 10000,
+  "batch_size": 256,
+  "training_samples": 6369,
+  "development_samples": 0,
+  "metrics": [
+    {
+      "gradient_steps": 0,
+      "training": {
+        "nll": 7.041085294584854,
+        "action_mse": 0.1738615921383641
+      },
+      "development": null,
+      "action_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "gradient_steps": 100,
+      "training": {
+        "nll": 6.269351278225094,
+        "action_mse": 0.017048819176380597
+      },
+      "development": null,
+      "action_std": [
+        0.9692808985710144,
+        0.9693678617477417,
+        0.9690106511116028,
+        0.9693880081176758,
+        0.9693869352340698,
+        0.9692237377166748,
+        0.9608340263366699
+      ]
+    },
+    {
+      "gradient_steps": 500,
+      "training": {
+        "nll": 5.333972031887855,
+        "action_mse": 0.0037319041024685877
+      },
+      "development": null,
+      "action_std": [
+        0.8544856309890747,
+        0.8546736836433411,
+        0.8527209162712097,
+        0.855334997177124,
+        0.8553194403648376,
+        0.8547824621200562,
+        0.8404941558837891
+      ]
+    },
+    {
+      "gradient_steps": 10000,
+      "training": {
+        "nll": -9.682756488337063,
+        "action_mse": 7.913498427643925e-06
+      },
+      "development": null,
+      "action_std": [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612
+      ]
+    }
+  ],
+  "value_heads_unchanged": true,
+  "ppo_optimizer_empty": true,
+  "ppo_transitions": 0,
+  "norm_observation_count": 6369.0001,
+  "shared_camera_projections_trained": true,
+  "pretrained_visual_backbone_frozen": true,
+  "initial_critic_heads_sha256": "d8c5515ad5ab20a4d8422fab9b0135595072c5ea2751c862a28fcf8d5c8532bd",
+  "bc_critic_heads_sha256": "d8c5515ad5ab20a4d8422fab9b0135595072c5ea2751c862a28fcf8d5c8532bd",
+  "initial_policy_tensor_sha256": "d8f37b1413594b4d97eee58d7457d3b577835e5e3b840da8e9bf27a713f70082",
+  "bc_policy_tensor_sha256": "c3469f9605438925c45c3b6724d76c9602b16b69ee9fec1d5421deaf656a0770",
+  "model_sha256": "e016b92aa648ef3a50a295f5aa1bcfc1bbb0e40fad617565438e986f850a9d14",
+  "normalization_sha256": "9064f6f41adbf57fe1999d2d428ab7ee899254381551cea5b2177d15b9c6fb6e",
+  "source_dataset_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+  "selected_state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29
+  ],
+  "action_std": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612
+  ],
+  "seconds": 24.38345456123352,
+  "new_initialization_updates": 10000,
+  "validation_sha256": "4857e54910e2935dba6cd1e26665bcb19418c3923e2c5e612e0da1e4d314d046"
+}
