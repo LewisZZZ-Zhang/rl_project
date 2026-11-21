@@ -1,0 +1,17 @@
+{
+  "source_run": "outputs/frozen_bc/libero_preflight_v1/runs/seed998",
+  "copied_files_sha256": {
+    "bc_model.zip": "134e81860a06c8da51bcd8d314deecb2872542d41286be48d5245002b985e451",
+    "bc_vecnormalize.pkl": "e724bfef9bc086da30ea7f2f6dbba16ec4ccd22bc6bff606e98f76c5974c67c1",
+    "bc_optimizer.pt": "20d43fc0a78ed79df27120e77eaf0d5f003a7cca11163cd96a2f31c8c2ca0c23",
+    "bc_initialization.json": "a15ccbad69ce32d97eb5c3c71aff79aedcf9e3a51d4b9818965caff9308f2dc2",
+    "bc_validation.csv": "7e63c0e6b86da0ae303ebf87e8da86c9be586947fca970aa912251542d5a4947",
+    "bc_metrics.jsonl": "e0a4447fe15daad90e05c068806fd5b4f1f170a9b06d8822f9151546d67d6791"
+  },
+  "initial_policy_tensor_sha256": "d4c60bfcf63791d32d9422c6d1c337b55ac14d0675624097b9b63ec85b75c21c",
+  "initial_norm_count": 6369.0001,
+  "new_supervised_updates": 0,
+  "inherited_supervised_updates": 10000,
+  "ppo_optimizer_empty": true,
+  "bc_revalidation_sha256": "7e63c0e6b86da0ae303ebf87e8da86c9be586947fca970aa912251542d5a4947"
+}

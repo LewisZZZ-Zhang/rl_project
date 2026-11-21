@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source": "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/libero_preflight_v1/runs/seed997",
+  "policy_parameters_exact": true,
+  "adam_state_exact": true,
+  "state_and_return_rms_exact": true,
+  "vector_returns_not_serialized": true,
+  "episode_traces_exact": true,
+  "all_validation_exact": true,
+  "auxiliary_log_exact": true,
+  "new_initialization_updates": 0
+}

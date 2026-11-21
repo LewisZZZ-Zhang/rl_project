@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "verified_at": 1795221978.2123873,
+  "source_sha256": "ed1646b6436102282b11ade9f5bb130b89a77223e245ff7cffcca52c1d83c230",
+  "reward_module_sha256": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+  "dataset_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+  "training_initial_states": [
+    0,
+    28
+  ],
+  "episodes": [
+    {
+      "state": 0,
+      "mode": "shaped",
+      "steps": 217,
+      "success": true,
+      "truncated": false,
+      "return_value": 3.0132221279926403,
+      "images_and_states_exact": true,
+      "reward_values_exact": true,
+      "termination_exact": true,
+      "file": "state0_shaped.json",
+      "sha256": "c3da8f571d7f927816084ad374008587e84611d44776e827267e9f274eae9f62"
+    },
+    {
+      "state": 0,
+      "mode": "sparse",
+      "steps": 217,
+      "success": true,
+      "truncated": false,
+      "return_value": 1.0,
+      "images_and_states_exact": true,
+      "reward_values_exact": true,
+      "termination_exact": true,
+      "file": "state0_sparse.json",
+      "sha256": "0abc8627fbfd48000e3375ed133767e49769c4e32e18a71d4367f4c645d221e6"
+    },
+    {
+      "state": 28,
+      "mode": "shaped",
+      "steps": 250,
+      "success": false,
+      "truncated": true,
+      "return_value": 2.13437325442218,
+      "images_and_states_exact": true,
+      "reward_values_exact": true,
+      "termination_exact": true,
+      "file": "state28_shaped.json",
+      "sha256": "4b9bf439b420a1afaac05efb55521cd99a1d14b7e3be784224d6c2e2b3b4f945"
+    },
+    {
+      "state": 28,
+      "mode": "sparse",
+      "steps": 250,
+      "success": false,
+      "truncated": true,
+      "return_value": 0.0,
+      "images_and_states_exact": true,
+      "reward_values_exact": true,
+      "termination_exact": true,
+      "file": "state28_sparse.json",
+      "sha256": "355385808777c8e7809195bc8a5d57172a7ddc4289a446122bb047656e0a255a"
+    }
+  ],
+  "vector_checks": [
+    {
+      "mode": "shaped",
+      "time_limit_truncated": true,
+      "terminal_observation_preserved": true
+    },
+    {
+      "mode": "sparse",
+      "time_limit_truncated": true,
+      "terminal_observation_preserved": true
+    }
+  ],
+  "physical_action_steps": 936,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "limitation": "Engineering transition checks; not research success scores or full formal launch gate"
+}

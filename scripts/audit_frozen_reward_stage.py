@@ -120,7 +120,9 @@ def verify_shaped_equivalence(run,source):
     for attr in ('mean','var','count'):
         require(equal_nested(getattr(x.obs_rms['state'],attr),getattr(y.obs_rms['state'],attr)),'State RMS diverged')
         require(equal_nested(getattr(x.ret_rms,attr),getattr(y.ret_rms,attr)),'Return RMS diverged')
-    require(equal_nested(x.returns,y.returns),'Vector return accumulators diverged')
+    # VecNormalize.__getstate__ intentionally removes live per-env returns.
+    # Compare persisted ret_rms above; do not query detached wrapper fallback.
+    require('returns' not in vars(x) and 'returns' not in vars(y),'Unexpected serialized return accumulator')
     for name in ('validation.csv',*[f'train_{i}.monitor.csv' for i in range(4)]):
         def rows(path):
             with path.open() as stream:return [{k:v for k,v in row.items() if k!='t'} for row in csv.DictReader(line for line in stream if not line.startswith('#'))]
@@ -128,7 +130,7 @@ def verify_shaped_equivalence(run,source):
     require((run/'auxiliary_batches.jsonl').read_bytes()==(source/'auxiliary_batches.jsonl').read_bytes(),'Shaped auxiliary sampling or gradients diverged')
     (run/'shaped_equivalence.json').write_text(json.dumps(dict(passed=True,source=str(source),
         policy_parameters_exact=True,adam_state_exact=True,state_and_return_rms_exact=True,
-        episode_traces_exact=True,all_validation_exact=True,auxiliary_log_exact=True,new_initialization_updates=0),indent=2)+'\n')
+        vector_returns_not_serialized=True,episode_traces_exact=True,all_validation_exact=True,auxiliary_log_exact=True,new_initialization_updates=0),indent=2)+'\n')
 
 
 def main():

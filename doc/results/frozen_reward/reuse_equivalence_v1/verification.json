@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "seeds": [
+    {
+      "seed": 997,
+      "model_sha256": "83ea6f154dd07ab2ef52ae0cf3da429a10aa33cabf002b6fd8312a1156818efb",
+      "normalization_sha256": "80e42540268cadc0eaa2f07628adea59aa7901f658bdfce174b2564c53700c0f",
+      "auxiliary_log_sha256": "2d46ef96b17093cad581232d6065b84a3057e1550114583851a1ac80be969f74"
+    },
+    {
+      "seed": 998,
+      "model_sha256": "48e8e12a0edc957c67803d5518a1ce3bde96bde9fc19f955695ccc7d7c6268fa",
+      "normalization_sha256": "78acec1b43e4e1926e265b44a740e36635489cbb0bfed6025600a2802b243f81",
+      "auxiliary_log_sha256": "1a07816fa6fd9f9e0ea2b0cdf7030fc4af32362275a4f42a6f33b67a5298b01e"
+    },
+    {
+      "seed": 999,
+      "model_sha256": "5eae597db3833e5f301bb92b907e0da2f498c984b204dbda6aaed2409408d462",
+      "normalization_sha256": "410fa4ed9c963be75e14bd52c9344e3f710da004d80dae84453afcc2b34ddebe",
+      "auxiliary_log_sha256": "87c15ca2101784b4b9a951dda4979537c0f5624f85b48ed5e514e78550f59818"
+    }
+  ],
+  "ppo_transitions": 6144,
+  "new_initialization_updates": 0,
+  "training_source_sha256": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+  "audit_source_sha256": "571d41a7699f8be45b7a5b440a722a7b1bec4c00e313a625774edac7331eefaa",
+  "initial_audit_error": "Queried nonserialized VecNormalize.returns; fixed offline auditor only, no training rerun",
+  "actual_reaudit_summary_sha256": "27567fbddc49c0aec1bab34de36f24122812301fbda0b92fdc5dcb98c6d35da3",
+  "storage_scope": "single host; original runs unchanged",
+  "limitation": "Training equivalence check; not complete formal launch gate"
+}

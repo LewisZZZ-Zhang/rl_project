@@ -1,0 +1,46 @@
+{
+  "phase": "error",
+  "pid": 2967075,
+  "started_at": 1795221712.435595,
+  "completed": [
+    {
+      "phase": "shaped_training",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_frozen_reward_stage.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward/shaped-smoke.json",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/engineering_v1/shaped"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "shaped_audit",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/audit_frozen_reward_stage.py",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward/shaped-smoke.json",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/engineering_v1/shaped",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward/engineering_v1/shaped/audit"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "active_pid": null,
+  "source_sha256": {
+    "src/rl_project/frozen_reward_train.py": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+    "scripts/run_frozen_reward_stage.py": "a37e7ae03444d8d35ce0d1516feddcd60881204213b9b09be41dc16b81648ea3",
+    "scripts/audit_frozen_reward_stage.py": "a5cb18b4c4cd6b76be32513c72950d5b5a7511ebbe96af4a3639b083539eab84",
+    "scripts/check_frozen_reward_engineering.py": "4886b76698f9a6a94c3b0124b73d82814a3aa4c30474094877e0d355a67a4baa",
+    "configs/native-5090/frozen-siglip-reward/shaped-smoke.json": "2746f63c788bc7bf195b91c2273440ffdfe1c0f269df5edb774e0e0c8d24eaa5",
+    "configs/native-5090/frozen-siglip-reward/sparse-smoke.json": "3368a75a3fee629c29e88004cd653c804561663f7a5e97c9bc8f7f141c8680be"
+  },
+  "project_commit": "b86aa77b30f46df3ee467a69503a80bcddb497cc",
+  "active_start_ticks": 54365885,
+  "error": "Engineering phase failed: shaped_audit",
+  "ended_at": 1795222034.5182285
+}

@@ -14,7 +14,7 @@ from rl_project.frozen_bc_inputs import require, sha
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--shaped-stage',type=Path);args=ap.parse_args()
     require(not subprocess.check_output(['git','status','--porcelain']).strip(),'Commit engineering sources first')
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     dependencies=['src/rl_project/frozen_reward_train.py','scripts/run_frozen_reward_stage.py','scripts/audit_frozen_reward_stage.py',
@@ -27,7 +27,24 @@ def main():
         temp=out/'status.tmp';temp.write_text(json.dumps(state,indent=2)+'\n');temp.replace(out/'status.json')
     record()
     try:
-        for mode in ('shaped','sparse'):
+        modes=('shaped','sparse')
+        if args.shaped_stage:
+            from audit_frozen_reward_stage import audit_run
+            from rl_project.frozen_reward_train import validate_config
+            from rl_project.frozen_bc_inputs import read,load_demonstrations
+            import torch
+            torch.set_num_threads(1)
+            source=args.shaped_stage.resolve();proof=read(source/'audit/summary.json');cfg=proof['config']
+            validate_config(cfg)
+            require(proof['passed'] and proof['engineering_only'] and proof['shaped_equivalence_verified']
+                and proof['source_sha256']==sha(ROOT/'scripts/audit_frozen_reward_stage.py'),'Invalid reused engineering proof')
+            data=load_demonstrations(cfg['visual_input_contract'])
+            rows=[audit_run(source/'runs'/f'seed{s}',cfg,s,data) for s in cfg['seeds']]
+            require(rows==proof['seeds'],'Actual shaped models no longer match audit')
+            state.update(reused_shaped_stage=str(source),reused_shaped_audit_sha256=sha(source/'audit/summary.json'),
+                reused_shaped_transitions=6144)
+            record();modes=('sparse',)
+        for mode in modes:
             config=ROOT/f'configs/native-5090/frozen-siglip-reward/{mode}-smoke.json'
             stage=out/mode
             commands=[(mode+'_training',[sys.executable,'scripts/run_frozen_reward_stage.py','--config',str(config),'--output',str(stage)]),
@@ -42,7 +59,8 @@ def main():
                 state['completed'].append(dict(phase=phase,command=command,exit_code=code));state['active_pid']=None;record()
                 require(code==0,'Engineering phase failed: '+phase)
         state.update(phase='complete',ended_at=time.time(),engineering_ppo_transitions=12288,new_initialization_updates=0,
-            remaining=['Native sparse/shaped transition and timeout checks','Independent replay, matched controls and media checks','Complete formal launch gate'])
+            new_engineering_ppo_transitions=6144 if args.shaped_stage else 12288,
+            remaining=['Independent replay, matched controls and media checks','Complete formal launch gate'])
         record()
     except BaseException as error:
         state.update(phase='error',error=str(error),ended_at=time.time());record();raise
