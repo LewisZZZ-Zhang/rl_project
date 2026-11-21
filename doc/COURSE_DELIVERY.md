@@ -24,7 +24,7 @@
 - [第五批：26个配对比较函数](results/delivery_readiness/publication_docstrings_v5.json)。
 - [第六批：9个视频组装与事后选例函数](results/delivery_readiness/publication_docstrings_v6.json)。
 
-各批次均核对去除docstring后的AST一致，当前冻结流程的本地依赖与已发布成果保持原字节。工具未来重运行时来源哈希元数据会随源码变化；本次没有重新生成研究结果。文档存在性检查不等于文档质量认证，也不等同于全部课程要求已满足。当前冻结实验依赖不因盘点而修改；文档整理应保留训练时源码快照和复现证据。
+各批次均核对去除docstring后的AST一致，当前冻结流程的本地依赖与已发布成果保持原字节。工具未来重运行时来源哈希元数据会随源码变化；本次没有重新生成研究结果。[实际归档加载补查](results/delivery_readiness/archive_loading_after_docs_v1.json)确认方法18正式和方法19工程证据仍能通过当前严格加载器。文档存在性检查不等于文档质量认证，也不等同于全部课程要求已满足。当前冻结实验依赖不因盘点而修改；文档整理应保留训练时源码快照和复现证据。
 
 ## 10分钟路线
 
