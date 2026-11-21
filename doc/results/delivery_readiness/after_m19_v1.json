@@ -1,0 +1,5589 @@
+{
+  "project_commit": "44d78cadc674d9b34e6e59176c0e22ae1cdaabf7",
+  "source_sha256": {
+    "src/rl_project/__init__.py": "d7ed3a2c5424ea39b964b9cd0931e5231cd93d42a8d4944ebac61bc8e0a3e5d0",
+    "src/rl_project/aggregate.py": "9a02b714419dfdf778449962ae50681012c7a1aab3c70ac0e8184ec31d6725eb",
+    "src/rl_project/archive_study.py": "bb1e3ef9d2f407caa4ce67774943a35271d1bf6dc518bdae243691dbe5a6d601",
+    "src/rl_project/audit_reset.py": "4abf3762872a5a22d97870ecef8e131ddea4c9cb0a97a3ef75c1dd07659ac84e",
+    "src/rl_project/aux_bc_audit.py": "967131133cdb107bc4e81ff35d260d8bf6c882328f4688d6e8b44827472ab3c7",
+    "src/rl_project/aux_bc_train.py": "0220f570661ef9b17a3c8988b90fe174af641106446e05b72616f85fed87f05a",
+    "src/rl_project/bc_audit.py": "8e4bb3a2eeb54f8c1ed7a086cbbeb4fb50c690de30ff9975f3347a93e50075cf",
+    "src/rl_project/bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+    "src/rl_project/bc_lr_audit.py": "7edb1ddb02b2febd00ee9b64912ce2a41f62d9556758cebcef41ac43796f9179",
+    "src/rl_project/bc_lr_train.py": "19ecdcc5cb032a3a3a30e0139ae5a2dd4bfce5c9f73c4e9e3064b6ce4b51c861",
+    "src/rl_project/bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+    "src/rl_project/bowl_env.py": "7dbd1bbd2d003c8759ebbd5176c807b8978fd268b084ef491a21dca0694caf2d",
+    "src/rl_project/bowl_pilot.py": "41643233699fae79a21a102252780b7d6210f125eaf5c156589b16ae0d61aa3c",
+    "src/rl_project/bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+    "src/rl_project/budget_audit.py": "f1bad110b105b21b6d942480120ee3e2572445ccd089d2993b93c523fcafe020",
+    "src/rl_project/budget_gate.py": "bc9a888373cbb2ce977ea2addf5b7ffe1ec97bf241eae6fd81f11ac206ff3296",
+    "src/rl_project/budget_prefix.py": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
+    "src/rl_project/budget_train.py": "c5e21689f11dc513b90a4f6c85e79bc8795a70be87cde94af8f9fc5268a8fe85",
+    "src/rl_project/curriculum_audit.py": "90633d51c14933e2055046edad13afa75040731df2142bd646707607006712ff",
+    "src/rl_project/curriculum_env.py": "3edd5ab1e7c0351c4cfef8ec78ba62370d1bd27329ee33e4cf7228245f020439",
+    "src/rl_project/curriculum_train.py": "1836c55e59661f49b00eae80ca55a04b426ee36630162db7f67e8547eb6fa510",
+    "src/rl_project/diagnostics.py": "7f12d745a20179c70f46ed0dbac3d01e258b66072b1cd27b06cd8fd1d2119072",
+    "src/rl_project/drawer_proprio.py": "f51a1e13bc187907f76c44c22b4822ba56f22806080679d7c7510cfa7a088e8e",
+    "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+    "src/rl_project/evaluate.py": "70bdc5dd9d03eae2a13b5baa2b9684e4f3150fcd52059f73f09248ce32c03e60",
+    "src/rl_project/frozen_bc_gate.py": "f71b839ca35ebb99e006e51931a85d894420c6ddb2ebda1c776265e9b7c86a35",
+    "src/rl_project/frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+    "src/rl_project/frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+    "src/rl_project/frozen_reward_gate.py": "cb67742fc0b63e9c69a1f80bfd8a73f1ae2c9c47800dd9512817d2bcf41f45db",
+    "src/rl_project/frozen_reward_train.py": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+    "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+    "src/rl_project/grasp_clearance_train.py": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322",
+    "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "src/rl_project/grasp_pose_train.py": "1b99561572a6acfdd0491e171e70c26405cf7935da4f5020b8888ef47220ba07",
+    "src/rl_project/gsde.py": "a2aac3500080b529f53ba115f6e39662a22c402d7ea8b120423d8e9bec190019",
+    "src/rl_project/gsde_train.py": "f1002380c8c95f1d29033413d72b51fbc275ab3d51f15337a1f6bff2de8c2f62",
+    "src/rl_project/kl_bowl_train.py": "f72b4cfc949ddcc491eefd04873e6126c561de009f2ad6d42183e9516296c3d6",
+    "src/rl_project/kl_train.py": "a61ced566d46d31001e3e5e00f50a55ca139fa8614a9b8b86accf629e7f3e5fa",
+    "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+    "src/rl_project/ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+    "src/rl_project/native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "src/rl_project/paths.py": "fe048c6b714fa7947653ebb9c930c9be7aa68e31e8d01ad62ce7d3de4a548cf6",
+    "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+    "src/rl_project/preflight.py": "8f8c13474d9b11181e3928d1ae80cdeda04410ec4727eb5b5ce0b92514560127",
+    "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+    "src/rl_project/render_task.py": "579d22b137d66aeacb6021925ad86337db3d8b9ff0de8295b18df52480c25b71",
+    "src/rl_project/reward_state_train.py": "724b6409509f9a48a3f050803a8eade6b5b890f8ac7979bbfc9e03a76deaf654",
+    "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "src/rl_project/run_study.py": "be31b3ebb16b08aa445def4cf7d434de389af7236d55e940563e3e737727fc0d",
+    "src/rl_project/siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+    "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+    "src/rl_project/siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+    "src/rl_project/siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+    "src/rl_project/sparse_kl_train.py": "8277435b895f46e5a2eb5dd03c7de0c7fd29149555b4add955c5cc5f94944b48",
+    "src/rl_project/squashed_gsde.py": "11d304108777a05126b2b081d0dfac9fc2bcd59197af5dea8afe5a5e42707c14",
+    "src/rl_project/squashed_gsde_train.py": "2a11595453c30154dd593150cf5c72460c23af1ba11d9335b0799408243eb9a1",
+    "src/rl_project/summarize.py": "4dc6031a6f76d8cd0a77eda178719290062b4b70657bf9ff3a9004d3ce777ab6",
+    "src/rl_project/train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70",
+    "scripts/analyze_learning_progress.py": "bc5a174d3f3b046bde9af80e8c73201a47b457dcc8e9adcacc00541e4a3433b3",
+    "scripts/archive_aux_bc_preflight.py": "af7f59e18215e9ac00f7782f3228ab35ff8a9c33cef52ec8022d91284f44ab83",
+    "scripts/archive_aux_bc_results.py": "ec6c5708866ae1e86a991c49cd0530ef9d39bef0e2a7b59f33eaa838fce57056",
+    "scripts/archive_bc_action_noise.py": "7280a9e441a615cbed17c59a655ad7dfa35fcbaf599cdabc76c0e6186e48517d",
+    "scripts/archive_bc_lr_results.py": "2d157767da6b338ae4445a4eb4287f9b396f9325ea7ab5f7f8d13cbd6b48631f",
+    "scripts/archive_bc_preflight.py": "15673eef76bf442646588fd0590af52a33f9dce9435bbb5b2be0c6e7b50e4980",
+    "scripts/archive_bc_results.py": "ac49e0a5a85ec2fb63f7bbeb4c45ceac6bf491e3961c8f54e26579dcaf0dde20",
+    "scripts/archive_bowl_grasp_geometry.py": "22b7038529fa8201ff257d8d01e59873ffa207e5d7d9464309124b54032aa4e2",
+    "scripts/archive_budget_preflight.py": "7133409bdb0a50c1b2b3c041b16a72a690c92684ae653dca8537d2c8ccc1a875",
+    "scripts/archive_budget_results.py": "edef2aec167714cc7045494099f5d40004dca2719a6ce78a89ae188d4aa37f79",
+    "scripts/archive_curriculum_preflight.py": "3978436eacec6f78105fd0ed71d6dd6cb3000b4db18bc15061e1f3b06d708b6f",
+    "scripts/archive_curriculum_results.py": "6289060eb636d32065e571e97574ed98b1317a1549308adb4db938ea442ca60b",
+    "scripts/archive_frozen_bc_engineering.py": "94da92df8a57d2b5666ac0936f24b0e3a71ee9163cacdfe7c442b9420a5c1ae6",
+    "scripts/archive_frozen_bc_results.py": "3633bfdab24947673de6105c6ddf1dcd070b99c9a5044013384dd9db0a719aaf",
+    "scripts/archive_frozen_reward_results.py": "bc2ff3b336d4216b813147cdad4ea3debc011351cb09397ee2971d8f3d3e5146",
+    "scripts/archive_grasp_pose_preflight.py": "04995222dca0a0c28ac8a55c9e4334f6f419bf9dce7ccc9a5acd4608d2c65b20",
+    "scripts/archive_kl_bowl.py": "be0335b3b35c8df17a0fdeae58b166f8aacf783488fae4d6a9f7caef9971896d",
+    "scripts/archive_kl_experiment.py": "5b5fbfc4de4270c585842d671d5a41e086305165f4ccdb69e2b4096bb28615d4",
+    "scripts/archive_native224_preparation.py": "7c2510b8f5866434ebcfc7fac964bd7b8ace93bb27655158dbfc651ee4d3cd9b",
+    "scripts/archive_native_replication.py": "ac3f4ceb6811dc7ef9c538b1b181cb9b63bb1cf473a5b87ad7ba9b9faa5478be",
+    "scripts/archive_reward_diagnosis.py": "c4efc314da6f8729e825b090618cec875c40c6bf47d16e60da7e45993bb2181a",
+    "scripts/archive_sparse_kl_preflight.py": "de878b9613c4f98123947d07c4fe4956050e764e62540140b84becbf6b43d686",
+    "scripts/archive_sparse_kl_results.py": "bde44d6a3119d5def1890ee797d01d33b4694d1f02380a3891fd1df84fb15292",
+    "scripts/audit_course_delivery.py": "d146ff2fb6c5c1a8698a2082c245dcd1eed812a50feb008d3d59d9df6d7f805b",
+    "scripts/audit_frozen_bc_stage.py": "c1b8b7259f5984628bfc685a280bb4bac164eb6f62957b7295196184eec0e93b",
+    "scripts/audit_frozen_reward_stage.py": "571d41a7699f8be45b7a5b440a722a7b1bec4c00e313a625774edac7331eefaa",
+    "scripts/audit_kl_pair.py": "c9e2d04ff57b33c504369bff96e38dbcaa17c6942ea6e825fdd989ae38478744",
+    "scripts/audit_visual_logprob.py": "d5cec83af2f7abdcd48c70256e3111c4d18a734f219708b9ac833a0c81e76db1",
+    "scripts/benchmark_siglip.py": "aa29e0527821776f418839b3b636115b91a8d4372cc69fc34735b6176b1db74c",
+    "scripts/benchmark_visual_ppo.py": "d71e5385d54d62ad86c7d3b84694fa7dcd1a3156c4dea4645961f62e1bc7e022",
+    "scripts/build_aux_bc_demo.py": "13b91714273d2ff425ba86855e5d54f32339345e9ab5e1d08be5c56619c0d7fb",
+    "scripts/build_aux_bc_formal_demo.py": "2c3f542b094ea0206684d413e322fa31b03039c910d3e0bde452c29d05e6e047",
+    "scripts/build_aux_bc_summary.py": "5ff06effc68a183925bf7466474ba562a879fbdf8c2758300b8a0da0a6ced72e",
+    "scripts/build_bc_demo.py": "61153a58d270d86558a7784870df5922656fd449c3fdb4e805292adc37dfc285",
+    "scripts/build_bc_illustration.py": "ef44efdba61d7c20bbf484bb675e0ca85fd94bc06b0c605cf5f2886d7cd21dc3",
+    "scripts/build_bc_lr_demo.py": "e115ca57cf4eabb04cfb4680d225c5b671310c5ac15e392bdafc65ffe00852b0",
+    "scripts/build_bc_lr_summary.py": "d00214e67b76f1a1efc8c01f2e412cdcc70df58900bfb140be94c960d2231cbe",
+    "scripts/build_bc_summary.py": "a0e76882f4c4b10647e20149c46059433a813a057bd6224fe0867f9193dd8493",
+    "scripts/build_budget_demo.py": "3206d0aac9ba9448cb8c3afea491d3900065baf78a2dcf3f058a3a8f1029c1ed",
+    "scripts/build_budget_formal_demo.py": "5d62f0067ef1065e0e82d2d0d8e93dca4049a1161d73f13d66231196ab258804",
+    "scripts/build_budget_summary.py": "1a70f68cd51819c40021d067aaab78929683e665178f743aab0ac4d5a1ff4c70",
+    "scripts/build_drawer_demo.py": "c44d82cb8761a099db2516b84ab597d0b840d84f808815aab91e0d5ddcbfbc39",
+    "scripts/build_frozen_bc_demos.py": "201f159e679b47de942fe57e68fd70fa0661480beed6c8a437d2c428d3784aa9",
+    "scripts/build_frozen_reward_demos.py": "118d1b0dd5cf00ea8d66856790cc75a9cba7907c951577f891bb7f9d71b658a7",
+    "scripts/build_kl_bowl_demo.py": "5117e734d283ac6c82842fd6040c4ccf9f88cff96bc58354f95d59c11aee84da",
+    "scripts/build_kl_demo.py": "38ac7f87a33fdde53a3d2ab93da023eee5441a8e7b4eaec3eaeef5cac1a62747",
+    "scripts/build_report.py": "415b4b14b1092048cc0b1213b13ada6d1af2ce65f8849926ce93d69bb806bf6f",
+    "scripts/build_research_matrix.py": "776c85eea18907ccdb92000a37255c29917b91dc61e0a048cda2a956e1ff1819",
+    "scripts/build_research_workflow.py": "15a852d07444d3498e545cca9ae6f4426ad5eddc003e4cb5c8b0222f3a51e40c",
+    "scripts/build_slides.py": "e0d0e92176a4b5cb383147cb32c7090b22e29ef770b5e29453a5a22141385a95",
+    "scripts/build_sparse_kl_demo.py": "6b3a2e0cc9e73b8a5a6912c197c1f407142af471cda9b1277bff9993ffd84873",
+    "scripts/cache_native224_siglip.py": "0fa3aa4bd65e07989178345e935d32650b8d787b2a8d5dd28789f2ad2af7977a",
+    "scripts/check_bowl_env.py": "b2aac47a7895534880ae852eb7b66c8047619a29939be1901c8a150c1f7e7837",
+    "scripts/check_bowl_grasp_transfer.py": "8cabd517de79dc9fef58658313d8f4197698a72bc972a24489829de4a8bd6568",
+    "scripts/check_bowl_zero_command.py": "8ee181fe9ca41f4d55f7b3c28effd024815a07277c6f898de8490bb22d3fcc82",
+    "scripts/check_budget_launch.py": "5b9d4ff9d85d6bcddbaf04ebc4d1ae0d271cf51d69f2ab7afc1aebe77534795d",
+    "scripts/check_budget_protocol.py": "8b2a85d6415be58982b03dad1205662904d6b8706faf0ccfe9bfb76d204373a4",
+    "scripts/check_budget_publication.py": "5bc6063d848f91c6e46ba91513ef1150264b8efd826a7239f13c7ce80fdf09a6",
+    "scripts/check_curriculum_env.py": "6c7448dee627a7a102a8bcf65a392d9aeb32c6fc1214c04b7f67864efec6f4d7",
+    "scripts/check_frozen_bc_integration.py": "b014d134a9e1a7dc9f27ed9b18e668f299a48892e5357715f6910d42b5caea7c",
+    "scripts/check_frozen_bc_launch_gate.py": "e4d981f46a92af0ad7ca0cde6d350b80fd0a1a50dfce302fb10ea3133d5d6fea",
+    "scripts/check_frozen_bc_publication.py": "c60f41e384fcf1daf25a703e8756f3af02456b9ac2aa720b2d22a9313cb05547",
+    "scripts/check_frozen_reward_engineering.py": "3c3e4ec7bca0c24890c863b334f26494a1f337f6df67251b6975b1ff37bdea57",
+    "scripts/check_frozen_reward_failure_comparison.py": "b512d79c555f4571c86704b342b96e745df7a3bec7bc66487a48c9db91268ef2",
+    "scripts/check_frozen_reward_launch_gate.py": "d093b7dae43f4bd32cfc98d70740b3c85c2b796d94f175b5f1e21deaa0e8031d",
+    "scripts/check_frozen_reward_publication.py": "56b123c307d761d0ffbe27deaaaf378edd571b0b611440dd4899e799e893898a",
+    "scripts/check_frozen_reward_report.py": "70c5f8cc411867fd20b9a4553ad9b7bb6858e6bc6148c41e9176c40d5eb3d28e",
+    "scripts/check_frozen_reward_transitions.py": "ed1646b6436102282b11ade9f5bb130b89a77223e245ff7cffcca52c1d83c230",
+    "scripts/check_gsde_pipeline.py": "d03112ee31b89d8da5fa2416348bd6d7847fa7acbcd0bdbac5788a9cca2ea320",
+    "scripts/check_ladder_env.py": "809055cab5ec113e23b55e9595167f7ae604cbae9fa547b7f459572eba859186",
+    "scripts/check_report_pdf.py": "3c69cf725a5047a4fd93a66f77e5b6581539ed9a607c15587e58a67a8600e4a3",
+    "scripts/check_siglip_pipeline.py": "43d70fdb488d215ab29063ecd01e5039b68dd8838baeb506b4f6c2aa1aab4782",
+    "scripts/check_siglip_resolution.py": "c833cb6ef5c1c5cc9929a060cfafe0f305fb02467cdea4aff96985e03ad31d0e",
+    "scripts/check_slides.py": "5f5ea77df0a3d08adc0fc300b1b20b23646a5d60fb8722f1eaf13cca33c4522e",
+    "scripts/check_squashed_gsde_pipeline.py": "265f20f1275ef26e205417b2be3611ec2f3984b542fa7bd0b98a026110af4789",
+    "scripts/collect_bowl_demonstrations.py": "7181a32f768deea9a0419aeb6b1ebd97d657b1c9419df3a1c1bd199eb3c44e56",
+    "scripts/compare_aux_bc.py": "303b61460f62218a33b63cd891708bee15e3795b1b670835144e003d74663b2d",
+    "scripts/compare_bc_initialization.py": "29d06ab44081714494caaf8e4d2c94872cf4198b2a5167d68f45192591c41174",
+    "scripts/compare_bc_lr.py": "bdff538ab0460ef6a360d8f6c2e28ddcd6f3575d318cab9fda8e39afe1c17899",
+    "scripts/compare_bc_lr_drift.py": "444c5d3ea95ae58144d7703edb5f8e38d64933bb38646357cd79ef532d0494e7",
+    "scripts/compare_budget_bc.py": "c38c95601ce6c984219de576710e9e6d4b4231616f6a92e32966518a64f1e73d",
+    "scripts/compare_drawer_matrix.py": "723dbd567bb2167cd4772685f43aab7ed05179b51baec3be4dd6184a449f0d52",
+    "scripts/compare_drawer_rewards.py": "d0613700bc9172a00905f60dfd99a6f39f6ce8e7b3bd2bffb75c61c4e068e959",
+    "scripts/compare_frozen_reward_failures.py": "c1e5cee6a004361733d26c67d2e1688fe27c351a7a2fcb28855bc8884ff6f18e",
+    "scripts/compare_kl_experiment.py": "2293afc1277ea52fc8bfed4153f0eb3a678eff35c68ff2f80f4a2388c66182ed",
+    "scripts/compare_ladder_modalities.py": "896cfec318fbf485e70178d87cb74033f28b1b6c72a9056063d003f64f3c90ff",
+    "scripts/compare_sparse_kl_secondary.py": "a62ccf67006a6f0584f1871ebd3210adc772fc15a5f66096d7b6d4a5e1d15e1e",
+    "scripts/compare_visual_concurrency.py": "dbfc9bca03b37b0dcaa84a9b8fc70ae645e4351ed2d3e6a9dfb954492c069979",
+    "scripts/continue_aux_bc_control.py": "5e1b9658ee70e799f6929d101bb45889446f783b2712aee670bfeb475adc1a46",
+    "scripts/continue_budget_bc_control.py": "56ae3daa63a1e324d81173c55fcadea41cf749f98d15f50290759760135bb9b2",
+    "scripts/continue_frozen_bc_control.py": "7157f768f1cd3581cda2f0261dfcec74ba112b8c67c5d767196614a13bf132d9",
+    "scripts/continue_frozen_reward_control.py": "8dfc933c9c2d431c4cbb0403bb41a6869167cdb16276710ac06d40a359622eae",
+    "scripts/continue_ladder_visual.py": "7b7c11092bbb17aa94cbe7ce43401922c87f698ee982dbf0092b5b808bd606d4",
+    "scripts/diagnose_bc_drift.py": "91c38718ef77285ae89feee7bbb9ed18c8473275972ae2db66d595467a5792cf",
+    "scripts/diagnose_bowl_policy.py": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+    "scripts/diagnose_drawer_policy.py": "ef5a87ef0271afda35b468035bc057a89fbabef186650b07b52b932bef72d7b3",
+    "scripts/diagnose_frozen_bc_failures.py": "0399cd050bdf7085a9533be8602cdcd88f800c1e6ad178753b580d77d5811682",
+    "scripts/diagnose_frozen_reward_failures.py": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+    "scripts/diagnose_grasp_probe_contacts.py": "f6d050a7e3c01dd27fddf140a39f39bd21dc6dd7e896cfda6de9d43e61635725",
+    "scripts/diagnose_grasp_reward.py": "8e258444e29451ad2ddfb9506f22d2e3827c74329bfd120e6c6235641de9bbc5",
+    "scripts/expand_study_parallelism.py": "dc2db4c63c68cfbe20d4e806ef808c99e69852b0c392b8fcef931c322053a83e",
+    "scripts/fetch_siglip_assets.py": "31e7c0effb75bcfae6cd7f3ad08db1ce095de091e30423150ad89b2c65ecfc37",
+    "scripts/finalize_frozen_bc_campaign.py": "bf32f587517c17c2fe4a53cf8758a5b6474ecb38cd4cee0b5ace8ab4c3db94f3",
+    "scripts/finalize_frozen_reward_engineering.py": "b0a9ca9b6882b98be50a5f09197acc61f3379faa859a9079403c659bfdb40754",
+    "scripts/finalize_frozen_reward_formal.py": "42b03577245f0798cc6780a514c617e77ddcf063ab734577add47be7c1607e3a",
+    "scripts/finish_aux_bc_engineering.py": "0601cc723b395f138a74a6dfb24bba9430d7e70c2f35806ec1ef00894abbf8aa",
+    "scripts/finish_budget_engineering.py": "3ccbfd00a3d07a0526a01e6ab877090e7d5afa0d7641e8920fdf650e7cf71b57",
+    "scripts/finish_frozen_bc_engineering.py": "cb25a8ca2f3f9ae5381c10e5e97ae0a92f51570fb8c7e840baeb959cfdc75c0d",
+    "scripts/finish_frozen_bc_formal.py": "38e6577a1da861cacbfed37d455834ce63727c93c716f5444be457dfa84cf66b",
+    "scripts/finish_frozen_reward_stage.py": "6f9b6c1c183a5482f26b64457198b6b4e869dbdae5a6dbbb9ff4da8ed620c3d6",
+    "scripts/monitor_aux_bc.py": "95af651e4c370ded68b9e22e06442f03bf6325548cdfb24e86b51e21552e0723",
+    "scripts/monitor_bc.py": "292a16f3fbbc23216b2526b5537be185f5436cf736a4d4f2aaf5d22a4cd20900",
+    "scripts/monitor_bc_lr.py": "fb22491170f426d34eacb5bdd5abbb1cef1c2508da50ac4ae896df814cd6d81f",
+    "scripts/monitor_budget.py": "4a4deda70a2fba146bb10bb00e2e9f6fdbf5b79bcd2decf90b1c24aa4a150e5c",
+    "scripts/monitor_curriculum.py": "cab0992f7c3009531a1ecb1a3cb5a156c15cf74b07cca37e406aec7730f86fa0",
+    "scripts/monitor_frozen_bc_campaign.py": "6edbf6a53eca7e878ab4a5fb3f03f0713c5bb5a96783b2a85e50cfb746c2b9d8",
+    "scripts/monitor_frozen_reward_campaign.py": "14b16324e5bbb1348d28b2736967cf3b318f4213087a50f45cfc7d308509ba10",
+    "scripts/monitor_sparse_kl.py": "1befa3d8a03ead91aca7895823796e5133c76e6d6823d988f20c713d2f3a38f6",
+    "scripts/optimizer_logs.py": "b75d551951adfcf2fc30485d163ce1a5d8007d37749fdd9ad3d3e62368fc5c78",
+    "scripts/prepare_aux_bc_experiment.py": "9646405126f7f05aee414ef676a73686bcff9ec7ffa4144c09a5f5a633ae2564",
+    "scripts/prepare_bc_experiment.py": "3e003dd07fd2ea5b90ea2cd65728f018d42836d384a3bb0737a33c3dad99f015",
+    "scripts/prepare_bc_lr_experiment.py": "0f033e3076a2836d82709cce0ccea5411a3c64e13d35259d1d8b8804ecd831e7",
+    "scripts/prepare_curriculum.py": "609cc3507ac541bea6df5233f7323c5c0441c9faf8907c0dcdd891747b34c117",
+    "scripts/prepare_grasp_clearance.py": "e75f69c6712c9958c00410a5ab1e186ea3bc53e99e1e28eb01f27f2f63d3b9b5",
+    "scripts/prepare_grasp_pose.py": "bf36f30c02dcda7440c37c6fc24c6d64b2fce7b1fa084df4dd78c651f647013a",
+    "scripts/prepare_gsde.py": "46b1ca02ea07272d4c034a57ff62f463a483a6868fd4f459320e9fb691826d19",
+    "scripts/prepare_kl_bowl.py": "c0b14fbce7dd29ac8885ff51b35914b830ef6697f02c43f70880fbd817ec762e",
+    "scripts/prepare_kl_experiment.py": "e57eee74bec2730dd5118f6e1c2786e722d82ffbc725870bd5268a43e3ff9c79",
+    "scripts/prepare_native_config.py": "80a74840ad945014893c6a8fb665be2632e4923de43a742637a03423e421ea38",
+    "scripts/prepare_rebaseline_5090.py": "943418d53377df5ee31d93e33317c58d1ae53003db1efe6a9c4de700064c6954",
+    "scripts/prepare_siglip.py": "2d16f3c2bc008a03e0b46e501cb11c2969476ac1034b1590574b3a19667e4b10",
+    "scripts/prepare_siglip_resolution.py": "0988e940c2067327205b351c3e3858249f20175bccdf03a8c79d54afd4e17805",
+    "scripts/prepare_sparse_kl_experiment.py": "7cd839e9fe6aac356508debe6415a1403336850093b644f16b436607a73aa945",
+    "scripts/prepare_squashed_gsde.py": "1b2d9af26e770027cb4594fec22d6ca1dffba0a05aecb8b8ba1bf0fff8c67188",
+    "scripts/probe_aux_bc_zero.py": "314427c8f12f2b152ab2672db44ee026c38feea9dd7e0ec2c64d3702f247b9a5",
+    "scripts/probe_bc_action_noise.py": "f91f1bdcc356b7d41b2340871218acc4394d9ed6041991cf6c550b62e0827724",
+    "scripts/probe_bc_reuse.py": "f6b4c57e516a415c356b2fa3ef0982ee865b5248f3a16915a60c0cdbc8d43a28",
+    "scripts/probe_bowl_bc.py": "9912ea9ddda2102d44b0ecced455131626a07d7b38eb83d3a1a78058325a42f7",
+    "scripts/probe_bowl_bc_rollout.py": "5858923a06f8662e936cad9aa8e903fa52632b9bd170f45bc247e0d00c5dfaff",
+    "scripts/probe_bowl_full_placement.py": "6baf4462484ff4371d172e72fedbb7940a63317ca459b3882643613a40d4b86e",
+    "scripts/probe_bowl_grasp_geometry.py": "23afb0bd7f2ee00a7ab183dc5a1ef50d68d337f8061701d56d51b816075a8ac9",
+    "scripts/probe_bowl_grasp_orientation.py": "687627ab02856258a5e358af2427e8d79c6286b16e22835a701defdd346784f0",
+    "scripts/probe_bowl_grasp_pose_grid.py": "c6dfa39a8f1513ff8d4b5bdd777887555b2ce10bee699679d73583f315b47cbc",
+    "scripts/probe_drawer_visual_inputs.py": "0eb975acc1e4481fad0ffb1ecb46ec61eea641c4f685f80a26746a9caf88ecf6",
+    "scripts/probe_microwave_angles.py": "421ade55b8efe1d61fca58fb390f0ec528f1b1fe7c3de989db2d389ad7ae694b",
+    "scripts/probe_resources.py": "b2e54666d412fdc8f5e1a93a8795a928653bc55cb6c84d90b282e7978605f82e",
+    "scripts/record_kl_supplement.py": "3501a5cd200bee1106b8c01fc931ac10766ec9e6faa60604882935ea54806dbd",
+    "scripts/render_frozen_bc_progress.py": "9a583fce79db4565df20572c0173d3273d684724f9ead4539869e6ee8ef89e68",
+    "scripts/render_frozen_reward_progress.py": "05e306a52fb2784b040c819ce8bc6b7cab17e9720001c39b901d3bf0e2ad383a",
+    "scripts/replay_bc_initialization.py": "463190790d933a8892166817c07c9442d1c34b85e87721cd9ffa83d90e7d65ac",
+    "scripts/replay_bowl_proprio.py": "e512e5c9700fe7925f95dba9043c857f14c89788aa370b499463e6f86ffd814e",
+    "scripts/replay_ladder.py": "6e79da7d266ea7835ed1b75dd40e66e407eb623ee1b37396a13f9725350e9450",
+    "scripts/rerender_bowl_demonstrations224.py": "97497cb6acf023e1e7f0966ea72572153efa9182290daaba793294c5521fe5c1",
+    "scripts/run_aux_bc_campaign.py": "645e5645d253490339581122e38b5de6a4c839aa2eaefb6cd2e3bc4ea8cf9874",
+    "scripts/run_aux_bc_controls.py": "41fa1c707dd92d03e01bf0aba536a4ec250b522faa7368543fa5b0f3cfbe9dff",
+    "scripts/run_aux_bc_engineering.py": "41138a46bca3bf084b5e0853d7bf81b1e2b30e242a0d1c41d81636f576d4bb9a",
+    "scripts/run_bc_campaign.py": "e582103ac1e86910d091b17508105a4af95a993c57a9fa0c4cd6e866f88a50c8",
+    "scripts/run_bc_lr_campaign.py": "b4debcd1b4dfdac4a9b48e99b952ce7d0ae865d026c0005e4e6e620859d52fc7",
+    "scripts/run_bowl_pilots.py": "5cf037422eaeb6d916843c4319804d2a68aff1ebf3159ad6e4742ec2a26f5a94",
+    "scripts/run_budget_bc_controls.py": "090a51a25abed0ff5928c9ae0fe59a088bde8b872e497816565461fbec81032c",
+    "scripts/run_budget_campaign.py": "0495cfdfcb7a5b78dc99c3a293361bc87a4a6c7ca50c363a70b5f7e5e0b96e85",
+    "scripts/run_budget_engineering.py": "585660614156f566792565ca1da7db31a0fd3d6cbf5777bfefa95c3ddd2f7ecd",
+    "scripts/run_curriculum_campaign.py": "40834749267cb05ae9f1e831bbb63443327648a846b78f095a6f3d8faec31309",
+    "scripts/run_curriculum_preflight_checks.py": "e26893019cd4922a330625360cb354afd3765a09f514e6a45771a6987f64be35",
+    "scripts/run_frozen_bc_controls.py": "bb9b84d8a0b9f634afd153a647f5cd3facafe3d16f66b0e7d39938135865cbd3",
+    "scripts/run_frozen_bc_engineering.py": "b61408d84cb554d73458ebf39bc39cde805340c27d045673cdb8a6a54bec5c97",
+    "scripts/run_frozen_bc_formal.py": "cfb26ce44431b70f21ea2ae81bde5290e2f13278e71fc703d37ce2dec82f8c9a",
+    "scripts/run_frozen_reward_controls.py": "a28d8fcd919bf27cfb0e26450b9c960ed415349a753b40651d1f7896dbd1031d",
+    "scripts/run_frozen_reward_stage.py": "a37e7ae03444d8d35ce0d1516feddcd60881204213b9b09be41dc16b81648ea3",
+    "scripts/run_grasp_clearance_campaign.py": "146c12f3ef59e68bbd542010351f967787a6b374fdabdf2f57b0b7fdd93c08f6",
+    "scripts/run_grasp_pose_campaign.py": "1f6301568ab14e8c82982e4b760191c18bd65932404d8a1f6f9a0b556105ed90",
+    "scripts/run_gsde_campaign.py": "d7306708636226302dec5e68a27aa1a13215809c42b153f5a622954c078f9a53",
+    "scripts/run_kl_bowl_campaign.py": "e207db19e1ba585dd26833403cd4394b2a8e7cad6c7f891208e6f51510f9ad6f",
+    "scripts/run_kl_experiment.py": "425e504ca881bea31201799b1875bcb2d6152eee7714032f3135ab0cfe1a5fec",
+    "scripts/run_ladder_states.py": "510a309ce32cb1438cec755fea14eddc837ed034c7cf71f25edbc99e5e082a65",
+    "scripts/run_rebaseline_5090.py": "4ee2d77ba77d8da242be77c64f30d00666f52ae8091df13c322cf2b90b1a14ff",
+    "scripts/run_rebaseline_pool.py": "b4eb460cb344bb39b76668edbffe0fab43fcda926e7457dd377e87eaa457afc8",
+    "scripts/run_reward_states.py": "c4e89d64d716f5f50d8be8795722183918d46187a3345c1c43ab18866b6e0b7d",
+    "scripts/run_siglip_campaign.py": "2f41fdc564994013caca16f9f647c09728ec16387d5fefa6e54347b5eef601d7",
+    "scripts/run_siglip_resolution_campaign.py": "39af71faf27306386a91aaf4626c48b41e05c6281b9962839098f25dbf676b99",
+    "scripts/run_sparse_kl_campaign.py": "99f6842b39dfcb0165cea1fc69218bc65ef3aaceaa5cc49084735c095988ace6",
+    "scripts/run_squashed_gsde_campaign.py": "28416ac21e91223efea34702e0695ac58c927cde14ba42c8c37869dd81949d78",
+    "scripts/run_visual_pilots.py": "0103609bdff8b4d87927db3944fe92d2887e9d97b902fd76c109bf9311505b9f",
+    "scripts/summarize_bowl_action_axes.py": "d5bdbad2c1ade60655ecb8a40613d981ee936176fef633bc513591e33f5ce96b",
+    "scripts/summarize_bowl_actions.py": "391c034cd1e76888035a8f022534f9c162d9d4ce4ae073b54d9c3157ce15a3c9",
+    "scripts/summarize_bowl_behavior.py": "b1b344fd623e61d137b32c778f9f97949ab1308960f13534b165a85a147936d4",
+    "scripts/summarize_bowl_drawer_motion.py": "df1ea325a4c730a0621bdd26ef3151b13d801eac8291f6f7f54db931c774dc30",
+    "scripts/summarize_bowl_pilots.py": "07d6e49211112dca658c258676a58f90aac4d03e68b7be02953860669673ce15",
+    "scripts/summarize_drawer_proprio.py": "7db138a3a2cdf128f4e8072e4beb417f87f9093a10b8cbbb4a96294e6e8e5671",
+    "scripts/summarize_ladder.py": "b90cf84739fe6239333462f92f2f9afb44c62f0878ac95c8298090fcd324d4ad",
+    "scripts/verify_bc_lr_analysis_tools.py": "b44c1abca326c416a68e60ddf87b212d3ec9b79674a7bd935f3d55b897d15706",
+    "scripts/verify_bc_lr_publication_tools.py": "4357bbdeda3d6bb5113f7a18fba31f5502c1743dc7ff3ffbbd34e2a48d15f981",
+    "scripts/verify_bc_preflight.py": "ae98bc37729f5cdbbb526f9fa683537f9b2d590c2d384e13b3cc3251866c59aa",
+    "scripts/verify_bc_publication_tools.py": "a5e083e64e547f6494a05d1029df9fe5b60473aa87085567ce763f68f594a449",
+    "scripts/verify_budget_prefix.py": "b925165450b86f29098647b4f0732b70d24463e043e4f9042f7c557deac4aed5",
+    "scripts/verify_budget_preflight.py": "9d4a33d924d7e7eab72107eaa146267660a5d080bbc7f57aaae20edbbb50ca88",
+    "scripts/verify_curriculum_preflight.py": "a71a0e1d1fe11033cc5ebfaead1c72d94f5e38846d72114424192d330f454bba",
+    "scripts/verify_frozen_bc_replays.py": "aee83fe2571168c7a7a468dfb61807716ae102e39db9bf1d3d75030b0f5fe9fb",
+    "scripts/verify_frozen_reward_replays.py": "2f12f8ee5456f6602bb05d1d6f75ac8b5001adf2da952dbce78c17d26c40d39a",
+    "scripts/verify_grasp_pose_preflight.py": "f337a94068525dff32d6f2ea6606730d3495af52212371107c37ce648b33718e",
+    "scripts/verify_siglip_resolution_preflight.py": "ac30747a4ada6b76b6cde2b5590cf8fb123bdb3b59f1250ead65876caf97247f",
+    "scripts/verify_sparse_kl_preflight.py": "96a80b9e1b707643b1938180f8e506282fe526e297d880ee10e6ab127d5f9545",
+    "scripts/wait_archive_aux_bc.py": "dd51ea8a279c2cd01cd55fb03285d8191a5e2cf9037876d0e609958375861444",
+    "scripts/wait_archive_bc.py": "152c2ca7561ccd47aa265de14882264c5f374dd9b8a2c16b4147369f9f8ec9c3",
+    "scripts/wait_archive_bc_lr.py": "73b96c48e97e170537ab7ace88e8d0a1f0b1f858d9a9179a3ca0186e8f6d1137",
+    "scripts/wait_archive_budget.py": "3203b85cfdfeedfc73252b5cf229fe1ec60ed22403e117d0eb895905decc7f50",
+    "scripts/wait_finish_aux_bc.py": "dece59b93f7e8d581c7ebc4431da90b61fc96e4c6f83844028cadd63746371cb",
+    "scripts/wait_finish_budget.py": "a3b0b63c76282ea2ae1b709f7cb0f73764ce80e06403870f625a2d2e974499f5",
+    "scripts/write_aux_bc_report.py": "3c67fa253e57b6847c92d2b869ffa5dac10c809a1a843c4487abf2506be9de26",
+    "scripts/write_aux_bc_slide.py": "ea553d7b34c1e8d028b9f52077fa09a435cde0d18ac28b5c61f23afcc2f7c332",
+    "scripts/write_bc_lr_report.py": "22a33c0d5a0a702754ec2f6d6f0806ec7a9d0af9264fed679e702bd2a524c8ff",
+    "scripts/write_bc_lr_slide.py": "a089a7b11975cf6c39acef4f06d0899d1724a76d89b369523ef8e82d5d1bc55a",
+    "scripts/write_bc_report.py": "bb3aa44f017eb2abf1cc8f2b59b6a8967f44f19f5327cbfbfe69c52f6670a85d",
+    "scripts/write_bc_slide.py": "cad82445c962616e0ed43f98aeaa72f8fe231fc44ba04d06a42c33aa04616d94",
+    "scripts/write_bowl_report.py": "bc393bdb98a6574e936cc99f56ceb01ac25f962c26bef7231bde40487e14cf61",
+    "scripts/write_budget_report.py": "96fc4cfd2066907d05111d2e27fef8803754a450b966757e48706131860d4a3d",
+    "scripts/write_budget_slide.py": "7784a6fd09aa219a24bb6be875f4b2e37ae6e1714f90cfea2e6625f2ab5bbc07",
+    "scripts/write_curriculum_report.py": "b12d4e57e3e7164986a660f3b17b7bc2c74dd587c9a414b255e5ef5a831695fb",
+    "scripts/write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd",
+    "scripts/write_frozen_bc_slide.py": "31b5a761d0b34346a178b5f922b6e1cc9206fdddafcb57e60c0bb728c8a55f72",
+    "scripts/write_frozen_reward_report.py": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+    "scripts/write_frozen_reward_slide.py": "2eda1c30b6324371684d892e5f0114f8172cdd4fb39e28a1c93b96d52ddc087e",
+    "scripts/write_grasp_pose_report.py": "17234fc9b9b9e108ef95c3a1161594220898d5b46aa727e3d3d6f49c34f8fb81",
+    "scripts/write_grasp_report.py": "9bd82dc83b0726c698e45a3168fe05feafdc46ca86dbca4b72d29a5ae8c032c6",
+    "scripts/write_gsde_report.py": "51b387ebd8326bde2135986014cefec252fb52bb48ba5fcc60ec381ff09b5f8a",
+    "scripts/write_native_report.py": "1be979c00aeabf806acc9bdfa271c003e3d3d1dee7b7513fe1d95e60a5f0dfb0",
+    "scripts/write_siglip_report.py": "419963ebaf25a2d6d8e9b60aad7bdda02fb2186fc187bebb8b298c16c4a36d97",
+    "scripts/write_siglip_resolution_report.py": "4db14feecc7c75d3e3ae67c4b170a5465a764999f982fd31fe86540821a4bb15",
+    "scripts/write_sparse_kl_report.py": "1fbd4cf434249a9992297622723895ce6363febb97ceda03daef9ea5bf14e52d",
+    "scripts/write_squashed_gsde_report.py": "57640a4400361762fa1306a2fa7a2d819cab15af29e365eb84ed4d808e730c1f"
+  },
+  "slides_sha256": "7d76c13aac1b6de225457ad25fa940f8e1f6b9b7f0812c8a7b3d7ca43028aaf0",
+  "slides": [
+    {
+      "id": "s1",
+      "title": "从关抽屉到学习边界",
+      "planned_seconds": 25
+    },
+    {
+      "id": "s2",
+      "title": "LIBERO 操作任务与原生成功标准",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s3",
+      "title": "87 维课程基线与 8 维扩展",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s4",
+      "title": "PPO：采样、优势估计与裁剪更新",
+      "planned_seconds": 65
+    },
+    {
+      "id": "s5",
+      "title": "固定方案复现，保留全部 seed",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s6",
+      "title": "重置、指纹与实际运行证据",
+      "planned_seconds": 35
+    },
+    {
+      "id": "s7",
+      "title": "预实验也重新训练",
+      "planned_seconds": 25
+    },
+    {
+      "id": "s8",
+      "title": "训练与测试回报",
+      "planned_seconds": 65
+    },
+    {
+      "id": "s9",
+      "title": "成功率与任务奖励一致",
+      "planned_seconds": 30
+    },
+    {
+      "id": "s10",
+      "title": "关闭距离提供连续进展信息",
+      "planned_seconds": 35
+    },
+    {
+      "id": "s11",
+      "title": "8 维输入：简单任务能学会",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s12",
+      "title": "只控制更新幅度，开抽屉学会了",
+      "planned_seconds": 70
+    },
+    {
+      "id": "s13",
+      "title": "方法 7：冻结 SigLIP 与从零 CNN 对照",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s14",
+      "title": "方法 8：独立高斯与 gSDE 探索",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s15",
+      "title": "方法 9：gSDE 硬裁剪与 tanh 对照",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s16",
+      "title": "方法 10：SigLIP 的原生相机分辨率",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s17",
+      "title": "方法 11：从碗底原点到碗边抓取位姿",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s18",
+      "title": "方法 12：从辅助起点退回完整任务",
+      "planned_seconds": 50
+    },
+    {
+      "id": "s19",
+      "title": "方法 13：成功之后删除塑形奖励",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s20",
+      "title": "方法 14：BC 已有部分能力，PPO 后退化",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s21",
+      "title": "方法 15：降低学习率能否保留模仿能力",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s22",
+      "title": "方法16：持续BC约束能否保留技能",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s23",
+      "title": "方法17：增加预算能否跨过边界",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s24",
+      "title": "方法18：冻结预训练视觉能否改善学习",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s25",
+      "title": "方法19：已有BC能力后，删除奖励塑形",
+      "planned_seconds": 45
+    },
+    {
+      "id": "s26",
+      "title": "以失败证据决定下一次迭代",
+      "planned_seconds": 30
+    }
+  ],
+  "declared_presentation_seconds": 1180,
+  "required_presentation_seconds": 600,
+  "definitions": 997,
+  "missing_docstrings": 735,
+  "affected_files": 207,
+  "missing": [
+    {
+      "path": "src/rl_project/aux_bc_audit.py",
+      "line": 13,
+      "name": "audit_auxiliary",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 32,
+      "name": "auxiliary_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 60,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 74,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 78,
+      "name": "compare_initialization_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 86,
+      "name": "load_initializer",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 102,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 137,
+      "name": "before_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/aux_bc_train.py",
+      "line": 142,
+      "name": "after_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_audit.py",
+      "line": 16,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_audit.py",
+      "line": 19,
+      "name": "audit_bc_run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 20,
+      "name": "tensor_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 27,
+      "name": "value_head_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 32,
+      "name": "load_data",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 50,
+      "name": "tensor_data",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 56,
+      "name": "fit_actor",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 12,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 16,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 17,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_initialize.py",
+      "line": 69,
+      "name": "metrics",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_audit.py",
+      "line": 13,
+      "name": "audit_reuse",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 35,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 36,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 38,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 42,
+      "name": "reuse_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 76,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 88,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 100,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 104,
+      "name": "compare_initialization_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 112,
+      "name": "load_initializer",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 128,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 160,
+      "name": "before_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_lr_train.py",
+      "line": 165,
+      "name": "after_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 32,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 35,
+      "name": "bc_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 63,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 74,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 84,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 88,
+      "name": "evaluate_initialization",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 103,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bc_train.py",
+      "line": 162,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 43,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 48,
+      "name": "protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 65,
+      "name": "BowlEvaluation",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 79,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 30,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 36,
+      "name": "potential",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 66,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/bowl_reward_train.py",
+      "line": 70,
+      "name": "_evaluate_policy",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_audit.py",
+      "line": 12,
+      "name": "rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_audit.py",
+      "line": 16,
+      "name": "compare_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_audit.py",
+      "line": 25,
+      "name": "audit_prefix",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_gate.py",
+      "line": 6,
+      "name": "require_formal_gate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 14,
+      "name": "exact",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 22,
+      "name": "rng_state",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 27,
+      "name": "BudgetPrefixPPO",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 28,
+      "name": "configure_boundary",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 33,
+      "name": "_excluded_save_params",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_prefix.py",
+      "line": 36,
+      "name": "train",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 35,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 64,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 68,
+      "name": "compare_initialization_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 76,
+      "name": "load_initializer",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 92,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 130,
+      "name": "before_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/budget_train.py",
+      "line": 135,
+      "name": "after_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_audit.py",
+      "line": 10,
+      "name": "audit_curriculum_run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 14,
+      "name": "curriculum_stage",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 20,
+      "name": "rotation_error",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 35,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 53,
+      "name": "counters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 58,
+      "name": "_record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 62,
+      "name": "_metadata",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 66,
+      "name": "_teacher_prefix",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 107,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 130,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_env.py",
+      "line": 140,
+      "name": "close",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 28,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 31,
+      "name": "curriculum_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 46,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 63,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 86,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 91,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 99,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/curriculum_train.py",
+      "line": 137,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_gate.py",
+      "line": 7,
+      "name": "require_formal_gate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 21,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 22,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 23,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 27,
+      "name": "verified_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 53,
+      "name": "load_demonstrations",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 79,
+      "name": "make_encoder",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 84,
+      "name": "space_pipeline",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 90,
+      "name": "learner_parameters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 71,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 75,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_inputs.py",
+      "line": 76,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 30,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 66,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 69,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 74,
+      "name": "evaluation_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 78,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 118,
+      "name": "before_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_bc_train.py",
+      "line": 120,
+      "name": "after_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_gate.py",
+      "line": 16,
+      "name": "validate_engineering_evidence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_gate.py",
+      "line": 91,
+      "name": "require_formal_gate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 37,
+      "name": "reuse_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 71,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 84,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 103,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 109,
+      "name": "compare_initialization_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 117,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 90,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 94,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 167,
+      "name": "before_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/frozen_reward_train.py",
+      "line": 169,
+      "name": "after_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_reward.py",
+      "line": 23,
+      "name": "potential",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 24,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 36,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 54,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 83,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 89,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 94,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_clearance_train.py",
+      "line": 131,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_reward.py",
+      "line": 24,
+      "name": "potential_value",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_reward.py",
+      "line": 35,
+      "name": "potential",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 24,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 35,
+      "name": "pose_spec",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 45,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 64,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 92,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 98,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 103,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/grasp_pose_train.py",
+      "line": 140,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 15,
+      "name": "exploration_parameters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 24,
+      "name": "refresh_replay_noise",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 32,
+      "name": "validate_replay_exploration",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 62,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 69,
+      "name": "_record_noise",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 74,
+      "name": "_on_rollout_start",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde.py",
+      "line": 77,
+      "name": "_on_training_end",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 22,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 31,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 50,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 85,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 91,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/gsde_train.py",
+      "line": 128,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_bowl_train.py",
+      "line": 20,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_bowl_train.py",
+      "line": 42,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_bowl_train.py",
+      "line": 76,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_bowl_train.py",
+      "line": 83,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_bowl_train.py",
+      "line": 120,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_train.py",
+      "line": 20,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_train.py",
+      "line": 42,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_train.py",
+      "line": 74,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_train.py",
+      "line": 81,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/kl_train.py",
+      "line": 118,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_env.py",
+      "line": 20,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_env.py",
+      "line": 57,
+      "name": "_observation",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_env.py",
+      "line": 66,
+      "name": "_info",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_train.py",
+      "line": 24,
+      "name": "fingerprint",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_train.py",
+      "line": 32,
+      "name": "make_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_train.py",
+      "line": 76,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_train.py",
+      "line": 40,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ladder_train.py",
+      "line": 49,
+      "name": "_evaluate_policy",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 30,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 49,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 68,
+      "name": "NativeEvaluation",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 82,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 69,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/native_train.py",
+      "line": 73,
+      "name": "_evaluate_policy",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 24,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 90,
+      "name": "AuxiliaryBCPPO",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 36,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 51,
+      "name": "loss",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 65,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 79,
+      "name": "accounting",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 86,
+      "name": "close",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 93,
+      "name": "configure_auxiliary",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/ppo_aux_bc.py",
+      "line": 109,
+      "name": "_excluded_save_params",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_state_train.py",
+      "line": 23,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_state_train.py",
+      "line": 28,
+      "name": "matched_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_state_train.py",
+      "line": 46,
+      "name": "train",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_state_train.py",
+      "line": 71,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_state_train.py",
+      "line": 37,
+      "name": "_evaluate_policy",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 62,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 67,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 30,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 39,
+      "name": "potential",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 46,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/reward_train.py",
+      "line": 52,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 20,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 68,
+      "name": "encode_observations",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 81,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 88,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 91,
+      "name": "step_wait",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 106,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_features.py",
+      "line": 112,
+      "name": "forward",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution.py",
+      "line": 14,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution.py",
+      "line": 23,
+      "name": "_observation",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution.py",
+      "line": 59,
+      "name": "encode_observations",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 34,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 38,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 56,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 92,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 97,
+      "name": "load_encoder",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 111,
+      "name": "make_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 116,
+      "name": "training_env",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 124,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_resolution_train.py",
+      "line": 165,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 25,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 36,
+      "name": "projection_parameters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 43,
+      "name": "resolve_parameters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 51,
+      "name": "encoder_weight_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 58,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 73,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 117,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 122,
+      "name": "load_encoder",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 134,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/siglip_train.py",
+      "line": 175,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 20,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 67,
+      "name": "completed_manifests",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 82,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 109,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 114,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/sparse_kl_train.py",
+      "line": 151,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 17,
+      "name": "exploration_parameters",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 26,
+      "name": "refresh_replay_noise",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 34,
+      "name": "validate_replay_exploration",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 80,
+      "name": "ExplorationEvaluation",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 81,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 90,
+      "name": "_record_noise",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 95,
+      "name": "_on_rollout_start",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 98,
+      "name": "_on_training_end",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde.py",
+      "line": 63,
+      "name": "tails",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 22,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 31,
+      "name": "check_protocol",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 50,
+      "name": "derive_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 86,
+      "name": "validate_config",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 92,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "src/rl_project/squashed_gsde_train.py",
+      "line": 129,
+      "name": "record_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_preflight.py",
+      "line": 23,
+      "name": "comparison_equal",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_preflight.py",
+      "line": 29,
+      "name": "raw_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_preflight.py",
+      "line": 62,
+      "name": "validate_engineering",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_preflight.py",
+      "line": 127,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_results.py",
+      "line": 23,
+      "name": "validate_formal",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_aux_bc_results.py",
+      "line": 84,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_action_noise.py",
+      "line": 16,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_action_noise.py",
+      "line": 17,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_action_noise.py",
+      "line": 18,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_action_noise.py",
+      "line": 22,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_lr_results.py",
+      "line": 24,
+      "name": "raw_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_lr_results.py",
+      "line": 53,
+      "name": "demo_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_lr_results.py",
+      "line": 75,
+      "name": "validate_stage",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_lr_results.py",
+      "line": 133,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_preflight.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_preflight.py",
+      "line": 18,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_preflight.py",
+      "line": 21,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 22,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 26,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 30,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 35,
+      "name": "completed",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 40,
+      "name": "validation",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 50,
+      "name": "check_zip",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 59,
+      "name": "check_diagnosis",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 97,
+      "name": "validate_stage",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 180,
+      "name": "video_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 232,
+      "name": "write_zip",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bc_results.py",
+      "line": 241,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bowl_grasp_geometry.py",
+      "line": 11,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_bowl_grasp_geometry.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_preflight.py",
+      "line": 24,
+      "name": "comparison_equal",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_preflight.py",
+      "line": 30,
+      "name": "raw_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_preflight.py",
+      "line": 63,
+      "name": "validate_engineering",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_preflight.py",
+      "line": 146,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_results.py",
+      "line": 24,
+      "name": "validate_formal",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_budget_results.py",
+      "line": 103,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_curriculum_preflight.py",
+      "line": 13,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_curriculum_preflight.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_curriculum_results.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_curriculum_results.py",
+      "line": 33,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_curriculum_results.py",
+      "line": 35,
+      "name": "run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_bc_engineering.py",
+      "line": 18,
+      "name": "video_check",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_bc_engineering.py",
+      "line": 26,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_bc_results.py",
+      "line": 19,
+      "name": "video_check",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_bc_results.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_reward_results.py",
+      "line": 19,
+      "name": "video_check",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_frozen_reward_results.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_grasp_pose_preflight.py",
+      "line": 13,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_grasp_pose_preflight.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_kl_bowl.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_kl_experiment.py",
+      "line": 13,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_native224_preparation.py",
+      "line": 13,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_native224_preparation.py",
+      "line": 14,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_native224_preparation.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_native_replication.py",
+      "line": 61,
+      "name": "value",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_reward_diagnosis.py",
+      "line": 16,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_reward_diagnosis.py",
+      "line": 17,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_reward_diagnosis.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_preflight.py",
+      "line": 13,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_preflight.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 19,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 23,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 27,
+      "name": "check_zip",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 37,
+      "name": "validate_stage",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 120,
+      "name": "video_inventory",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/archive_sparse_kl_results.py",
+      "line": 180,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_bc_stage.py",
+      "line": 21,
+      "name": "final_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_bc_stage.py",
+      "line": 31,
+      "name": "audit_run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_bc_stage.py",
+      "line": 94,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 21,
+      "name": "final_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 31,
+      "name": "audit_run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 106,
+      "name": "equal_nested",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 114,
+      "name": "verify_shaped_equivalence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 136,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_frozen_reward_stage.py",
+      "line": 127,
+      "name": "rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_kl_pair.py",
+      "line": 12,
+      "name": "check_model",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/audit_kl_pair.py",
+      "line": 45,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_siglip.py",
+      "line": 18,
+      "name": "pool",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_siglip.py",
+      "line": 24,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 10,
+      "name": "Timing",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 11,
+      "name": "_on_training_start",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 12,
+      "name": "_on_rollout_start",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 13,
+      "name": "_on_rollout_end",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 14,
+      "name": "_on_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/benchmark_visual_ppo.py",
+      "line": 15,
+      "name": "_on_training_end",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_bc_demos.py",
+      "line": 15,
+      "name": "compose",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_bc_demos.py",
+      "line": 49,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_bc_demos.py",
+      "line": 54,
+      "name": "final",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_bc_demos.py",
+      "line": 60,
+      "name": "intermediate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_reward_demos.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_reward_demos.py",
+      "line": 23,
+      "name": "final",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/build_frozen_reward_demos.py",
+      "line": 29,
+      "name": "intermediate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/cache_native224_siglip.py",
+      "line": 19,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/cache_native224_siglip.py",
+      "line": 20,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/cache_native224_siglip.py",
+      "line": 23,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/cache_native224_siglip.py",
+      "line": 51,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_bowl_grasp_transfer.py",
+      "line": 19,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_bowl_grasp_transfer.py",
+      "line": 23,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_bowl_zero_command.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_budget_launch.py",
+      "line": 13,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_budget_protocol.py",
+      "line": 12,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_budget_publication.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_curriculum_env.py",
+      "line": 21,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_curriculum_env.py",
+      "line": 24,
+      "name": "snapshot",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_curriculum_env.py",
+      "line": 33,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_integration.py",
+      "line": 23,
+      "name": "distribution",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_integration.py",
+      "line": 31,
+      "name": "compare",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_integration.py",
+      "line": 38,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_launch_gate.py",
+      "line": 13,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_launch_gate.py",
+      "line": 16,
+      "name": "rejected",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_bc_publication.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_engineering.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_engineering.py",
+      "line": 26,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_failure_comparison.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_launch_gate.py",
+      "line": 13,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_launch_gate.py",
+      "line": 18,
+      "name": "reject",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_launch_gate.py",
+      "line": 26,
+      "name": "altered",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_launch_gate.py",
+      "line": 27,
+      "name": "reader",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_publication.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_report.py",
+      "line": 12,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_frozen_reward_transitions.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 44,
+      "name": "RolloutEvents",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 57,
+      "name": "policy_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 64,
+      "name": "fixed_sequence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 77,
+      "name": "metrics",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 97,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 227,
+      "name": "math_isfinite",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 22,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 30,
+      "name": "observation",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 34,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 39,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 45,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 50,
+      "name": "_on_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 53,
+      "name": "_on_rollout_end",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_gsde_pipeline.py",
+      "line": 180,
+      "name": "record_reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_ladder_env.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 17,
+      "name": "weight_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 40,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 26,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 31,
+      "name": "observation",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 33,
+      "name": "reset",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_pipeline.py",
+      "line": 36,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_resolution.py",
+      "line": 23,
+      "name": "ResolutionTimeout",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_resolution.py",
+      "line": 31,
+      "name": "capture",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_resolution.py",
+      "line": 67,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_siglip_resolution.py",
+      "line": 24,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 20,
+      "name": "RecordedFixture",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 26,
+      "name": "MappingCheck",
+      "kind": "ClassDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 76,
+      "name": "frozen_probability_check",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 89,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 21,
+      "name": "step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 27,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/check_squashed_gsde_pipeline.py",
+      "line": 31,
+      "name": "_on_step",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/collect_bowl_demonstrations.py",
+      "line": 23,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/collect_bowl_demonstrations.py",
+      "line": 26,
+      "name": "array_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/collect_bowl_demonstrations.py",
+      "line": 32,
+      "name": "validate_arrays",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/collect_bowl_demonstrations.py",
+      "line": 48,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/collect_bowl_demonstrations.py",
+      "line": 83,
+      "name": "write_status",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_frozen_reward_failures.py",
+      "line": 22,
+      "name": "build",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_frozen_reward_failures.py",
+      "line": 91,
+      "name": "render",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_frozen_reward_failures.py",
+      "line": 133,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_visual_concurrency.py",
+      "line": 16,
+      "name": "resources",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_visual_concurrency.py",
+      "line": 28,
+      "name": "measure",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/compare_visual_concurrency.py",
+      "line": 93,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_aux_bc_control.py",
+      "line": 29,
+      "name": "evaluate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_aux_bc_control.py",
+      "line": 49,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_budget_bc_control.py",
+      "line": 29,
+      "name": "evaluate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_budget_bc_control.py",
+      "line": 49,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_frozen_bc_control.py",
+      "line": 33,
+      "name": "evaluate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_frozen_bc_control.py",
+      "line": 57,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_frozen_reward_control.py",
+      "line": 33,
+      "name": "evaluate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_frozen_reward_control.py",
+      "line": 57,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_ladder_visual.py",
+      "line": 20,
+      "name": "validate_gate",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_ladder_visual.py",
+      "line": 36,
+      "name": "supervisor_alive",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_ladder_visual.py",
+      "line": 50,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_ladder_visual.py",
+      "line": 66,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/continue_ladder_visual.py",
+      "line": 73,
+      "name": "run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 21,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 25,
+      "name": "moments",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 35,
+      "name": "gaussian_kl",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 39,
+      "name": "statistics",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bc_drift.py",
+      "line": 55,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bowl_policy.py",
+      "line": 16,
+      "name": "measure",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_bowl_policy.py",
+      "line": 30,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_drawer_policy.py",
+      "line": 14,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_drawer_policy.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_frozen_bc_failures.py",
+      "line": 16,
+      "name": "summarize",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_frozen_bc_failures.py",
+      "line": 35,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_frozen_reward_failures.py",
+      "line": 16,
+      "name": "summarize",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_frozen_reward_failures.py",
+      "line": 35,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_probe_contacts.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 21,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 22,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 32,
+      "name": "components",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 46,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 27,
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/diagnose_grasp_reward.py",
+      "line": 65,
+      "name": "status",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/fetch_siglip_assets.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 13,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 14,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 31,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_bc_campaign.py",
+      "line": 33,
+      "name": "run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_engineering.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_engineering.py",
+      "line": 13,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_engineering.py",
+      "line": 14,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_engineering.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_engineering.py",
+      "line": 30,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 13,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 14,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 31,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finalize_frozen_reward_formal.py",
+      "line": 33,
+      "name": "run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_aux_bc_engineering.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_aux_bc_engineering.py",
+      "line": 39,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_budget_engineering.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_budget_engineering.py",
+      "line": 39,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 14,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 16,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 33,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 35,
+      "name": "frozen",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_engineering.py",
+      "line": 38,
+      "name": "phase",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 14,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 16,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 33,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 35,
+      "name": "frozen",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_bc_formal.py",
+      "line": 38,
+      "name": "phase",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 15,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 16,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 17,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 21,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 34,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 36,
+      "name": "frozen",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/finish_frozen_reward_stage.py",
+      "line": 39,
+      "name": "phase",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_aux_bc.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_aux_bc.py",
+      "line": 15,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_aux_bc.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc.py",
+      "line": 15,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc_lr.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc_lr.py",
+      "line": 15,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_bc_lr.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_budget.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_budget.py",
+      "line": 15,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_budget.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_curriculum.py",
+      "line": 12,
+      "name": "read_json",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_curriculum.py",
+      "line": 15,
+      "name": "rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_curriculum.py",
+      "line": 25,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_curriculum.py",
+      "line": 75,
+      "name": "last_ledger_event",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 18,
+      "name": "atomic",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 22,
+      "name": "identity",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 30,
+      "name": "csv_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 38,
+      "name": "summarize_seed",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 60,
+      "name": "snapshot",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_bc_campaign.py",
+      "line": 82,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 18,
+      "name": "atomic",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 22,
+      "name": "identity",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 30,
+      "name": "csv_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 38,
+      "name": "summarize_seed",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 60,
+      "name": "snapshot",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_frozen_reward_campaign.py",
+      "line": 82,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_sparse_kl.py",
+      "line": 12,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_sparse_kl.py",
+      "line": 15,
+      "name": "process",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/monitor_sparse_kl.py",
+      "line": 27,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/optimizer_logs.py",
+      "line": 6,
+      "name": "read_updates",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_aux_bc_experiment.py",
+      "line": 7,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_bc_lr_experiment.py",
+      "line": 8,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_curriculum.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_grasp_clearance.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_grasp_pose.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_gsde.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_kl_bowl.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_kl_experiment.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_native_config.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_rebaseline_5090.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_siglip.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_siglip_resolution.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_sparse_kl_experiment.py",
+      "line": 8,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/prepare_squashed_gsde.py",
+      "line": 9,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 31,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 32,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 35,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 39,
+      "name": "compare_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 51,
+      "name": "exact",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 59,
+      "name": "run_seed",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 128,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 40,
+      "name": "rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_aux_bc_zero.py",
+      "line": 86,
+      "name": "count",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 25,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 26,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 27,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 31,
+      "name": "probe",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 100,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_action_noise.py",
+      "line": 105,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 29,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 30,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 33,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 37,
+      "name": "compare_csv",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 49,
+      "name": "run_seed",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 101,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 38,
+      "name": "rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 111,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bc_reuse.py",
+      "line": 74,
+      "name": "count",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc_rollout.py",
+      "line": 21,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc_rollout.py",
+      "line": 24,
+      "name": "observation_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc_rollout.py",
+      "line": 30,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_bc_rollout.py",
+      "line": 51,
+      "name": "write_status",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_full_placement.py",
+      "line": 19,
+      "name": "digest",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_full_placement.py",
+      "line": 23,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_geometry.py",
+      "line": 22,
+      "name": "original_potential",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_geometry.py",
+      "line": 26,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_geometry.py",
+      "line": 34,
+      "name": "geometry",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_geometry.py",
+      "line": 50,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_orientation.py",
+      "line": 19,
+      "name": "rotation_error",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_orientation.py",
+      "line": 25,
+      "name": "cabinet_contacts",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_orientation.py",
+      "line": 35,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_pose_grid.py",
+      "line": 19,
+      "name": "rotation_error",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_pose_grid.py",
+      "line": 25,
+      "name": "cabinet_contacts",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_bowl_grasp_pose_grid.py",
+      "line": 35,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_drawer_visual_inputs.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/probe_microwave_angles.py",
+      "line": 12,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/record_kl_supplement.py",
+      "line": 11,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/record_kl_supplement.py",
+      "line": 38,
+      "name": "run",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/record_kl_supplement.py",
+      "line": 45,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/render_frozen_bc_progress.py",
+      "line": 22,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/render_frozen_reward_progress.py",
+      "line": 22,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/replay_bc_initialization.py",
+      "line": 16,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/replay_bc_initialization.py",
+      "line": 19,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/replay_ladder.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 24,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 27,
+      "name": "array_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 33,
+      "name": "validate_arrays",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 49,
+      "name": "check_original_frame",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 60,
+      "name": "camera_metadata",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 70,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/rerender_bowl_demonstrations224.py",
+      "line": 115,
+      "name": "write_status",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_campaign.py",
+      "line": 18,
+      "name": "validate_preflight",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_campaign.py",
+      "line": 44,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_campaign.py",
+      "line": 77,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_controls.py",
+      "line": 18,
+      "name": "audit_control",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_controls.py",
+      "line": 62,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_engineering.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_aux_bc_engineering.py",
+      "line": 34,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_campaign.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_campaign.py",
+      "line": 18,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_campaign.py",
+      "line": 56,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_lr_campaign.py",
+      "line": 16,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_lr_campaign.py",
+      "line": 19,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_bc_lr_campaign.py",
+      "line": 61,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_bc_controls.py",
+      "line": 18,
+      "name": "audit_control",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_bc_controls.py",
+      "line": 62,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_campaign.py",
+      "line": 19,
+      "name": "validate_preflight",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_campaign.py",
+      "line": 34,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_campaign.py",
+      "line": 70,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_engineering.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_budget_engineering.py",
+      "line": 35,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_curriculum_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_curriculum_campaign.py",
+      "line": 77,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_curriculum_preflight_checks.py",
+      "line": 11,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_curriculum_preflight_checks.py",
+      "line": 19,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_controls.py",
+      "line": 18,
+      "name": "audit_control",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_controls.py",
+      "line": 62,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_engineering.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_engineering.py",
+      "line": 22,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_formal.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_bc_formal.py",
+      "line": 24,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_reward_controls.py",
+      "line": 18,
+      "name": "audit_control",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_reward_controls.py",
+      "line": 62,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_reward_stage.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_frozen_reward_stage.py",
+      "line": 25,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_grasp_clearance_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_grasp_clearance_campaign.py",
+      "line": 44,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_grasp_pose_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_grasp_pose_campaign.py",
+      "line": 62,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_gsde_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_gsde_campaign.py",
+      "line": 44,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_kl_bowl_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_kl_bowl_campaign.py",
+      "line": 28,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_kl_experiment.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_kl_experiment.py",
+      "line": 32,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_ladder_states.py",
+      "line": 41,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_ladder_states.py",
+      "line": 52,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_ladder_states.py",
+      "line": 59,
+      "name": "run_command",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_5090.py",
+      "line": 14,
+      "name": "commands",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_5090.py",
+      "line": 72,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_5090.py",
+      "line": 103,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 17,
+      "name": "proc_stat",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 25,
+      "name": "cost",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 30,
+      "name": "visual_cost",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 34,
+      "name": "available_gib",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 41,
+      "name": "launch_headroom",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 48,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 118,
+      "name": "expected",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 121,
+      "name": "marker",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 124,
+      "name": "advance",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 146,
+      "name": "stop_after_active",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 153,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_rebaseline_pool.py",
+      "line": 209,
+      "name": "priority",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_reward_states.py",
+      "line": 10,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_siglip_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_siglip_campaign.py",
+      "line": 44,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_siglip_resolution_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_siglip_resolution_campaign.py",
+      "line": 62,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_sparse_kl_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_sparse_kl_campaign.py",
+      "line": 67,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_squashed_gsde_campaign.py",
+      "line": 14,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_squashed_gsde_campaign.py",
+      "line": 61,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_visual_pilots.py",
+      "line": 109,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/run_visual_pilots.py",
+      "line": 48,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/summarize_ladder.py",
+      "line": 69,
+      "name": "audit",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/summarize_ladder.py",
+      "line": 267,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/summarize_ladder.py",
+      "line": 292,
+      "name": "plot_curves",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_analysis_tools.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_analysis_tools.py",
+      "line": 19,
+      "name": "okay",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_analysis_tools.py",
+      "line": 20,
+      "name": "rejects",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_publication_tools.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_publication_tools.py",
+      "line": 18,
+      "name": "okay",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_publication_tools.py",
+      "line": 19,
+      "name": "rejects",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_lr_publication_tools.py",
+      "line": 52,
+      "name": "change",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_preflight.py",
+      "line": 19,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_preflight.py",
+      "line": 22,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_preflight.py",
+      "line": 31,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_publication_tools.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_publication_tools.py",
+      "line": 22,
+      "name": "reject",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_bc_publication_tools.py",
+      "line": 43,
+      "name": "check",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_budget_prefix.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_budget_preflight.py",
+      "line": 19,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_budget_preflight.py",
+      "line": 22,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_budget_preflight.py",
+      "line": 31,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_curriculum_preflight.py",
+      "line": 17,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_frozen_bc_replays.py",
+      "line": 24,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_frozen_reward_replays.py",
+      "line": 24,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_grasp_pose_preflight.py",
+      "line": 16,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_siglip_resolution_preflight.py",
+      "line": 15,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_sparse_kl_preflight.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_sparse_kl_preflight.py",
+      "line": 20,
+      "name": "observation_hash",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_sparse_kl_preflight.py",
+      "line": 26,
+      "name": "rollout",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/verify_sparse_kl_preflight.py",
+      "line": 44,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_aux_bc.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_aux_bc.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_aux_bc.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_aux_bc.py",
+      "line": 37,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc.py",
+      "line": 31,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc_lr.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc_lr.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc_lr.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_bc_lr.py",
+      "line": 35,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_budget.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_budget.py",
+      "line": 17,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_budget.py",
+      "line": 20,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_archive_budget.py",
+      "line": 38,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_aux_bc.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_aux_bc.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_aux_bc.py",
+      "line": 19,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_aux_bc.py",
+      "line": 32,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_budget.py",
+      "line": 15,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_budget.py",
+      "line": 16,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_budget.py",
+      "line": 19,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/wait_finish_budget.py",
+      "line": 33,
+      "name": "record",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 14,
+      "name": "sha",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 15,
+      "name": "read",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 16,
+      "name": "require",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 20,
+      "name": "final_rows",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 29,
+      "name": "load_final_evidence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 136,
+      "name": "conclusion",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 147,
+      "name": "render_section",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_aux_bc_report.py",
+      "line": 183,
+      "name": "append_aux_bc_results",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_budget_report.py",
+      "line": 15,
+      "name": "verify_archive",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_budget_report.py",
+      "line": 21,
+      "name": "load_final_evidence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_budget_report.py",
+      "line": 130,
+      "name": "conclusion",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_budget_report.py",
+      "line": 141,
+      "name": "render_section",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_budget_report.py",
+      "line": 167,
+      "name": "append_budget_results",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_bc_report.py",
+      "line": 19,
+      "name": "load_evidence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_bc_report.py",
+      "line": 95,
+      "name": "render",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_bc_report.py",
+      "line": 136,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_reward_report.py",
+      "line": 14,
+      "name": "load_evidence",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_reward_report.py",
+      "line": 105,
+      "name": "render",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    },
+    {
+      "path": "scripts/write_frozen_reward_report.py",
+      "line": 154,
+      "name": "main",
+      "kind": "FunctionDef",
+      "has_docstring": false
+    }
+  ],
+  "scope": [
+    "src/rl_project/**/*.py",
+    "scripts/**/*.py"
+  ],
+  "limitations": [
+    "Docstring presence is not a quality or completeness assessment.",
+    "Annotated talk duration is not measured rehearsal duration.",
+    "This inventory is not a certificate that all course requirements are satisfied.",
+    "Third-party code is excluded; active frozen dependencies are not modified."
+  ],
+  "audit_source_sha256": "d146ff2fb6c5c1a8698a2082c245dcd1eed812a50feb008d3d59d9df6d7f805b"
+}

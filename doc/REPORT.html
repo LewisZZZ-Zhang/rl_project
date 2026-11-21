@@ -14,7 +14,7 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <h2>文稿状态</h2>
 <p>2026-11-19，完整复现结果版。全部 <strong>47 次独立训练、23,435,264 个训练环境转移</strong>已完成，逐阶段审计、四组配对检查和录像流程通过。原始运行生成 <strong>147 段视频</strong>。本文的效果表和图只使用 galaxea-5090 的重新训练结果，旧工作站结果保存在 <a href="REPORT_4070_HISTORY.md">历史报告</a>，不合并入当前统计。</p>
 <p>这是既有研究方案的平台复现。原 87 维学习率对照的测试状态和旧成绩已被检查，因此不能把本轮称为首次使用未见测试集的确认性研究。组员名单、个人分工及课程提交信息仍待补充。</p>
-<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，随后方法 8、9 各完成三次探索与动作映射对照，再加入方法 10 三次原生分辨率对照，再加入方法 11 三次抓取位姿奖励对照，再加入方法 12 三次课程初始化训练，再加入方法 13 三次开抽屉奖励消融，再加入方法 14 三次示范初始化后的 PPO 训练，再加入方法 15 三次共享 BC 初始化的低学习率 PPO 训练，再加入方法16三个联合训练运行，再加入方法17三个长预算运行和方法18三个冻结预训练视觉运行，累计 <strong>95 次研究训练、75,216,896 个 PPO 训练转移</strong>。六个监督初始化阶段另计，共60,000次BC梯度更新。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照，第 16 节报告 gSDE 探索对照，第 17 节报告 tanh 动作映射对照，第 18 节报告 SigLIP 原生相机分辨率对照，第 19 节报告抓取位姿奖励对照。全部研究现有468段原始回放和86段预定并排demo，另有一段事后选例说明视频；工程短测不计入研究次数。</p>
+<p>复现之后，方法 5 完成开抽屉三次、放碗六次训练，随后方法 6 完成三次奖励对照、方法 7 完成三次视觉对照，随后方法 8、9 各完成三次探索与动作映射对照，再加入方法 10 三次原生分辨率对照，再加入方法 11 三次抓取位姿奖励对照，再加入方法 12 三次课程初始化训练，再加入方法 13 三次开抽屉奖励消融，再加入方法 14 三次示范初始化后的 PPO 训练，再加入方法 15 三次共享 BC 初始化的低学习率 PPO 训练，再加入方法16三个联合训练运行，再加入方法17三个长预算运行、方法18三个冻结预训练视觉运行及方法19三个奖励删除运行，累计 <strong>98 次研究训练、81,238,016 个 PPO 训练转移</strong>。六个监督初始化阶段另计，共60,000次BC梯度更新。以下第 1–9 节保留原始复现对照，第 12 节报告开抽屉 KL 干预，第 13 节报告相同方法推进放碗的结果，第 14 节报告抓取/抬升奖励对照，第 15 节报告冻结 SigLIP 视觉对照，第 16 节报告 gSDE 探索对照，第 17 节报告 tanh 动作映射对照，第 18 节报告 SigLIP 原生相机分辨率对照，第 19 节报告抓取位姿奖励对照。全部研究现有504段原始回放和96段预定并排demo，另有一段事后选例说明视频；工程短测不计入研究次数。</p>
 <h2>整体研究思路：从简单任务出发，在失败处迭代方法</h2>
 <p>我们的主线是：<strong>先用尽量简单的方案向更难的任务推进；遇到无法稳定完成的任务，停下来诊断瓶颈，修改一个明确的方法因素，做对照验证；有效后继续增加任务难度。</strong> 方法可以增加、替换，也可以删除模块。研究不仅要找到能做成的方案，还要弄清哪些组件确实有用、它们能解决到什么程度。</p>
 <p>这是一张“任务难度 × 方法配置”的二维地图：横轴是我们安排的任务阶梯，纵轴是可比较的方案。起始四组为“8 维自身状态”“自身状态＋视觉”，分别配稀疏或塑形奖励；这四组只是起点，不是方法空间的上限。优化参数、探索方式、视觉编码器及分辨率、奖励结构、课程起点、示范和记忆都可以成为后续迭代因素。</p>
@@ -332,6 +332,57 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p>最终确定性30回合成功23。剩余7个失败中，1个无双指接触且未抬起、1个接触但未抬起、5个抬升超过2cm后未成功。固定RNG采样也成功23/30。抬升并不保证稳定抓取，接触丢失不等于主动释放；有失败轨迹接近目标仍未满足原生判据，不能直接把全部问题归为“不会松手”或奖励错误。完整失败阶段见<a href="results/frozen_bc/failure_diagnosis/README.md">诊断记录</a>。</p>
 <p>视觉全程使用同源原生224图像与同一processor；训练示范按原动作重渲染并检查一致性。新增30,000次下游BC初始化、6,021,120个PPO转移；联合辅助BC与匹配纯BC各59,243个批次、15,166,208次示范曝光。CNN长预算只有47,840个辅助批次，两组虽然交互预算相同，实际监督与优化计算不同。新增36段原始视频和8个固定对比demo，服务器保存媒体，Git保存索引。</p>
 <p>下一轮仍留在放碗，优先做奖励删除对照：复用方法18各seed的同一份BC初始化与初始归一化，只移除PPO训练中的人工势函数塑形，保留LIBERO原生成功奖励。冻结视觉、输入协议、示范、BC系数、优化参数、三个seed及每seed 2,007,040步均保持一致。该实验检验“已有示范能力后，当前塑形是否仍然有帮助或妨碍改进”，不预设稀疏奖励必然更好，也不能区分每个塑形项的作用。</p>
+<h4>方法19：删除奖励塑形没有提高最终均值，失败案例发生交换</h4>
+<p>方法19于2026-11-21 14:02（上海）完成训练、匹配纯BC、独立回放、视频与正式归档。直接复用方法18的三份BC初始化，视觉、原生224输入、优化参数和持续BC系数均不变，仅移除人工势函数塑形。最终60%／80%／90%，平均76.7%、最差60%，仍未达到稳定门槛；共享BC平均50%，本轮匹配纯BC平均46.7%。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">同一BC</th>
+<th style="text-align: right;">塑形PPO＋BC</th>
+<th style="text-align: right;">稀疏PPO＋BC</th>
+<th style="text-align: right;">塑形匹配纯BC</th>
+<th style="text-align: right;">稀疏匹配纯BC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>平均</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">56.7%</td>
+<td style="text-align: right;">46.7%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>相同均值掩盖了不同失败。</strong> 两组确定性回放各23/30成功，其中18个共同成功、5个仅塑形成功、5个仅稀疏成功、2个共同失败。稀疏组7个失败分为4个无双指接触且未抬起、3个抬起后未成功；塑形组为1个无接触未抬起、1个接触未抬起、5个抬起未成功。固定RNG采样回放从塑形组23/30降到稀疏组17/30，这只是执行诊断，不替换确定性主指标。完整配对见<a href="results/frozen_reward/paired_failure_diagnosis/README.md">奖励失败阶段对照</a>。</p>
+<p>当前结果不支持删除塑形能提高最终表现，也不能证明奖励没有影响或两者等价。两种奖励实际辅助BC批次数不同：59,243与59,647；各自纯BC按实际批次和顺序匹配，在线归一化差异仍需保留在解释中。三seed、十个反复使用的验证初态只支持探索性结论。</p>
+<p><strong>下一项检验训练预算。</strong> 稀疏组各seed四个交互季度的原生训练成功频率持续上升，最后季度约84.7%／82.3%／85.9%；最后一次更新也使验证从50%／70%／80%提高到60%／80%／90%。这不证明预算是唯一瓶颈，但为受控预算对照提供依据。方法20仍留在放碗，固定当前稀疏方案和初始化，把每seed预算从2,007,040增至4,014,080；原预算边界快照必须精确复现方法19，全部实际交互和额外监督单列。先通过工程检查，再启动全部正式seed，不选择中途高分模型，也不降低稳定门槛。</p>
 <h4>后续怎样根据结果决定迭代</h4>
 <p>下一项方法不按编号自动增加模块，而按结果选择；方法14和方法15落在第一条分支，方法16和方法17落在第三条分支：</p>
 <table>
@@ -368,11 +419,11 @@ img{display:block;max-width:100%;height:auto;margin:15px auto}pre{white-space:pr
 <p>这些是预先说明的决策分支，不是已经确认的失败原因，也不是承诺把候选项全部叠加。每轮仍采用“证据—假设—一个明确干预—对照—决策”的流程。视觉编码器、输入分辨率、记忆、动作序列及其他方法都可以进入后续探索；选择依据是当前瓶颈，编号没有上限。</p>
 <h3>5. 报告怎样呈现这条研究线</h3>
 <p>每次迭代都用同一个结构呈现：<strong>当前任务与基线 → 失败证据 → 待检验假设 → 固定的改动与对照 → 最终结果和视频 → 下一项决策。</strong> 主结果采用全部预定 seed；视频固定保存早期、中期、最终、方法对比及确定性/随机动作回放，用于解释行为，不能替代总体分数。</p>
-<p>当前已归档95次PPO研究训练、75,216,896个PPO转移；六个历史及新增监督初始化阶段共60,000次更新，方法16–18各三个匹配纯BC续训阶段及联合训练中的辅助监督计算分别记账。主线结论是：八维稀疏方案能完成简单关闭任务；开抽屉经优化方法修改后跨过边界；删除塑形未能保留开抽屉能力；放碗从示范初始化后被PPO破坏，经过降低学习率、持续示范约束和单独加倍预算，推进到最终平均66.7%；改用冻结预训练视觉并重新做下游BC后达到76.7%，仍未跨种子稳定通过。后续仍在当前边界上诊断、提出假设并做单因素对照。完整数值见<a href="RESEARCH_MATRIX.md">任务与方法矩阵</a>；实验方法、曲线和来源见<a href="REPORT.md">完整报告</a>，后续计划见<a href="PROJECT_PLAN.md">项目计划</a>。</p>
+<p>当前已归档98次PPO研究训练、81,238,016个PPO转移；六个历史及新增监督初始化阶段共60,000次更新，方法16–19各三个匹配纯BC续训阶段及联合训练中的辅助监督计算分别记账。主线结论是：八维稀疏方案能完成简单关闭任务；开抽屉经优化方法修改后跨过边界；删除塑形未能保留开抽屉能力；放碗从示范初始化后被PPO破坏，经过降低学习率、持续示范约束和单独加倍预算，推进到最终平均66.7%；改用冻结预训练视觉并重新做下游BC后达到76.7%；同一初始化删除塑形后均值仍为76.7%，失败案例改变，仍未跨种子稳定通过。后续仍在当前边界上诊断、提出假设并做单因素对照。完整数值见<a href="RESEARCH_MATRIX.md">任务与方法矩阵</a>；实验方法、曲线和来源见<a href="REPORT.md">完整报告</a>，后续计划见<a href="PROJECT_PLAN.md">项目计划</a>。</p>
 <h2>摘要</h2>
 <p>我们使用 PPO，在固定 LIBERO 操作任务上研究任务难度、观测和训练奖励对学习表现的影响。各任务独立初始化 PPO；方法7、10、18采用冻结预训练视觉编码器；方法14起引入只来自训练初态的教师示范，示范和额外监督单独记账。课程主实验保留一个关抽屉环境、两种学习率和每组五个独立训练 seed：A=0.0003 的最终测试成功率为 100% ± 0，B=0.003 为 56% ± 47.2 个百分点。8 维机器人自身状态可在关抽屉和长预算关微波炉任务上达到三个 seed 全部成功，但开抽屉的状态、视觉、塑形奖励四组均未得到成功的最终确定性验证策略；视觉塑形训练中出现 51 个成功回合，仍未转化为最终验证能力。原始复现中的放碗在该预算下也未学会，后续迭代结果另述。视觉组同时呈现逐渐增大的近似 KL、较高的裁剪比例及下降的动作标准差，提示探索与更新稳定性需要进一步受控检验。零成功不构成任务不可解或视觉无效的证明。</p>
 <p>随后仅加入 <code>target_kl=0.02</code>，开抽屉三个最终模型的验证成功率达到 80%、100%、100%，平均 93.3% ± 11.5 个百分点；配对基线均为零。这次有控制的自主迭代在不更换视觉网络或奖励的条件下跨过了开抽屉边界，同一方法随后推进放碗，短、长预算均未成功。</p>
-<p>后续放碗从示范初始化、降低学习率、持续BC约束到加倍预算，最终均值依次由BC的36.7%推进到PPO＋BC的53.3%和66.7%。方法18替换为冻结SigLIP原生224方案并重新进行下游BC后，最终60%/90%/80%、平均76.7%，相对其BC-only的50.0%和匹配纯BC的56.7%均有提高，但仍未达到稳定门槛。失败诊断与局限见第26节；下一项是同一BC初始化上的奖励删除对照。</p>
+<p>后续放碗从示范初始化、降低学习率、持续BC约束到加倍预算，最终均值依次由BC的36.7%推进到PPO＋BC的53.3%和66.7%。方法18替换为冻结SigLIP原生224方案并重新进行下游BC后，最终60%/90%/80%、平均76.7%，相对其BC-only的50.0%和匹配纯BC的56.7%均有提高，但仍未达到稳定门槛。同一BC初始化删除塑形后仍为76.7%，固定RNG采样回放从23/30降至17/30；奖励删除没有带来平均分提升。失败诊断与局限见第26–27节；下一项保持稀疏方案，受控检验更长训练预算。</p>
 <h2>1. 研究问题与选择</h2>
 <p>PPO 适用于连续动作，能以明确的采样、优势估计和多轮更新流程研究策略学习。任务采用 LIBERO 的 Panda 操作场景，其成功谓词和关节/物体几何便于检查实际行为。课程主对照固定为关闭顶层抽屉；扩展研究按照关抽屉、关微波炉门、开抽屉、放碗的顺序增加动作链复杂度。这个顺序是研究安排，不是已被普遍证实的任务难度排名。</p>
 <p>研究组织成“任务难度 × 方法配置”的矩阵。先沿任务轴寻找已有方案的边界，再在该任务上修改、替换或删减方法。当前四组是 8 维状态、状态加视觉，分别配原始稀疏奖励或塑形奖励；后续不限制为这四组。所有任务独立初始化策略，不做跨任务权重迁移。</p>
@@ -3170,6 +3221,261 @@ agentview RGB → NatureCNN → 128 维 ─────┼→ 264 维特征 → 
 <p>CNN长预算辅助BC为47,840批，本轮为59,243批；相同交互预算不等于相同优化或监督计算。三个种子最终原生训练成功共22,202/31,868回合；训练初态统计不替代验证分数。最后一次更新前验证70%/80%/70%，更新后为60%/90%/80%；不能把所有剩余失败归因于最后一次更新。</p>
 <p>下一轮仍留在放碗，优先做奖励删除对照：复用方法18各seed的同一份BC初始化与初始归一化，只移除PPO训练中的人工势函数塑形，保留LIBERO原生成功奖励。冻结视觉、输入协议、示范、BC系数、优化参数、三个seed及每seed 2,007,040步均保持一致。该实验检验“已有示范能力后，当前塑形是否仍然有帮助或妨碍改进”，不预设稀疏奖励必然更好，也不能区分每个塑形项的作用。</p>
 <p>完整证据：<a href="results/frozen_bc/final/verification.json">正式归档</a>、<a href="results/frozen_bc/report/comparison.json">六组比较与成本</a>、<a href="results/frozen_bc/final/demo_index.json">固定demo索引</a>、<a href="results/frozen_bc/failure_diagnosis/summary.json">逐回合失败诊断</a>。</p>
+<h2>27. 方法19：已有BC能力后，人工奖励塑形是否仍有帮助</h2>
+<p>直接对照方法18：复用逐字节相同的BC策略与初始归一化，只删除PPO训练中的完整人工势函数塑形，保留原生成功奖励。双相机原生224、冻结SigLIP、8维状态、示范、PPO设置和0.1系数持续BC约束不变。训练、离线示范、评估和视频的策略输入流程一致。</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th style="text-align: right;">Shared BC</th>
+<th style="text-align: right;">Shaped PPO + BC</th>
+<th style="text-align: right;">Sparse PPO + BC</th>
+<th style="text-align: right;">Shaped matched BC</th>
+<th style="text-align: right;">Sparse matched BC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>702</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>703</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>平均</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">56.7%</td>
+<td style="text-align: right;">46.7%</td>
+</tr>
+</tbody>
+</table>
+<p>全部三个种子各完成2,007,040步，以最后一次更新后的模型在原始验证初态30–39上的原生成功率为主。稳定门槛平均≥80%、最差≥60%，本轮未达到。测试初态40–49未使用。</p>
+<p>删除塑形后，相对相同初始化的塑形PPO＋BC，均值变化+0.0个百分点；相对共享BC变化+26.7个百分点。仅三个种子、十个反复使用的验证初态，不把均值差直接当作统计显著性或跨任务泛化结论。该实验删除整套塑形，不能区分具体接触、抓取位姿、抬升或放置奖励项的作用。</p>
+<p>稀疏PPO＋BC相对其监督曝光匹配纯BC变化+30.0个百分点。纯BC固定初始归一化，在线PPO更新归一化，该比较不能孤立归因于PPO损失。两种奖励会产生不同轨迹和KL早停次数，交互预算相同不表示实际优化或监督计算相同；纯BC分别匹配各自的实际示范批次与顺序。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>模式</th>
+<th style="text-align: right;">成功 / 30</th>
+<th style="text-align: right;">曾双指接触 / 30</th>
+<th style="text-align: right;">抬升超过2cm / 30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Shared BC</td>
+<td>sampled</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Sparse PPO + BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>Sparse PPO + BC</td>
+<td>sampled</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Sparse matched BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Sparse matched BC</td>
+<td>sampled</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
+<p>接触不等于稳定夹持，抬升不等于完整成功。采样模式只是固定RNG行为诊断；180对重复回放验证一致性，不增加独立评价样本。</p>
+<p>成本：新增6,021,120个PPO训练转移、新增BC初始化拟合0次；共享初始化的历史30,000次监督更新继续单列。本轮辅助BC与匹配纯BC各59,647批、各15,269,632次示范曝光；塑形对照各59,243批。编码器推理和训练耗时见comparison.json，不把工程、评估、重渲染或视频动作计作PPO训练步。</p>
+<p>视频：新增36段原始录像与10个预定demo，另引用两条历史塑形录像，不重复计为新增原始素材。固定首种子与初态30–32，demo固定30；包含奖励对照、初始化／在线学习、匹配监督、训练进度和动作模式。展示画面缩放不改变原生224策略输入。媒体仅存5090，单机哈希核验，未进行人工画面审阅。</p>
+<p><img alt="Same initialization, reward comparison" src="results/frozen_reward/report/final_comparison.png" /></p>
+<p><img alt="Paired learning curves" src="results/frozen_reward/report/learning_curves.png" /></p>
+<h3>27.1 稀疏奖励的失败阶段</h3>
+<p>从已归档的固定模型回放计算，不新增环境动作或梯度更新。每组30个唯一seed／初态组合，重复回放仅用于一致性检查。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>模式</th>
+<th style="text-align: right;">成功</th>
+<th style="text-align: right;">无接触且未抬起</th>
+<th style="text-align: right;">接触但未抬起</th>
+<th style="text-align: right;">抬起但未成功</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Sparse PPO + BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Sparse matched BC</td>
+<td>deterministic</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Shared BC</td>
+<td>sampled</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Sparse PPO + BC</td>
+<td>sampled</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Sparse matched BC</td>
+<td>sampled</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+<p>“抬起”沿用超过2cm的定义；接触不等于稳定夹持，接触丢失不等于主动释放。上述阶段用于提出下一轮假设，不能单独证明奖励、视觉或探索的因果问题。目标距离也不等同于LIBERO原生成功判据。</p>
+<p><img alt="Failure stages" src="results/frozen_reward/failure_diagnosis/failure_stages.png" /></p>
+<h3>27.2 两种奖励改变了哪些案例</h3>
+<p>从完整归档读取两组固定最终模型的回放，0新增模拟动作、0梯度更新。每种策略／动作模式30个seed与初态配对，共180对；每条只计repeat0，重复录像不增加样本量。共享BC的60对完整轨迹逐字段一致。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>模式</th>
+<th style="text-align: right;">两组均成功</th>
+<th style="text-align: right;">仅塑形成功</th>
+<th style="text-align: right;">仅稀疏成功</th>
+<th style="text-align: right;">两组均失败</th>
+<th style="text-align: right;">稀疏−塑形成功数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bc</td>
+<td>deterministic</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">+0</td>
+</tr>
+<tr>
+<td>ppo</td>
+<td>deterministic</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+0</td>
+</tr>
+<tr>
+<td>pure_bc</td>
+<td>deterministic</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">-3</td>
+</tr>
+<tr>
+<td>bc</td>
+<td>sampled</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">+0</td>
+</tr>
+<tr>
+<td>ppo</td>
+<td>sampled</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">-6</td>
+</tr>
+<tr>
+<td>pure_bc</td>
+<td>sampled</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">-1</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Paired final-policy failure stages" src="results/frozen_reward/paired_failure_diagnosis/paired_failure_stages.png" /></p>
+<p>图的行是方法18塑形策略，列是方法19稀疏策略；两轴都是同一组四类行为。阶段没有严格优劣顺序，不能把任意跨格变化解释为进步。只有原生成功才算任务完成。超过2cm用于描述抬升，接触不等于稳定夹持，接触丢失不等于主动释放。</p>
+<p>配对表保留全部seed／初态，不挑选有利录像。30对共享三个训练seed，不是30个独立训练样本；验证初态已反复使用，没有使用保留测试集。这里删除整套塑形，不能定位单个奖励项；两组实际辅助BC更新数也可能不同。上述诊断用于提出后续受控实验假设，不能单独证明奖励、视觉或探索是失败原因。</p>
+<h3>27.3 训练进展与下一轮预算对照</h3>
+<p>方法19四个交互季度的原生训练成功率：701为48.0%／70.5%／78.0%／84.7%，702为25.1%／56.5%／72.1%／82.3%，703为39.1%／66.1%／82.2%／85.9%。三个seed仍持续上升；训练初态不同于验证初态，不能用这些比例替代最终验证。同样位于2,007,040步的更新前评估为50%／70%／80%，最后更新后为60%／80%／90%，所以不能把此前高分后的回落归于最后一次更新。</p>
+<p>下一轮方法20只将稀疏方案的每seed预算加倍至4,014,080，复用相同BC初始化，保持视觉、奖励、优化和评估协议。先验证原预算前缀、边界模型／Adam／归一化／监督序列的一致性，再完成三个正式种子的全部新预算和实际监督匹配纯BC对照；重跑前缀也计入成本。固定最终模型仍需平均≥80%、最差≥60%，测试40–49继续保留。这是资源对照，不是模型结构改进，也不保证额外训练能跨过边界。</p>
+<p>完整证据：<a href="results/frozen_reward/final/verification.json">正式归档</a>、<a href="results/frozen_reward/report/comparison.json">五组比较与成本</a>、<a href="results/frozen_reward/final/demo_index.json">固定demo索引</a>、<a href="results/frozen_reward/learning_progress_v1/summary.json">学习进度</a>。本轮780个源文件、436,670,292字节通过同机SHA核验，不构成独立第二副本。</p>
 <h2>参考资料</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1707.06347">Schulman 等：Proximal Policy Optimization Algorithms</a>。</li>

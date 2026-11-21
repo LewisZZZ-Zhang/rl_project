@@ -24,7 +24,7 @@ def append_frozen_reward_slide(template,evidence=None,engineering_fixture=False)
         rows+='<tr><td>'+str(seed)+'</td>'+''.join(f"<td>{next(r['success_rate'] for r in groups[k] if r['seed']==seed):.0%}</td>" for k in keys)+'</tr>'
     rows+='<tr><th>平均</th>'+''.join(f'<th>{means[k]:.1%}</th>' for k in keys)+'</tr>'
     title='工程布局验证：不是正式结果' if engineering_fixture else '方法19：已有BC能力后，删除奖励塑形'
-    decision=('达到预定稳定门槛，下一步推进任务并检验必要组件。' if proof['stable_pass'] else '仍未达到预定稳定门槛，继续根据失败阶段选择单项改动。')
+    decision=('达到预定稳定门槛，下一步推进任务并检验必要组件。' if proof['stable_pass'] else '仍未达到预定稳定门槛，下一步固定稀疏方案检验加倍预算。')
     slide=f'''<section id="s25"><span class="kicker">SAME BC INITIALIZATION · REWARD ABLATION</span><h2>{title}</h2>
 <p>同一BC策略与归一化、冻结SigLIP、原生224双相机和0.1×BC约束；只删除人工塑形。每seed {cfg['steps']:,}步。</p>
 <table><tr><th>Seed</th><th>共享BC</th><th>塑形PPO＋BC</th><th>稀疏PPO＋BC</th><th>塑形纯BC</th><th>稀疏纯BC</th></tr>{rows}</table>

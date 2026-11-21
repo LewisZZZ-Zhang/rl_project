@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "engineering_only": false,
+  "archive_sha256": "ed939c65ee45b6aa18a5fbaa2b8aebad2280c41fff1ceff34b2a643b4802a43c",
+  "source_sha256": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "artifacts": {
+    "summary.json": "d1ec54ef88bbae0d5c19528e9cf74320299b5cae696d02456fee8a3cf2519fa4",
+    "failure_stages.pdf": "5034e9e051d0b5dbea5b7d208488428030cf6bac28c99a8764ea1e549f4ab5ba",
+    "failure_stages.png": "3ab7356931c468bfac24319ea50da4f4de05df4beaade79f6cd8f3b81a9df1dd",
+    "README.md": "a0c4917a8b7023e2f2c7322715963afa37522937441be315f6ebc8eafa83ac53"
+  },
+  "human_visual_review": false
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "engineering_only": false,
+  "archive_sha256": "ed939c65ee45b6aa18a5fbaa2b8aebad2280c41fff1ceff34b2a643b4802a43c",
+  "parent_archive_sha256": "bf2c5eaff5edef9435caf8afa9fa4062aae9123cd860a25e0fed532e198f51b0",
+  "unique_episode_pairs": 180,
+  "shared_bc_exact_trajectory_pairs": 60,
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "dependencies_sha256": {
+    "scripts/compare_frozen_reward_failures.py": "c1e5cee6a004361733d26c67d2e1688fe27c351a7a2fcb28855bc8884ff6f18e",
+    "scripts/diagnose_frozen_reward_failures.py": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+    "scripts/write_frozen_reward_report.py": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+    "scripts/write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd"
+  },
+  "human_visual_review": false,
+  "artifacts": {
+    "summary.json": "28b102449d3a9d12d76dee0186b7bf7e3a2dd2b85e19c556b7eae9af7b8852d5",
+    "paired_states.csv": "5dd6c44a8c63730899f4f58bd7b03525a3a4e5b121e898e67003eadae45dfa59",
+    "README.md": "9fc384a263fe5e6df06ae4c67c922d0cfddf3d8772c08370a1f4f8e2e906ccff",
+    "paired_failure_stages.pdf": "4694ad30639601c77a0458721b6d1c8a63439d7fdb792b3cb06fbbd97a97848a",
+    "paired_failure_stages.png": "b2c725ab2083c75f35ade64e9d0bf50cacae176e4bca109fa8abcf1bd0dfc8f2"
+  }
+}

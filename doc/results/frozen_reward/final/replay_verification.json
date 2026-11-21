@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "engineering_only": false,
+  "independent_replay_episodes": 360,
+  "exact_replay_pairs": 180,
+  "probability_checked_models": 9,
+  "raw_final_videos": 18,
+  "raw_progress_videos": 18,
+  "demos": 10,
+  "publication_ready": false,
+  "remaining": [
+    "Independent formal archive and research report update"
+  ],
+  "source_sha256": "6f9b6c1c183a5482f26b64457198b6b4e869dbdae5a6dbbb9ff4da8ed620c3d6",
+  "training_audit_sha256": "fe890ae6f4f530f4eb7b059d8671ac67d27f7c6bcbe59e571e5004cef2885466",
+  "continued_audit_sha256": "ccf5971c13f6affe24b4d8135d6801e97ebb49f82a647317cde619d56903aaa2",
+  "progress_verification_sha256": "467d7c8498913fe099fed075da374541cfc5db4761c1fc2b5bc8db3264a776e1",
+  "demo_index_sha256": "f829f63aff27d9149422ea38fe7179a91373618a4f431c48a595a5d3cd90fd48",
+  "replay_verification_sha256": {
+    "701": "e9047c997c4d7abd298eb744fd7504960e98de8d84cec8949e9b1e94d78b1706",
+    "702": "ec3ce9e916cad3c49ee874fa0f584c9059f69817d4b73c542a8acc02f008ebe6",
+    "703": "073bac8ce24e8932cfb384fc68cafcd0c02f17aaa28edc752e9b70032d2abcb6"
+  }
+}

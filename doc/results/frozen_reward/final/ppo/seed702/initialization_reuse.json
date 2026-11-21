@@ -1,0 +1,17 @@
+{
+  "source_run": "outputs/frozen_bc/formal/runs/seed702",
+  "copied_files_sha256": {
+    "bc_model.zip": "7dd000120cd8fa4bee63d38f5df7ab936844ad07aab7ac4f8d30c9756cc804d6",
+    "bc_vecnormalize.pkl": "f0f2de8eba776f4c6441d0fec0abcf18b33ef4b1b77529adf0a15a07c32f0b6e",
+    "bc_optimizer.pt": "7b0a44dba281ea361be752db370307592f52493571576540081deed1c6548d08",
+    "bc_initialization.json": "c15479acd8313c352fd64291be1b69e81e4e8dfdbda156223a9236a6afa2c6ea",
+    "bc_validation.csv": "7f3ea7c9af9d969f5b2b50f7cd9f9d77d02b666272ccaf0e92e1dd21fc14cde6",
+    "bc_metrics.jsonl": "7cb15b5d33c66b09a14d40fc78cb836c530ba71f5651dbae2f14dff0bce0f614"
+  },
+  "initial_policy_tensor_sha256": "9aa260526aa227642a5220be10735ad67f4d7f05c3e09de96ae52ebe70505c5b",
+  "initial_norm_count": 6369.0001,
+  "new_supervised_updates": 0,
+  "inherited_supervised_updates": 10000,
+  "ppo_optimizer_empty": true,
+  "bc_revalidation_sha256": "7f3ea7c9af9d969f5b2b50f7cd9f9d77d02b666272ccaf0e92e1dd21fc14cde6"
+}
