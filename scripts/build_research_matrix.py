@@ -24,6 +24,7 @@ LABELS = [
     '17  Same method, doubled budget (from 16)',
     '18  Frozen SigLIP + new BC + PPO/BC (from 17)',
     '19  Same BC, sparse reward (from 18)',
+    '20  Same sparse method, double budget (from 19)',
 ]
 # One prespecified budget per cell: long-budget results where both short and long exist.
 SOURCES = {
@@ -113,6 +114,18 @@ def load_frozen_reward_cell():
         mean_success_rate=statistics.mean(scores),steps_per_seed=cfg['steps'],stable_pass=proof['stable_pass'])
 
 
+def load_frozen_reward_budget_cell():
+    """Return the verified M20 final cell, otherwise retain an explicitly pending score."""
+    from write_frozen_reward_budget_slide import load_final_evidence
+    evidence=load_final_evidence()
+    if evidence is None:return dict(status='no_final_result')
+    proof=evidence['proof'];cfg=proof['config'];scores=[r['success_rate'] for r in proof['seeds']]
+    base=ROOT/'doc/results/frozen_reward_budget/final'
+    return dict(status='complete',source_sha256={str((base/n).relative_to(ROOT)):sha(base/n) for n in ('verification.json','archive_sha256.json')},
+        seeds=cfg['seeds'],control_config=cfg['parent_config'],reward=cfg['reward'],success_rates=scores,
+        mean_success_rate=statistics.mean(scores),steps_per_seed=cfg['steps'],stable_pass=proof['stable_pass'])
+
+
 def collect():
     """Collect every task/method cell, validating completed evidence and each direct control relationship."""
     cells = []
@@ -125,13 +138,15 @@ def collect():
                 item=load_frozen_cell()
             elif key==(18,3):
                 item=load_frozen_reward_cell()
+            elif key==(19,3):
+                item=load_frozen_reward_budget_cell()
             elif key in PENDING:
                 item = (load_cell(PENDING[key]) if (ROOT/PENDING[key]/'summary.json').exists()
                         else dict(status='no_final_result'))
             else:
                 item = dict(status='untested')
             parents = {5:'kl-bowl/long',6:'kl-bowl/long',7:'kl-bowl/long',8:'gsde/formal',
-                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal',16:'auxiliary-bc/formal',17:'auxiliary-bc-budget/formal',18:'frozen-siglip-bc/formal'}
+                       9:'siglip/formal',10:'grasp-clearance/formal',11:'grasp-pose/formal',12:'kl-drawer/formal',13:'grasp-pose/formal',14:'bc-initialization/formal',15:'bc-learning-rate/formal',16:'auxiliary-bc/formal',17:'auxiliary-bc-budget/formal',18:'frozen-siglip-bc/formal',19:'frozen-siglip-reward/formal'}
             if item['status']=='complete' and row in parents:
                 if item['control_config'] != 'configs/native-5090/'+parents[row]+'.json':
                     raise ValueError('Method parent differs from the actual frozen control')
@@ -149,7 +164,8 @@ def collect():
                          'Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.',
                          'Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change.',
                          'Method 18 replaces the visual representation, uses native224 consistently, and adds new downstream BC initialization; it does not isolate resolution or freezing effects.',
-                         'Method 19 reuses the exact method18 initializer and removes shaping only; zero new BC fitting, with separately matched supervision costs.'],
+                         'Method 19 reuses the exact method18 initializer and removes shaping only; zero new BC fitting, with separately matched supervision costs.',
+                         'Method 20 doubles method19 budget with exact post-update prefixes; all repeated interactions and full matched-supervision costs are counted.'],
                 cells=cells)
 
 
@@ -190,9 +206,9 @@ def main():
     fig.text(.32,.92,'Original-start success: mean [three training seeds]; each cell shows its actual budget.',fontsize=10)
     fig.text(.02,.13,'Green: stable-pass threshold met. Red: tested below that threshold. Gray: untested. Amber: no final result.',fontsize=10)
     fig.text(.02,.10,'All rows use 8D robot state; CNN / SigLIP rows also use two cameras. Shaping differs by task; policies train independently.',fontsize=10)
-    fig.text(.02,.07,'Within-row pilot repeats use the longer budget; rows 16 and 17 explicitly compare budgets. The 51,200-step pilot is unmatched.',fontsize=10)
+    fig.text(.02,.07,'Within-row pilot repeats use the longer budget; rows 16/17 and 19/20 compare budgets. The 51,200-step pilot is unmatched.',fontsize=10)
     fig.text(.02,.04,'Task order follows the study plan. Validation states were reused. 87D course A/B and engineering teacher results are excluded.',fontsize=10)
-    fig.text(.02,.015,'Methods 14-19 use demonstrations. Rows 16-19 add matched-BC costs; row 18 fits a new initializer, row 19 reuses it.',fontsize=10)
+    fig.text(.02,.015,'Methods 14-20 use demonstrations. Rows 16-20 add matched-BC costs; row 18 fits a new initializer, rows 19-20 reuse it.',fontsize=10)
     fig.canvas.draw(); renderer=fig.canvas.get_renderer()
     for text,rect in checked:
         box=text.get_window_extent(renderer); bounds=rect.get_window_extent(renderer)

@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "engineering_fixture_only": true,
+  "formal_publication_unchanged": true,
+  "formal_results_used": false,
+  "engineering_results_rejected_as_formal": true,
+  "missing_formal_results_leave_slides_unchanged": true,
+  "pending_matrix_has_no_score": true,
+  "slides": [
+    {
+      "slide": 1,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 2,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 3,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 4,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 5,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 6,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 7,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 8,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 9,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 10,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 11,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 12,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 13,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 14,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 15,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 16,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 17,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 18,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 19,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 20,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 21,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 22,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 23,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 24,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 25,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 26,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 27,
+      "height": 842,
+      "horizontal_overflow": false
+    }
+  ],
+  "matrix_cells": 80,
+  "completed_matrix_cells": 24,
+  "human_visual_review": false,
+  "source_sha256": {
+    "write_frozen_reward_budget_slide.py": "baf38a3013f3b42be2676a0da0dc39dc0f8db7f532db0acb4caf9004313b4aee",
+    "build_slides.py": "ad357e1d0a118de13645b25951bcb0a8f8f8d721a3926ddc6c0c294b5e77e3ae",
+    "build_research_matrix.py": "eee5f96497e22fbbea9e25283ac1e8dc9694926617aec50b44cc37a78eb99db3",
+    "check_frozen_reward_budget_publication.py": "1152fd9fc0dfac951486a86f9e24bb546a2ea4957a5cc1b3cd8cb49c2eb49da6"
+  },
+  "artifacts": {
+    "budget_slide.png": "3dc8954de2960ed06d5df4f0a9ea4633f0b75a90e1e81aa7b2e4e3d7db50d585",
+    "engineering_fixture.html": "f8ae5f8736274ca8c4b97783988874541f915d35485fb08c666211c6a65089ac",
+    "engineering_fixture.pdf": "3704b48dfcb127909425eb66296f56236e7e3b8dd5704bfe9bfd136b80b6cc3e",
+    "matrix/matrix.json": "6e8320fa966088db2caf84849d5028ff4339b48f0a509252cdc3f996c80a823e",
+    "matrix/matrix.pdf": "1b4afdcb238766cb563ebdb0c5367c14976ee6fcab4c79c7a806f919cd5befca",
+    "matrix/matrix.png": "e790b8bfe8280c5c63ad69f919361eef1fbb491ce16ff9d7b51d458916726eb0"
+  },
+  "note": "Only engineering layout and pending-result handling are tested; no formal outcome is inferred."
+}

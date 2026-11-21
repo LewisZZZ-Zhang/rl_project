@@ -334,6 +334,8 @@ def main():
     template=append_frozen_bc_slide(template)
     from write_frozen_reward_slide import append_frozen_reward_slide
     template=append_frozen_reward_slide(template)
+    from write_frozen_reward_budget_slide import append_frozen_reward_budget_slide
+    template=append_frozen_reward_budget_slide(template)
     content = formal_content()
     kl = json.loads((ROOT / 'doc/results/kl_drawer/final/audit/summary.json').read_text())
     if [r['seed'] for r in kl['seeds']] != [601, 602, 603] or not kl['stable_pass']:

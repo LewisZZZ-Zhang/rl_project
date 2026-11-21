@@ -45,6 +45,10 @@ def main():
         from write_frozen_reward_slide import load_final_evidence
         assert load_final_evidence() is not None
         expected_slides = 26
+    if (ROOT/'doc/results/frozen_reward_budget/final/verification.json').exists():
+        from write_frozen_reward_budget_slide import load_final_evidence
+        assert load_final_evidence() is not None
+        expected_slides = 27
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
