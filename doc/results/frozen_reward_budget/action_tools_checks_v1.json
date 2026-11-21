@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "study": "frozen_reward_budget",
+  "unique_episode_pairs": 180,
+  "independently_recomputed_trajectories": 360,
+  "episode_metrics": 7,
+  "conditions": 6,
+  "shared_bc_pairs": 60,
+  "rejected_inputs": [
+    "out_of_range",
+    "nonfinite",
+    "wrong_action_dimension",
+    "unordered_steps"
+  ],
+  "numpy_recomputation_matches": true,
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "analysis_verification_sha256": "7a8a26db60975216ff40187d8ab08a62f701a5f2614a1681560362a7ca86997d",
+  "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+  "parent_archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+  "check_script_sha256": "c11cecc49e197fc379fc817dfb05fa9c5b3b193ce32619c5e4f98ddce5d403d4",
+  "analysis_dependencies_sha256": {
+    "scripts/summarize_frozen_actions.py": "e8991d7b6f30d569db4542cd4290e6377139f79adf8ca67396bc75af7e535d16",
+    "scripts/diagnose_frozen_reward_failures.py": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+    "scripts/write_frozen_reward_report.py": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+    "scripts/write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd",
+    "scripts/write_frozen_reward_budget_report.py": "00dec74bcfc52aff807c2628895423abbf22503665aa38f81622a5c470ff5b23",
+    "scripts/write_budget_report.py": "96fc4cfd2066907d05111d2e27fef8803754a450b966757e48706131860d4a3d",
+    "scripts/write_aux_bc_report.py": "3c67fa253e57b6847c92d2b869ffa5dac10c809a1a843c4487abf2506be9de26",
+    "src/rl_project/frozen_reward_budget_gate.py": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054"
+  }
+}
