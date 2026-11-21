@@ -29,22 +29,24 @@ def require(condition,message):
 def main():
     """Wait for verified postprocessing, then archive, render, check and gate real evidence."""
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--base',type=Path,required=True)
-    ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();base=a.base.resolve();output=a.output.resolve()
+    ap.add_argument('--output',type=Path,required=True);ap.add_argument('--reuse-archive',action='store_true');a=ap.parse_args();base=a.base.resolve();output=a.output.resolve()
     require(hasattr(os,'pidfd_open'),'Use system Python with pidfd support')
+    certificate=ROOT/'outputs/frozen_reward_budget/engineering_delivery_complete_v1.json'
+    require(not certificate.exists(),'Engineering delivery already complete; reuse its evidence')
     require(not subprocess.check_output(['git','status','--porcelain']).strip(),'Require committed delivery source')
     stage=base/'stage';finish=base/'finish';launch=read(base/'finish_launch.json');post=read(finish/'status.json')
     config=ROOT/'configs/native-5090/frozen-siglip-reward-budget/smoke.json';cfg=read(config)
     require(cfg['engineering_smoke'] and cfg['seeds']==[997,998,999] and cfg['steps']==4096,'Engineering delivery only')
     dependencies=dict(post['dependencies_sha256'])
     extra=['scripts/archive_frozen_reward_budget_results.py','scripts/write_frozen_reward_budget_report.py',
-        'scripts/check_frozen_reward_budget_report.py','scripts/check_frozen_reward_budget_launch_gate.py',
+        'scripts/check_frozen_reward_budget_report.py','scripts/check_frozen_reward_budget_launch_gate.py','scripts/verify_frozen_reward_budget_archive.py',
         'src/rl_project/frozen_reward_budget_gate.py','src/rl_project/frozen_reward_gate.py',
         'scripts/write_frozen_reward_report.py','scripts/write_frozen_bc_report.py','scripts/write_budget_report.py','scripts/write_aux_bc_report.py',
         str(Path(__file__).resolve().relative_to(ROOT))]
     dependencies.update({name:sha(ROOT/name) for name in extra});output.mkdir(parents=True,exist_ok=False)
     state=dict(phase='waiting',pid=os.getpid(),started_at=time.time(),expected_postprocessor=launch,
         config_sha256=sha(config),dependencies_sha256=dependencies,completed=[],active_pid=None,
-        project_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),engineering_only=True)
+        project_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),engineering_only=True,archive_reused=a.reuse_archive)
     def record():
         """Publish delivery state atomically after every process transition."""
         temp=output/'status.tmp';temp.write_text(json.dumps(state,indent=2)+'\n');temp.replace(output/'status.json')
@@ -76,8 +78,11 @@ def main():
             'Postprocessing did not complete all required phases')
         python=str(ROOT/'.runtime/envs/rl-siglip-5090/bin/python');results=ROOT/'doc/results/frozen_reward_budget'
         archive=results/'engineering_final_v1';report=results/'engineering_report_v1'
-        run('independent_archive',[python,'scripts/archive_frozen_reward_budget_results.py','--stage',str(stage),'--finish',str(finish),
-            '--progress',str(finish/'progress_videos'),'--demos',str(finish/'demos'),'--output',str(archive),'--engineering-validation'])
+        if a.reuse_archive:
+            run('independent_archive',[python,'scripts/verify_frozen_reward_budget_archive.py'])
+        else:
+            run('independent_archive',[python,'scripts/archive_frozen_reward_budget_results.py','--stage',str(stage),'--finish',str(finish),
+                '--progress',str(finish/'progress_videos'),'--demos',str(finish/'demos'),'--output',str(archive),'--engineering-validation'])
         run('engineering_report',[python,'scripts/write_frozen_reward_budget_report.py','--archive',str(archive),'--output',str(report),'--engineering-validation'])
         run('report_checks',[python,'scripts/check_frozen_reward_budget_report.py','--archive',str(archive),'--report',str(report),
             '--output',str(results/'report_tools_checks_v1.json')])
@@ -88,6 +93,11 @@ def main():
             report_checks_sha256=sha(results/'report_tools_checks_v1.json'),launch_checks_sha256=sha(results/'launch_gate_checks_v1.json'),
             remaining=['Review actual engineering results, complete formal orchestration and monitoring, commit and launch all formal seeds'])
         record()
+        receipt=dict(passed=True,engineering_only=True,delivery_status=str((output/'status.json').relative_to(ROOT)),
+            delivery_status_sha256=sha(output/'status.json'),archive_sha256=state['archive_sha256'],
+            report_checks_sha256=state['report_checks_sha256'],launch_checks_sha256=state['launch_checks_sha256'],
+            archive_reused=a.reuse_archive,completed_at=state['ended_at'])
+        temp=certificate.with_suffix('.tmp');temp.write_text(json.dumps(receipt,indent=2)+'\n');temp.replace(certificate)
     except BaseException as error:
         state.update(phase='error',error=str(error),ended_at=time.time());record();raise
 

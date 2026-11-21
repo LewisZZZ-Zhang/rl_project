@@ -1,0 +1,62 @@
+{
+  "phase": "complete",
+  "coordinator_pid": 3158557,
+  "started_at": 1795241910.5301228,
+  "jobs": [
+    {
+      "seed": 997,
+      "pid": 3158569,
+      "start_ticks": 56353756,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_reward_budget_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+        "--seed",
+        "997",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed997"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 998,
+      "pid": 3158570,
+      "start_ticks": 56353756,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_reward_budget_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+        "--seed",
+        "998",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed998"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 999,
+      "pid": 3158571,
+      "start_ticks": 56353757,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_reward_budget_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+        "--seed",
+        "999",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed999"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "project_commit": "9115b823486ad44172748c9c1f7d8818fe5014b9",
+  "config_sha256": "48c4f45b936d7ac36bf68bf74725b6e302ef687cb9bde7f8f2345387ced4ca64",
+  "note": "Fixed-budget extension study; engineering stages are excluded from formal scores",
+  "ended_at": 1795242357.5511508
+}

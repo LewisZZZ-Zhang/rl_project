@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "source_sha256": "ed74814cbe9b545605c07069c3b52e09d43d7945e62ed3c63672a08be10e691c",
+  "actual_completed_engineering_logs": true,
+  "budget_denominator_verified": 4014080,
+  "observed_fixture_steps": 4096,
+  "pid_start_tick_mismatch_rejected": true,
+  "partial_csv_line_excluded": true,
+  "source_csv_sha256": {
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed997/progress.csv": "b030d2b4565a0d5fb934677502e30c1d6da754033794b267d7a9dada87848ae6",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed998/progress.csv": "7571010d9de8ae6d2fe42a69706b31258a01e8613889464eea08d1bfa977cc1b",
+    "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage/runs/seed999/progress.csv": "8c9e0c522e1a07eb6970222ba512a0ebc798bae4fc4725cf399f9cbdcb793faa"
+  },
+  "scheduled_metrics_interval_seconds": 1800,
+  "verified_at": 1795243273.7755666,
+  "limitations": [
+    "Offline monitor-helper checks; no formal training or real 30-minute schedule has run yet."
+  ]
+}

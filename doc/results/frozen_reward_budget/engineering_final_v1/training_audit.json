@@ -1,0 +1,569 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "config": {
+    "experiment": "bowl_frozen_siglip_sparse_double_budget_v1",
+    "engineering_smoke": true,
+    "phase": "engineering",
+    "task": "place_bowl",
+    "seeds": [
+      997,
+      998,
+      999
+    ],
+    "steps": 4096,
+    "envs": 4,
+    "horizon": 250,
+    "eval_every": 1024,
+    "retained_steps": [
+      1024,
+      3072
+    ],
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "test_state_ids_reserved": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "reward": "libero_native_sparse_success",
+    "grasp_pose": {
+      "kind": "world_edge_position_and_symmetric_downward_orientation",
+      "world_offset_m": [
+        0.04,
+        0.0,
+        0.015
+      ],
+      "target_rotations": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      ],
+      "orientation_score": "(1+max_cosine_to_equivalent_target)/2",
+      "reach_scale_m": 0.18,
+      "component_weights": {
+        "reach": 0.2,
+        "grasp": 0.25,
+        "clearance": 0.25,
+        "place": 0.3
+      },
+      "parent_reward_sha256": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "parent_trainer_sha256": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322"
+    },
+    "observation_mode": "proprio8_frozen_siglip_native224",
+    "observation_dim": 8,
+    "action_dim": 7,
+    "device": "cuda",
+    "learning_rate": 3e-05,
+    "target_kl": 0.02,
+    "ppo_parameters": {
+      "learning_rate": 3e-05,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_class": "rl_project.siglip_features.SiglipProjection",
+        "features_extractor_kwargs": {
+          "camera_features": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "visual_input_contract": {
+      "visual_representation": {
+        "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+        "asset_manifest": "doc/results/siglip/preflight/assets.json",
+        "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+        "model": "google/siglip-base-patch16-224",
+        "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+        "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+        "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+        "precision": "bfloat16",
+        "policy_precision": "float32",
+        "fixed_image_batch": 8,
+        "camera_render_shape": [
+          3,
+          224,
+          224
+        ],
+        "model_input_shape": [
+          3,
+          224,
+          224
+        ],
+        "spatial_pool": [
+          2,
+          2
+        ],
+        "encoded_features_per_camera": 3072,
+        "projection_per_camera": 128,
+        "frozen_parameter_count": 92884224,
+        "trainable_policy_parameter_count": 829455,
+        "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+        "runtime_versions": {
+          "torch": "2.7.1+cu128",
+          "torchvision": "0.22.1+cu128",
+          "transformers": "4.51.3",
+          "huggingface-hub": "0.30.2",
+          "safetensors": "0.5.3",
+          "tokenizers": "0.21.1",
+          "numpy": "1.23.5",
+          "pillow": "12.3.0"
+        },
+        "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+      },
+      "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+      "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+      "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+      "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "robot_state_dim": 8,
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoded_camera_dim": 3072,
+      "projection_per_camera": 128,
+      "selected_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "samples": 6369,
+      "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+    },
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "control_config": "configs/native-5090/auxiliary-bc-budget/formal.json",
+    "control_config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+    "control_summary_sha256": "6070bee93532bff8433cd12be15bd32326cbf7c60ccb18fd5772d40b5e6d5bf7",
+    "integration_gate_sha256": "38d441778542d1650373b24cc14ce61fdc49a28308e6bdd40afcc79c6edac6ff",
+    "source_sha256": {
+      "frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+      "frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+      "bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+      "ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+      "siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+      "siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+      "siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+      "native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+      "reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70",
+      "frozen_reward_train.py": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+      "frozen_reward_budget_train.py": "e4759c10dadd348068a9f4016c96b5df8f23cb9c6747036cbb8ab43ff292eac2",
+      "frozen_reward_budget_audit.py": "8c7eb8b4b9219a303b7f3caeed21e4fcf999dcfb48d32f7128116398e4225f57",
+      "budget_prefix.py": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
+      "budget_audit.py": "f1bad110b105b21b6d942480120ee3e2572445ccd089d2993b93c523fcafe020",
+      "bc_lr_train.py": "19ecdcc5cb032a3a3a30e0139ae5a2dd4bfce5c9f73c4e9e3064b6ce4b51c861"
+    },
+    "bc_initialization": {
+      "gradient_steps": 10000,
+      "batch_size": 256,
+      "learning_rate": 0.0003,
+      "adam_eps": 1e-05,
+      "loss": "negative_log_likelihood",
+      "action_std_min": 0.1,
+      "action_std_max": 1.0,
+      "max_grad_norm": 0.5,
+      "sample_rng_offset": 100000,
+      "selected_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "selected_transitions": 6369
+    },
+    "initialization": "byte-identical M18 BC policy and normalization; no new fit",
+    "auxiliary_bc": {
+      "coefficient": 0.1,
+      "batch_size": 256,
+      "sample_rng_offset": 200000,
+      "loss": "demonstration NLL on each actual PPO optimizer step",
+      "normalization": "current online state RMS; demonstrations never update it"
+    },
+    "matched_pure_bc": {
+      "required": true,
+      "full_actual_auxiliary_batch_count": true,
+      "same_private_sampling_sequence": true,
+      "frozen_initial_state_normalization": true,
+      "new_environment_training_steps": 0
+    },
+    "checkpoint_selection": "fixed-budget final; no best-checkpoint selection",
+    "comparison_scope": "double interaction budget only; same sparse reward, shared BC and frozen native224 vision",
+    "reward_mode": "sparse",
+    "parent_config": "configs/native-5090/frozen-siglip-reward/sparse-smoke.json",
+    "parent_config_sha256": "3368a75a3fee629c29e88004cd653c804561663f7a5e97c9bc8f7f141c8680be",
+    "bc_reuse": {
+      "source_runs": "outputs/frozen_bc/libero_preflight_v1/runs",
+      "source_archive": "doc/results/frozen_bc/libero_preflight",
+      "source_archive_sha256": "8d6f2587d9188cfeca251530b3940005351f4d2eb289e4ee5591afa93a5d0bb2",
+      "source_audit_sha256": "1eb5349ed223d4cc28973f91372df509b18d338fc8d192043f15ce901bdf71d2",
+      "seeds": {
+        "997": {
+          "files_sha256": {
+            "bc_model.zip": "1465b0102f43afce6fd7f67a49c44daa3bd8e02f1a6b67aa1dee2b283bbd991a",
+            "bc_vecnormalize.pkl": "bb363604855f68ba517ad5f128ef43dad3376e3b05a6581d000eb5ce7968760f",
+            "bc_optimizer.pt": "f3c3cde025d0b504aeb623175ba3b784d1244c7d1fbc4bec19823ee88dc3e6cc",
+            "bc_initialization.json": "c26e4b85b7dee024c82fda16bdaa8d91fca087532f40c53a1c14ae5cbcf5a447",
+            "bc_validation.csv": "92704bab54c311224c083709ccca1fd6cc99b62c8b28cdd4be96f2acfb5feba7",
+            "bc_metrics.jsonl": "d7229278bdfbb720cb329c4173b74f625ab85780e7d0fbb8e07164d358984129"
+          },
+          "source_manifest_sha256": "e816a5cbde4dd336ad5fbda937ff316994e5237a6cfe84238941cb535ea41ce4",
+          "policy_tensor_sha256": "cfbd4b9fdd8396b21fdf162496d6c4b392e0f24dac7d6c4d1923ab346252a5fe"
+        },
+        "998": {
+          "files_sha256": {
+            "bc_model.zip": "134e81860a06c8da51bcd8d314deecb2872542d41286be48d5245002b985e451",
+            "bc_vecnormalize.pkl": "e724bfef9bc086da30ea7f2f6dbba16ec4ccd22bc6bff606e98f76c5974c67c1",
+            "bc_optimizer.pt": "20d43fc0a78ed79df27120e77eaf0d5f003a7cca11163cd96a2f31c8c2ca0c23",
+            "bc_initialization.json": "a15ccbad69ce32d97eb5c3c71aff79aedcf9e3a51d4b9818965caff9308f2dc2",
+            "bc_validation.csv": "7e63c0e6b86da0ae303ebf87e8da86c9be586947fca970aa912251542d5a4947",
+            "bc_metrics.jsonl": "e0a4447fe15daad90e05c068806fd5b4f1f170a9b06d8822f9151546d67d6791"
+          },
+          "source_manifest_sha256": "1b76e228f1544779b439670351a75d4d923e24fa59abebb13fd3335d82c25fdf",
+          "policy_tensor_sha256": "d4c60bfcf63791d32d9422c6d1c337b55ac14d0675624097b9b63ec85b75c21c"
+        },
+        "999": {
+          "files_sha256": {
+            "bc_model.zip": "e016b92aa648ef3a50a295f5aa1bcfc1bbb0e40fad617565438e986f850a9d14",
+            "bc_vecnormalize.pkl": "9064f6f41adbf57fe1999d2d428ab7ee899254381551cea5b2177d15b9c6fb6e",
+            "bc_optimizer.pt": "b5b2c3115c4145e52a9a42995ffb8ede9a7f82c3ef0831692a49aaa746f54d41",
+            "bc_initialization.json": "0829a0c2686216d7456e9c03da19d1b6d2b73e79947fe24eea03174170207cc0",
+            "bc_validation.csv": "4857e54910e2935dba6cd1e26665bcb19418c3923e2c5e612e0da1e4d314d046",
+            "bc_metrics.jsonl": "a47938649e833df8a23543c738a6487c13e54c06a91a5440a8f0d69279273bce"
+          },
+          "source_manifest_sha256": "2df58b47e493f6b7b72e64862ad6ea78169f036aa0f7350275ce5cd3fa130022",
+          "policy_tensor_sha256": "c3469f9605438925c45c3b6724d76c9602b16b69ee9fec1d5421deaf656a0770"
+        }
+      },
+      "new_supervised_updates": 0,
+      "inherited_supervised_updates_per_seed": 10000
+    },
+    "reward_diagnostics": "Original potential remains diagnostics only; native reward is cumulative native-return difference",
+    "budget_extension": {
+      "prefix_runs": "outputs/frozen_reward/engineering_recovery_v1/sparse/runs",
+      "parent_archive": "doc/results/frozen_reward/engineering_final_v1",
+      "parent_archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+      "parent_audit_sha256": "ea5c56504fc2c88d8aea629c8987616cd90f9840adb9a138126a258880ce8e94",
+      "parent_checkpoint_sha256": {
+        "997": {
+          "final_model.zip": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+          "final_vecnormalize.pkl": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671"
+        },
+        "998": {
+          "final_model.zip": "e15db1e2b4ee287866b5be85034d9a0760e22b630c630e94020e87088872e00f",
+          "final_vecnormalize.pkl": "dafb3a5b15fe0758562afd34674ba4c7c7dae9c759bb97d71e78d8b6311638d5"
+        },
+        "999": {
+          "final_model.zip": "c9f76c5d86741b1f6343757b1786694f4f74107a2609edbfb52ca09e4b52c26a",
+          "final_vecnormalize.pkl": "4bce8a15139ad8e137a18af76f606bed7bb7ea527863c34c8525eb9146b64f2a"
+        }
+      },
+      "factor": 2,
+      "prefix_steps": 2048,
+      "parent_config": "configs/native-5090/frozen-siglip-reward/sparse-smoke.json",
+      "parent_config_sha256": "3368a75a3fee629c29e88004cd653c804561663f7a5e97c9bc8f7f141c8680be",
+      "parent_trainer_sha256": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+      "capture_source_sha256": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
+      "audit_source_sha256": "8c7eb8b4b9219a303b7f3caeed21e4fcf999dcfb48d32f7128116398e4225f57",
+      "initialization": "fresh replay of the exact shared BC initializer; no resume",
+      "capture": "post-update model, Adam and raw-state normalization; no extra evaluation or RNG use",
+      "accounting": "all repeated-prefix and extension transitions count; pure BC matches the full actual sequence"
+    }
+  },
+  "seeds": [
+    {
+      "seed": 997,
+      "ppo_steps": 4096,
+      "bc_initialization_updates": 0,
+      "inherited_initialization_updates": 10000,
+      "policy_parameters": 829455,
+      "success_rate": 0.3,
+      "bc_success_rate": 0.3,
+      "training_episodes": 16,
+      "training_successes": 4,
+      "auxiliary_optimizer_steps": 20,
+      "auxiliary_sample_exposures": 5120,
+      "indices_sha256": "322a5e4030b1ca598f5c0803749a37b6bd946838023dd4b58cdf463b7b952bd6",
+      "auxiliary_sampling_verified": true,
+      "encoder_frozen": true,
+      "initial_norm_count": 6369.0001,
+      "final_norm_count": 10469.000100000001,
+      "parameter_sha256": "a7b6dacef9592b8f652176cc52945855d08d63b46cc8314d94511e8800239360",
+      "checkpoint_sha256": {
+        "bc_model.zip": "1465b0102f43afce6fd7f67a49c44daa3bd8e02f1a6b67aa1dee2b283bbd991a",
+        "bc_vecnormalize.pkl": "bb363604855f68ba517ad5f128ef43dad3376e3b05a6581d000eb5ce7968760f",
+        "bc_optimizer.pt": "f3c3cde025d0b504aeb623175ba3b784d1244c7d1fbc4bec19823ee88dc3e6cc",
+        "final_model.zip": "85e89788ae1658ab31b00b0b446cd24684b82d0775fccd0ec15c50de268247f5",
+        "final_vecnormalize.pkl": "4f5e947a142a36e3201bbfb152f240727953c4e100a9fed9eaa5a469c2762ab9"
+      }
+    },
+    {
+      "seed": 998,
+      "ppo_steps": 4096,
+      "bc_initialization_updates": 0,
+      "inherited_initialization_updates": 10000,
+      "policy_parameters": 829455,
+      "success_rate": 0.6,
+      "bc_success_rate": 0.4,
+      "training_episodes": 16,
+      "training_successes": 5,
+      "auxiliary_optimizer_steps": 24,
+      "auxiliary_sample_exposures": 6144,
+      "indices_sha256": "2ed443c96a1c5743aeb2df3a46ce210c8fc9bafc3c34e8761ce682d91feb7f24",
+      "auxiliary_sampling_verified": true,
+      "encoder_frozen": true,
+      "initial_norm_count": 6369.0001,
+      "final_norm_count": 10469.000100000001,
+      "parameter_sha256": "910865603c24bd799556a79a8f08f280328ca2d99bdfb75e5c44503fc41ff337",
+      "checkpoint_sha256": {
+        "bc_model.zip": "134e81860a06c8da51bcd8d314deecb2872542d41286be48d5245002b985e451",
+        "bc_vecnormalize.pkl": "e724bfef9bc086da30ea7f2f6dbba16ec4ccd22bc6bff606e98f76c5974c67c1",
+        "bc_optimizer.pt": "20d43fc0a78ed79df27120e77eaf0d5f003a7cca11163cd96a2f31c8c2ca0c23",
+        "final_model.zip": "465db79f086545d7aa7909f03be5f28d84426524d9e4731dd6ab9fd420937386",
+        "final_vecnormalize.pkl": "95e5fb82d5f2da1c5ab4c378ce8c4fd89337bea1e788f2bf3c1be01777500e92"
+      }
+    },
+    {
+      "seed": 999,
+      "ppo_steps": 4096,
+      "bc_initialization_updates": 0,
+      "inherited_initialization_updates": 10000,
+      "policy_parameters": 829455,
+      "success_rate": 0.4,
+      "bc_success_rate": 0.6,
+      "training_episodes": 16,
+      "training_successes": 4,
+      "auxiliary_optimizer_steps": 17,
+      "auxiliary_sample_exposures": 4352,
+      "indices_sha256": "9294eef2a59794c92f9aae8be85a0790b76ab34ecd6b4b4a1107ac995c6458f1",
+      "auxiliary_sampling_verified": true,
+      "encoder_frozen": true,
+      "initial_norm_count": 6369.0001,
+      "final_norm_count": 10469.000100000001,
+      "parameter_sha256": "399cdc47547649e6f243ee542441e8c39bb65c81bcaee90ffd190b3927b9f824",
+      "checkpoint_sha256": {
+        "bc_model.zip": "e016b92aa648ef3a50a295f5aa1bcfc1bbb0e40fad617565438e986f850a9d14",
+        "bc_vecnormalize.pkl": "9064f6f41adbf57fe1999d2d428ab7ee899254381551cea5b2177d15b9c6fb6e",
+        "bc_optimizer.pt": "b5b2c3115c4145e52a9a42995ffb8ede9a7f82c3ef0831692a49aaa746f54d41",
+        "final_model.zip": "3cbee69eee6c0836615758bb06dfc21ffcf00fecdc05f082bf757c2531002c72",
+        "final_vecnormalize.pkl": "07f414bb4d72c357510e4291047c2644a6e0bd1d7c966d04f705202f70a0b6fd"
+      }
+    }
+  ],
+  "prefixes": [
+    {
+      "verified": true,
+      "seed": 997,
+      "prefix_steps": 2048,
+      "policy_parameters_exact": true,
+      "maximum_parameter_difference": 0,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "last_learner_observation_exact": true,
+      "auxiliary_batch_log_exact": true,
+      "validation_rows_matched": 30,
+      "training_episodes_matched": 8,
+      "actual_prefix_optimizer_steps": 7,
+      "prefix_capture_sha256": "3ec7d55faace07ccee4971502b479ab0305ae4c2334dd30c2bfac4929f11792e",
+      "parent_model_sha256": "ea8913779c2a817423d89f4af361190e498df4b4a4b77cfaf122496fb4ebd403",
+      "parent_normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "prefix_model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "prefix_normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "note": "Exact checkpoint and training prefix; the extra parent final evaluation is checked separately from training."
+    },
+    {
+      "verified": true,
+      "seed": 998,
+      "prefix_steps": 2048,
+      "policy_parameters_exact": true,
+      "maximum_parameter_difference": 0,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "last_learner_observation_exact": true,
+      "auxiliary_batch_log_exact": true,
+      "validation_rows_matched": 30,
+      "training_episodes_matched": 8,
+      "actual_prefix_optimizer_steps": 10,
+      "prefix_capture_sha256": "cab508fd98f04a2ce5ac477a494b8a2f38f0716013157b4ea1b05b97e7930d79",
+      "parent_model_sha256": "e15db1e2b4ee287866b5be85034d9a0760e22b630c630e94020e87088872e00f",
+      "parent_normalization_sha256": "dafb3a5b15fe0758562afd34674ba4c7c7dae9c759bb97d71e78d8b6311638d5",
+      "prefix_model_sha256": "0d2b9e6c41801475e858c1535052c3aa69de7f1ebd7b981c46d2cbc28dea4a45",
+      "prefix_normalization_sha256": "dafb3a5b15fe0758562afd34674ba4c7c7dae9c759bb97d71e78d8b6311638d5",
+      "note": "Exact checkpoint and training prefix; the extra parent final evaluation is checked separately from training."
+    },
+    {
+      "verified": true,
+      "seed": 999,
+      "prefix_steps": 2048,
+      "policy_parameters_exact": true,
+      "maximum_parameter_difference": 0,
+      "optimizer_state_exact": true,
+      "observation_and_return_normalization_exact": true,
+      "last_learner_observation_exact": true,
+      "auxiliary_batch_log_exact": true,
+      "validation_rows_matched": 30,
+      "training_episodes_matched": 8,
+      "actual_prefix_optimizer_steps": 3,
+      "prefix_capture_sha256": "a61860aa3de3a83d99f1e7f5b9e3cf780957207dd0cd27fc82032e9accdadcef",
+      "parent_model_sha256": "c9f76c5d86741b1f6343757b1786694f4f74107a2609edbfb52ca09e4b52c26a",
+      "parent_normalization_sha256": "4bce8a15139ad8e137a18af76f606bed7bb7ea527863c34c8525eb9146b64f2a",
+      "prefix_model_sha256": "d811eaf9f73fb033730f48723c03ce487f4cc054670388fd81fd41314e74d5b4",
+      "prefix_normalization_sha256": "4bce8a15139ad8e137a18af76f606bed7bb7ea527863c34c8525eb9146b64f2a",
+      "note": "Exact checkpoint and training prefix; the extra parent final evaluation is checked separately from training."
+    }
+  ],
+  "mean_success_rate": 0.43333333333333335,
+  "ppo_transitions": 12288,
+  "new_bc_initialization_updates": 0,
+  "exact_prefix_verified": true,
+  "repeated_prefix_transitions": 6144,
+  "source_sha256": "1e5c5820bc333547db378dd2e680083e18c8bdb99a1903e2a0146e54156052f2",
+  "reward_audit_source_sha256": "571d41a7699f8be45b7a5b440a722a7b1bec4c00e313a625774edac7331eefaa",
+  "verified_at": 1795242360.4585109,
+  "limitations": [
+    "Training and exact-prefix audit only; independent boundary replay, matched BC, final replays and videos remain required."
+  ]
+}

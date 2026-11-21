@@ -1,0 +1,186 @@
+{
+  "phase": "complete",
+  "pid": 3160529,
+  "started_at": 1795242131.5610023,
+  "expected_training_process": {
+    "pid": 3158557,
+    "start_ticks": 56353669,
+    "command": [
+      "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+      "scripts/run_frozen_reward_budget_stage.py",
+      "--config",
+      "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+      "--output",
+      "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage"
+    ],
+    "started_at": 1795241909.6609051,
+    "project_commit": "9115b823486ad44172748c9c1f7d8818fe5014b9",
+    "config_sha256": "48c4f45b936d7ac36bf68bf74725b6e302ef687cb9bde7f8f2345387ced4ca64",
+    "scope": "engineering only; 3 x 4096 PPO transitions; no new BC initialization"
+  },
+  "dependencies_sha256": {
+    "scripts/audit_frozen_reward_budget_stage.py": "1e5c5820bc333547db378dd2e680083e18c8bdb99a1903e2a0146e54156052f2",
+    "scripts/continue_frozen_reward_budget_control.py": "69997bda62cf21d75fe20f48c6c5a005c8073e9fef631725478d84d8d542eabc",
+    "scripts/run_frozen_reward_budget_controls.py": "bde18f037b736b44a34835988ef083d040bf840b13df5f9599170326249a91d3",
+    "scripts/verify_frozen_reward_budget_replays.py": "c54b932698cde0c0d655aeff6b5d9698f004e6ad3076091e3b7041b6b31b362d",
+    "scripts/render_frozen_reward_budget_progress.py": "1d0cd855af41afa6de5ca02fd79b744c491e265b6f7edf0968974243c5802a3f",
+    "scripts/build_frozen_reward_budget_demos.py": "e95401011bb4f6b6e91c8e73078d7685e51b7d34b1edb00c4d0186b2b60ded08",
+    "scripts/run_aux_bc_controls.py": "41fa1c707dd92d03e01bf0aba536a4ec250b522faa7368543fa5b0f3cfbe9dff",
+    "scripts/run_visual_pilots.py": "0103609bdff8b4d87927db3944fe92d2887e9d97b902fd76c109bf9311505b9f",
+    "scripts/diagnose_bowl_policy.py": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+    "scripts/collect_bowl_demonstrations.py": "7181a32f768deea9a0419aeb6b1ebd97d657b1c9419df3a1c1bd199eb3c44e56",
+    "scripts/build_frozen_bc_demos.py": "201f159e679b47de942fe57e68fd70fa0661480beed6c8a437d2c428d3784aa9",
+    "scripts/audit_frozen_bc_stage.py": "c1b8b7259f5984628bfc685a280bb4bac164eb6f62957b7295196184eec0e93b",
+    "scripts/finish_frozen_reward_budget_stage.py": "148b6dcdb8230b90a2bf75fd372cc174fcf60ca19c85d7ae7784b00eb0448ff0",
+    "scripts/verify_frozen_reward_budget_prefix.py": "df573bf3578f1e1dc83d123eef38379de314f5dfbdd0bc088c7dd6218d327e15",
+    "scripts/audit_frozen_reward_stage.py": "571d41a7699f8be45b7a5b440a722a7b1bec4c00e313a625774edac7331eefaa",
+    "scripts/continue_frozen_reward_control.py": "8dfc933c9c2d431c4cbb0403bb41a6869167cdb16276710ac06d40a359622eae",
+    "src/rl_project/frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+    "src/rl_project/frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+    "src/rl_project/bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+    "src/rl_project/bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+    "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+    "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+    "src/rl_project/siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+    "src/rl_project/siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+    "src/rl_project/siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+    "src/rl_project/native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "src/rl_project/ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+    "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+    "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+    "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+    "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+    "src/rl_project/bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+    "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "src/rl_project/train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70",
+    "src/rl_project/frozen_reward_train.py": "cffb09870cabb2788defb65f9b87b0fd57e6f9bc63b1c82d749cfe51025032d9",
+    "src/rl_project/frozen_reward_budget_train.py": "e4759c10dadd348068a9f4016c96b5df8f23cb9c6747036cbb8ab43ff292eac2",
+    "src/rl_project/frozen_reward_budget_audit.py": "8c7eb8b4b9219a303b7f3caeed21e4fcf999dcfb48d32f7128116398e4225f57",
+    "src/rl_project/budget_prefix.py": "6f7c277e21eb10821d8487b7019335da6091062f49dc3f6006cd85b2f958f6d5",
+    "src/rl_project/budget_audit.py": "f1bad110b105b21b6d942480120ee3e2572445ccd089d2993b93c523fcafe020",
+    "src/rl_project/bc_lr_train.py": "19ecdcc5cb032a3a3a30e0139ae5a2dd4bfce5c9f73c4e9e3064b6ce4b51c861"
+  },
+  "completed": [
+    {
+      "phase": "training_audit",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/audit_frozen_reward_budget_stage.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/training_audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_prefix_replay",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_reward_budget_prefix.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/prefix_replay"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "matched_controls",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_frozen_reward_budget_controls.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/continued_bc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_reward_budget_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/continued_bc",
+        "--seed",
+        "997",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/replays_seed997"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_reward_budget_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/continued_bc",
+        "--seed",
+        "998",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/replays_seed998"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_reward_budget_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/continued_bc",
+        "--seed",
+        "999",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/replays_seed999"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "progress_videos",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/render_frozen_reward_budget_progress.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/progress_videos",
+        "--prefix-replay",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/prefix_replay"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "comparison_demos",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/build_frozen_reward_budget_demos.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+        "--finish",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish",
+        "--progress",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/progress_videos",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish/demos"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "active_pids": [],
+  "configuration_sha256": "48c4f45b936d7ac36bf68bf74725b6e302ef687cb9bde7f8f2345387ced4ca64",
+  "training_identity_verified": true,
+  "ended_at": 1795243414.284311
+}

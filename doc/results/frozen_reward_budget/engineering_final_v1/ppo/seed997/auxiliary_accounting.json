@@ -1,0 +1,15 @@
+{
+  "auxiliary_minibatches": 20,
+  "sample_exposures": 5120,
+  "batch_size": 256,
+  "dataset_transitions": 6369,
+  "sample_rng_seed": 200997,
+  "indices_sha256": "322a5e4030b1ca598f5c0803749a37b6bd946838023dd4b58cdf463b7b952bd6",
+  "separate_auxiliary_optimizer_steps": 0,
+  "coefficient": 0.1,
+  "joint_optimizer_steps": 20,
+  "new_initialization_updates": 0,
+  "inherited_initialization_updates": 10000,
+  "ppo_transitions": 4096,
+  "auxiliary_log_sha256": "49adcaae95dc6c968e4a666ffda5bb1c75e6e4edb68cd325cf269e1c25c7871d"
+}

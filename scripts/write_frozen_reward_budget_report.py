@@ -15,11 +15,11 @@ from rl_project.frozen_reward_budget_gate import required_archive_files
 def load_evidence(base,engineering=False):
     """Validate complete long-budget evidence, exact prefix and the bound short-budget parent."""
     hashes=read(base/'archive_sha256.json')
-    require(set(hashes)==required_archive_files([997,998,999] if engineering else [701,702,703])
-        and set(hashes)=={str(p.relative_to(base)) for p in base.rglob('*') if p.is_file()}-{'archive_sha256.json'},'Incomplete results archive')
+    require(set(hashes)=={str(p.relative_to(base)) for p in base.rglob('*') if p.is_file()}-{'archive_sha256.json'},'Incomplete results archive')
     for name,digest in hashes.items():require(sha(base/name)==digest,'Changed archived evidence: '+name)
     proof=read(base/'verification.json');cfg=proof['config']
     require(proof['passed'] and proof['engineering_only']==engineering==cfg['engineering_smoke'],'Wrong result scope')
+    require(set(hashes)==required_archive_files(cfg['seeds']),'Incomplete required results payload')
     require(cfg==read(ROOT/'configs/native-5090/frozen-siglip-reward-budget'/('smoke.json' if engineering else 'formal.json')),'Wrong archived configuration')
     require(cfg['seeds']==([997,998,999] if engineering else [701,702,703]) and cfg['steps']==(4096 if engineering else 4014080),'Incomplete planned seeds/budget')
     require(proof['ppo_transitions']==3*cfg['steps'] and proof['new_bc_initialization_updates']==0 and proof['inherited_bc_initialization_updates']==30000

@@ -1,0 +1,571 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "seed": 997,
+  "episodes": [
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_deterministic_state30.json",
+      "trace_sha256": "61fbf2113367a440bc0608f82be86492c397f0c47f08e7c0ba884406c7af2fbe",
+      "video_file": "step1024_deterministic_state30.mp4",
+      "video_sha256": "d78103a1d6967d1efb2dcfe5022c0ec83ba2eb27924bf4d3eb26c13078db399e",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_deterministic_state31.json",
+      "trace_sha256": "a9617206d3133c66fd09537303c628a0dbd824af8b861489c5c05014f3c56ae0",
+      "video_file": "step1024_deterministic_state31.mp4",
+      "video_sha256": "7fa2dbcb03681450dee004de90e27e26928766d41198a0f3015d6ccd1490f01d",
+      "frames": 236,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 235,
+      "success": true
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_deterministic_state32.json",
+      "trace_sha256": "fa831a666d74aa86ddaa8aab9202f052a2239a16a75ea6f10f01d8839126b4a4",
+      "video_file": "step1024_deterministic_state32.mp4",
+      "video_sha256": "7dc6ea5a82e400921f9cd3f34dae5ab6ef4a798f01062530b22c79c5eb46dccc",
+      "frames": 227,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 226,
+      "success": true
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_sampled_state30.json",
+      "trace_sha256": "43772778c4f52efc3dcbbda7bcdecbef50f99d0fd0776e808bccd6442c7a0622",
+      "video_file": "step1024_sampled_state30.mp4",
+      "video_sha256": "3b9d6b59f58400b7adb1007c7dd21fba2dcef213aaecb8c938eb47e800d17c4f",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_sampled_state31.json",
+      "trace_sha256": "7c091e929333b6471aef1b3b1e4b8b085f6ae2dc0cb3ddad18fd584fa6ccbc40",
+      "video_file": "step1024_sampled_state31.mp4",
+      "video_sha256": "39f9535ccff9c43be50c064112cdb04b2fb3dbab57dca2982c60670a4d2f679f",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 1024,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "model_sha256": "a71bf27cca86b815fb562ab01866969a16c4fc5345683263ee0dc7a57aecf441",
+      "normalization_sha256": "dfb7761d26d16e5ea9e88748bc8892cca341c374aec230112761d2adbbc306b8",
+      "trace_file": "step1024_sampled_state32.json",
+      "trace_sha256": "e43890f9d213ebc988e2269530360aec50e465f08daeade0b9c385aa0837f0e2",
+      "video_file": "step1024_sampled_state32.mp4",
+      "video_sha256": "c1997e5cf096973f2a6e0ecdde62a83089bf90540cb4f6aef02369da3377f031",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_deterministic_state30.json",
+      "trace_sha256": "90214454e1dc6c77e799a2b0c11c68434f2dc49ef248615de32f4a197d518b65",
+      "video_file": "step2048_deterministic_state30.mp4",
+      "video_sha256": "825338780db5e03159a9e17e64b5f6920444f42bd5c353b9e15a766dd8028c7e",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_deterministic_state31.json",
+      "trace_sha256": "06c3e5321dc6714acb681c3c25b58bec9c6937b5dc7e78947a32817cfd5e505b",
+      "video_file": "step2048_deterministic_state31.mp4",
+      "video_sha256": "237f2247684c2086d35f1e51f38f171ff3e043261b6f9fd868f1d88129bda916",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_deterministic_state32.json",
+      "trace_sha256": "0b447c5704d2c42fdfa2d3aa24b115799028763b51b9ab2544c39cdcbefb4e5f",
+      "video_file": "step2048_deterministic_state32.mp4",
+      "video_sha256": "78bfdf84321cba3d1536a9c83a0b8a138e9c7e7c67ef6ecd6cb8daaf0f656af7",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_sampled_state30.json",
+      "trace_sha256": "77079d79628ced7172d51983f971ccc47b533e35b266dd7765b800a58f9b4e1c",
+      "video_file": "step2048_sampled_state30.mp4",
+      "video_sha256": "b9f99b23f6a6e0c88ac64d2a55cbfe3cb1f734757d41c1eb1b4ed1b3b8aee026",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_sampled_state31.json",
+      "trace_sha256": "01e064a76a0c0efdabb70750ff7f02877e4cb4f31c8c9ccf8772635c2bd32620",
+      "video_file": "step2048_sampled_state31.mp4",
+      "video_sha256": "abb6f3409033880d938ef834fe81a3a18b1d0c13ec186073438f74cfc913f3b0",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 2048,
+      "checkpoint_timing": "post-update original-budget boundary",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "model_sha256": "591d913ba219f698d19b37667856a20d76a5040a6ce5bbc842d819a56735af5d",
+      "normalization_sha256": "e718a0f93ecddd4d8ac9c2a5bf36995c5e04907dea544c4b465b0edb06b74671",
+      "trace_file": "step2048_sampled_state32.json",
+      "trace_sha256": "bc72c45a3f7a100a942262503f227a09ea585f970eea76f59be1317666499643",
+      "video_file": "step2048_sampled_state32.mp4",
+      "video_sha256": "a7dbe0e148f44f6c7bb4b426fbac315343064213f54510f273b8e78238cba38d",
+      "frames": 164,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 163,
+      "success": true
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_deterministic_state30.json",
+      "trace_sha256": "5ab6e8f241297888e2afd4f2c6d119b746e4a05055418b0bcdbf0ed31f27f7f4",
+      "video_file": "step3072_deterministic_state30.mp4",
+      "video_sha256": "ac20596620eb0cbcb63a7a0cea645264c54709b3ed6a047e8cce0311329a9eb4",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_deterministic_state31.json",
+      "trace_sha256": "d6e3a6ec093ad9dff106ff62502c0c5645849064b4284cb8755311e041cea39e",
+      "video_file": "step3072_deterministic_state31.mp4",
+      "video_sha256": "aa14ff74d332e26525d6b36ddbe45e8db2070cd8746190b4c31ae3a36c071ba0",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_deterministic_state32.json",
+      "trace_sha256": "c71e9c185cc96546f72ff29482a422e3f13ea03e5ce5d8f078cbad9f07833577",
+      "video_file": "step3072_deterministic_state32.mp4",
+      "video_sha256": "25d7bee8fd11559f650cf76780b1072d1fcb2e3486dc51902bd6696aa5093a48",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_sampled_state30.json",
+      "trace_sha256": "1402aeb25fd7a454a2b7d69a6a744318167a9db460bced02d96ae4313c92073d",
+      "video_file": "step3072_sampled_state30.mp4",
+      "video_sha256": "be2a906d4b41924104128d1009051adf013f7bbcde0f66037dedf93ce9066558",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_sampled_state31.json",
+      "trace_sha256": "5cb4393dc0bb8d8a4504f3652bd93e7aaa9b8ceea5c07e86c611f519a5e45a43",
+      "video_file": "step3072_sampled_state31.mp4",
+      "video_sha256": "6128fe8165d62039b12958f1cda4a9ebe6ad3cd6b92f0d99fd12af73359978c9",
+      "frames": 251,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 250,
+      "success": false
+    },
+    {
+      "seed": 997,
+      "checkpoint_step": 3072,
+      "checkpoint_timing": "scheduled pre-update checkpoint",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "model_sha256": "2c88b8e98a518f641e98b9f179a2dc814f80248c0ac5c73cbf979298b40b41fd",
+      "normalization_sha256": "c2cdfaf62c8fed6c35456f5e87038552122e991737572dc4c7fd0b8bdea1e7a3",
+      "trace_file": "step3072_sampled_state32.json",
+      "trace_sha256": "f90b0d5ef2a00e72335cbf50bd9f5ac10a8b4b91407327c8f8c8df118f6c8e67",
+      "video_file": "step3072_sampled_state32.mp4",
+      "video_sha256": "478eb7d427f5d3499468c031b83fd698d778339bd1a82ded7ebadc589defdb71",
+      "frames": 220,
+      "display_shape": [
+        480,
+        640,
+        3
+      ],
+      "policy_raw_shape": [
+        3,
+        224,
+        224
+      ],
+      "steps": 219,
+      "success": true
+    }
+  ],
+  "physical_action_steps": 4343,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "source_sha256": "1d0cd855af41afa6de5ca02fd79b744c491e265b6f7edf0968974243c5802a3f",
+  "visual_input_contract": {
+    "visual_representation": {
+      "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+      "asset_manifest": "doc/results/siglip/preflight/assets.json",
+      "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+      "model": "google/siglip-base-patch16-224",
+      "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+      "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+      "precision": "bfloat16",
+      "policy_precision": "float32",
+      "fixed_image_batch": 8,
+      "camera_render_shape": [
+        3,
+        224,
+        224
+      ],
+      "model_input_shape": [
+        3,
+        224,
+        224
+      ],
+      "spatial_pool": [
+        2,
+        2
+      ],
+      "encoded_features_per_camera": 3072,
+      "projection_per_camera": 128,
+      "frozen_parameter_count": 92884224,
+      "trainable_policy_parameter_count": 829455,
+      "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "transformers": "4.51.3",
+        "huggingface-hub": "0.30.2",
+        "safetensors": "0.5.3",
+        "tokenizers": "0.21.1",
+        "numpy": "1.23.5",
+        "pillow": "12.3.0"
+      },
+      "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+    },
+    "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+    "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+    "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+    "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+    "robot_state_dim": 8,
+    "raw_camera_shape": [
+      3,
+      224,
+      224
+    ],
+    "encoded_camera_dim": 3072,
+    "projection_per_camera": 128,
+    "selected_state_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29
+    ],
+    "samples": 6369,
+    "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+  },
+  "stage_summary_sha256": "fdb473d5b0e7286d4892c34680510533abd024307ebe7ff246859eb5555c4858",
+  "encoder_unchanged": true,
+  "completed_at": 1795243389.704038
+}

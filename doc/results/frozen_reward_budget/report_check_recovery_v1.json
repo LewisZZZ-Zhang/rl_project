@@ -1,0 +1,19 @@
+{
+  "recorded_at": 1795243570.365251,
+  "failure": "Engineering-as-formal rejection occurred at seed-specific archive schema before scope check; report isolation test expected the scope error.",
+  "correction": "Check index coverage and hashes, then declared scope, then the required schema of the archived seeds. No validation requirement removed.",
+  "preserved_report": "outputs/frozen_reward_budget/engineering_v1/failed_report_v1",
+  "preserved_report_sha256": {
+    "learning_curves.png": "192d188a6c4c607bec723d753bba0066ad0d7b15489aeddb253fbbbf3b567965",
+    "comparison.json": "d63d7c769b778c662f9f127fe9b44d78967ada56a2c655572719b4b76d98437d",
+    "final_comparison.pdf": "a533ab1505450389d58c031c79b54dab7936a169649789be45a07ab04ece88d3",
+    "learning_curves.pdf": "4745bfe99cb7ffea34dc2f6e11b4e37aa6ac00bafbe06c4554c5bc4b72bb1b3a",
+    "final_comparison.png": "b1467bad3127325021141d0731d0404a586104915ef198a4f278851816e6061a",
+    "verification.json": "7f677f69695582f149b1392fc442a60c8f3425e731ae591d96b3833c044a8791",
+    "section.md": "b58fb001ff62203fc8cef51a083c986427cdf9fcec5669eff9c9082d8f9e572f"
+  },
+  "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+  "ppo_transitions_added": 0,
+  "gradient_updates_added": 0,
+  "training_rerun": false
+}

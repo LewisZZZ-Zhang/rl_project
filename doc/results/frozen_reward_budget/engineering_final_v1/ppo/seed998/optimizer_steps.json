@@ -1,0 +1,8 @@
+{
+  "optimizer_steps": 24,
+  "sb3_epoch_counter": 9,
+  "target_kl": 0.02,
+  "observed_learning_rates": [
+    3e-05
+  ]
+}

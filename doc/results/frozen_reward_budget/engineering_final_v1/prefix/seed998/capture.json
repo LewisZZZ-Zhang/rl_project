@@ -1,0 +1,32 @@
+{
+  "steps": 2048,
+  "position": "after PPO.train; before next rollout",
+  "sb3_epoch_counter": 4,
+  "policy_tensor_sha256": "53ad3d638fcc8aabd5458bb8877e01bf128fac195a54a42fc8cac9af81d9e494",
+  "auxiliary_accounting": {
+    "auxiliary_minibatches": 10,
+    "sample_exposures": 2560,
+    "batch_size": 256,
+    "dataset_transitions": 6369,
+    "sample_rng_seed": 200998,
+    "indices_sha256": "f0dd36b6da0797d67d3f129f1be36bc8cab75141c189052875bae8ff3fb49a84",
+    "separate_auxiliary_optimizer_steps": 0
+  },
+  "normalization_count": 8421.000100000001,
+  "rng_unchanged": true,
+  "demonstration_rng_unchanged": true,
+  "extra_simulator_steps": 0,
+  "model_sha256": "0d2b9e6c41801475e858c1535052c3aa69de7f1ebd7b981c46d2cbc28dea4a45",
+  "normalization_sha256": "dafb3a5b15fe0758562afd34674ba4c7c7dae9c759bb97d71e78d8b6311638d5",
+  "files_sha256": {
+    "auxiliary_batches.jsonl": "0486848621956be61bbd3150e8c2c7e4e85cc4c20bbf3f1ad1531097ac8a04ce",
+    "latest_model.zip": "0d2b9e6c41801475e858c1535052c3aa69de7f1ebd7b981c46d2cbc28dea4a45",
+    "latest_vecnormalize.pkl": "dafb3a5b15fe0758562afd34674ba4c7c7dae9c759bb97d71e78d8b6311638d5",
+    "manifest.json": "eeaa8f4c1ea172e4008d2cd76c42d9fed0fded420186f92d0c4dccab344b03e1",
+    "train_0.monitor.csv": "e987d18e637f334614caab641b7b9a0309ae9ea6b30f6c81882ee1d29c87e804",
+    "train_1.monitor.csv": "89d71d94d0656aaa268ccab670917f6f15bb9862841c25dbf82a4d396bfd7b1b",
+    "train_2.monitor.csv": "d90057060e697216d487af79f4f740f4c955f5da55379e7f5a4f5a4755d83683",
+    "train_3.monitor.csv": "7814950b28caae9eebe799ebf42b7eb811efafc5a51604028afd048e932ab927",
+    "validation.csv": "6bf068452396c0be8d95c96b2de2bb3a1c854ddeb71d96f093f459c3de62b035"
+  }
+}
