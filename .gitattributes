@@ -18,3 +18,4 @@ doc/results/frozen_vision_preparation/** -text
 doc/results/frozen_bc/** -text
 doc/results/frozen_reward/** -text
 doc/results/delivery_readiness/** -text
+doc/results/frozen_reward_budget/** -text
