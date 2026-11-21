@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "actual_episode_pairs": 180,
+  "shared_bc_exact_trajectory_pairs": 60,
+  "conditions": 6,
+  "archive_sha256": "5c4f8602a96b648bf98af4c7cfc6f8f6c770ea1c71ebaf1feac2d3977da380dd",
+  "parent_archive_sha256": "36922d9789199d98afc4876d0972f540c10bbf1867f4249650946a423f95a0a3",
+  "engineering_rejected_as_formal": true,
+  "csv_matches_native_outcomes": true,
+  "plot_nonblank": true,
+  "pdf_pages": 1,
+  "pdf_labels_checked": true,
+  "human_visual_review": false,
+  "simulator_steps": 0,
+  "gradient_updates": 0,
+  "dependencies_sha256": {
+    "scripts/compare_frozen_reward_budget_failures.py": "e9f423b94940a635c27fb2de5f35d59fd05f08cc69996a03cd9addf6c4d13fb6",
+    "scripts/diagnose_frozen_reward_failures.py": "ce1133f8cbc7e3a27ec0860132a38930ae9c763cd723d850ff9b486e311d2841",
+    "scripts/write_frozen_reward_budget_report.py": "00dec74bcfc52aff807c2628895423abbf22503665aa38f81622a5c470ff5b23",
+    "scripts/write_frozen_reward_report.py": "16533894487d521da1fef7b2daf82c68a6d344fb029403df0d4fc17a5c1cfb74",
+    "scripts/write_frozen_bc_report.py": "7dec8ad524f14c8a7d326eb9eb77e8bf47375ad48ee87bb22afc1e12d2bf72cd",
+    "scripts/write_budget_report.py": "96fc4cfd2066907d05111d2e27fef8803754a450b966757e48706131860d4a3d",
+    "scripts/write_aux_bc_report.py": "3c67fa253e57b6847c92d2b869ffa5dac10c809a1a843c4487abf2506be9de26",
+    "src/rl_project/frozen_reward_budget_gate.py": "4534d6072a6aa1fd1374715bfd9daec85450962a9da3831842e3d86360e38054"
+  },
+  "check_script_sha256": "fc403e8b450167b8302c14f17b191b26341b7b72434f84f60b6444691cbc07aa",
+  "artifacts": {
+    "summary.json": "9299984c3619410a2e473af8f8549e63a7071d889e370b5c4253a37a32f3be46",
+    "paired_states.csv": "60ac67150deb878322e85b0468ffd4460c4535376f757c5d7d69ef73aebd0b1c",
+    "README.md": "267af44f69940a8ba2d9b3de97861c55bd07e7b2ac7ece5f503f19833e1a1c34",
+    "paired_failure_stages.pdf": "6bfd7cf71d5759c5da6c5f6fb7913bfd455b8f484240991897c9e8c313bcc1f4",
+    "paired_failure_stages.png": "fcf1c0f3ebff357f76455d307bc9bb57cbddb3ae58ba8a710ad067e2cbdf5d67",
+    "verification.json": "045942a26cf10086cf052d0fca3c6d8ced848fea2a445df92a7e1e95f5e0f9fa"
+  }
+}
