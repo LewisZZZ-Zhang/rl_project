@@ -1,0 +1,94 @@
+{
+  "verified_at": 1795242190.6286535,
+  "engineering_only": true,
+  "processes": [
+    {
+      "label": "training",
+      "launch": {
+        "pid": 3158557,
+        "start_ticks": 56353669,
+        "command": [
+          "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+          "scripts/run_frozen_reward_budget_stage.py",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json",
+          "--output",
+          "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage"
+        ],
+        "started_at": 1795241909.6609051,
+        "project_commit": "9115b823486ad44172748c9c1f7d8818fe5014b9",
+        "config_sha256": "48c4f45b936d7ac36bf68bf74725b6e302ef687cb9bde7f8f2345387ced4ca64",
+        "scope": "engineering only; 3 x 4096 PPO transitions; no new BC initialization"
+      },
+      "actual_start_ticks": 56353669,
+      "process_state": "S"
+    },
+    {
+      "label": "postprocessing",
+      "launch": {
+        "pid": 3160529,
+        "start_ticks": 56375857,
+        "command": [
+          "/usr/bin/python3",
+          "scripts/finish_frozen_reward_budget_stage.py",
+          "--stage",
+          "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/stage",
+          "--output",
+          "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/finish",
+          "--launch",
+          "/home/lewis/projects/RL/rl_project/outputs/frozen_reward_budget/engineering_v1/launch.json",
+          "--config",
+          "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-reward-budget/smoke.json"
+        ],
+        "started_at": 1795242131.544487,
+        "project_commit": "99f6543f22a5353cfb8b8a857b2d3222131d95de"
+      },
+      "actual_start_ticks": 56375857,
+      "process_state": "S"
+    }
+  ],
+  "seeds": [
+    {
+      "seed": 997,
+      "pid": 3158569,
+      "expected_start_ticks": 56353756,
+      "actual_start_ticks": 56353756,
+      "process_state": "R",
+      "exit_code": null,
+      "manifest_sha256": "a2eaef5c10cd4d4b5f4fbb303837429387c84b759887047e37eb2c29c4461f3a",
+      "copied_training_sources_match": true,
+      "complete": false,
+      "boundary_capture": true
+    },
+    {
+      "seed": 998,
+      "pid": 3158570,
+      "expected_start_ticks": 56353756,
+      "actual_start_ticks": 56353756,
+      "process_state": "R",
+      "exit_code": null,
+      "manifest_sha256": "eeaa8f4c1ea172e4008d2cd76c42d9fed0fded420186f92d0c4dccab344b03e1",
+      "copied_training_sources_match": true,
+      "complete": false,
+      "boundary_capture": true
+    },
+    {
+      "seed": 999,
+      "pid": 3158571,
+      "expected_start_ticks": 56353757,
+      "actual_start_ticks": 56353757,
+      "process_state": "R",
+      "exit_code": null,
+      "manifest_sha256": "365d376cae195dce8c65bb952dd3dd1f82dceaf453524ab8646befa2f83e33cb",
+      "copied_training_sources_match": true,
+      "complete": false,
+      "boundary_capture": true
+    }
+  ],
+  "stage_phase": "running",
+  "postprocessing_phase": "waiting",
+  "postprocessing_sources_unchanged": true,
+  "limitations": [
+    "Startup and source binding evidence only; completed-prefix audit and all subsequent pipeline gates remain required."
+  ]
+}
