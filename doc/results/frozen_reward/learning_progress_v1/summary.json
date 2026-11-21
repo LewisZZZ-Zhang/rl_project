@@ -1,0 +1,468 @@
+{
+  "scope": "Completed native training success frequency and scheduled validation; no new interaction",
+  "seeds": [
+    {
+      "seed": 701,
+      "native_training_quarters": [
+        {
+          "quarter": 1,
+          "end_step": 501760,
+          "episodes": 2319,
+          "successes": 1113,
+          "success_rate": 0.4799482535575679
+        },
+        {
+          "quarter": 2,
+          "end_step": 1003520,
+          "episodes": 2642,
+          "successes": 1862,
+          "success_rate": 0.7047691143073429
+        },
+        {
+          "quarter": 3,
+          "end_step": 1505280,
+          "episodes": 2840,
+          "successes": 2216,
+          "success_rate": 0.780281690140845
+        },
+        {
+          "quarter": 4,
+          "end_step": 2007040,
+          "episodes": 3077,
+          "successes": 2605,
+          "success_rate": 0.8466038349041274
+        }
+      ],
+      "original_validation": [
+        {
+          "evaluation": 0,
+          "step": 0,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 1,
+          "step": 100352,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 2,
+          "step": 200704,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 3,
+          "step": 301056,
+          "success_rate": 0.4
+        },
+        {
+          "evaluation": 4,
+          "step": 401408,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 5,
+          "step": 501760,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 6,
+          "step": 602112,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 7,
+          "step": 702464,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 8,
+          "step": 802816,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 9,
+          "step": 903168,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 10,
+          "step": 1003520,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 11,
+          "step": 1103872,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 12,
+          "step": 1204224,
+          "success_rate": 1.0
+        },
+        {
+          "evaluation": 13,
+          "step": 1304576,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 14,
+          "step": 1404928,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 15,
+          "step": 1505280,
+          "success_rate": 1.0
+        },
+        {
+          "evaluation": 16,
+          "step": 1605632,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 17,
+          "step": 1705984,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 18,
+          "step": 1806336,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "success_rate": 1.0
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "success_rate": 0.6
+        }
+      ]
+    },
+    {
+      "seed": 702,
+      "native_training_quarters": [
+        {
+          "quarter": 1,
+          "end_step": 501760,
+          "episodes": 2143,
+          "successes": 538,
+          "success_rate": 0.25104993000466636
+        },
+        {
+          "quarter": 2,
+          "end_step": 1003520,
+          "episodes": 2445,
+          "successes": 1381,
+          "success_rate": 0.5648261758691207
+        },
+        {
+          "quarter": 3,
+          "end_step": 1505280,
+          "episodes": 2723,
+          "successes": 1962,
+          "success_rate": 0.7205288284979802
+        },
+        {
+          "quarter": 4,
+          "end_step": 2007040,
+          "episodes": 3012,
+          "successes": 2478,
+          "success_rate": 0.8227091633466136
+        }
+      ],
+      "original_validation": [
+        {
+          "evaluation": 0,
+          "step": 0,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 1,
+          "step": 100352,
+          "success_rate": 0.3
+        },
+        {
+          "evaluation": 2,
+          "step": 200704,
+          "success_rate": 0.4
+        },
+        {
+          "evaluation": 3,
+          "step": 301056,
+          "success_rate": 0.3
+        },
+        {
+          "evaluation": 4,
+          "step": 401408,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 5,
+          "step": 501760,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 6,
+          "step": 602112,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 7,
+          "step": 702464,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 8,
+          "step": 802816,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 9,
+          "step": 903168,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 10,
+          "step": 1003520,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 11,
+          "step": 1103872,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 12,
+          "step": 1204224,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 13,
+          "step": 1304576,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 14,
+          "step": 1404928,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 15,
+          "step": 1505280,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 16,
+          "step": 1605632,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 17,
+          "step": 1705984,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 18,
+          "step": 1806336,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "success_rate": 1.0
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "success_rate": 0.8
+        }
+      ]
+    },
+    {
+      "seed": 703,
+      "native_training_quarters": [
+        {
+          "quarter": 1,
+          "end_step": 501760,
+          "episodes": 2248,
+          "successes": 880,
+          "success_rate": 0.3914590747330961
+        },
+        {
+          "quarter": 2,
+          "end_step": 1003520,
+          "episodes": 2569,
+          "successes": 1697,
+          "success_rate": 0.6605683145192682
+        },
+        {
+          "quarter": 3,
+          "end_step": 1505280,
+          "episodes": 2912,
+          "successes": 2395,
+          "success_rate": 0.8224587912087912
+        },
+        {
+          "quarter": 4,
+          "end_step": 2007040,
+          "episodes": 3045,
+          "successes": 2615,
+          "success_rate": 0.8587848932676518
+        }
+      ],
+      "original_validation": [
+        {
+          "evaluation": 0,
+          "step": 0,
+          "success_rate": 0.4
+        },
+        {
+          "evaluation": 1,
+          "step": 100352,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 2,
+          "step": 200704,
+          "success_rate": 0.3
+        },
+        {
+          "evaluation": 3,
+          "step": 301056,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 4,
+          "step": 401408,
+          "success_rate": 0.2
+        },
+        {
+          "evaluation": 5,
+          "step": 501760,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 6,
+          "step": 602112,
+          "success_rate": 0.5
+        },
+        {
+          "evaluation": 7,
+          "step": 702464,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 8,
+          "step": 802816,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 9,
+          "step": 903168,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 10,
+          "step": 1003520,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 11,
+          "step": 1103872,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 12,
+          "step": 1204224,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 13,
+          "step": 1304576,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 14,
+          "step": 1404928,
+          "success_rate": 0.7
+        },
+        {
+          "evaluation": 15,
+          "step": 1505280,
+          "success_rate": 1.0
+        },
+        {
+          "evaluation": 16,
+          "step": 1605632,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 17,
+          "step": 1705984,
+          "success_rate": 0.6
+        },
+        {
+          "evaluation": 18,
+          "step": 1806336,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 19,
+          "step": 1906688,
+          "success_rate": 0.9
+        },
+        {
+          "evaluation": 20,
+          "step": 2007040,
+          "success_rate": 0.8
+        },
+        {
+          "evaluation": 21,
+          "step": 2007040,
+          "success_rate": 0.9
+        }
+      ]
+    }
+  ],
+  "ppo_transitions_added": 0,
+  "gradient_updates_added": 0,
+  "source_summary_sha256": "fe890ae6f4f530f4eb7b059d8671ac67d27f7c6bcbe59e571e5004cef2885466",
+  "source_sha256": "bc5a174d3f3b046bde9af80e8c73201a47b457dcc8e9adcacc00541e4a3433b3",
+  "source_monitor_and_validation_sha256": {
+    "outputs/frozen_reward/formal/runs/seed701/train_0.monitor.csv": "31c37e813099cb66bde8e87a192498c9770e8d4e5ae03ff8cf8993bd5e02de20",
+    "outputs/frozen_reward/formal/runs/seed701/train_1.monitor.csv": "007cb5731ef338bddf0819a8f45893c93464954d8570da2cbec6c7576d33dcc9",
+    "outputs/frozen_reward/formal/runs/seed701/train_2.monitor.csv": "433734a47e159912675e7beb5d5f1b1945193f12ec7dc804461f45a1e66486d4",
+    "outputs/frozen_reward/formal/runs/seed701/train_3.monitor.csv": "d74345ef3571392adab33e028a0122bb13b1c4b5cfda6b9cd02ba5405a431e99",
+    "outputs/frozen_reward/formal/runs/seed701/validation.csv": "4d078a594484a8961376ba4aa6ff19626ecfc206096d053787a89b80cfc5766d",
+    "outputs/frozen_reward/formal/runs/seed702/train_0.monitor.csv": "f266291611119036714257511d39a64f2faa11213fda21c45f643368fda34b56",
+    "outputs/frozen_reward/formal/runs/seed702/train_1.monitor.csv": "0bb1a8e90d4e183903872b4b9b36939d19ba8c6d51ed4fd6dc68df28ebfa5669",
+    "outputs/frozen_reward/formal/runs/seed702/train_2.monitor.csv": "d40e568cc52035bf85bbaf2c3e8b093a1b6d1c12b0790a1c8b3070549b32ea7a",
+    "outputs/frozen_reward/formal/runs/seed702/train_3.monitor.csv": "49819539bea3840754aa8d82cd986504ee2b68015a386da7626fbf837b657ac8",
+    "outputs/frozen_reward/formal/runs/seed702/validation.csv": "0c8914daed4ae0199122cf95059c305197a61e00fde6425fc588f81b8efbdd7c",
+    "outputs/frozen_reward/formal/runs/seed703/train_0.monitor.csv": "950fdea8b32f31fa0153782fa938ef2419a010d29747311f62e2e9f8a1626088",
+    "outputs/frozen_reward/formal/runs/seed703/train_1.monitor.csv": "99d23adb4c1791ae7e769cb1db015a31a6b6ea63472e5a774fa91520c7e712bd",
+    "outputs/frozen_reward/formal/runs/seed703/train_2.monitor.csv": "32e770d2976bf1825f4b02120eb2c3bbf55650deb02e5ab7287a36101d44f5e6",
+    "outputs/frozen_reward/formal/runs/seed703/train_3.monitor.csv": "8d11996327ee554c67f6d22730d44d6a9a57feed05f4ef994adf18f283cc74de",
+    "outputs/frozen_reward/formal/runs/seed703/validation.csv": "b72eebcd191a217af2aefbdf6e5dc76862b53d59fd510fd780f40b6a48a2f1d1"
+  },
+  "episode_assignment": "Complete episodes assigned by end step; global end step equals per-worker cumulative length times four synchronous environments",
+  "limitations": [
+    "Training states differ from validation states; training success is not a validation estimate.",
+    "Episodes crossing a quarter boundary belong to the quarter in which they end.",
+    "Repeated final-step evaluations are retained; the post-update last evaluation remains primary."
+  ],
+  "verified_at": 1795240427.9754746
+}
