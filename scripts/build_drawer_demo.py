@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def sections(outputs, native=False):
+    """Return named ablation, progress, and action-mode clip selections for the requested historical or native layout."""
     if native:
         root = outputs / "native_5090_rebaseline"
         state = root / "drawer_open_state_long/replay"
@@ -65,6 +66,7 @@ def sections(outputs, native=False):
 
 
 def compose(title, sources, state, output, *, seed=601, task='open_drawer'):
+    """Validate matched 20-Hz replays and compose a synchronized panel, holding shorter clips at their final frame and saving source metadata."""
     task_label = {'open_drawer': 'Open top drawer', 'place_bowl': 'Place bowl in top drawer'}[task]
     width, height = 480, 360
     heading = ImageFont.truetype("DejaVuSans.ttf", 21)
@@ -129,6 +131,7 @@ def compose(title, sources, state, output, *, seed=601, task='open_drawer'):
 
 
 def main():
+    """Select a named drawer panel and initial state, then compose it from the requested replay layout."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("section", choices=sections(Path()))
     parser.add_argument("--outputs", type=Path, default=Path("outputs"))

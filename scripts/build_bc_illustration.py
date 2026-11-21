@@ -9,11 +9,16 @@ from build_drawer_demo import compose
 from write_bc_report import load_final_evidence
 
 ROOT=Path(__file__).resolve().parents[1]
-def read(p):return json.loads(p.read_text())
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):
+    """Decode the JSON artifact at p."""
+    return json.loads(p.read_text())
+def sha(p):
+    """Return the SHA256 hexadecimal digest of the file bytes at p."""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def main():
+    """Create a disclosed post-hoc BC-retention example from existing first-seed videos and archive its selection and source hashes."""
     evidence=load_final_evidence()
     if evidence is None:raise ValueError('Require complete formal results')
     stage=ROOT/'outputs/bc_initialization/formal';cfg=evidence['summary']['config'];seed=cfg['seeds'][0]

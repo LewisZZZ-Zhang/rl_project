@@ -5,6 +5,7 @@ from build_drawer_demo import compose
 
 
 def main():
+    """Compose five fixed-state sparse-KL reward, update-control, progress, and action-mode comparisons from existing videos."""
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--treatment',type=Path,required=True);args=p.parse_args()
     t=args.treatment;out=t/'demo';state=30
     for name,title,control,label in [

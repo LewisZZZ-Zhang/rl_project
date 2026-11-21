@@ -5,6 +5,7 @@ from build_drawer_demo import compose
 
 
 def main():
+    """Compose fixed seed701/state30 bowl panels for the requested budget, allowing at most one alternate intervention label."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--budget', choices=['short', 'long'], required=True)
     parser.add_argument('--control', type=Path, required=True)

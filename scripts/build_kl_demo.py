@@ -5,6 +5,7 @@ from build_drawer_demo import compose
 
 
 def main():
+    """Compose state30 KL comparisons for the predefined first seed and explicitly labeled supplementary seed coverage."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--treatment', type=Path, required=True)
