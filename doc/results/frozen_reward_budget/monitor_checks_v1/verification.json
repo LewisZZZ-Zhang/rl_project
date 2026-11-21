@@ -1,16 +1,18 @@
 {
   "passed": true,
-  "checks": 3,
+  "checks": 4,
   "actual_intervals_seconds": [
     1800.041319847107,
-    1800.0426683425903
+    1800.0426683425903,
+    1800.0142517089844
   ],
   "all_seeds_advanced": true,
   "alerts": [],
   "monitor_source_sha256": "ed74814cbe9b545605c07069c3b52e09d43d7945e62ed3c63672a08be10e691c",
   "artifacts": {
+    "1795247708.json": "778614defd022136e051f1d94c1a0af1c4511679533288fbf25e3c3822e5a9ac",
     "1795249508.json": "a53be927fdd31cf75a47f40efb4a1253a753818991eac10bebc036f4e7604fe1",
-    "1795247708.json": "778614defd022136e051f1d94c1a0af1c4511679533288fbf25e3c3822e5a9ac"
+    "1795251308.json": "80ee9163946f0082b31ff73e396369be5dc9b264fb235791e3f5e2b4efd13a72"
   },
-  "next_check_at": 1795251308.8208508
+  "next_check_at": 1795253108.8351026
 }
