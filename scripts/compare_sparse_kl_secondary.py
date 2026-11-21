@@ -10,10 +10,13 @@ from rl_project.sparse_kl_train import validate_config
 from rl_project.paths import ROOT
 
 
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha(p):
+    """Return the SHA256 hexadecimal digest of the file bytes at p."""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def main():
+    """Validate the completed sparse-plus-KL group against its predefined sparse no-KL control and save paired outcomes."""
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--treatment',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     stage=args.treatment;status=json.loads((stage/'status.json').read_text())
     if status['phase']!='complete' or any(x['exit_code'] for x in status['completed']):raise ValueError('Incomplete treatment')

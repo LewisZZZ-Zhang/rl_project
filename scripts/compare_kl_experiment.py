@@ -130,6 +130,7 @@ def check_pair(control_config, treatment_config, control, treatment):
 
 
 def main():
+    """Audit a completed intervention and its native control, then export all paired final results and diagnostic plots."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control', type=Path, required=True, help='Completed baseline stage directory')
     parser.add_argument('--treatment', type=Path, required=True, help='Completed intervention directory')
@@ -338,6 +339,7 @@ def main():
 
 
 def plot(seeds, curves, diagnostics, output, *, labels=None, marginal_noise=None, mapping_noise=None):
+    """Plot every seed validation curve, approximate KL, clipping, and the applicable action-noise diagnostic."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

@@ -10,6 +10,7 @@ import zipfile
 
 
 def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
+    """Audit fixed-final runs for the requested task and reward family, returning the protocol and per-seed native outcomes."""
     summary = json.loads((directory / "summary.json").read_text())
     cfg = summary["config"]
     reward_map = {"open_drawer": ("drawer_reach_pull_potential_v1", "reward_train.py"),
@@ -123,6 +124,7 @@ def read_group(directory, shaped, task="open_drawer", *, reward_variant=None):
 
 
 def main():
+    """Compare matched sparse/shaped drawer outcomes and save paired episodes and across-seed success differences."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control", type=Path, required=True)
     parser.add_argument("--treatment", type=Path, required=True)

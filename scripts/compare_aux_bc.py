@@ -13,6 +13,7 @@ from run_aux_bc_controls import audit_control
 
 
 def final_rows(path,expected_steps):
+    """Select the last evaluation and require all ten native validation states at the expected fixed checkpoint."""
     all_rows=list(csv.DictReader(path.open()));last=max(int(r['evaluation']) for r in all_rows)
     rows=[r for r in all_rows if int(r['evaluation'])==last]
     require([int(r['initial_state_id']) for r in rows]==list(range(30,40))
@@ -22,6 +23,7 @@ def final_rows(path,expected_steps):
 
 
 def compare(stage,continued):
+    """Validate shared initialization and actual supervision matching, then compare all four final-policy conditions."""
     summary=read(stage/'audit/summary.json');cfg=summary['config'];validate_config(cfg)
     parent=ROOT/'outputs/bc_learning_rate'/('libero_preflight' if cfg['engineering_smoke'] else 'formal')
     parent_summary=read(parent/'audit/summary.json');pcfg=parent_summary['config']
@@ -70,6 +72,7 @@ def compare(stage,continued):
 
 
 def main():
+    """Save the complete auxiliary-BC comparison, per-state paired outcomes, and separate learning-cost accounting."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--continued',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     result=compare(args.stage,args.continued);args.output.mkdir(parents=True,exist_ok=False)

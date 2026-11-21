@@ -14,6 +14,7 @@ GROUPS = ("state_sparse", "visual_sparse", "state_shaped", "visual_shaped")
 
 
 def main():
+    """Validate four matched drawer conditions and save the paired state/vision by sparse/shaped factorial comparison."""
     parser = argparse.ArgumentParser(description=__doc__)
     for name in GROUPS:
         parser.add_argument("--" + name.replace("_", "-"), type=Path, required=True)

@@ -9,10 +9,13 @@ from rl_project.paths import ROOT
 from rl_project.bc_train import validate_config
 
 
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha(p):
+    """Return the SHA256 hexadecimal digest of the file bytes at p."""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def validation(path,step):
+    """Return last-evaluation success by initial state after checking all ten states and the required step."""
     rows=list(csv.DictReader(path.open()));last=max(int(r['evaluation']) for r in rows)
     rows=[r for r in rows if int(r['evaluation'])==last]
     if len(rows)!=10 or {int(r['initial_state_id']) for r in rows}!=set(range(30,40)) or any(int(r['step'])!=step for r in rows):
@@ -21,6 +24,7 @@ def validation(path,step):
 
 
 def main():
+    """Compare complete formal BC-only, BC-then-PPO, and from-scratch outcomes while keeping added supervision costs explicit."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     summary=json.loads((args.stage/'audit/summary.json').read_text());cfg=summary['config'];validate_config(cfg)
     stage_status=json.loads((args.stage/'status.json').read_text())

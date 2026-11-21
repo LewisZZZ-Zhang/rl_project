@@ -9,6 +9,7 @@ import statistics
 
 
 def validate_pair(state, visual):
+    """Require matched task, seeds, budget, and runtime provenance while allowing the declared state/vision differences."""
     if len(state["seeds"]) != 3 or len(set(state["seeds"])) != 3:
         raise ValueError("Require all three unique paired seeds")
     if (state["observation_mode"] != "proprio8" or visual["observation_mode"] != "proprio8_rgb"
@@ -40,6 +41,7 @@ def collapse_curves(curves):
 
 
 def pair_outcomes(state, visual):
+    """Join identical seed/state keys with binary successes and return per-state visual-minus-state differences."""
     if state.keys() != visual.keys():
         raise ValueError("Final seed/initial-state pairs differ")
     if any(v not in (0.0, 1.0) for v in [*state.values(), *visual.values()]):
@@ -51,6 +53,7 @@ def pair_outcomes(state, visual):
 
 
 def final_outcomes(runs, seeds):
+    """Read each seed last validation evaluation and return unique seed/state success outcomes."""
     outcomes = {}
     for seed in seeds:
         rows = list(csv.DictReader((runs / f"seed{seed}" / "validation.csv").open()))
@@ -65,6 +68,7 @@ def final_outcomes(runs, seeds):
 
 
 def plot_comparison(summaries, curves, output):
+    """Save state-versus-visual learning curves and paired final scores for the audited task."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -101,6 +105,7 @@ def plot_comparison(summaries, curves, output):
 
 
 def main():
+    """Audit matched final state/visual runs and save aggregate results, all paired episodes, and comparison plots."""
     parser = argparse.ArgumentParser()
     for mode in ("state", "visual"):
         parser.add_argument(f"--{mode}-runs", type=Path, required=True)

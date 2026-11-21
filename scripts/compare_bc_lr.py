@@ -11,6 +11,7 @@ from rl_project.paths import ROOT
 
 
 def compare(stage,engineering=False):
+    """Validate exact BC reuse and fixed-final paired learning-rate outcomes, returning aggregate and per-state comparisons."""
     summary=read(stage/'audit/summary.json');cfg=summary['config'];validate_config(cfg)
     require(cfg['engineering_smoke']==engineering and read(stage/'status.json')['phase']=='complete','Wrong phase or incomplete group')
     control=(ROOT/cfg['bc_reuse']['source_runs']).parent
@@ -60,6 +61,7 @@ def compare(stage,engineering=False):
 
 
 def main():
+    """Write the formal shared-BC learning-rate comparison and all paired validation-state outcomes."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     result,episodes=compare(args.stage)

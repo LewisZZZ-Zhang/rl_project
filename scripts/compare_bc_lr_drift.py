@@ -11,10 +11,13 @@ from rl_project.paths import ROOT
 CONDITIONS=('bc_model_bc_norm','bc_model_final_norm','final_model_bc_norm','final_model_final_norm')
 
 
-def read(p):return json.loads(p.read_text())
+def read(p):
+    """Decode the JSON artifact at p."""
+    return json.loads(p.read_text())
 
 
 def verify_moments(folder,summary):
+    """Recompute Gaussian KL and demonstration action errors from saved policy moments and validate diagnostic provenance."""
     require(summary['gradient_updates']==summary['simulator_steps']==0 and summary['device']=='cpu'
             and summary['observations']==6369 and summary['torch_threads']==1,'Not the frozen offline diagnostic protocol')
     require(summary['source_sha256']==sha(ROOT/'scripts/diagnose_bc_drift.py'),'Changed diagnostic implementation')
@@ -51,6 +54,7 @@ def verify_moments(folder,summary):
 
 
 def compare(control_folder,treatment_folder):
+    """Compare matched policy/normalization drift diagnostics on the same demonstrations without new simulation or updates."""
     control=read(control_folder/'summary.json');treatment=read(treatment_folder/'summary.json')
     require(control['engineering_only']==treatment['engineering_only']
             and control['dataset_summary_sha256']==treatment['dataset_summary_sha256']
@@ -82,6 +86,7 @@ def compare(control_folder,treatment_folder):
 
 
 def main():
+    """Bind both offline drift analyses to published checkpoints and save the independently checked formal comparison."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control',type=Path,default=ROOT/'outputs/bc_initialization/formal_drift_v1')
     parser.add_argument('--treatment',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()

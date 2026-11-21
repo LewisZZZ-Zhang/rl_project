@@ -14,6 +14,7 @@ from compare_aux_bc import final_rows
 
 
 def compare(stage,continued):
+    """Validate short/long shared-BC runs and their actual matched-supervision controls, then return all five final conditions."""
     stage=stage.resolve();continued=continued.resolve()
     summary=read(stage/'audit/summary.json');cfg=summary['config'];validate_config(cfg)
     parent=(ROOT/cfg['budget_extension']['prefix_runs']).parent
@@ -68,6 +69,7 @@ def compare(stage,continued):
 
 
 def main():
+    """Save the completed budget comparison, full repeated-prefix costs, and paired original-state outcomes."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--continued',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
     result=compare(args.stage,args.continued);args.output.mkdir(parents=True,exist_ok=False)
