@@ -1,0 +1,46 @@
+{
+  "problems": [],
+  "result": {
+    "success_rate": 0.0,
+    "eval_time": 1,
+    "score": 0.0,
+    "details": {
+      "0": {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0
+      }
+    }
+  },
+  "videos": {
+    "episode_0000000_cam_head_fail.mp4": {
+      "frames": 401,
+      "size": "640x480"
+    },
+    "episode_0000000_cam_left_wrist_fail.mp4": {
+      "frames": 401,
+      "size": "640x480"
+    },
+    "episode_0000000_cam_right_wrist_fail.mp4": {
+      "frames": 401,
+      "size": "640x480"
+    }
+  },
+  "log_exceptions": 0,
+  "counts": {
+    "success": 0,
+    "fail": 1,
+    "unstable": 0
+  },
+  "diag": {
+    "attempts": 1,
+    "attempts_failed": [],
+    "layouts_tried": [
+      0
+    ],
+    "unstable_layouts": [],
+    "dropped_by_task": []
+  },
+  "status": "PASS",
+  "scope": "Infrastructure-only zero-action scene smoke test; not a trained-policy result."
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-21",
+  "decision": "优先复用RoboDojo插接资产，设计独立精细接触研究变体；投硬币作为第二任务。尚无训练结果。",
+  "source": "RoboDojo shared assets; independent research checkout",
+  "candidates": {
+    "plug_in_charger": "首选；原评分包含深度、整体包围盒、姿态及回位，不能独立证明插脚对准孔位",
+    "deposit_coin": "后续；原评分为硬币处于罐体范围及回位，需要核验窄槽碰撞与通过路径",
+    "insert_key": "暂不首选；指令包含换手和转动，混入额外技能，现有成功检查并不完整覆盖文字要求",
+    "workshop": "当前共享Room和Background中未发现明确Workshop资产，未确认其他存储位置"
+  },
+  "scientific_question": "按成功率自适应提前SFT到RL的交接点，能否提高精密接触任务从原始起点的成功率与总交互效率？",
+  "pretraining_gates": [
+    "物理对照：对齐可插入；明显横向/角度错位受阻；不存在穿透成功",
+    "精确目标：插脚与孔位相对位姿、插入深度、稳定保持；原任务分数另报",
+    "获得训练分区成功示范并验证SFT能到达交接区域；共享评测布局不用于训练",
+    "先确认短后缀RL可学习，再自适应延长；保留旧阶段回放防遗忘"
+  ],
+  "proposed_controls": [
+    "SFT-only",
+    "SFT initialized full-horizon RL",
+    "fixed SFT prefix plus RL suffix",
+    "success-adaptive retreating SFT prefix plus RL suffix"
+  ],
+  "evaluation": [
+    "固定独立测试布局和随机种子",
+    "完整起点与阶段成功分开报告",
+    "所有SFT前缀、RL及重置交互计费",
+    "SFT自然交接误差必须纳入训练",
+    "至少三训练种子；不挑中途最优模型"
+  ],
+  "status": "task_selection_and_startup_preflight_completed",
+  "collision_asset_audit": "插头和插座网格均声明启用SDF碰撞；尚未验证有效孔隙、接触容差与插入可行性。不能由声明推出任务可解。",
+  "demonstration_availability": "当前共享Traj未发现插接或投币示范，不能假定已有可用SFT策略；需要后续收集并验证。",
+  "task_definition": {
+    "primary": "带扰动的插脚对孔与插入",
+    "initial_scope": "先固定插座，夹持状态开始；保持孔隙和成功标准不变，只改变交接位置与姿态误差。属于研究变体，不能冒充原RoboDojo成绩。",
+    "curriculum": "先验证末段RL，按多次评估成功率提前交接；阶段间连续变化并保留末段练习。最终拓展到抓取前的完整起点。",
+    "robustness": "留出目标位置、朝向和误差组合；摩擦变化作为后续独立因素。",
+    "fallback": "若原资产接触不可控，改用可参数化的插接几何并保留机器人，保持物理阻挡与相同目标语义。"
+  },
+  "startup_preflight": {
+    "task": "plug_in_charger",
+    "layout": 0,
+    "policy": "zero-action demo_policy; infrastructure test only, not learning baseline",
+    "steps": 400,
+    "cameras": 3,
+    "frames_per_camera": 401,
+    "exceptions": 0,
+    "unstable_layouts": 0,
+    "result": "PASS"
+  },
+  "branch": "Eric"
+}
