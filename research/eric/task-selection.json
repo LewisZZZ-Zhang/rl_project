@@ -28,12 +28,12 @@
     "SFT自然交接误差必须纳入训练",
     "至少三训练种子；不挑中途最优模型"
   ],
-  "status": "task_selection_and_startup_preflight_completed",
+  "status": "SFT-prefix and RL-suffix protocol confirmed; previous fixture pilot withdrawn",
   "collision_asset_audit": "插头和插座网格均声明启用SDF碰撞；尚未验证有效孔隙、接触容差与插入可行性。不能由声明推出任务可解。",
   "demonstration_availability": "当前共享Traj未发现插接或投币示范，不能假定已有可用SFT策略；需要后续收集并验证。",
   "task_definition": {
     "primary": "带扰动的插脚对孔与插入",
-    "initial_scope": "先固定插座，夹持状态开始；保持孔隙和成功标准不变，只改变交接位置与姿态误差。属于研究变体，不能冒充原RoboDojo成绩。",
+    "initial_scope": "使用机器人从正常起点执行已训练SFT策略，末段按action chunk切换RL；不允许用直接近终态初始化或虚拟夹具代替前段。",
     "curriculum": "先验证末段RL，按多次评估成功率提前交接；阶段间连续变化并保留末段练习。最终拓展到抓取前的完整起点。",
     "robustness": "留出目标位置、朝向和误差组合；摩擦变化作为后续独立因素。",
     "fallback": "若原资产接触不可控，改用可参数化的插接几何并保留机器人，保持物理阻挡与相同目标语义。"
@@ -49,5 +49,12 @@
     "unstable_layouts": 0,
     "result": "PASS"
   },
-  "branch": "Eric"
+  "branch": "Eric",
+  "required_protocol": [
+    "先以示范训练SFT策略",
+    "每回合从正常完整起点运行SFT前缀",
+    "最后几个action chunk切换RL策略，使用SFT实际到达的状态",
+    "末段稳定成功后提前交接点，缩短SFT前缀并延长RL后缀"
+  ],
+  "publication_policy": "Failed experiments and results remain local; do not commit or push them."
 }
