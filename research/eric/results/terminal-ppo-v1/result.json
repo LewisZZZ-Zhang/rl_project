@@ -1,0 +1,507 @@
+{
+  "status": "completed",
+  "seed": 0,
+  "training_actions": 4096,
+  "physics_substeps_per_action": 10,
+  "baseline_successes": 4,
+  "final_successes": 0,
+  "evaluation_cases": 12,
+  "test_offsets_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -0.001,
+      0.0
+    ],
+    [
+      0.001,
+      0.0
+    ],
+    [
+      0.0,
+      -0.001
+    ],
+    [
+      0.0,
+      0.001
+    ],
+    [
+      -0.002,
+      -0.002
+    ],
+    [
+      -0.002,
+      0.002
+    ],
+    [
+      0.002,
+      -0.002
+    ],
+    [
+      0.002,
+      0.002
+    ],
+    [
+      -0.003,
+      0.0
+    ],
+    [
+      0.003,
+      0.0
+    ],
+    [
+      0.0,
+      0.003
+    ]
+  ],
+  "training_episodes": [
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 69
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 62
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 64
+    },
+    {
+      "success": false,
+      "steps": 75
+    },
+    {
+      "success": false,
+      "steps": 65
+    },
+    {
+      "success": false,
+      "steps": 75
+    },
+    {
+      "success": false,
+      "steps": 62
+    },
+    {
+      "success": false,
+      "steps": 66
+    },
+    {
+      "success": false,
+      "steps": 62
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 67
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 60
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 69
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 71
+    },
+    {
+      "success": false,
+      "steps": 77
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 67
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 63
+    },
+    {
+      "success": false,
+      "steps": 60
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 79
+    },
+    {
+      "success": false,
+      "steps": 66
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 66
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 70
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    },
+    {
+      "success": false,
+      "steps": 80
+    }
+  ],
+  "training": [
+    {
+      "update": 1,
+      "actions": 128,
+      "completed_episodes": 1,
+      "successes": 0,
+      "final_loss": 0.08382698893547058
+    },
+    {
+      "update": 2,
+      "actions": 256,
+      "completed_episodes": 3,
+      "successes": 0,
+      "final_loss": -0.08497675508260727
+    },
+    {
+      "update": 3,
+      "actions": 384,
+      "completed_episodes": 4,
+      "successes": 0,
+      "final_loss": 0.018224654719233513
+    },
+    {
+      "update": 4,
+      "actions": 512,
+      "completed_episodes": 6,
+      "successes": 0,
+      "final_loss": -0.17324146628379822
+    },
+    {
+      "update": 5,
+      "actions": 640,
+      "completed_episodes": 8,
+      "successes": 0,
+      "final_loss": 0.13725991547107697
+    },
+    {
+      "update": 6,
+      "actions": 768,
+      "completed_episodes": 9,
+      "successes": 0,
+      "final_loss": 0.04254086688160896
+    },
+    {
+      "update": 7,
+      "actions": 896,
+      "completed_episodes": 11,
+      "successes": 0,
+      "final_loss": -0.001220110571011901
+    },
+    {
+      "update": 8,
+      "actions": 1024,
+      "completed_episodes": 13,
+      "successes": 0,
+      "final_loss": -0.02558637037873268
+    },
+    {
+      "update": 9,
+      "actions": 1152,
+      "completed_episodes": 15,
+      "successes": 0,
+      "final_loss": -0.042484916746616364
+    },
+    {
+      "update": 10,
+      "actions": 1280,
+      "completed_episodes": 17,
+      "successes": 0,
+      "final_loss": -0.1314328908920288
+    },
+    {
+      "update": 11,
+      "actions": 1408,
+      "completed_episodes": 19,
+      "successes": 0,
+      "final_loss": -0.003086729208007455
+    },
+    {
+      "update": 12,
+      "actions": 1536,
+      "completed_episodes": 20,
+      "successes": 0,
+      "final_loss": -0.018245365470647812
+    },
+    {
+      "update": 13,
+      "actions": 1664,
+      "completed_episodes": 22,
+      "successes": 0,
+      "final_loss": 0.03550523519515991
+    },
+    {
+      "update": 14,
+      "actions": 1792,
+      "completed_episodes": 24,
+      "successes": 0,
+      "final_loss": -0.04729277268052101
+    },
+    {
+      "update": 15,
+      "actions": 1920,
+      "completed_episodes": 26,
+      "successes": 0,
+      "final_loss": 0.14703907072544098
+    },
+    {
+      "update": 16,
+      "actions": 2048,
+      "completed_episodes": 27,
+      "successes": 0,
+      "final_loss": -0.021516745910048485
+    },
+    {
+      "update": 17,
+      "actions": 2176,
+      "completed_episodes": 29,
+      "successes": 0,
+      "final_loss": 0.008672773838043213
+    },
+    {
+      "update": 18,
+      "actions": 2304,
+      "completed_episodes": 31,
+      "successes": 0,
+      "final_loss": -0.02698548324406147
+    },
+    {
+      "update": 19,
+      "actions": 2432,
+      "completed_episodes": 32,
+      "successes": 0,
+      "final_loss": -0.15727955102920532
+    },
+    {
+      "update": 20,
+      "actions": 2560,
+      "completed_episodes": 34,
+      "successes": 0,
+      "final_loss": -0.026351017877459526
+    },
+    {
+      "update": 21,
+      "actions": 2688,
+      "completed_episodes": 36,
+      "successes": 0,
+      "final_loss": 0.03446162864565849
+    },
+    {
+      "update": 22,
+      "actions": 2816,
+      "completed_episodes": 38,
+      "successes": 0,
+      "final_loss": -0.12073178589344025
+    },
+    {
+      "update": 23,
+      "actions": 2944,
+      "completed_episodes": 39,
+      "successes": 0,
+      "final_loss": -0.07674681395292282
+    },
+    {
+      "update": 24,
+      "actions": 3072,
+      "completed_episodes": 41,
+      "successes": 0,
+      "final_loss": 0.10864238440990448
+    },
+    {
+      "update": 25,
+      "actions": 3200,
+      "completed_episodes": 43,
+      "successes": 0,
+      "final_loss": 0.05222085118293762
+    },
+    {
+      "update": 26,
+      "actions": 3328,
+      "completed_episodes": 44,
+      "successes": 0,
+      "final_loss": -0.026009200140833855
+    },
+    {
+      "update": 27,
+      "actions": 3456,
+      "completed_episodes": 46,
+      "successes": 0,
+      "final_loss": -0.03182810917496681
+    },
+    {
+      "update": 28,
+      "actions": 3584,
+      "completed_episodes": 47,
+      "successes": 0,
+      "final_loss": 0.09659522771835327
+    },
+    {
+      "update": 29,
+      "actions": 3712,
+      "completed_episodes": 49,
+      "successes": 0,
+      "final_loss": -0.0015241146320477128
+    },
+    {
+      "update": 30,
+      "actions": 3840,
+      "completed_episodes": 51,
+      "successes": 0,
+      "final_loss": -0.03225208446383476
+    },
+    {
+      "update": 31,
+      "actions": 3968,
+      "completed_episodes": 52,
+      "successes": 0,
+      "final_loss": -0.030458012595772743
+    },
+    {
+      "update": 32,
+      "actions": 4096,
+      "completed_episodes": 54,
+      "successes": 0,
+      "final_loss": -0.004722823854535818
+    }
+  ],
+  "scope": "Privileged-state lateral fixture PPO pilot. Fixed descent and orientation servo. No robot grasp, SFT, adaptive curriculum, or generalization claim.",
+  "success": "Insertion reference height 3\u20139 mm above socket origin, xy error <2.5 mm, orientation error <5 deg, held for 5 control steps.",
+  "reward": "1 at success, 0 otherwise",
+  "checkpoint": "fixed final after 4096 actions"
+}

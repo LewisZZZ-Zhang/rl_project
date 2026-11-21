@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "seed": 0,
+  "baseline_successes": 4,
+  "final_successes": 0,
+  "development_cases": 12,
+  "training_actions": 4096,
+  "evaluation_actions": 1823,
+  "physics_steps_in_actions": 59190,
+  "completed_training_episodes": 54,
+  "training_successes": 0,
+  "limitations": [
+    "One seed, one development layout, 12 fixed offsets; no independent benchmark test.",
+    "Virtual force-controlled fixture; privileged relative position; fixed vertical motion and orientation control.",
+    "No SFT, no adaptive backward curriculum, no arm or grasp policy.",
+    "Initialization/renderer settling excluded from action counts."
+  ],
+  "source_sha256": {
+    "terminal_rl.py": "0a29c59882b8300641be53ec2bb0187888171c3d1743404ef8a9547ad6169330",
+    "probe_bootstrap.py": "3c57dc529abc2e9b76c2189a6d74e845473d629e0463f9a78c39cc496673ddea"
+  }
+}
