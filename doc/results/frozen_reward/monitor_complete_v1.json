@@ -1,0 +1,12 @@
+{
+  "phase": "complete",
+  "pid": 2995988,
+  "started_at": 1795223621.9955463,
+  "next_check_at": 1795243418.5188165,
+  "checks": 10,
+  "last_snapshot": "outputs/frozen_reward/scheduled_monitor_v1/1795241618.json",
+  "last_check_at": 1795241618.5188165,
+  "alerts": [],
+  "ended_at": 1795241619.5549483,
+  "reason": "training is terminal; follow postprocessing separately"
+}

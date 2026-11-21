@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "checks": [
+    {
+      "name": "smoke",
+      "positive": true,
+      "config_sha256": "48c4f45b936d7ac36bf68bf74725b6e302ef687cb9bde7f8f2345387ced4ca64",
+      "steps": 4096,
+      "prefix_steps": 2048,
+      "new_bc_fit": 0
+    },
+    {
+      "name": "formal",
+      "positive": true,
+      "config_sha256": "7c5bc11db081306c49d57fed94d58ee9abbed3b53ab5c05133ff9f4d13d46b90",
+      "steps": 4014080,
+      "prefix_steps": 2007040,
+      "new_bc_fit": 0
+    },
+    {
+      "mutation": "learning_rate",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "mutation": "reward_mode",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "mutation": "steps",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    },
+    {
+      "mutation": "retained_steps",
+      "rejected": true,
+      "reason": "Frozen budget-extension protocol changed"
+    }
+  ],
+  "source_sha256": {
+    "src/rl_project/frozen_reward_budget_train.py": "e4759c10dadd348068a9f4016c96b5df8f23cb9c6747036cbb8ab43ff292eac2",
+    "src/rl_project/frozen_reward_budget_audit.py": "8c7eb8b4b9219a303b7f3caeed21e4fcf999dcfb48d32f7128116398e4225f57",
+    "scripts/continue_frozen_reward_budget_control.py": "69997bda62cf21d75fe20f48c6c5a005c8073e9fef631725478d84d8d542eabc",
+    "scripts/audit_frozen_reward_budget_stage.py": "1e5c5820bc333547db378dd2e680083e18c8bdb99a1903e2a0146e54156052f2",
+    "scripts/run_frozen_reward_budget_controls.py": "bde18f037b736b44a34835988ef083d040bf840b13df5f9599170326249a91d3",
+    "scripts/verify_frozen_reward_budget_prefix.py": "df573bf3578f1e1dc83d123eef38379de314f5dfbdd0bc088c7dd6218d327e15",
+    "scripts/run_frozen_reward_budget_stage.py": "c1c8f99b863138e0528bd7f5fa04a55153a37e0132af87ae124489f9004c29e5"
+  },
+  "verified_at": 1795241816.5413184,
+  "ppo_transitions": 0,
+  "gradient_updates": 0,
+  "limitations": [
+    "Protocol and syntax checks only; actual prefix equality and rollout validation are not yet proven.",
+    "Formal launch gate and full M20 delivery pipeline remain to be implemented before formal training."
+  ]
+}
