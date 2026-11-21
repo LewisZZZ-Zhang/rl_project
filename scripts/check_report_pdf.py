@@ -12,10 +12,12 @@ import pypdfium2 as pdfium
 
 
 def normalized(text):
+    """Apply Unicode NFKC normalization and remove whitespace for PDF text comparisons."""
     return ''.join(unicodedata.normalize('NFKC', text).split())
 
 
 def main():
+    """Check PDF text and nonblank page renders, then save server-local automated verification metadata."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pdf', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)

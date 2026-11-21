@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scope": "Docstrings only in four publication utilities; no result regeneration",
+  "documented_functions": 16,
+  "files": [
+    {
+      "path": "scripts/build_slides.py",
+      "before_sha256": "b2adfdc2839c573c53e53ab5c86072dfdc596ffa9dde7ae650101198d408043d",
+      "after_sha256": "e0d0e92176a4b5cb383147cb32c7090b22e29ef770b5e29453a5a22141385a95",
+      "documented_functions": [
+        "append_curriculum_slide",
+        "append_grasp_pose_slide",
+        "append_siglip_resolution_slide",
+        "append_squashed_gsde_slide",
+        "append_sparse_kl_slide"
+      ],
+      "executable_ast_unchanged": true
+    },
+    {
+      "path": "scripts/build_research_matrix.py",
+      "before_sha256": "e7e1dbb892bc184f131e4b7670d1af4ed4a8a2efc325aa55f806046bc5a88c0a",
+      "after_sha256": "776c85eea18907ccdb92000a37255c29917b91dc61e0a048cda2a956e1ff1819",
+      "documented_functions": [
+        "sha",
+        "load_cell",
+        "load_frozen_cell",
+        "load_frozen_reward_cell",
+        "collect",
+        "main"
+      ],
+      "executable_ast_unchanged": true
+    },
+    {
+      "path": "scripts/build_research_workflow.py",
+      "before_sha256": "692df8940536113a13f8aaa8c9eeff97f11bed9c1d5b984d7337a3252a97eb19",
+      "after_sha256": "15a852d07444d3498e545cca9ae6f4426ad5eddc003e4cb5c8b0222f3a51e40c",
+      "documented_functions": [
+        "label",
+        "box",
+        "arrow"
+      ],
+      "executable_ast_unchanged": true
+    },
+    {
+      "path": "scripts/check_report_pdf.py",
+      "before_sha256": "27abf49ea34656acd9ea99f0b523d07f587e8bc556f81ac9e38409cc2743c339",
+      "after_sha256": "3c69cf725a5047a4fd93a66f77e5b6581539ed9a607c15587e58a67a8600e4a3",
+      "documented_functions": [
+        "normalized",
+        "main"
+      ],
+      "executable_ast_unchanged": true
+    }
+  ],
+  "definitions": 997,
+  "remaining_missing_docstrings": 852,
+  "all_current_frozen_dependencies_unchanged": true,
+  "published_artifacts_unchanged": {
+    "doc/REPORT.md": "b384d4b2fea1248402c1945284ad8633e700175241855a63909bfec8eb53f305",
+    "doc/REPORT.pdf": "2acefb26baa552c10e32005e8f37271f815a1774b43da0346f9a941be4b3b5ed",
+    "doc/SLIDES.html": "3f18cb3e7a543123c56916aa92ba9d61aee330028983881fa97bd99f63650b6e",
+    "doc/SLIDES.pdf": "aa3066e6c2c44b07b08fb8187927eb5c5eb149324c0a61bff7c2d5c3a17a555a",
+    "doc/RESEARCH_MATRIX.md": "1b40564e084e1ca76fac4d45d838113a2d5e493e97f3486ca46ecba4b5b5272f"
+  },
+  "scope_limit": "AST equivalence excludes docstrings; presence does not certify documentation quality; no runtime tests claimed"
+}

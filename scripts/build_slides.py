@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def append_curriculum_slide(template):
+    """Insert the verified curriculum-initialization result, or keep the template when no final evidence exists."""
     data=curriculum_evidence()
     if data is None:return template
     summary=data['summary'];message=curriculum_conclusion(summary)
@@ -52,6 +53,7 @@ def append_curriculum_slide(template):
 
 
 def append_grasp_pose_slide(template):
+    """Insert the verified grasp-pose reward comparison and update slide navigation and totals."""
     data=pose_evidence()
     if data is None:return template
     summary=data['summary']
@@ -86,6 +88,7 @@ def append_grasp_pose_slide(template):
 
 
 def append_siglip_resolution_slide(template):
+    """Insert the final native-camera-resolution comparison when complete evidence is available."""
     data = resolution_evidence()
     if data is None:
         return template
@@ -123,6 +126,7 @@ def append_siglip_resolution_slide(template):
 
 
 def append_squashed_gsde_slide(template):
+    """Insert the verified tanh-versus-clipped gSDE comparison before the conclusion."""
     data = load_final_evidence()
     if data is None:
         return template
@@ -289,6 +293,7 @@ def formal_content():
 
 
 def append_sparse_kl_slide(template):
+    """Insert the final open-drawer shaping-removal comparison while preserving the fixed control."""
     from write_sparse_kl_report import load_final_evidence
     data=load_final_evidence()
     if data is None:return template

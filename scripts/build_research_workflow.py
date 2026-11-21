@@ -11,11 +11,15 @@ font=FontProperties(fname='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.tt
 fig,ax=plt.subplots(figsize=(13,6.6));fig.subplots_adjust(left=.01,right=.99,bottom=.01,top=.99)
 ax.set_xlim(0,12);ax.set_ylim(0,7.1);ax.axis('off');texts=[]
 def label(x,y,text,size=13,**kw):
+    """Add centered text to the workflow axes and retain the Text object for boundary checks."""
     obj=ax.text(x,y,text,ha='center',va='center',fontproperties=font,fontsize=size,**kw);texts.append(obj);return obj
 def box(x,y,text,color='#e7eef5',width=2.8):
+    """Draw a rounded workflow node at the given center and add its text label."""
     ax.add_patch(FancyBboxPatch((x-width/2,y-.48),width,.96,boxstyle='round,pad=.07',facecolor=color,edgecolor='#536b80',linewidth=1.2))
     label(x,y,text)
-def arrow(a,b):ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',mutation_scale=15,color='#526475',linewidth=1.5))
+def arrow(a,b):
+    """Draw a directed connection from point a to point b on the workflow axes."""
+    ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',mutation_scale=15,color='#526475',linewidth=1.5))
 label(6,6.85,'任务难度 × 方法配置：先推进任务，在失败处受控迭代',17)
 box(2,4.4,'选择当前任务\n与已有基线')
 box(6,4.4,'固定预算训练\n原始初态评估')

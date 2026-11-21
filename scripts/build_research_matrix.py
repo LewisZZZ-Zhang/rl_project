@@ -45,10 +45,12 @@ PENDING = {(11,3): 'doc/results/curriculum/final/audit',
 
 
 def sha(path):
+    """Return the SHA256 hexadecimal digest of the file bytes at path."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_cell(relative):
+    """Load one ROOT-relative result and validate all three fixed-budget final-validation scores."""
     directory = ROOT / relative
     path = directory / 'summary.json'
     data = json.loads(path.read_text())
@@ -88,6 +90,7 @@ def load_cell(relative):
 
 
 def load_frozen_cell():
+    """Return the verified M18 matrix cell, or an explicit no-final-result cell."""
     from write_frozen_bc_slide import load_final_evidence
     evidence=load_final_evidence()
     if evidence is None:return dict(status='no_final_result')
@@ -99,6 +102,7 @@ def load_frozen_cell():
 
 
 def load_frozen_reward_cell():
+    """Return the verified M19 cell with its direct M18 parent, or an explicit no-final-result cell."""
     from write_frozen_reward_slide import load_final_evidence
     evidence=load_final_evidence()
     if evidence is None:return dict(status='no_final_result')
@@ -110,6 +114,7 @@ def load_frozen_reward_cell():
 
 
 def collect():
+    """Collect every task/method cell, validating completed evidence and each direct control relationship."""
     cells = []
     for row in range(len(LABELS)):
         for col in range(len(TASKS)):
@@ -149,6 +154,7 @@ def collect():
 
 
 def main():
+    """Parse the output directory, render the research matrix, and save its figures and evidence metadata."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT/'doc/results/research_matrix')
     args = parser.parse_args()
