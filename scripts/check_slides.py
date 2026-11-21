@@ -37,6 +37,10 @@ def main():
         expected_slides = 23
     if (ROOT/'doc/results/aux_bc_budget/final/audit/summary.json').exists():
         expected_slides = 24
+    if (ROOT/'doc/results/frozen_bc/final/verification.json').exists():
+        from write_frozen_bc_slide import load_final_evidence
+        assert load_final_evidence() is not None
+        expected_slides = 25
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)

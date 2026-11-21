@@ -1,0 +1,375 @@
+{
+  "config": {
+    "experiment": "bowl_frozen_siglip_bc_ppo_auxiliary_v1",
+    "engineering_smoke": false,
+    "phase": "exploratory",
+    "task": "place_bowl",
+    "seeds": [
+      701,
+      702,
+      703
+    ],
+    "steps": 2007040,
+    "envs": 4,
+    "horizon": 250,
+    "eval_every": 100352,
+    "retained_steps": [
+      100352,
+      501760,
+      1505280
+    ],
+    "eval_state_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "test_state_ids_reserved": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "reward": "bowl_edge_grasp_pose_potential_v3",
+    "grasp_pose": {
+      "kind": "world_edge_position_and_symmetric_downward_orientation",
+      "world_offset_m": [
+        0.04,
+        0.0,
+        0.015
+      ],
+      "target_rotations": [
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      ],
+      "orientation_score": "(1+max_cosine_to_equivalent_target)/2",
+      "reach_scale_m": 0.18,
+      "component_weights": {
+        "reach": 0.2,
+        "grasp": 0.25,
+        "clearance": 0.25,
+        "place": 0.3
+      },
+      "parent_reward_sha256": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "parent_trainer_sha256": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322"
+    },
+    "observation_mode": "proprio8_frozen_siglip_native224",
+    "observation_dim": 8,
+    "action_dim": 7,
+    "device": "cuda",
+    "learning_rate": 3e-05,
+    "target_kl": 0.02,
+    "ppo_parameters": {
+      "learning_rate": 3e-05,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "features_extractor_class": "rl_project.siglip_features.SiglipProjection",
+        "features_extractor_kwargs": {
+          "camera_features": 128
+        }
+      },
+      "device": "cuda",
+      "target_kl": 0.02
+    },
+    "visual_input_contract": {
+      "visual_representation": {
+        "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+        "asset_manifest": "doc/results/siglip/preflight/assets.json",
+        "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+        "model": "google/siglip-base-patch16-224",
+        "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+        "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+        "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+        "precision": "bfloat16",
+        "policy_precision": "float32",
+        "fixed_image_batch": 8,
+        "camera_render_shape": [
+          3,
+          224,
+          224
+        ],
+        "model_input_shape": [
+          3,
+          224,
+          224
+        ],
+        "spatial_pool": [
+          2,
+          2
+        ],
+        "encoded_features_per_camera": 3072,
+        "projection_per_camera": 128,
+        "frozen_parameter_count": 92884224,
+        "trainable_policy_parameter_count": 829455,
+        "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+        "runtime_versions": {
+          "torch": "2.7.1+cu128",
+          "torchvision": "0.22.1+cu128",
+          "transformers": "4.51.3",
+          "huggingface-hub": "0.30.2",
+          "safetensors": "0.5.3",
+          "tokenizers": "0.21.1",
+          "numpy": "1.23.5",
+          "pillow": "12.3.0"
+        },
+        "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+      },
+      "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+      "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+      "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+      "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "robot_state_dim": 8,
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoded_camera_dim": 3072,
+      "projection_per_camera": 128,
+      "selected_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "samples": 6369,
+      "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+    },
+    "fingerprint": {
+      "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+      "runtime_versions": {
+        "torch": "2.7.1+cu128",
+        "numpy": "1.23.5",
+        "mujoco": "2.3.7",
+        "robosuite": "1.4.0",
+        "gym": "0.25.2",
+        "gymnasium": "1.0.0",
+        "stable-baselines3": "2.4.1"
+      },
+      "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+      "extension_sha256": {
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+      }
+    },
+    "control_config": "configs/native-5090/auxiliary-bc-budget/formal.json",
+    "control_config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+    "control_summary_sha256": "6070bee93532bff8433cd12be15bd32326cbf7c60ccb18fd5772d40b5e6d5bf7",
+    "integration_gate_sha256": "38d441778542d1650373b24cc14ce61fdc49a28308e6bdd40afcc79c6edac6ff",
+    "source_sha256": {
+      "frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+      "frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+      "bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+      "ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+      "siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+      "siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+      "siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+      "native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+      "reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70"
+    },
+    "bc_initialization": {
+      "gradient_steps": 10000,
+      "batch_size": 256,
+      "learning_rate": 0.0003,
+      "adam_eps": 1e-05,
+      "loss": "negative_log_likelihood",
+      "action_std_min": 0.1,
+      "action_std_max": 1.0,
+      "max_grad_norm": 0.5,
+      "sample_rng_offset": 100000,
+      "selected_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "selected_transitions": 6369
+    },
+    "initialization": "new downstream BC per seed; same training actions and raw states; frozen pretrained backbone",
+    "auxiliary_bc": {
+      "coefficient": 0.1,
+      "batch_size": 256,
+      "sample_rng_offset": 200000,
+      "loss": "demonstration NLL on each actual PPO optimizer step",
+      "normalization": "current online state RMS; demonstrations never update it"
+    },
+    "matched_pure_bc": {
+      "required": true,
+      "full_actual_auxiliary_batch_count": true,
+      "same_private_sampling_sequence": true,
+      "frozen_initial_state_normalization": true,
+      "new_environment_training_steps": 0
+    },
+    "checkpoint_selection": "fixed-budget final; no best-checkpoint selection",
+    "comparison_scope": "whole visual representation replacement, including new downstream initialization; not resolution alone"
+  },
+  "config_sha256": "492b4fd75f0e675615e9cedd15fd9e1543d8e8c1dec53198583fe2cc01b66a1b",
+  "seed": 701,
+  "project_commit": "6c84b3833d64be55d027d69578ece91ddb97bf84",
+  "project_dirty": false,
+  "ppo": {
+    "learning_rate": 3e-05,
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          64,
+          64
+        ],
+        "vf": [
+          64,
+          64
+        ]
+      },
+      "features_extractor_class": "rl_project.siglip_features.SiglipProjection",
+      "features_extractor_kwargs": {
+        "camera_features": 128
+      }
+    },
+    "device": "cuda",
+    "target_kl": 0.02,
+    "seed": 701
+  },
+  "test_evaluated": false,
+  "image_shape": [
+    3,
+    224,
+    224
+  ],
+  "observation_dim": 8,
+  "parameter_count": 829455,
+  "frozen_visual_parameter_count": 92884224,
+  "checkpoint_selection": "fixed-budget final",
+  "visual_encoder": "frozen pretrained SigLIP; trainable 128-dimensional camera projections"
+}

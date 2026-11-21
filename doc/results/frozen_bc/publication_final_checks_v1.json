@@ -1,0 +1,760 @@
+{
+  "passed": true,
+  "verified_at": 1795221384.9387894,
+  "archive_sha256": null,
+  "pdf_checks": {
+    "report": {
+      "pdf": "doc/REPORT.pdf",
+      "pdf_sha256": "2acefb26baa552c10e32005e8f37271f815a1774b43da0346f9a941be4b3b5ed",
+      "verification_host": "nyushrobo5090",
+      "page_count": 66,
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 1434,
+          "image_objects": 0,
+          "maximum_channel_stddev": 39.978940838961186
+        },
+        {
+          "page": 2,
+          "text_characters": 699,
+          "image_objects": 1,
+          "maximum_channel_stddev": 28.409825968597403
+        },
+        {
+          "page": 3,
+          "text_characters": 848,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.711751173927667
+        },
+        {
+          "page": 4,
+          "text_characters": 1343,
+          "image_objects": 0,
+          "maximum_channel_stddev": 31.40144705764712
+        },
+        {
+          "page": 5,
+          "text_characters": 681,
+          "image_objects": 1,
+          "maximum_channel_stddev": 27.3722538183972
+        },
+        {
+          "page": 6,
+          "text_characters": 1211,
+          "image_objects": 0,
+          "maximum_channel_stddev": 27.857778774741124
+        },
+        {
+          "page": 7,
+          "text_characters": 1226,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.454633813341065
+        },
+        {
+          "page": 8,
+          "text_characters": 1306,
+          "image_objects": 0,
+          "maximum_channel_stddev": 29.526711699052264
+        },
+        {
+          "page": 9,
+          "text_characters": 1503,
+          "image_objects": 0,
+          "maximum_channel_stddev": 33.62379713574744
+        },
+        {
+          "page": 10,
+          "text_characters": 1194,
+          "image_objects": 0,
+          "maximum_channel_stddev": 27.072803750673174
+        },
+        {
+          "page": 11,
+          "text_characters": 846,
+          "image_objects": 0,
+          "maximum_channel_stddev": 23.779086387935273
+        },
+        {
+          "page": 12,
+          "text_characters": 944,
+          "image_objects": 0,
+          "maximum_channel_stddev": 27.52017441881667
+        },
+        {
+          "page": 13,
+          "text_characters": 440,
+          "image_objects": 1,
+          "maximum_channel_stddev": 22.706656288961142
+        },
+        {
+          "page": 14,
+          "text_characters": 13,
+          "image_objects": 2,
+          "maximum_channel_stddev": 25.85079244185577
+        },
+        {
+          "page": 15,
+          "text_characters": 14,
+          "image_objects": 2,
+          "maximum_channel_stddev": 23.569998269987845
+        },
+        {
+          "page": 16,
+          "text_characters": 127,
+          "image_objects": 1,
+          "maximum_channel_stddev": 21.88098577791343
+        },
+        {
+          "page": 17,
+          "text_characters": 7,
+          "image_objects": 2,
+          "maximum_channel_stddev": 90.36922939741706
+        },
+        {
+          "page": 18,
+          "text_characters": 583,
+          "image_objects": 1,
+          "maximum_channel_stddev": 22.314453094515017
+        },
+        {
+          "page": 19,
+          "text_characters": 386,
+          "image_objects": 2,
+          "maximum_channel_stddev": 21.81779062574696
+        },
+        {
+          "page": 20,
+          "text_characters": 441,
+          "image_objects": 2,
+          "maximum_channel_stddev": 22.58660350461162
+        },
+        {
+          "page": 21,
+          "text_characters": 127,
+          "image_objects": 2,
+          "maximum_channel_stddev": 27.505346700521358
+        },
+        {
+          "page": 22,
+          "text_characters": 1201,
+          "image_objects": 0,
+          "maximum_channel_stddev": 27.769288444671897
+        },
+        {
+          "page": 23,
+          "text_characters": 752,
+          "image_objects": 2,
+          "maximum_channel_stddev": 26.8770318847365
+        },
+        {
+          "page": 24,
+          "text_characters": 1233,
+          "image_objects": 0,
+          "maximum_channel_stddev": 32.226898051467934
+        },
+        {
+          "page": 25,
+          "text_characters": 707,
+          "image_objects": 1,
+          "maximum_channel_stddev": 28.258213455086942
+        },
+        {
+          "page": 26,
+          "text_characters": 945,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.997559592786672
+        },
+        {
+          "page": 27,
+          "text_characters": 501,
+          "image_objects": 1,
+          "maximum_channel_stddev": 81.91602435284408
+        },
+        {
+          "page": 28,
+          "text_characters": 169,
+          "image_objects": 2,
+          "maximum_channel_stddev": 22.568967004520353
+        },
+        {
+          "page": 29,
+          "text_characters": 1225,
+          "image_objects": 0,
+          "maximum_channel_stddev": 29.59158590067729
+        },
+        {
+          "page": 30,
+          "text_characters": 656,
+          "image_objects": 1,
+          "maximum_channel_stddev": 32.428355491650365
+        },
+        {
+          "page": 31,
+          "text_characters": 1069,
+          "image_objects": 0,
+          "maximum_channel_stddev": 28.578101265819058
+        },
+        {
+          "page": 32,
+          "text_characters": 1224,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.00504634369233
+        },
+        {
+          "page": 33,
+          "text_characters": 607,
+          "image_objects": 1,
+          "maximum_channel_stddev": 31.458835442644762
+        },
+        {
+          "page": 34,
+          "text_characters": 1166,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.33482076174982
+        },
+        {
+          "page": 35,
+          "text_characters": 871,
+          "image_objects": 0,
+          "maximum_channel_stddev": 24.95974079959094
+        },
+        {
+          "page": 36,
+          "text_characters": 611,
+          "image_objects": 1,
+          "maximum_channel_stddev": 36.04485683335701
+        },
+        {
+          "page": 37,
+          "text_characters": 1112,
+          "image_objects": 0,
+          "maximum_channel_stddev": 28.51043488587853
+        },
+        {
+          "page": 38,
+          "text_characters": 418,
+          "image_objects": 1,
+          "maximum_channel_stddev": 37.86614847384604
+        },
+        {
+          "page": 39,
+          "text_characters": 961,
+          "image_objects": 0,
+          "maximum_channel_stddev": 27.330470494146617
+        },
+        {
+          "page": 40,
+          "text_characters": 989,
+          "image_objects": 2,
+          "maximum_channel_stddev": 56.7236502839752
+        },
+        {
+          "page": 41,
+          "text_characters": 521,
+          "image_objects": 1,
+          "maximum_channel_stddev": 30.733941452210985
+        },
+        {
+          "page": 42,
+          "text_characters": 985,
+          "image_objects": 0,
+          "maximum_channel_stddev": 26.813877945639128
+        },
+        {
+          "page": 43,
+          "text_characters": 1316,
+          "image_objects": 0,
+          "maximum_channel_stddev": 32.30619651323087
+        },
+        {
+          "page": 44,
+          "text_characters": 908,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.25032550326163
+        },
+        {
+          "page": 45,
+          "text_characters": 502,
+          "image_objects": 1,
+          "maximum_channel_stddev": 30.688441258301022
+        },
+        {
+          "page": 46,
+          "text_characters": 1173,
+          "image_objects": 0,
+          "maximum_channel_stddev": 28.94121591211806
+        },
+        {
+          "page": 47,
+          "text_characters": 1141,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.310765972039547
+        },
+        {
+          "page": 48,
+          "text_characters": 526,
+          "image_objects": 1,
+          "maximum_channel_stddev": 30.12890078119359
+        },
+        {
+          "page": 49,
+          "text_characters": 983,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.803949993926587
+        },
+        {
+          "page": 50,
+          "text_characters": 661,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.153487419395116
+        },
+        {
+          "page": 51,
+          "text_characters": 693,
+          "image_objects": 1,
+          "maximum_channel_stddev": 33.531789722864396
+        },
+        {
+          "page": 52,
+          "text_characters": 672,
+          "image_objects": 1,
+          "maximum_channel_stddev": 26.26031675014476
+        },
+        {
+          "page": 53,
+          "text_characters": 693,
+          "image_objects": 1,
+          "maximum_channel_stddev": 31.506606602891896
+        },
+        {
+          "page": 54,
+          "text_characters": 1427,
+          "image_objects": 0,
+          "maximum_channel_stddev": 32.166644860966905
+        },
+        {
+          "page": 55,
+          "text_characters": 175,
+          "image_objects": 2,
+          "maximum_channel_stddev": 28.81437312057102
+        },
+        {
+          "page": 56,
+          "text_characters": 1150,
+          "image_objects": 0,
+          "maximum_channel_stddev": 28.42566126186082
+        },
+        {
+          "page": 57,
+          "text_characters": 1132,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.89570942048868
+        },
+        {
+          "page": 58,
+          "text_characters": 514,
+          "image_objects": 1,
+          "maximum_channel_stddev": 24.211289058498842
+        },
+        {
+          "page": 59,
+          "text_characters": 539,
+          "image_objects": 1,
+          "maximum_channel_stddev": 23.585458626932574
+        },
+        {
+          "page": 60,
+          "text_characters": 1100,
+          "image_objects": 0,
+          "maximum_channel_stddev": 30.095987225748267
+        },
+        {
+          "page": 61,
+          "text_characters": 569,
+          "image_objects": 1,
+          "maximum_channel_stddev": 26.399255030512666
+        },
+        {
+          "page": 62,
+          "text_characters": 560,
+          "image_objects": 1,
+          "maximum_channel_stddev": 22.6117503103514
+        },
+        {
+          "page": 63,
+          "text_characters": 1157,
+          "image_objects": 0,
+          "maximum_channel_stddev": 29.488349906335646
+        },
+        {
+          "page": 64,
+          "text_characters": 579,
+          "image_objects": 1,
+          "maximum_channel_stddev": 34.42905549446058
+        },
+        {
+          "page": 65,
+          "text_characters": 418,
+          "image_objects": 1,
+          "maximum_channel_stddev": 20.714434626353942
+        },
+        {
+          "page": 66,
+          "text_characters": 524,
+          "image_objects": 1,
+          "maximum_channel_stddev": 42.3288536570722
+        }
+      ],
+      "expected_text": [
+        "方法18",
+        "76.7%",
+        "75,216,896"
+      ],
+      "passed": true,
+      "visual_human_review": false,
+      "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+    },
+    "slides": {
+      "pdf": "doc/SLIDES.pdf",
+      "pdf_sha256": "aa3066e6c2c44b07b08fb8187927eb5c5eb149324c0a61bff7c2d5c3a17a555a",
+      "verification_host": "nyushrobo5090",
+      "page_count": 25,
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 198,
+          "image_objects": 0,
+          "maximum_channel_stddev": 17.599707735739273
+        },
+        {
+          "page": 2,
+          "text_characters": 160,
+          "image_objects": 1,
+          "maximum_channel_stddev": 56.74440600750173
+        },
+        {
+          "page": 3,
+          "text_characters": 250,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.48207767543007
+        },
+        {
+          "page": 4,
+          "text_characters": 277,
+          "image_objects": 0,
+          "maximum_channel_stddev": 18.465384364447026
+        },
+        {
+          "page": 5,
+          "text_characters": 234,
+          "image_objects": 0,
+          "maximum_channel_stddev": 18.576903019175184
+        },
+        {
+          "page": 6,
+          "text_characters": 244,
+          "image_objects": 0,
+          "maximum_channel_stddev": 19.436488189948705
+        },
+        {
+          "page": 7,
+          "text_characters": 165,
+          "image_objects": 0,
+          "maximum_channel_stddev": 15.675618387244823
+        },
+        {
+          "page": 8,
+          "text_characters": 155,
+          "image_objects": 2,
+          "maximum_channel_stddev": 21.500331714003945
+        },
+        {
+          "page": 9,
+          "text_characters": 91,
+          "image_objects": 2,
+          "maximum_channel_stddev": 20.247288554819683
+        },
+        {
+          "page": 10,
+          "text_characters": 127,
+          "image_objects": 2,
+          "maximum_channel_stddev": 21.66081730015494
+        },
+        {
+          "page": 11,
+          "text_characters": 232,
+          "image_objects": 0,
+          "maximum_channel_stddev": 17.78830361899013
+        },
+        {
+          "page": 12,
+          "text_characters": 225,
+          "image_objects": 0,
+          "maximum_channel_stddev": 19.75693263909693
+        },
+        {
+          "page": 13,
+          "text_characters": 354,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.585610287014187
+        },
+        {
+          "page": 14,
+          "text_characters": 319,
+          "image_objects": 0,
+          "maximum_channel_stddev": 19.58996548145895
+        },
+        {
+          "page": 15,
+          "text_characters": 322,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.07918304408651
+        },
+        {
+          "page": 16,
+          "text_characters": 325,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.4719239022227
+        },
+        {
+          "page": 17,
+          "text_characters": 312,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.92510131126779
+        },
+        {
+          "page": 18,
+          "text_characters": 363,
+          "image_objects": 0,
+          "maximum_channel_stddev": 21.382404124425115
+        },
+        {
+          "page": 19,
+          "text_characters": 334,
+          "image_objects": 0,
+          "maximum_channel_stddev": 20.33053102718783
+        },
+        {
+          "page": 20,
+          "text_characters": 403,
+          "image_objects": 0,
+          "maximum_channel_stddev": 22.28527143182743
+        },
+        {
+          "page": 21,
+          "text_characters": 429,
+          "image_objects": 0,
+          "maximum_channel_stddev": 22.232979840005843
+        },
+        {
+          "page": 22,
+          "text_characters": 397,
+          "image_objects": 0,
+          "maximum_channel_stddev": 23.08466863455985
+        },
+        {
+          "page": 23,
+          "text_characters": 411,
+          "image_objects": 0,
+          "maximum_channel_stddev": 22.879966500742935
+        },
+        {
+          "page": 24,
+          "text_characters": 449,
+          "image_objects": 0,
+          "maximum_channel_stddev": 23.69570077919428
+        },
+        {
+          "page": 25,
+          "text_characters": 353,
+          "image_objects": 0,
+          "maximum_channel_stddev": 23.113953061718163
+        }
+      ],
+      "expected_text": [
+        "方法18",
+        "76.7%"
+      ],
+      "passed": true,
+      "visual_human_review": false,
+      "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+    },
+    "matrix": {
+      "pdf": "doc/results/research_matrix/matrix.pdf",
+      "pdf_sha256": "c01ba855196a0a5b90a00b467d11d431cc84f397267973617eedfbe6d0a7020f",
+      "verification_host": "nyushrobo5090",
+      "page_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text_characters": 2636,
+          "image_objects": 0,
+          "maximum_channel_stddev": 25.179829619707714
+        }
+      ],
+      "expected_text": [
+        "SigLIP",
+        "76.7%"
+      ],
+      "passed": true,
+      "visual_human_review": false,
+      "note": "Server-local automated content and nonblank-render checks; this is not a human visual layout review."
+    }
+  },
+  "slide_layout": [
+    {
+      "slide": 1,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 2,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 3,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 4,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 5,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 6,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 7,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 8,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 9,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 10,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 11,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 12,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 13,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 14,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 15,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 16,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 17,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 18,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 19,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 20,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 21,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 22,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 23,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 24,
+      "height": 842,
+      "horizontal_overflow": false
+    },
+    {
+      "slide": 25,
+      "height": 842,
+      "horizontal_overflow": false
+    }
+  ],
+  "artifacts": {
+    "README.md": "5c62eac2ecd3c67d9618ad58a8dce366dac596d31c2741f4370045a81fb887f4",
+    "doc/REPORT.md": "b384d4b2fea1248402c1945284ad8633e700175241855a63909bfec8eb53f305",
+    "doc/REPORT.html": "f8bd059bdbb295314234c264dafc71ae9fb180fe83fab3269d0c73ba3a732b6d",
+    "doc/REPORT.pdf": "2acefb26baa552c10e32005e8f37271f815a1774b43da0346f9a941be4b3b5ed",
+    "doc/RESEARCH_STORY.md": "bbdfd1f6915da04e38686e1b0fe32a0dcab4ffc210053f991cb6ccc015c2680c",
+    "doc/RESEARCH_MATRIX.md": "1b40564e084e1ca76fac4d45d838113a2d5e493e97f3486ca46ecba4b5b5272f",
+    "doc/SLIDES.html": "3f18cb3e7a543123c56916aa92ba9d61aee330028983881fa97bd99f63650b6e",
+    "doc/SLIDES.pdf": "aa3066e6c2c44b07b08fb8187927eb5c5eb149324c0a61bff7c2d5c3a17a555a",
+    "doc/results/research_matrix/matrix.json": "e0cd6ea642286a5f8e364af2bfe5c2d64056dbb29bc7be9fe9dee36d053bcf5b",
+    "doc/results/research_matrix/matrix.png": "25eadd6ffd793cedbb7cb6327554ba69c4dadec785d0325d58580ac8f8cb2c42",
+    "doc/results/research_matrix/matrix.pdf": "c01ba855196a0a5b90a00b467d11d431cc84f397267973617eedfbe6d0a7020f",
+    "doc/results/frozen_bc/final/verification.json": "1bed4a5ce88d0eb255cd750b366f4af2c0bb588acb0e2bb65f2df85245ba8c7c",
+    "doc/results/frozen_bc/report/verification.json": "ca240dc599d677755d129d9beb28e40b1cde16149245c0579bdae8a297210ab2",
+    "doc/results/frozen_bc/failure_diagnosis/verification.json": "223b6c9cf3058f33d7bc64b28d4a79d84bf3aca2cdd58aceace2fc065dec6418"
+  },
+  "matrix_cells": 72,
+  "matrix_completed_configurations": 23,
+  "ledger": {
+    "ppo_runs": 95,
+    "ppo_transitions": 75216896,
+    "bc_initialization_updates": 60000,
+    "raw_videos": 468,
+    "prespecified_demos": 86,
+    "posthoc_illustrations": 1
+  },
+  "human_visual_review": false,
+  "storage_scope": "single host; original media and checkpoints remain ignored"
+}

@@ -4,7 +4,7 @@
 
 ## 当前结果
 
-已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加四十五次自主研究训练，累计 **92 次 PPO 研究训练、69,195,776 个训练转移**；三个历史BC初始化共30,000次监督更新另计，方法16、17的辅助BC批次及各三个匹配纯BC续训阶段也单列。当前效果结论仅使用 5090；工程短测不计入研究次数。方法 7、10 的 PPO 重新初始化，视觉编码器采用冻结预训练权重。
+已在 `galaxea-5090` 从零完成 **47 次复现训练**，并追加四十八次自主研究训练，累计 **95 次 PPO 研究训练、75,216,896 个训练转移**；六个BC初始化共60,000次监督更新另计，方法16–18的辅助BC批次及各三个匹配纯BC续训阶段也单列。当前效果结论仅使用 5090；工程短测不计入研究次数。方法7、10、18的PPO 重新初始化，视觉编码器采用冻结预训练权重。
 
 | 实验 | 5090 最终结果 |
 |---|---|
@@ -27,12 +27,13 @@
 | 放碗：同一BC初始化，仅将PPO学习率降低十倍 | 最终0%/0%/0%；更多接触和抬升，但仍未完成放置 |
 | 放碗：低学习率PPO＋持续0.1系数BC约束 | **70%/30%/60%，平均53.3%**；匹配纯BC续训50%/20%/30% |
 | 放碗：相同方法，加倍预算 | **90%/50%/60%，平均66.7%**；长匹配纯BC续训50%/30%/20%，尚未稳定通过 |
+| 放碗：冻结SigLIP原生224＋新BC＋PPO持续BC | **60%/90%/80%，平均76.7%**；BC-only均值50.0%，匹配纯BC均值56.7%，尚未稳定通过 |
 
 原始视觉塑形组偶尔训练成功，却没有形成最终能力。冻结概率检查后，仅加入 `target_kl=0.02` 的配对实验将开抽屉平均最终验证成功率从 0 提高到 93.3%。它同时减少数据重复优化并改变探索轨迹，不能把影响只归结为某一个机制。相同方法推进放碗后仍失败；新增抓取/抬升反馈和冻结 SigLIP 也没有改善最终成功。确定性双指接触分别为原 CNN 17/30、新奖励 12/30、SigLIP 8/30；接触不等于安全夹持。
 
-**最新进展：** 方法17于2026-11-20 23:40（上海）完整结束并归档。保持方法16的学习配置，仅将每种子预算加倍至2,007,040步，固定最终成功率 **90%/50%/60%，平均66.7%**，比短预算高13.3个百分点；完整监督曝光匹配的长纯BC均值33.3%。三个原预算训练前缀精确复现。仍未达到平均80%、最差60%的稳定门槛，下一轮继续研究放碗的剩余失败。五组比较与成本见[报告第25节](doc/REPORT.md)，从简单任务到失败后迭代的整体逻辑见[研究主线](doc/RESEARCH_STORY.md)。
+**最新进展：** 方法18已于2026-11-21 08:26（上海）完成训练、匹配纯BC、360回合独立回放、视频及完整归档。冻结SigLIP＋原生224双相机＋新下游BC＋PPO持续BC约束，最终60%/90%/80%，平均76.7%，最差60%，仍未达到平均80%的稳定门槛。BC-only为60%/50%/40%，匹配纯BC为60%/70%/40%。同交互预算比CNN方法17高10个百分点，是整体视觉方案替换的探索性比较，不能只归因于分辨率。完整结果见[报告第26节](doc/REPORT.md)、[研究主线](doc/RESEARCH_STORY.md)与[失败诊断](doc/results/frozen_bc/failure_diagnosis/README.md)。
 
-**后续方向（2026-11-21更新）：** 按用户要求，视觉主线使用已有预训练编码器并在BC和PPO阶段全程冻结；优先复用SigLIP与双相机原生224×224输入，训练下游融合、策略和价值网络。现有CNN结果保留为历史对照；换编码器后需重新做下游BC初始化，并分别比较BC-only与接续RL。示范、辅助BC、在线训练与评估rollout统一原始分辨率和预处理：要么全程同源resize，要么全程原生高分辨率（示范相应重渲染），不混用。具体约束见[项目计划](doc/PROJECT_PLAN.md)。奖励诊断、原生224重渲染与42项离线/在线冻结特征一致性检查已完成；下游BC/PPO集成检查及三个工程种子的短程训练已完成，完整工程归档与9项启动拒绝检查已通过；方法18正式三种子训练已于2026-11-21 03:37:18（上海）启动，训练与匹配纯BC已完成，独立回放及完整归档进行中。工程证据见[冻结视觉工程记录](doc/results/frozen_bc/README.md)。
+**下一项研究：** 下一轮仍留在放碗，优先做奖励删除对照：复用方法18各seed的同一份BC初始化与初始归一化，只移除PPO训练中的人工势函数塑形，保留LIBERO原生成功奖励。冻结视觉、输入协议、示范、BC系数、优化参数、三个seed及每seed 2,007,040步均保持一致。该实验检验“已有示范能力后，当前塑形是否仍然有帮助或妨碍改进”，不预设稀疏奖励必然更好，也不能区分每个塑形项的作用。正式启动前核对初始化、奖励删除、视觉一致性与实际优化路径；具体协议见[项目计划](doc/PROJECT_PLAN.md)。
 
 方法 13 的开抽屉简化也保留负结果：删除塑形、只保留视觉和 KL 后最终全零，比方法 5 下降 93.3 个百分点。任务推进、回头做消融、再根据失败改方法，构成当前研究主线。
 
@@ -52,11 +53,11 @@
 
 所有原始模型、归一化统计、日志和视频存放在两台机器的 `outputs/native_5090_rebaseline/`，不上传 Git。2,830 个完整运行文件已做服务器到本机的大小及 SHA256 校验。
 
-新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 13 另存于 `outputs/sparse_kl_drawer/formal/`，349 文件、180,236,528 字节完成单服务器核验，三个 seed 最终均为 0%；[奖励消融结果](doc/results/sparse_kl_drawer/final/comparison/comparison.json)已归档。方法 14 另存于 `outputs/bc_initialization/formal/`，466 文件、249,577,613 字节完成单服务器核验，无独立第二副本；[BC/PPO 三方比较](doc/results/bc_initialization/final/bc_comparison/comparison.json)已归档。方法15另存于 `outputs/bc_learning_rate/formal/`，390文件、229,258,768字节完成同机核验，无独立第二副本；本轮新增BC拟合为零。方法16及其纯BC对照另存于 `outputs/aux_bc/`，540文件、340,084,743字节完成同机核验，无独立第二副本；新增21段原始回放和7个demo。方法17另存于 `outputs/aux_bc_budget/`，628文件、458,506,061字节完成同机核验，无独立第二副本；新增27段原始回放和8个demo。累计432段原始研究回放、78段预定并排demo，另有一段[事后选例说明视频](doc/results/bc_initialization/illustration/verification.json)展示初态 31 的 BC 成功与 PPO 后失败；工程脚本视频另计。
+新迭代另存于 `outputs/kl_drawer/`，连同补充基线录像的 591 文件已核对 SHA256。[配对结果与诊断图](doc/results/kl_drawer/final/comparison/comparison.json)和[新 demo 索引](doc/results/kl_drawer/final/demo_index.json)单独归档。放碗另存于 `outputs/kl_bowl/`，两档 559 文件已完成哈希核验，[长档证据](doc/results/kl_bowl/long/audit/summary.json)及[行为诊断](doc/results/kl_bowl/behavior_summary.json)保留失败结果。新奖励另存于 `outputs/grasp_clearance/formal/`，303 文件、192,165,957 字节两机哈希一致。SigLIP 正式组另存于 `outputs/siglip/formal/`，312 文件、164,289,948 字节完成两机核验。gSDE 正式组另存于 `outputs/gsde/formal/`，318 文件、193,000,389 字节完成两机核验。tanh gSDE 正式组另存于 `outputs/squashed_gsde/formal/`，324 文件、195,511,779 字节完成两机核验。原生 224 SigLIP 组另存于 `outputs/siglip_resolution/formal/`，330 文件、206,663,803 字节完成两机核验。方法 11 另存于 `outputs/grasp_pose/formal/`，333 文件、194,031,185 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 12 另存于 `outputs/curriculum/formal/`，357 文件、210,780,990 字节完成服务器内 SHA256 核验，未建立独立第二份副本。方法 13 另存于 `outputs/sparse_kl_drawer/formal/`，349 文件、180,236,528 字节完成单服务器核验，三个 seed 最终均为 0%；[奖励消融结果](doc/results/sparse_kl_drawer/final/comparison/comparison.json)已归档。方法 14 另存于 `outputs/bc_initialization/formal/`，466 文件、249,577,613 字节完成单服务器核验，无独立第二副本；[BC/PPO 三方比较](doc/results/bc_initialization/final/bc_comparison/comparison.json)已归档。方法15另存于 `outputs/bc_learning_rate/formal/`，390文件、229,258,768字节完成同机核验，无独立第二副本；本轮新增BC拟合为零。方法16及其纯BC对照另存于 `outputs/aux_bc/`，540文件、340,084,743字节完成同机核验，无独立第二副本；新增21段原始回放和7个demo。方法17另存于 `outputs/aux_bc_budget/`，628文件、458,506,061字节完成同机核验，无独立第二副本；新增27段原始回放和8个demo。方法18另存于`outputs/frozen_bc/`，完成正式模型与日志、36段原始录像和8个demo的单机SHA核验；[归档证据](doc/results/frozen_bc/final/verification.json)。累计468段原始研究回放、86段预定并排demo，另有一段[事后选例说明视频](doc/results/bc_initialization/illustration/verification.json)展示初态 31 的 BC 成功与 PPO 后失败；工程脚本视频另计。
 
 ## 模型与实验约定
 
-机器人自身状态为末端位置 3 维、轴角 3 维、两指关节位置 2 维，共 8 维；动作是末端位姿增量 6 维加夹爪 1 维。视觉版本增加 agentview 和手腕相机各 84×84 RGB，原版本分别由从零训练的 NatureCNN 编码；方法 7 换成共享冻结 SigLIP、2×2 空间读出及可训练投影，方法 10 将相机原生渲染改为 224×224。课程主实验另使用 87 维特权状态，不能与 8 维方案混称。
+机器人自身状态为末端位置 3 维、轴角 3 维、两指关节位置 2 维，共 8 维；动作是末端位姿增量 6 维加夹爪 1 维。视觉版本增加 agentview 和手腕相机各 84×84 RGB，原版本分别由从零训练的 NatureCNN 编码；方法 7 换成共享冻结 SigLIP、2×2 空间读出及可训练投影，方法10将相机原生渲染改为224×224，方法18在相同原生分辨率与冻结SigLIP下重新拟合下游BC，并在PPO训练中持续保留BC约束。课程主实验另使用 87 维特权状态，不能与 8 维方案混称。
 
 每次训练固定四个环境、每环境 rollout 256 步，batch 256、10 轮更新；以固定预算最终模型为主成绩，保留全部 seed。8 维扩展只使用验证初态 30–39。87 维 A/B 沿用已经检查过的测试初态 40–49，明确属于平台复现。
 

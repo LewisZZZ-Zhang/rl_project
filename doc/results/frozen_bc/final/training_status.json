@@ -1,0 +1,62 @@
+{
+  "phase": "complete",
+  "coordinator_pid": 2801093,
+  "started_at": 1795203438.880561,
+  "jobs": [
+    {
+      "seed": 701,
+      "pid": 2801111,
+      "start_ticks": 52506591,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/formal.json",
+        "--seed",
+        "701",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal/runs/seed701"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 702,
+      "pid": 2801112,
+      "start_ticks": 52506591,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/formal.json",
+        "--seed",
+        "702",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal/runs/seed702"
+      ],
+      "exit_code": 0
+    },
+    {
+      "seed": 703,
+      "pid": 2801113,
+      "start_ticks": 52506592,
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "-m",
+        "rl_project.frozen_bc_train",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/formal.json",
+        "--seed",
+        "703",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal/runs/seed703"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "project_commit": "6c84b3833d64be55d027d69578ece91ddb97bf84",
+  "config_sha256": "492b4fd75f0e675615e9cedd15fd9e1543d8e8c1dec53198583fe2cc01b66a1b",
+  "note": "Fixed-budget formal training; all three seeds retained; matched controls and independent replay follow",
+  "ended_at": 1795219882.3720703
+}

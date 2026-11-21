@@ -1,0 +1,3567 @@
+{
+  "proof": {
+    "passed": true,
+    "engineering_only": false,
+    "config": {
+      "experiment": "bowl_frozen_siglip_bc_ppo_auxiliary_v1",
+      "engineering_smoke": false,
+      "phase": "exploratory",
+      "task": "place_bowl",
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "steps": 2007040,
+      "envs": 4,
+      "horizon": 250,
+      "eval_every": 100352,
+      "retained_steps": [
+        100352,
+        501760,
+        1505280
+      ],
+      "eval_state_ids": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "test_state_ids_reserved": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "grasp_pose": {
+        "kind": "world_edge_position_and_symmetric_downward_orientation",
+        "world_offset_m": [
+          0.04,
+          0.0,
+          0.015
+        ],
+        "target_rotations": [
+          [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          [
+            [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ]
+        ],
+        "orientation_score": "(1+max_cosine_to_equivalent_target)/2",
+        "reach_scale_m": 0.18,
+        "component_weights": {
+          "reach": 0.2,
+          "grasp": 0.25,
+          "clearance": 0.25,
+          "place": 0.3
+        },
+        "parent_reward_sha256": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+        "parent_trainer_sha256": "2aed9b6d845d6d990e3e799d9489d709d04ecbc77167940c72c967cebd43e322"
+      },
+      "observation_mode": "proprio8_frozen_siglip_native224",
+      "observation_dim": 8,
+      "action_dim": 7,
+      "device": "cuda",
+      "learning_rate": 3e-05,
+      "target_kl": 0.02,
+      "ppo_parameters": {
+        "learning_rate": 3e-05,
+        "n_steps": 256,
+        "batch_size": 256,
+        "n_epochs": 10,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.0,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "policy_kwargs": {
+          "net_arch": {
+            "pi": [
+              64,
+              64
+            ],
+            "vf": [
+              64,
+              64
+            ]
+          },
+          "features_extractor_class": "rl_project.siglip_features.SiglipProjection",
+          "features_extractor_kwargs": {
+            "camera_features": 128
+          }
+        },
+        "device": "cuda",
+        "target_kl": 0.02
+      },
+      "visual_input_contract": {
+        "visual_representation": {
+          "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+          "asset_manifest": "doc/results/siglip/preflight/assets.json",
+          "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+          "model": "google/siglip-base-patch16-224",
+          "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+          "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+          "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+          "precision": "bfloat16",
+          "policy_precision": "float32",
+          "fixed_image_batch": 8,
+          "camera_render_shape": [
+            3,
+            224,
+            224
+          ],
+          "model_input_shape": [
+            3,
+            224,
+            224
+          ],
+          "spatial_pool": [
+            2,
+            2
+          ],
+          "encoded_features_per_camera": 3072,
+          "projection_per_camera": 128,
+          "frozen_parameter_count": 92884224,
+          "trainable_policy_parameter_count": 829455,
+          "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+          "runtime_versions": {
+            "torch": "2.7.1+cu128",
+            "torchvision": "0.22.1+cu128",
+            "transformers": "4.51.3",
+            "huggingface-hub": "0.30.2",
+            "safetensors": "0.5.3",
+            "tokenizers": "0.21.1",
+            "numpy": "1.23.5",
+            "pillow": "12.3.0"
+          },
+          "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+        },
+        "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+        "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+        "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+        "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+        "robot_state_dim": 8,
+        "raw_camera_shape": [
+          3,
+          224,
+          224
+        ],
+        "encoded_camera_dim": 3072,
+        "projection_per_camera": 128,
+        "selected_state_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29
+        ],
+        "samples": 6369,
+        "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+      },
+      "fingerprint": {
+        "implementation_sha256": "7669cb8b18f77ff431e2c75324089d4b9f28644a240e15ad62e189b75dd8da20",
+        "runtime_versions": {
+          "torch": "2.7.1+cu128",
+          "numpy": "1.23.5",
+          "mujoco": "2.3.7",
+          "robosuite": "1.4.0",
+          "gym": "0.25.2",
+          "gymnasium": "1.0.0",
+          "stable-baselines3": "2.4.1"
+        },
+        "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+        "extension_sha256": {
+          "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+          "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+          "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309"
+        }
+      },
+      "control_config": "configs/native-5090/auxiliary-bc-budget/formal.json",
+      "control_config_sha256": "e04db9112d7e67f9db3ad12fdc292fb0e96a07c8307e152a033a91d488ee32d5",
+      "control_summary_sha256": "6070bee93532bff8433cd12be15bd32326cbf7c60ccb18fd5772d40b5e6d5bf7",
+      "integration_gate_sha256": "38d441778542d1650373b24cc14ce61fdc49a28308e6bdd40afcc79c6edac6ff",
+      "source_sha256": {
+        "frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+        "frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+        "bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+        "bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+        "ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+        "siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+        "siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+        "siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+        "siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+        "native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+        "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+        "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+        "env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+        "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+        "grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+        "grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+        "bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+        "reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+        "train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70"
+      },
+      "bc_initialization": {
+        "gradient_steps": 10000,
+        "batch_size": 256,
+        "learning_rate": 0.0003,
+        "adam_eps": 1e-05,
+        "loss": "negative_log_likelihood",
+        "action_std_min": 0.1,
+        "action_std_max": 1.0,
+        "max_grad_norm": 0.5,
+        "sample_rng_offset": 100000,
+        "selected_state_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29
+        ],
+        "selected_transitions": 6369
+      },
+      "initialization": "new downstream BC per seed; same training actions and raw states; frozen pretrained backbone",
+      "auxiliary_bc": {
+        "coefficient": 0.1,
+        "batch_size": 256,
+        "sample_rng_offset": 200000,
+        "loss": "demonstration NLL on each actual PPO optimizer step",
+        "normalization": "current online state RMS; demonstrations never update it"
+      },
+      "matched_pure_bc": {
+        "required": true,
+        "full_actual_auxiliary_batch_count": true,
+        "same_private_sampling_sequence": true,
+        "frozen_initial_state_normalization": true,
+        "new_environment_training_steps": 0
+      },
+      "checkpoint_selection": "fixed-budget final; no best-checkpoint selection",
+      "comparison_scope": "whole visual representation replacement, including new downstream initialization; not resolution alone"
+    },
+    "formal_config_sha256": "492b4fd75f0e675615e9cedd15fd9e1543d8e8c1dec53198583fe2cc01b66a1b",
+    "gate_source_sha256": "f71b839ca35ebb99e006e51931a85d894420c6ddb2ebda1c776265e9b7c86a35",
+    "training_source_sha256": {
+      "frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+      "frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+      "bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+      "ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+      "siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+      "siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+      "siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+      "native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+      "ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+      "ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+      "reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70"
+    },
+    "postprocessing_source_sha256": {
+      "scripts/audit_frozen_bc_stage.py": "c1b8b7259f5984628bfc685a280bb4bac164eb6f62957b7295196184eec0e93b",
+      "scripts/continue_frozen_bc_control.py": "7157f768f1cd3581cda2f0261dfcec74ba112b8c67c5d767196614a13bf132d9",
+      "scripts/run_frozen_bc_controls.py": "bb9b84d8a0b9f634afd153a647f5cd3facafe3d16f66b0e7d39938135865cbd3",
+      "scripts/verify_frozen_bc_replays.py": "aee83fe2571168c7a7a468dfb61807716ae102e39db9bf1d3d75030b0f5fe9fb",
+      "scripts/render_frozen_bc_progress.py": "9a583fce79db4565df20572c0173d3273d684724f9ead4539869e6ee8ef89e68",
+      "scripts/build_frozen_bc_demos.py": "201f159e679b47de942fe57e68fd70fa0661480beed6c8a437d2c428d3784aa9",
+      "scripts/run_aux_bc_controls.py": "41fa1c707dd92d03e01bf0aba536a4ec250b522faa7368543fa5b0f3cfbe9dff",
+      "scripts/run_visual_pilots.py": "0103609bdff8b4d87927db3944fe92d2887e9d97b902fd76c109bf9311505b9f",
+      "scripts/diagnose_bowl_policy.py": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+      "scripts/collect_bowl_demonstrations.py": "7181a32f768deea9a0419aeb6b1ebd97d657b1c9419df3a1c1bd199eb3c44e56",
+      "scripts/finish_frozen_bc_formal.py": "38e6577a1da861cacbfed37d455834ce63727c93c716f5444be457dfa84cf66b",
+      "src/rl_project/frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+      "src/rl_project/frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "src/rl_project/bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+      "src/rl_project/bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+      "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+      "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+      "src/rl_project/siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+      "src/rl_project/siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+      "src/rl_project/siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+      "src/rl_project/native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+      "src/rl_project/ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+      "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+      "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+      "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+      "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+      "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+      "src/rl_project/bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+      "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+      "src/rl_project/train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70",
+      "scripts/archive_frozen_bc_results.py": "3633bfdab24947673de6105c6ddf1dcd070b99c9a5044013384dd9db0a719aaf"
+    },
+    "protected_artifacts": {
+      "outputs/frozen_bc/formal/runs/seed701/bc_model.zip": "6c2218c17fb55a51c004887d95113491e261df55c018c97c7ada0d29bcae14ab",
+      "outputs/frozen_bc/formal/runs/seed701/bc_vecnormalize.pkl": "61c6b29d40f83005f41edbc3e8b291ad3906a6afb89d9ff3cd01e2d83d83f0f1",
+      "outputs/frozen_bc/formal/runs/seed701/final_model.zip": "19ca648e76932632a40c417682f022c34d2ef307f0e3cb8f4323a71c0415757b",
+      "outputs/frozen_bc/formal/runs/seed701/final_vecnormalize.pkl": "4bf4a574c1a4315605078b01aff58f28d0ef5239f9d7b200a56249b0ff86b6d1",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed701/final_model.zip": "a606f5c748ed2021cf11203b5e1bff654b319b72b1457246846c9f97ffd61e61",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed701/final_vecnormalize.pkl": "aa8dd504248aa941eec8788fb2616da2523b74cf067baeeb0c49659fccf77f27",
+      "outputs/frozen_bc/formal/runs/seed702/bc_model.zip": "7dd000120cd8fa4bee63d38f5df7ab936844ad07aab7ac4f8d30c9756cc804d6",
+      "outputs/frozen_bc/formal/runs/seed702/bc_vecnormalize.pkl": "f0f2de8eba776f4c6441d0fec0abcf18b33ef4b1b77529adf0a15a07c32f0b6e",
+      "outputs/frozen_bc/formal/runs/seed702/final_model.zip": "1b69c0abc1a0f399f3da121ac8f97af4159b048cf3e154804d32bfbc8f555b2b",
+      "outputs/frozen_bc/formal/runs/seed702/final_vecnormalize.pkl": "e30386b76b2f02cbb0211a4fee13a7d2fc7182da87b7def54fff7b451ae28b7a",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed702/final_model.zip": "526bd3b4771e631e3d37acd4adb6d73fe59c88ffa19bd62bfac8849b35640be7",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed702/final_vecnormalize.pkl": "fface2a7dd91ece5b7f3e6bbfeaa6bdc7c5bc9f83f06025d38db54a0b56cae17",
+      "outputs/frozen_bc/formal/runs/seed703/bc_model.zip": "05241817e5e4b7cefa4314b9f4b713d1fba3b96c1c92ff7401f32305aaf5ee22",
+      "outputs/frozen_bc/formal/runs/seed703/bc_vecnormalize.pkl": "688c6be26d7918e083d29cd1f5da85618a4781e069ba4021dfc40c0f9c50f2d8",
+      "outputs/frozen_bc/formal/runs/seed703/final_model.zip": "257103d3decf19b5932caeb62f1e02206bf4e0a8b777dc4ba52caa9dcbc66587",
+      "outputs/frozen_bc/formal/runs/seed703/final_vecnormalize.pkl": "9442d2e79b228314576bcde76ea595f0c2937588c1817e5e4a6d09e4e0e10bbf",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed703/final_model.zip": "c1e709baaca961d2d08a682fd6db7e95357d4432e2fecec48be5f81e29f47f0c",
+      "outputs/frozen_bc/formal_finish/continued_bc/runs/seed703/final_vecnormalize.pkl": "c4625021bbabfcff66a7bb71e3682c5c374b8aeef2d3898ac76c5f2f20c73884",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step100352/latest_model.zip": "8091a43997fe4369be24c63105f49bca3e8e5e8f7d8be7d0953054df7ec0c565",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step100352/latest_vecnormalize.pkl": "4596901039396fd85f3d94209f70b785f358d2493fc4ac83db774b3b727ebe2a",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step501760/latest_model.zip": "dc4bd938d1eed9df565626b99a9b3fd48294629675dd2b964a919b749b3999e8",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step501760/latest_vecnormalize.pkl": "bf02cb0fe79cb17daebf265057bd1739e911e83801a6cc6eb11de75bd3df0c3d",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step1505280/latest_model.zip": "aef9a187ecbefd6cf04990edb9a004b4487f78afb48dddb991edf68c72fab5ac",
+      "outputs/frozen_bc/formal/runs/seed701/checkpoints/step1505280/latest_vecnormalize.pkl": "e1eec251168460f4b0477bd7c4468a3718fa22db152df8e95004c8ef81d7a3f1",
+      "outputs/frozen_bc/formal/runs/seed701/bc_optimizer.pt": "fb89de5db7c62c79fa840bf17e4bdd38f0c5c686c91aaca6cc7dac2056038b88",
+      "outputs/frozen_bc/formal/runs/seed702/bc_optimizer.pt": "7b0a44dba281ea361be752db370307592f52493571576540081deed1c6548d08",
+      "outputs/frozen_bc/formal/runs/seed703/bc_optimizer.pt": "4d82865e94f9017b249d960f8747b39d43b257fecf0a2f46e6f83a165d7d705a"
+    },
+    "visual_input_contract": {
+      "visual_representation": {
+        "kind": "frozen_siglip_base16_224_native224_bf16_grid2x2",
+        "asset_manifest": "doc/results/siglip/preflight/assets.json",
+        "asset_manifest_sha256": "8a87119a530c37c36f16723075c70ff954ef0373b3525e9acbfaafe7ddbaf2e1",
+        "model": "google/siglip-base-patch16-224",
+        "revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+        "source_sha256": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+        "engineering_checks_sha256": "d424dca99b06c87cd474218e1e589f2eb06137a92ea68e33a466871a7354bddc",
+        "precision": "bfloat16",
+        "policy_precision": "float32",
+        "fixed_image_batch": 8,
+        "camera_render_shape": [
+          3,
+          224,
+          224
+        ],
+        "model_input_shape": [
+          3,
+          224,
+          224
+        ],
+        "spatial_pool": [
+          2,
+          2
+        ],
+        "encoded_features_per_camera": 3072,
+        "projection_per_camera": 128,
+        "frozen_parameter_count": 92884224,
+        "trainable_policy_parameter_count": 829455,
+        "expected_encoder_weight_sha256": "c81e4ba5d12ae25fc388d5d2598ee2a6c104590c9f0809a878f8a2850c291db2",
+        "runtime_versions": {
+          "torch": "2.7.1+cu128",
+          "torchvision": "0.22.1+cu128",
+          "transformers": "4.51.3",
+          "huggingface-hub": "0.30.2",
+          "safetensors": "0.5.3",
+          "tokenizers": "0.21.1",
+          "numpy": "1.23.5",
+          "pillow": "12.3.0"
+        },
+        "parent_source_sha256": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609"
+      },
+      "cache_summary_sha256": "08d25431462f543f78f113271d24d371d36288ac18d2855a63314cbd2f69b21c",
+      "native_summary_sha256": "67d04876651fd16ced85dc55c5febdda21ec0b36bf58227355fbd70381b06dd5",
+      "preparation_archive_sha256": "a6059edb379c51529f8831edfa9c2001e782669427db371219ebf93a71628ea4",
+      "input_module_sha256": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+      "robot_state_dim": 8,
+      "raw_camera_shape": [
+        3,
+        224,
+        224
+      ],
+      "encoded_camera_dim": 3072,
+      "projection_per_camera": 128,
+      "selected_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "samples": 6369,
+      "offline_online_path": "same Native224Siglip.encode_observations; same processor; raw state normalized separately"
+    },
+    "seeds": [
+      {
+        "seed": 701,
+        "ppo_steps": 2007040,
+        "bc_initialization_updates": 10000,
+        "policy_parameters": 829455,
+        "success_rate": 0.6,
+        "bc_success_rate": 0.6,
+        "training_episodes": 10638,
+        "training_successes": 7470,
+        "auxiliary_optimizer_steps": 18883,
+        "auxiliary_sample_exposures": 4834048,
+        "indices_sha256": "aca777cf3f3660a4d4fed139e4eccb8a66e318e09d71f479720fee0ec0d399a1",
+        "auxiliary_sampling_verified": true,
+        "encoder_frozen": true,
+        "initial_norm_count": 6369.0001,
+        "final_norm_count": 2013413.0001,
+        "parameter_sha256": "3751367f9d0bb9833ef871000c6acb3bb7308393111e78270ffb252a4987fa28",
+        "checkpoint_sha256": {
+          "bc_model.zip": "6c2218c17fb55a51c004887d95113491e261df55c018c97c7ada0d29bcae14ab",
+          "bc_vecnormalize.pkl": "61c6b29d40f83005f41edbc3e8b291ad3906a6afb89d9ff3cd01e2d83d83f0f1",
+          "bc_optimizer.pt": "fb89de5db7c62c79fa840bf17e4bdd38f0c5c686c91aaca6cc7dac2056038b88",
+          "final_model.zip": "19ca648e76932632a40c417682f022c34d2ef307f0e3cb8f4323a71c0415757b",
+          "final_vecnormalize.pkl": "4bf4a574c1a4315605078b01aff58f28d0ef5239f9d7b200a56249b0ff86b6d1"
+        },
+        "matched_pure_bc_verified": true,
+        "matched_bc_success_rate": 0.6,
+        "matched_bc_optimizer_steps": 18883
+      },
+      {
+        "seed": 702,
+        "ppo_steps": 2007040,
+        "bc_initialization_updates": 10000,
+        "policy_parameters": 829455,
+        "success_rate": 0.9,
+        "bc_success_rate": 0.5,
+        "training_episodes": 10739,
+        "training_successes": 7402,
+        "auxiliary_optimizer_steps": 20639,
+        "auxiliary_sample_exposures": 5283584,
+        "indices_sha256": "a99d7ba0790cbe6115579d01cf997ce4559f05f2c5889710db46c7a9ffc3f7a2",
+        "auxiliary_sampling_verified": true,
+        "encoder_frozen": true,
+        "initial_norm_count": 6369.0001,
+        "final_norm_count": 2013413.0001,
+        "parameter_sha256": "1793e7d0582b1ccdf6b1631e80186ded08b3fa664f7d72826cfd1daa66c24e53",
+        "checkpoint_sha256": {
+          "bc_model.zip": "7dd000120cd8fa4bee63d38f5df7ab936844ad07aab7ac4f8d30c9756cc804d6",
+          "bc_vecnormalize.pkl": "f0f2de8eba776f4c6441d0fec0abcf18b33ef4b1b77529adf0a15a07c32f0b6e",
+          "bc_optimizer.pt": "7b0a44dba281ea361be752db370307592f52493571576540081deed1c6548d08",
+          "final_model.zip": "1b69c0abc1a0f399f3da121ac8f97af4159b048cf3e154804d32bfbc8f555b2b",
+          "final_vecnormalize.pkl": "e30386b76b2f02cbb0211a4fee13a7d2fc7182da87b7def54fff7b451ae28b7a"
+        },
+        "matched_pure_bc_verified": true,
+        "matched_bc_success_rate": 0.7,
+        "matched_bc_optimizer_steps": 20639
+      },
+      {
+        "seed": 703,
+        "ppo_steps": 2007040,
+        "bc_initialization_updates": 10000,
+        "policy_parameters": 829455,
+        "success_rate": 0.8,
+        "bc_success_rate": 0.4,
+        "training_episodes": 10491,
+        "training_successes": 7330,
+        "auxiliary_optimizer_steps": 19721,
+        "auxiliary_sample_exposures": 5048576,
+        "indices_sha256": "54e34bb38056d2c654f59e07ebe03717853bed16f27693fd5e512cbc961fe1c7",
+        "auxiliary_sampling_verified": true,
+        "encoder_frozen": true,
+        "initial_norm_count": 6369.0001,
+        "final_norm_count": 2013413.0001,
+        "parameter_sha256": "49b14753bfd3b5e6f8ed9c3f835ab6a60c9100cbf5103e87b1e7f2097056fc22",
+        "checkpoint_sha256": {
+          "bc_model.zip": "05241817e5e4b7cefa4314b9f4b713d1fba3b96c1c92ff7401f32305aaf5ee22",
+          "bc_vecnormalize.pkl": "688c6be26d7918e083d29cd1f5da85618a4781e069ba4021dfc40c0f9c50f2d8",
+          "bc_optimizer.pt": "4d82865e94f9017b249d960f8747b39d43b257fecf0a2f46e6f83a165d7d705a",
+          "final_model.zip": "257103d3decf19b5932caeb62f1e02206bf4e0a8b777dc4ba52caa9dcbc66587",
+          "final_vecnormalize.pkl": "9442d2e79b228314576bcde76ea595f0c2937588c1817e5e4a6d09e4e0e10bbf"
+        },
+        "matched_pure_bc_verified": true,
+        "matched_bc_success_rate": 0.4,
+        "matched_bc_optimizer_steps": 19721
+      }
+    ],
+    "independent_replay_episodes": 360,
+    "exact_replay_pairs": 180,
+    "probability_checked_models": 9,
+    "videos_verified": true,
+    "raw_videos": 36,
+    "demos": 8,
+    "preprocessing_and_action_parity_verified": true,
+    "integration_archive_sha256": "cff592d7bd2d4804ee9227887f4bcd308827e83c2705df9c0cb442b11f8b0c44",
+    "ppo_transitions": 6021120,
+    "new_bc_initialization_updates": 30000,
+    "matched_pure_bc_updates": 59243,
+    "auxiliary_batches": 59243,
+    "independent_replay_physical_actions": 75928,
+    "intermediate_video_physical_actions": 3835,
+    "files": 763,
+    "bytes": 434106431,
+    "storage_scope": "single_host",
+    "independent_second_copy": false,
+    "human_visual_review": false,
+    "verified_at": 1795220778.2392616,
+    "mean_success_rate": 0.7666666666666667,
+    "sample_std_success_rate": 0.1527525231651947,
+    "stable_pass": false,
+    "selection": "all prespecified seeds, fixed-budget final",
+    "test_evaluated": false
+  },
+  "groups": {
+    "bc": [
+      {
+        "seed": 701,
+        "success_rate": 0.6,
+        "episodes": 10,
+        "successes": 6.0
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.5,
+        "episodes": 10,
+        "successes": 5.0
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.4,
+        "episodes": 10,
+        "successes": 4.0
+      }
+    ],
+    "ppo": [
+      {
+        "seed": 701,
+        "success_rate": 0.6,
+        "episodes": 10,
+        "successes": 6.0
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.9,
+        "episodes": 10,
+        "successes": 9.0
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.8,
+        "episodes": 10,
+        "successes": 8.0
+      }
+    ],
+    "pure_bc": [
+      {
+        "seed": 701,
+        "success_rate": 0.6,
+        "episodes": 10,
+        "successes": 6.0
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.7,
+        "episodes": 10,
+        "successes": 7.0
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.4,
+        "episodes": 10,
+        "successes": 4.0
+      }
+    ],
+    "cnn_bc": [
+      {
+        "seed": 701,
+        "success_rate": 0.5,
+        "successes": 5,
+        "episodes": 10
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.2,
+        "successes": 2,
+        "episodes": 10
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.4,
+        "successes": 4,
+        "episodes": 10
+      }
+    ],
+    "cnn_ppo": [
+      {
+        "seed": 701,
+        "success_rate": 0.9,
+        "successes": 9,
+        "episodes": 10
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.5,
+        "successes": 5,
+        "episodes": 10
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.6,
+        "successes": 6,
+        "episodes": 10
+      }
+    ],
+    "cnn_pure_bc": [
+      {
+        "seed": 701,
+        "success_rate": 0.5,
+        "successes": 5,
+        "episodes": 10
+      },
+      {
+        "seed": 702,
+        "success_rate": 0.3,
+        "successes": 3,
+        "episodes": 10
+      },
+      {
+        "seed": 703,
+        "success_rate": 0.2,
+        "successes": 2,
+        "episodes": 10
+      }
+    ]
+  },
+  "paired_states": [
+    {
+      "seed": 701,
+      "initial_state_id": 30,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 31,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 32,
+      "bc": 0,
+      "ppo": 0,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 33,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 34,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 35,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 36,
+      "bc": 1,
+      "ppo": 0,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 37,
+      "bc": 1,
+      "ppo": 0,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 38,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 701,
+      "initial_state_id": 39,
+      "bc": 1,
+      "ppo": 0,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 30,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 31,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 32,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 33,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 34,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 35,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 36,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 37,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 38,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 702,
+      "initial_state_id": 39,
+      "bc": 1,
+      "ppo": 0,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 30,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 31,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 32,
+      "bc": 0,
+      "ppo": 0,
+      "pure_bc": 1,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 33,
+      "bc": 0,
+      "ppo": 0,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 34,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 35,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 1,
+      "cnn_bc": 0,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 36,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 1,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 1
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 37,
+      "bc": 1,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 1,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 38,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 0,
+      "cnn_ppo": 0,
+      "cnn_pure_bc": 0
+    },
+    {
+      "seed": 703,
+      "initial_state_id": 39,
+      "bc": 0,
+      "ppo": 1,
+      "pure_bc": 0,
+      "cnn_bc": 1,
+      "cnn_ppo": 1,
+      "cnn_pure_bc": 1
+    }
+  ],
+  "curves": {
+    "701": [
+      {
+        "step": 0,
+        "success_rate": 0.5,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 100352,
+        "success_rate": 0.1,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 200704,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 301056,
+        "success_rate": 0.6,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 401408,
+        "success_rate": 0.5,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 501760,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 602112,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 702464,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 802816,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 903168,
+        "success_rate": 1.0,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1003520,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1103872,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1204224,
+        "success_rate": 0.6,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1304576,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1404928,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1505280,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1605632,
+        "success_rate": 1.0,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1705984,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1806336,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1906688,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 2007040,
+        "success_rate": 0.6,
+        "timing": "final post-update"
+      }
+    ],
+    "702": [
+      {
+        "step": 0,
+        "success_rate": 0.5,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 100352,
+        "success_rate": 0.1,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 200704,
+        "success_rate": 0.3,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 301056,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 401408,
+        "success_rate": 0.5,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 501760,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 602112,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 702464,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 802816,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 903168,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1003520,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1103872,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1204224,
+        "success_rate": 1.0,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1304576,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1404928,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1505280,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1605632,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1705984,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1806336,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1906688,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 2007040,
+        "success_rate": 0.9,
+        "timing": "final post-update"
+      }
+    ],
+    "703": [
+      {
+        "step": 0,
+        "success_rate": 0.4,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 100352,
+        "success_rate": 0.3,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 200704,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 301056,
+        "success_rate": 0.6,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 401408,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 501760,
+        "success_rate": 0.3,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 602112,
+        "success_rate": 0.6,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 702464,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 802816,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 903168,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1003520,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1103872,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1204224,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1304576,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1404928,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1505280,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1605632,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1705984,
+        "success_rate": 0.8,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1806336,
+        "success_rate": 0.7,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 1906688,
+        "success_rate": 0.9,
+        "timing": "scheduled pre-update"
+      },
+      {
+        "step": 2007040,
+        "success_rate": 0.8,
+        "timing": "final post-update"
+      }
+    ]
+  },
+  "costs": [
+    {
+      "seed": 701,
+      "ppo_transitions": 2007040,
+      "bc_initialization_updates": 10000,
+      "bc_initialization_seconds": 24.608237743377686,
+      "auxiliary_batches": 18883,
+      "auxiliary_sample_exposures": 4834048,
+      "matched_bc_updates": 18883,
+      "encoder_calls": 555955,
+      "encoded_images": 4122652,
+      "training_seconds": 16230.774651050568
+    },
+    {
+      "seed": 702,
+      "ppo_transitions": 2007040,
+      "bc_initialization_updates": 10000,
+      "bc_initialization_seconds": 24.605887413024902,
+      "auxiliary_batches": 20639,
+      "auxiliary_sample_exposures": 5283584,
+      "matched_bc_updates": 20639,
+      "encoder_calls": 556186,
+      "encoded_images": 4123172,
+      "training_seconds": 16348.75733423233
+    },
+    {
+      "seed": 703,
+      "ppo_transitions": 2007040,
+      "bc_initialization_updates": 10000,
+      "bc_initialization_seconds": 24.60912036895752,
+      "auxiliary_batches": 19721,
+      "auxiliary_sample_exposures": 5048576,
+      "matched_bc_updates": 19721,
+      "encoder_calls": 555419,
+      "encoded_images": 4121570,
+      "training_seconds": 16350.185388803482
+    }
+  ],
+  "diagnostics": [
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 222,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 118,
+      "max_bowl_lift": 0.31910481578175864,
+      "final_goal_gap": 0.03068385736690218
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 60,
+      "max_bowl_lift": 0.3176106903687339,
+      "final_goal_gap": 0.2513655657883662
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 116,
+      "max_bowl_lift": 0.28782968234457385,
+      "final_goal_gap": 0.03964710205816051
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 125,
+      "max_bowl_lift": 0.30865552781942807,
+      "final_goal_gap": 0.27850370776881267
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 206,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 136,
+      "max_bowl_lift": 0.30753423863332885,
+      "final_goal_gap": 0.030662346429951134
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 181,
+      "max_bowl_lift": 0.31949248343722547,
+      "final_goal_gap": 0.12997856791256962
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 203,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.3066421403120827,
+      "final_goal_gap": 0.029905509225761632
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 178,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 105,
+      "max_bowl_lift": 0.2859732236900925,
+      "final_goal_gap": 0.034021229962516615
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 249,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 146,
+      "max_bowl_lift": 0.34935490975291317,
+      "final_goal_gap": 0.03509624844431511
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 177,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 105,
+      "max_bowl_lift": 0.29895190103278657,
+      "final_goal_gap": 0.029793522642775707
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "final_goal_gap": 0.3817781524522338
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 91,
+      "max_bowl_lift": 0.2780539642394051,
+      "final_goal_gap": 0.28001785040419097
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 204,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 127,
+      "max_bowl_lift": 0.2909254670997172,
+      "final_goal_gap": 0.07760267067275115
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": true,
+      "steps": 176,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.3133655749936368,
+      "final_goal_gap": 0.032845169201505424
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 74,
+      "max_bowl_lift": 0.3450888529884344,
+      "final_goal_gap": 0.15531019783839436
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 148,
+      "max_bowl_lift": 0.3330790599984417,
+      "final_goal_gap": 0.14347500941401717
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.005647775095637186,
+      "final_goal_gap": 0.4146621177877938
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 121,
+      "max_bowl_lift": 0.36059881703789354,
+      "final_goal_gap": 0.31191537027644295
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.0281183445187817,
+      "final_goal_gap": 0.3031787248802516
+    },
+    {
+      "seed": 701,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.019539842108284855,
+      "final_goal_gap": 0.3659767055923036
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 139,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 71,
+      "max_bowl_lift": 0.2678908450399826,
+      "final_goal_gap": 0.027117138300274592
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 167,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 76,
+      "max_bowl_lift": 0.2998384755113246,
+      "final_goal_gap": 0.0263819290314586
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 43,
+      "max_bowl_lift": 0.12680239749250055,
+      "final_goal_gap": 0.267637851606658
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": true,
+      "steps": 129,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 76,
+      "max_bowl_lift": 0.28077081243817537,
+      "final_goal_gap": 0.031553616386907256
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 141,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 69,
+      "max_bowl_lift": 0.2657271588896002,
+      "final_goal_gap": 0.03169400238684548
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 132,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 62,
+      "max_bowl_lift": 0.2488369644680779,
+      "final_goal_gap": 0.03545953586011584
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.27068722097666154,
+      "final_goal_gap": 0.04993260817306473
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 3,
+      "max_bowl_lift": 0.004831176438917395,
+      "final_goal_gap": 0.2797318027831777
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 138,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 74,
+      "max_bowl_lift": 0.28176471515621193,
+      "final_goal_gap": 0.03199370130589439
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 41,
+      "max_bowl_lift": 0.11335860294244005,
+      "final_goal_gap": 0.3576928212768632
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 27,
+      "max_bowl_lift": 0.11992352030147213,
+      "final_goal_gap": 0.2852837447534284
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 170,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 105,
+      "max_bowl_lift": 0.3059173215694384,
+      "final_goal_gap": 0.028904636399348264
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.0664738715538934,
+      "final_goal_gap": 0.2367338145082503
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": true,
+      "steps": 128,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 73,
+      "max_bowl_lift": 0.27146516153781985,
+      "final_goal_gap": 0.02936544806826797
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 155,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 74,
+      "max_bowl_lift": 0.27786050097123316,
+      "final_goal_gap": 0.026070792774000404
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 194,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 62,
+      "max_bowl_lift": 0.25490509342424006,
+      "final_goal_gap": 0.030741397963235686
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.03596723089281084,
+      "final_goal_gap": 0.2732943016998525
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 237,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 85,
+      "max_bowl_lift": 0.25526789208297074,
+      "final_goal_gap": 0.05016566575664704
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 128,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 71,
+      "max_bowl_lift": 0.27150354296342405,
+      "final_goal_gap": 0.03276561002745902
+    },
+    {
+      "seed": 701,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 21,
+      "max_bowl_lift": 0.18300791746023037,
+      "final_goal_gap": 0.2692081079167373
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 173,
+      "max_bowl_lift": 0.33272648571513397,
+      "final_goal_gap": 0.04338354459848598
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 210,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 136,
+      "max_bowl_lift": 0.3233890035561784,
+      "final_goal_gap": 0.028841424058367725
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 83,
+      "max_bowl_lift": 0.316710485662544,
+      "final_goal_gap": 0.229213606487424
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 145,
+      "max_bowl_lift": 0.007959995598586178,
+      "final_goal_gap": 0.2963464417512147
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 35,
+      "max_bowl_lift": 0.18260154334233203,
+      "final_goal_gap": 0.21670221143252405
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 202,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 130,
+      "max_bowl_lift": 0.29803929764276527,
+      "final_goal_gap": 0.03098917926730183
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 192,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 108,
+      "max_bowl_lift": 0.3033035867303131,
+      "final_goal_gap": 0.03254007397356014
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 189,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.2917731522867024,
+      "final_goal_gap": 0.03788529373076919
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 234,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 135,
+      "max_bowl_lift": 0.3299525877734908,
+      "final_goal_gap": 0.03251651383997405
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 169,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 95,
+      "max_bowl_lift": 0.28237116027235665,
+      "final_goal_gap": 0.03025953022145011
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 118,
+      "max_bowl_lift": 0.3261636800679597,
+      "final_goal_gap": 0.13213035370670906
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 14,
+      "max_bowl_lift": 0.39425449899229315,
+      "final_goal_gap": 0.3312960603033002
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 133,
+      "max_bowl_lift": 0.3208980659340075,
+      "final_goal_gap": 0.1276419572561275
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 13,
+      "max_bowl_lift": 0.015185471279203555,
+      "final_goal_gap": 0.3199021317677687
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 108,
+      "max_bowl_lift": 0.33153222606878274,
+      "final_goal_gap": 0.15594826839785186
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 175,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 110,
+      "max_bowl_lift": 0.29094060555371737,
+      "final_goal_gap": 0.029366033690853017
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.01691430906572211,
+      "final_goal_gap": 0.3598811535237306
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 184,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 118,
+      "max_bowl_lift": 0.28973119138396064,
+      "final_goal_gap": 0.0374870877855885
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 188,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 132,
+      "max_bowl_lift": 0.3214816497386699,
+      "final_goal_gap": 0.03592488031432768
+    },
+    {
+      "seed": 701,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 179,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 106,
+      "max_bowl_lift": 0.29094223967129285,
+      "final_goal_gap": 0.03347258061468133
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 79,
+      "max_bowl_lift": 0.36041475481967455,
+      "final_goal_gap": 0.28530088783886093
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 156,
+      "max_bowl_lift": 0.36380066344110573,
+      "final_goal_gap": 0.1676483592913922
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 227,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 109,
+      "max_bowl_lift": 0.3027011389969523,
+      "final_goal_gap": 0.033900434888995606
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 144,
+      "max_bowl_lift": 0.3358321728872422,
+      "final_goal_gap": 0.08844677558469924
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.0006612628874524962,
+      "final_goal_gap": 0.2843608226254747
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 174,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 106,
+      "max_bowl_lift": 0.28808697359215585,
+      "final_goal_gap": 0.031747465178280025
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 181,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 104,
+      "max_bowl_lift": 0.3005878892697338,
+      "final_goal_gap": 0.03139673050326008
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 213,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 134,
+      "max_bowl_lift": 0.29823303253495137,
+      "final_goal_gap": 0.030872654434391463
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 116,
+      "max_bowl_lift": 0.34242887439702785,
+      "final_goal_gap": 0.15010102837348957
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 191,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 120,
+      "max_bowl_lift": 0.29631793386765426,
+      "final_goal_gap": 0.029939079231247064
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "final_goal_gap": 0.38283487146749007
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 109,
+      "max_bowl_lift": 0.3583557763645806,
+      "final_goal_gap": 0.3193735240854933
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 219,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 145,
+      "max_bowl_lift": 0.3037694948194791,
+      "final_goal_gap": 0.041576029819254574
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 127,
+      "max_bowl_lift": 0.3106401392769813,
+      "final_goal_gap": 0.1450072194951576
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 6,
+      "max_bowl_lift": 0.08810340964977836,
+      "final_goal_gap": 0.24210470451707697
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 185,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 109,
+      "max_bowl_lift": 0.3011451958992397,
+      "final_goal_gap": 0.029802921847681435
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.0008168260749444878,
+      "final_goal_gap": 0.3601673276498168
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 154,
+      "max_bowl_lift": 0.3458261405101726,
+      "final_goal_gap": 0.2206020407318472
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 99,
+      "max_bowl_lift": 0.39052374348597274,
+      "final_goal_gap": 0.23234097993418046
+    },
+    {
+      "seed": 702,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.008754198742308206,
+      "final_goal_gap": 0.354343463496246
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 134,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 67,
+      "max_bowl_lift": 0.2647286318302742,
+      "final_goal_gap": 0.035351118712345656
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 137,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 71,
+      "max_bowl_lift": 0.26614358650480496,
+      "final_goal_gap": 0.033301129364340876
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 135,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 60,
+      "max_bowl_lift": 0.2504597821035708,
+      "final_goal_gap": 0.04592026623150284
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": true,
+      "steps": 136,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 85,
+      "max_bowl_lift": 0.281606965901781,
+      "final_goal_gap": 0.030505320689432482
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 131,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 70,
+      "max_bowl_lift": 0.26041993443319056,
+      "final_goal_gap": 0.03786883404166206
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 115,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 60,
+      "max_bowl_lift": 0.23764719743769835,
+      "final_goal_gap": 0.04292707857439796
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 175,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 92,
+      "max_bowl_lift": 0.24008196736827014,
+      "final_goal_gap": 0.051324455097855694
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 202,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 70,
+      "max_bowl_lift": 0.2472317090392422,
+      "final_goal_gap": 0.04517278250697615
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 126,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 72,
+      "max_bowl_lift": 0.259970625932604,
+      "final_goal_gap": 0.035260727649832665
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 125,
+      "max_bowl_lift": 0.10418832644193943,
+      "final_goal_gap": 0.31342635508913236
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 150,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 93,
+      "max_bowl_lift": 0.2782312563454039,
+      "final_goal_gap": 0.037043481618451016
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 212,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 120,
+      "max_bowl_lift": 0.32667640471951276,
+      "final_goal_gap": 0.03147264154318357
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 138,
+      "max_bowl_lift": 0.23786379812793212,
+      "final_goal_gap": 0.09919253156768695
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 95,
+      "max_bowl_lift": 0.01564567735441902,
+      "final_goal_gap": 0.2823005670092519
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 188,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 70,
+      "max_bowl_lift": 0.2515110557267255,
+      "final_goal_gap": 0.036702268646911715
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 118,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 66,
+      "max_bowl_lift": 0.25925357380878467,
+      "final_goal_gap": 0.03428417806105444
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 138,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 76,
+      "max_bowl_lift": 0.27121494553235115,
+      "final_goal_gap": 0.03322701749668899
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 150,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 69,
+      "max_bowl_lift": 0.24684531318981962,
+      "final_goal_gap": 0.0468261473070986
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 131,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 66,
+      "max_bowl_lift": 0.2554504281397889,
+      "final_goal_gap": 0.04573951362343168
+    },
+    {
+      "seed": 702,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 113,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 55,
+      "max_bowl_lift": 0.24188457647655714,
+      "final_goal_gap": 0.04728945720107643
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 88,
+      "max_bowl_lift": 0.3277345717416351,
+      "final_goal_gap": 0.13684362658261282
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 247,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 168,
+      "max_bowl_lift": 0.345064438008883,
+      "final_goal_gap": 0.038154668599773865
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 192,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 99,
+      "max_bowl_lift": 0.3038731243709587,
+      "final_goal_gap": 0.03165217278805823
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 132,
+      "max_bowl_lift": 0.3740959966979107,
+      "final_goal_gap": 0.30035236813551885
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 212,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 141,
+      "max_bowl_lift": 0.30626670417767077,
+      "final_goal_gap": 0.029147761651458146
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 184,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 119,
+      "max_bowl_lift": 0.29152026087546323,
+      "final_goal_gap": 0.03025157334868331
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 205,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 122,
+      "max_bowl_lift": 0.2984348107738921,
+      "final_goal_gap": 0.03109146110751744
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 198,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 120,
+      "max_bowl_lift": 0.2923610149438707,
+      "final_goal_gap": 0.03140120600102673
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 110,
+      "max_bowl_lift": 0.3754692404881561,
+      "final_goal_gap": 0.2876365313411986
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 195,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 124,
+      "max_bowl_lift": 0.2969263777128781,
+      "final_goal_gap": 0.030431935711154618
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 20,
+      "max_bowl_lift": 0.35791830591096163,
+      "final_goal_gap": 0.1670524203588223
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 111,
+      "max_bowl_lift": 0.3835602468194197,
+      "final_goal_gap": 0.18348857006415165
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 86,
+      "max_bowl_lift": 0.29553746876473297,
+      "final_goal_gap": 0.22801916351443824
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 111,
+      "max_bowl_lift": 0.32671340926067627,
+      "final_goal_gap": 0.1383762839705905
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 141,
+      "max_bowl_lift": 0.3266788472464206,
+      "final_goal_gap": 0.0746965009828042
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 209,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 119,
+      "max_bowl_lift": 0.3178685598571267,
+      "final_goal_gap": 0.031237805053918585
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 97,
+      "max_bowl_lift": 0.12130494110555579,
+      "final_goal_gap": 0.34405546305038665
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 189,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.28815894550711474,
+      "final_goal_gap": 0.03654447949545601
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 60,
+      "max_bowl_lift": 0.2878464840598205,
+      "final_goal_gap": 0.23469656015165732
+    },
+    {
+      "seed": 702,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 170,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 94,
+      "max_bowl_lift": 0.2875322180114852,
+      "final_goal_gap": 0.03215673592441272
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.001588625909291097,
+      "final_goal_gap": 0.27928624313518546
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 178,
+      "max_bowl_lift": 0.3622185995746101,
+      "final_goal_gap": 0.07398411012091749
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 67,
+      "max_bowl_lift": 0.24807032955495334,
+      "final_goal_gap": 0.2023042286468104
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 171,
+      "max_bowl_lift": 0.14422679736904365,
+      "final_goal_gap": 0.2629871344172295
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 176,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 109,
+      "max_bowl_lift": 0.3002255182903828,
+      "final_goal_gap": 0.03361341146892823
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 221,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 142,
+      "max_bowl_lift": 0.30971208502407666,
+      "final_goal_gap": 0.028982884724352474
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 207,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 122,
+      "max_bowl_lift": 0.3099429172734547,
+      "final_goal_gap": 0.02809304811665612
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 215,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 130,
+      "max_bowl_lift": 0.3035825304409545,
+      "final_goal_gap": 0.032692987113165976
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.027542721686180438,
+      "final_goal_gap": 0.3009953045404526
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 5,
+      "max_bowl_lift": 0.002940967143753914,
+      "final_goal_gap": 0.2897876662592005
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.011079756025461074,
+      "final_goal_gap": 0.3035494230538345
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 37,
+      "max_bowl_lift": 0.01435613219618781,
+      "final_goal_gap": 0.33316434425388847
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 198,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 119,
+      "max_bowl_lift": 0.28186273847081056,
+      "final_goal_gap": 0.05630895023001754
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 20,
+      "max_bowl_lift": 0.025238195597581004,
+      "final_goal_gap": 0.31972238794181607
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 110,
+      "max_bowl_lift": 0.3147914156687044,
+      "final_goal_gap": 0.07453023789301924
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 134,
+      "max_bowl_lift": 0.20613471406115202,
+      "final_goal_gap": 0.19415437054071302
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 13,
+      "max_bowl_lift": 0.08113999739912725,
+      "final_goal_gap": 0.3232454210316477
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 155,
+      "max_bowl_lift": 0.30767723699683525,
+      "final_goal_gap": 0.2235404301738461
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.03154158546164565,
+      "final_goal_gap": 0.33741459779980665
+    },
+    {
+      "seed": 703,
+      "kind": "bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.01628070791582026,
+      "final_goal_gap": 0.3513477579566647
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 142,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 73,
+      "max_bowl_lift": 0.2740066821646914,
+      "final_goal_gap": 0.0341563202527524
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 132,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 73,
+      "max_bowl_lift": 0.2656644599234048,
+      "final_goal_gap": 0.03683375011505592
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 13,
+      "max_bowl_lift": 0.05804397122748728,
+      "final_goal_gap": 0.2667612971340666
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "final_goal_gap": 0.4075849163382199
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 130,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 65,
+      "max_bowl_lift": 0.24938231664225796,
+      "final_goal_gap": 0.028548661425600825
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 135,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 70,
+      "max_bowl_lift": 0.23982441768138352,
+      "final_goal_gap": 0.058629359550335755
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 156,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 41,
+      "max_bowl_lift": 0.26603175992203765,
+      "final_goal_gap": 0.032907887367297696
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 125,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 57,
+      "max_bowl_lift": 0.22905510141860685,
+      "final_goal_gap": 0.061444457918094504
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": true,
+      "steps": 125,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 68,
+      "max_bowl_lift": 0.26392148445837527,
+      "final_goal_gap": 0.030796123742246974
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 126,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 65,
+      "max_bowl_lift": 0.24645452648350075,
+      "final_goal_gap": 0.029903924684779426
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 195,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 132,
+      "max_bowl_lift": 0.28658759773818687,
+      "final_goal_gap": 0.03155221577245753
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": true,
+      "steps": 206,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 147,
+      "max_bowl_lift": 0.3141363142037934,
+      "final_goal_gap": 0.035445415536991716
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 249,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 178,
+      "max_bowl_lift": 0.2716163574280348,
+      "final_goal_gap": 0.03989396057255689
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": true,
+      "steps": 158,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 5,
+      "max_bowl_lift": 0.2848024535013196,
+      "final_goal_gap": 0.030920213730690777
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 145,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 73,
+      "max_bowl_lift": 0.26142474938089477,
+      "final_goal_gap": 0.030341639051715788
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 119,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 65,
+      "max_bowl_lift": 0.27091567169894404,
+      "final_goal_gap": 0.0486227691068321
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": true,
+      "steps": 127,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 66,
+      "max_bowl_lift": 0.256214095459641,
+      "final_goal_gap": 0.03248176714804691
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 129,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 61,
+      "max_bowl_lift": 0.23477084075067345,
+      "final_goal_gap": 0.044963994489900704
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00027109722739160347,
+      "final_goal_gap": 0.3417805628102249
+    },
+    {
+      "seed": 703,
+      "kind": "ppo",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 118,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 60,
+      "max_bowl_lift": 0.23975201911197663,
+      "final_goal_gap": 0.04022971148996826
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 209,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 114,
+      "max_bowl_lift": 0.3058925408841331,
+      "final_goal_gap": 0.029798093377369023
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 3,
+      "max_bowl_lift": 0.002377542501342811,
+      "final_goal_gap": 0.2877761842104245
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 32,
+      "success": true,
+      "steps": 226,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 140,
+      "max_bowl_lift": 0.30132654986897345,
+      "final_goal_gap": 0.031740146562467826
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 24,
+      "max_bowl_lift": 0.04519672967693089,
+      "final_goal_gap": 0.32026733247451944
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 219,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 149,
+      "max_bowl_lift": 0.30692378351413874,
+      "final_goal_gap": 0.030853097941265336
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 242,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 151,
+      "max_bowl_lift": 0.3085894359505106,
+      "final_goal_gap": 0.027487855989213255
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00018418850363211003,
+      "final_goal_gap": 0.2796278698517678
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 37,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 154,
+      "max_bowl_lift": 0.3229701763248263,
+      "final_goal_gap": 0.13681020903382832
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.009404394065615218,
+      "final_goal_gap": 0.28661349884531423
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "deterministic",
+      "initial_state_id": 39,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.00025381722342954216,
+      "final_goal_gap": 0.2763046921026194
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 30,
+      "success": true,
+      "steps": 204,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 121,
+      "max_bowl_lift": 0.314040264414885,
+      "final_goal_gap": 0.02962391215902242
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 31,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 177,
+      "max_bowl_lift": 0.3421576544054332,
+      "final_goal_gap": 0.0909125513937699
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 32,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 51,
+      "max_bowl_lift": 0.20352041101482987,
+      "final_goal_gap": 0.20061358911645838
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 33,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": false,
+      "grasp_contact_steps": 0,
+      "max_bowl_lift": 0.016692874767902488,
+      "final_goal_gap": 0.3204537973902122
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 34,
+      "success": true,
+      "steps": 234,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 104,
+      "max_bowl_lift": 0.29875460719254865,
+      "final_goal_gap": 0.029754208729097672
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 35,
+      "success": true,
+      "steps": 183,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 123,
+      "max_bowl_lift": 0.2997181342450277,
+      "final_goal_gap": 0.03036719932341043
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 36,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 119,
+      "max_bowl_lift": 0.3070710241503267,
+      "final_goal_gap": 0.20521247763059988
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 37,
+      "success": true,
+      "steps": 208,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 132,
+      "max_bowl_lift": 0.32303631809104805,
+      "final_goal_gap": 0.02963822717801855
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 38,
+      "success": false,
+      "steps": 250,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 69,
+      "max_bowl_lift": 0.30968117168710463,
+      "final_goal_gap": 0.12184930951260049
+    },
+    {
+      "seed": 703,
+      "kind": "pure_bc",
+      "mode": "sampled",
+      "initial_state_id": 39,
+      "success": true,
+      "steps": 178,
+      "ever_grasp_contact": true,
+      "grasp_contact_steps": 108,
+      "max_bowl_lift": 0.28376203784348664,
+      "final_goal_gap": 0.028360756896711865
+    }
+  ],
+  "archive_sha256": "bf2c5eaff5edef9435caf8afa9fa4062aae9123cd860a25e0fed532e198f51b0",
+  "engineering_only": false
+}

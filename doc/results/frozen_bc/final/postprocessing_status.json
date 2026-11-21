@@ -1,0 +1,157 @@
+{
+  "phase": "complete",
+  "pid": 2801095,
+  "started_at": 1795203438.0409977,
+  "expected_training_process": {
+    "pid": 2801093,
+    "start_ticks": 52506505,
+    "command": [
+      "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+      "scripts/run_frozen_bc_formal.py",
+      "--output",
+      "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal"
+    ],
+    "started_at": 1795203438.0241342,
+    "project_commit": "6c84b3833d64be55d027d69578ece91ddb97bf84"
+  },
+  "dependencies_sha256": {
+    "scripts/audit_frozen_bc_stage.py": "c1b8b7259f5984628bfc685a280bb4bac164eb6f62957b7295196184eec0e93b",
+    "scripts/continue_frozen_bc_control.py": "7157f768f1cd3581cda2f0261dfcec74ba112b8c67c5d767196614a13bf132d9",
+    "scripts/run_frozen_bc_controls.py": "bb9b84d8a0b9f634afd153a647f5cd3facafe3d16f66b0e7d39938135865cbd3",
+    "scripts/verify_frozen_bc_replays.py": "aee83fe2571168c7a7a468dfb61807716ae102e39db9bf1d3d75030b0f5fe9fb",
+    "scripts/render_frozen_bc_progress.py": "9a583fce79db4565df20572c0173d3273d684724f9ead4539869e6ee8ef89e68",
+    "scripts/build_frozen_bc_demos.py": "201f159e679b47de942fe57e68fd70fa0661480beed6c8a437d2c428d3784aa9",
+    "scripts/run_aux_bc_controls.py": "41fa1c707dd92d03e01bf0aba536a4ec250b522faa7368543fa5b0f3cfbe9dff",
+    "scripts/run_visual_pilots.py": "0103609bdff8b4d87927db3944fe92d2887e9d97b902fd76c109bf9311505b9f",
+    "scripts/diagnose_bowl_policy.py": "49138623579eb7ec9cc65751a9eaa3397e6e8311f27b75af6d75240d7e563922",
+    "scripts/collect_bowl_demonstrations.py": "7181a32f768deea9a0419aeb6b1ebd97d657b1c9419df3a1c1bd199eb3c44e56",
+    "scripts/finish_frozen_bc_formal.py": "38e6577a1da861cacbfed37d455834ce63727c93c716f5444be457dfa84cf66b",
+    "src/rl_project/frozen_bc_train.py": "d1224a5d27b054c1daa340aeede54bca7213c422a79c1341113d4d9fd98c044e",
+    "src/rl_project/frozen_bc_inputs.py": "9532e7e7b27b1a670e08f207e58d0f53139da0a30cd6b8e08fe7dc2f1fedefa7",
+    "src/rl_project/bc_initialize.py": "cf36735429a383cdfd3fb88e15655346d948b864020bdedd6eec5ebe643db980",
+    "src/rl_project/bc_train.py": "5f9f4cbd1d2574e56ec0275debd7640776cd6fae613a2ecf31d78af770a1b25d",
+    "src/rl_project/ppo_aux_bc.py": "91b68ba9874d8ff860e5c96d0fddf33b74127513d72aa14f689f1a32e8f73371",
+    "src/rl_project/siglip_resolution.py": "e97cc94bd27a851da8d7cfefd8daebcca47144bd8c4235ecc364d4106a128b7e",
+    "src/rl_project/siglip_features.py": "b06e8ed495bdff133fe1bfb5bfda686f2b0403d597a93a4ea99baa4525f07609",
+    "src/rl_project/siglip_resolution_train.py": "5ed7b8c3f652a964277bafc505ea69ab0215b7deea62af86a97523c56519afb0",
+    "src/rl_project/siglip_train.py": "3f6181a2df937e09b165127d48e3672f0a5e04adce9c1d324f50605acb4a753a",
+    "src/rl_project/native_train.py": "93a0a26621a11f140ae0e5bb1262bace124448411bd7d63439b3ff9f854c3263",
+    "src/rl_project/ladder_train.py": "60dba211d0ed06716c935fb6b3d05e2165a028c2e62282b90e6a94e0709d0309",
+    "src/rl_project/ladder_env.py": "45d5295a31ca6a802716ab3f444cd51b195aa1367810cad94c896b9d92adb578",
+    "src/rl_project/env.py": "c5efbea8637a1457df2ad8f30279e6ef3fb82281f966dbf9f8f9733e86db4094",
+    "src/rl_project/proprio.py": "3f163ab073d4ad2a732025f78fc22f982eb3314ca9e2e1fb715633dc0d72bc31",
+    "src/rl_project/grasp_pose_reward.py": "67ac08bac076e244da6d1c1b60befda0351a632d3ed7ae00089a4b96a1a44540",
+    "src/rl_project/grasp_clearance_reward.py": "914d29f06ef6ddeafd693c7eee39fcebf840a670b3d59eae117a4d603bdf208d",
+    "src/rl_project/bowl_reward_train.py": "739f0de9210d4b76aa5506b1d1c32c4e9477833a3e6608e6a9c44ed70a59b526",
+    "src/rl_project/reward_train.py": "d1229578cd048cf16061bbd9587a8c2864b1ac0d104d033683be64f26889acd1",
+    "src/rl_project/train.py": "8835e29422a3dee4c3d0167759008f87c3d6840f348d9a9f207de60964103d70"
+  },
+  "completed": [
+    {
+      "phase": "training_audit",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/audit_frozen_bc_stage.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--config",
+        "/home/lewis/projects/RL/rl_project/configs/native-5090/frozen-siglip-bc/formal.json",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal/audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "matched_controls",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/run_frozen_bc_controls.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/continued_bc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_bc_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/continued_bc",
+        "--seed",
+        "701",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/replays_seed701"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_bc_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/continued_bc",
+        "--seed",
+        "702",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/replays_seed702"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "independent_replays",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/verify_frozen_bc_replays.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--continued",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/continued_bc",
+        "--seed",
+        "703",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/replays_seed703"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "progress_videos",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/render_frozen_bc_progress.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/progress_videos"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "comparison_demos",
+      "command": [
+        "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/bin/python",
+        "scripts/build_frozen_bc_demos.py",
+        "--stage",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal",
+        "--finish",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish",
+        "--progress",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/progress_videos",
+        "--output",
+        "/home/lewis/projects/RL/rl_project/outputs/frozen_bc/formal_finish/demos"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "active_pids": [],
+  "configuration_sha256": "492b4fd75f0e675615e9cedd15fd9e1543d8e8c1dec53198583fe2cc01b66a1b",
+  "training_identity_verified": true,
+  "ended_at": 1795220769.4063232
+}

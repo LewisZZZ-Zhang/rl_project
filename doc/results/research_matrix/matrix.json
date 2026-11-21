@@ -11,7 +11,8 @@
     "BC initialization adds training-only demonstration data and supervised updates beyond the displayed PPO budget.",
     "Method 15 reuses the exact method 14 BC initialization; there are zero additional supervised updates.",
     "Method 16 adds BC to each actual PPO update and a sample-matched pure BC control; these supervised costs are separate from PPO interactions.",
-    "Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change."
+    "Method 17 doubles method 16 interaction budget with exact prefixes and new full-exposure-matched BC controls; this is added compute, not an architecture change.",
+    "Method 18 replaces the visual representation, uses native224 consistently, and adds new downstream BC initialization; it does not isolate resolution or freezing effects."
   ],
   "cells": [
     {
@@ -887,10 +888,57 @@
       "mean_success_rate": 0.6666666666666666,
       "steps_per_seed": 2007040,
       "stable_pass": false
+    },
+    {
+      "row": 17,
+      "column": 0,
+      "method": "18  Frozen SigLIP + new BC + PPO/BC (from 17)",
+      "task": "Close drawer",
+      "status": "untested"
+    },
+    {
+      "row": 17,
+      "column": 1,
+      "method": "18  Frozen SigLIP + new BC + PPO/BC (from 17)",
+      "task": "Close microwave",
+      "status": "untested"
+    },
+    {
+      "row": 17,
+      "column": 2,
+      "method": "18  Frozen SigLIP + new BC + PPO/BC (from 17)",
+      "task": "Open drawer",
+      "status": "untested"
+    },
+    {
+      "row": 17,
+      "column": 3,
+      "method": "18  Frozen SigLIP + new BC + PPO/BC (from 17)",
+      "task": "Place bowl",
+      "status": "complete",
+      "source_sha256": {
+        "doc/results/frozen_bc/final/verification.json": "1bed4a5ce88d0eb255cd750b366f4af2c0bb588acb0e2bb65f2df85245ba8c7c",
+        "doc/results/frozen_bc/final/archive_sha256.json": "bf2c5eaff5edef9435caf8afa9fa4062aae9123cd860a25e0fed532e198f51b0"
+      },
+      "seeds": [
+        701,
+        702,
+        703
+      ],
+      "control_config": "configs/native-5090/auxiliary-bc-budget/formal.json",
+      "reward": "bowl_edge_grasp_pose_potential_v3",
+      "success_rates": [
+        0.6,
+        0.9,
+        0.8
+      ],
+      "mean_success_rate": 0.7666666666666667,
+      "steps_per_seed": 2007040,
+      "stable_pass": false
     }
   ],
   "render_check": {
-    "cell_labels_inside_bounds": 68,
+    "cell_labels_inside_bounds": 72,
     "human_visual_review": false
   }
 }
