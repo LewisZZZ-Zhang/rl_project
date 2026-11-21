@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    """Plot all formal from-scratch PPO, BC-only, and BC-then-PPO seed outcomes and save contribution metadata."""
     evidence=load_final_evidence()
     if evidence is None:raise ValueError('Require complete formal BC archive')
     import matplotlib

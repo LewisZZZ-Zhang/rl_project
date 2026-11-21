@@ -7,6 +7,7 @@ from rl_project.paths import ROOT
 
 
 def panels(stage,cfg):
+    """Validate the formal protocol and return six predetermined shared-BC learning-rate comparison panels."""
     control=(ROOT/cfg['control_runs']).parent
     require(not cfg['engineering_smoke'] and cfg['seeds']==[701,702,703]
             and cfg['retained_steps']==[100352,501760],'Wrong formal replay protocol')
@@ -27,6 +28,7 @@ def panels(stage,cfg):
 
 
 def main():
+    """Compose all configured learning-rate panels from existing videos at seed701 and state30."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True);args=parser.parse_args()
     cfg=read(args.stage/'audit/summary.json')['config']
     for name,title,sources in panels(args.stage,cfg):

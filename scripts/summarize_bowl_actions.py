@@ -8,6 +8,7 @@ import statistics
 
 
 def summarize(stage, mode):
+    """Validate final replay coverage and summarize command continuity, saturation, gripper sign changes, and contact streaks."""
     folder = stage / f'diagnosis_{mode}'
     source = folder / 'summary.json'
     data = json.loads(source.read_text())
@@ -51,6 +52,7 @@ def summarize(stage, mode):
 
 
 def main():
+    """Write paired control/treatment action diagnostics while disclosing that command changes are not physical jerk."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--treatment', type=Path, required=True)

@@ -7,6 +7,7 @@ from rl_project.bc_lr_train import read,require
 
 
 def panels(stage,continued,cfg):
+    """Validate formal budget selection and return eight fixed panels with explicit pre/post-update checkpoint labels."""
     require(not cfg['engineering_smoke'] and cfg['seeds']==[701,702,703]
         and cfg['steps']==2007040 and cfg['retained_steps']==[100352,501760,1505280], 'Unexpected formal budget panel selection')
     bc=ROOT/'outputs/bc_initialization/formal/bc_deterministic/replay'
@@ -33,6 +34,7 @@ def panels(stage,continued,cfg):
 
 
 def main():
+    """Compose the eight formal budget-comparison panels from existing videos at seed701 and state30."""
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--continued',type=Path,required=True);args=parser.parse_args()
     cfg=read(args.stage/'audit/summary.json')['config']

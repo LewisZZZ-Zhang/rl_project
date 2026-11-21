@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def draw(evidence,folder):
+    """Save the four-condition paired-seed figure, check text bounds, and return plotting metadata."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -45,6 +46,7 @@ def draw(evidence,folder):
 
 
 def main():
+    """Load complete formal auxiliary-BC evidence and save its comparison figure and source metadata."""
     evidence=load_final_evidence()
     if evidence is None:raise ValueError('Require complete formal method16 archive')
     folder=ROOT/'doc/results/aux_bc/publication';result=draw(evidence,folder)

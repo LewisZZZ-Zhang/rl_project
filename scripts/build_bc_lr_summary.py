@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def draw(evidence,folder):
+    """Save the shared-BC and two-learning-rate figure with every paired seed, returning condition means in percent."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -32,6 +33,7 @@ def draw(evidence,folder):
 
 
 def main():
+    """Load complete formal learning-rate evidence and save the figure and comparison-source metadata."""
     evidence=load_final_evidence()
     if evidence is None:raise ValueError('Require complete formal method15 archive')
     folder=ROOT/'doc/results/bc_learning_rate/publication';means=draw(evidence,folder)

@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def draw(evidence,folder):
+    """Save the five-condition budget figure, check text bounds, and return paired-seed plotting metadata."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -48,6 +49,7 @@ def draw(evidence,folder):
 
 
 def main():
+    """Load complete formal doubled-budget evidence and save its figure and comparison-source metadata."""
     evidence=load_final_evidence()
     if evidence is None:raise ValueError('Require complete formal doubled-budget archive')
     folder=ROOT/'doc/results/aux_bc_budget/publication';result=draw(evidence,folder)

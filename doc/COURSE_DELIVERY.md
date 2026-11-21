@@ -11,11 +11,18 @@
 | 每配置三张图，共六张 | 展示稿第8–10页分别给出A/B回报、成功率、关闭距离；报告保留各图与解释 |
 | 展示算法能力与限制 | 简单任务成功、开抽屉迭代及放碗失败／改善均保留，解释限制见主线 |
 | 10分钟、所有组员参与 | 当前完整讲稿累计18分55秒；下方是9分30秒内容＋30秒切换缓冲的拟定路线，尚未实际排练或录制 |
-| 结构清楚且类／函数有标准文档 | 首次只读盘点997个定义，868个缺少docstring、涉及259文件；已累计补齐69个报告／分析工具函数，仍有799个缺失项，尚未完成课程级整理 |
+| 结构清楚且类／函数有标准文档 | 首次只读盘点997个定义，868个缺少docstring、涉及259文件；已累计补齐98个报告／分析／视频工具函数，仍有770个缺失项，尚未完成课程级整理 |
 | 3–4名组员、分工、提交渠道 | 目前仅已知Lewis Zhang；其余成员、分工、截止时间及提交方式待团队补充，不虚构信息 |
 | 代码与工具使用披露 | 报告说明SB3、LIBERO、robosuite、MuJoCo及Codex的使用，不宣称从零实现PPO优化器 |
 
-代码盘点见[实际清单](results/delivery_readiness/v1.json)，记录逐文件SHA和缺失定义位置，第三方代码不计入。[首批文档补齐证据](results/delivery_readiness/publication_docstrings_v1.json)核对16个函数仅改变docstring，当前冻结依赖和已发布成果保持原字节。[第二批文档补齐证据](results/delivery_readiness/publication_docstrings_v2.json)覆盖另外30个历史报告与展示函数，冻结流程静态可解析的53个本地依赖保持原字节。[第三批文档补齐证据](results/delivery_readiness/publication_docstrings_v3.json)覆盖23个离线进度分析与历史报告函数；未来重运行时来源哈希元数据会随源码改变，现有成果未重新生成。该检查只判断docstring存在，不判断已有文档的准确性或充分性，也不等同于全部课程要求已满足。当前冻结实验依赖不因盘点而修改；文档整理应在不破坏现有证据和后续复现的版本中开展，并保留训练时源码快照。
+代码首次盘点见[实际清单](results/delivery_readiness/v1.json)，记录逐文件SHA和缺失定义位置，第三方代码不计入。后续补齐记录：
+
+- [第一批：16个报告工具函数](results/delivery_readiness/publication_docstrings_v1.json)。
+- [第二批：30个历史报告与展示函数](results/delivery_readiness/publication_docstrings_v2.json)。
+- [第三批：23个离线进度分析与历史报告函数](results/delivery_readiness/publication_docstrings_v3.json)。
+- [第四批：29个绘图、行为统计与历史视频函数](results/delivery_readiness/publication_docstrings_v4.json)。
+
+各批次均核对去除docstring后的AST一致，当前冻结流程的本地依赖与已发布成果保持原字节。工具未来重运行时来源哈希元数据会随源码变化；本次没有重新生成研究结果。文档存在性检查不等于文档质量认证，也不等同于全部课程要求已满足。当前冻结实验依赖不因盘点而修改；文档整理应保留训练时源码快照和复现证据。
 
 ## 10分钟路线
 

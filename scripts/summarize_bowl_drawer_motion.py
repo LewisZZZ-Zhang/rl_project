@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def summarize(base, mode):
+    """Validate archived final-policy trajectories and summarize incidental drawer motion and target displacement."""
     summary_path = base/f'diagnosis_{mode}.json'
     raw = summary_path.read_bytes()
     data = json.loads(raw)
@@ -52,6 +53,7 @@ def summarize(base, mode):
 
 
 def main():
+    """Write post-hoc drawer-motion diagnostics with explicit thresholds and source hashes, without new simulation."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives',nargs='+',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)

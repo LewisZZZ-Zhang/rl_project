@@ -11,6 +11,7 @@ AXES=['dx','dy','dz','drotation_x','drotation_y','drotation_z','gripper']
 
 
 def summarize(base,mode):
+    """Validate final replay provenance and aggregate per-axis command, saturation, and command-change statistics."""
     summary_path=base/f'diagnosis_{mode}.json'
     d=json.loads(summary_path.read_text());final=json.loads((base/'audit/summary.json').read_text())
     config=final['config'];expected={(seed,state) for seed in config['seeds'] for state in config['eval_state_ids']}
@@ -42,6 +43,7 @@ def summarize(base,mode):
                 after_step100_downward_fraction=sum(r['action'][2]<-.9 for r in late)/len(late) if late else None,
                 trajectory_sha256=manifest[name]))
     def means(items):
+        """Average the seven-axis episode statistics and available directional-command fractions over the selected episodes."""
         result={key:[statistics.mean(r[key][k] for r in items) for k in range(7)] for key in
                 ('signed_mean','absolute_mean','saturation_fraction','adjacent_absolute_delta')}
         for key in ('downward_over_point9_fraction','upward_over_point9_fraction','after_step100_downward_fraction'):
@@ -53,6 +55,7 @@ def summarize(base,mode):
 
 
 def main():
+    """Parse archived studies and write deterministic and sampled per-axis command summaries without new simulation."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives',nargs='+',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)

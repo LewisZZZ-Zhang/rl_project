@@ -7,6 +7,7 @@ from rl_project.bc_lr_train import read,require
 
 
 def main():
+    """Compose short/long-budget and matched-BC panels from existing videos at the predetermined seed and state30."""
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stage',type=Path,required=True)
     p.add_argument('--continued',type=Path,required=True);p.add_argument('--bc-deterministic',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);args=p.parse_args()
@@ -14,7 +15,9 @@ def main():
     require(seed==(997 if cfg['engineering_smoke'] else 701),'Unexpected predetermined seed')
     parent=(ROOT/cfg['budget_extension']['prefix_runs']).parent
     parent_pure=ROOT/('outputs/aux_bc/libero_preflight_v1/continued_bc' if cfg['engineering_smoke'] else 'outputs/aux_bc/continued_bc')
-    def panel(name,title,clips):compose(title,clips,30,args.output/f'{name}_state30.mp4',seed=seed,task='place_bowl')
+    def panel(name,title,clips):
+        """Compose one named state30 panel using the predetermined seed and existing clip directories."""
+        compose(title,clips,30,args.output/f'{name}_state30.mp4',seed=seed,task='place_bowl')
     panel('four_conditions','Same method: short and doubled budgets with matched supervision',[
         ('Short PPO + BC',parent/'replay'),('Doubled PPO + BC',args.stage/'replay'),
         ('Short matched BC',parent_pure/'replay'),('Long matched BC',args.continued/'replay')])

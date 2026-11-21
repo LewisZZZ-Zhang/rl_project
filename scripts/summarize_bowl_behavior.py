@@ -6,6 +6,7 @@ from pathlib import Path
 
 
 def summarize(folder):
+    """Validate diagnostic episode coverage and trajectories, then return contact, lift, and target-height counts."""
     source = folder / 'summary.json'
     data = json.loads(source.read_text())
     config = data['config']
@@ -37,6 +38,7 @@ def summarize(folder):
             max_height_minus_target=max(height), ever_target_height=max(height)>=0,
             contact_at_target_height=any(r['grasp_contact'] and h>=0 for r,h in zip(trajectory,height))))
     def counts(rows):
+        """Count successes and each recorded contact or height event across the selected episode records."""
         return dict(episodes=len(rows), **{key:sum(r[key] for r in rows) for key in
             ('success', 'ever_grasp', 'lift_above_2cm', 'ever_target_height', 'contact_at_target_height')})
     return dict(action_mode=data['action_mode'], action_seed_base=data['action_seed_base'],
@@ -46,6 +48,7 @@ def summarize(folder):
 
 
 def main():
+    """Compare matched control/treatment replay coverage and write descriptive behavior totals for both action modes."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--treatment', type=Path, required=True)
