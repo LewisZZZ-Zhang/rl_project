@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "package": "connector_v1",
+  "created_date": "2026-08-29",
+  "units": "metre",
+  "coordinate_system": {
+    "handedness": "right-handed",
+    "socket_origin": "centre of the front aperture at the nominal face plane",
+    "socket_axes": "+Z points out of the cavity in the withdrawal direction; the cavity extends along -Z; +X is aperture width; +Y is aperture height",
+    "connector_origin": "geometric centre of the 16 x 24 x 70 mm nose envelope",
+    "connector_axes": "long axis is Z; the -Z end is the insertion tip"
+  },
+  "provenance": {
+    "kind": "original deterministic parametric geometry",
+    "author": "ForceVLA Connector Insertion contributors",
+    "generator": "generate_assets.py",
+    "external_geometry": [],
+    "external_textures": [],
+    "note": "No third-party CAD, scans, meshes, textures, logos, or measured proprietary geometry were used. Dimensions are project-defined nominal dimensions, not a replica of a commercial connector."
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "notice": "Source and generated outputs are covered by LICENSE.txt and the repository Apache-2.0 license."
+  },
+  "dimensions_m": {
+    "socket": {
+      "outer_envelope_xyz": [
+        0.07,
+        0.08,
+        0.085
+      ],
+      "nominal_cavity_xy": [
+        0.034,
+        0.042
+      ],
+      "mouth_xy": [
+        0.036,
+        0.044
+      ],
+      "lead_in_depth": 0.002,
+      "cavity_depth_from_face": 0.075,
+      "rear_wall": 0.01
+    },
+    "connector": {
+      "envelope_xyz": [
+        0.016,
+        0.024,
+        0.07
+      ],
+      "corner_chamfer": 0.0012,
+      "tip_taper_length": 0.003,
+      "tip_inset_per_side": 0.0015,
+      "nominal_throat_clearance_per_side_xy": [
+        0.009,
+        0.009
+      ]
+    }
+  },
+  "integration_policy": {
+    "visual_meshes": [
+      "socket_housing.obj",
+      "connector_nose.obj"
+    ],
+    "collision_directory": "collision/",
+    "socket_collision_design": "Nine separately convex pieces reproduce the four housing walls, blind rear wall, and four lead-in bevel regions.",
+    "connector_collision_design": "One low-polygon convex nose proxy with the insertion-tip taper.",
+    "critical_warning": "Do not use socket_housing.obj as one MuJoCo collision mesh. It is intentionally concave; MuJoCo mesh collision uses a convex hull and would close the aperture. Attach the collision/*.obj socket pieces as separate geoms, or recreate the same decomposition with MJCF primitives.",
+    "contact_note": "Collision files define geometry only. Friction, solref, solimp, condim, contact margins, material density, and inertial properties must be calibrated in MJCF rather than encoded in OBJ."
+  },
+  "assets": [
+    {
+      "path": "socket_housing.obj",
+      "role": "visual",
+      "vertices": 20,
+      "triangles": 36,
+      "expected_aabb_m": [
+        [
+          -0.035,
+          -0.04,
+          -0.085
+        ],
+        [
+          0.035,
+          0.04,
+          0.0
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": false,
+      "material_library": "connector_v1.mtl"
+    },
+    {
+      "path": "connector_nose.obj",
+      "role": "visual",
+      "vertices": 34,
+      "triangles": 64,
+      "expected_aabb_m": [
+        [
+          -0.008,
+          -0.012,
+          -0.035
+        ],
+        [
+          0.008,
+          0.012,
+          0.035
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true,
+      "material_library": "connector_v1.mtl"
+    },
+    {
+      "path": "collision/connector_nose_collision.obj",
+      "role": "collision",
+      "vertices": 26,
+      "triangles": 48,
+      "expected_aabb_m": [
+        [
+          -0.008,
+          -0.012,
+          -0.035
+        ],
+        [
+          0.008,
+          0.012,
+          0.035
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_left_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.035,
+          -0.04,
+          -0.085
+        ],
+        [
+          -0.017,
+          0.04,
+          -0.002
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_right_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          0.017,
+          -0.04,
+          -0.085
+        ],
+        [
+          0.035,
+          0.04,
+          -0.002
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_bottom_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.017,
+          -0.04,
+          -0.085
+        ],
+        [
+          0.017,
+          -0.021,
+          -0.002
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_top_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.017,
+          0.021,
+          -0.085
+        ],
+        [
+          0.017,
+          0.04,
+          -0.002
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_back_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.017,
+          -0.021,
+          -0.085
+        ],
+        [
+          0.017,
+          0.021,
+          -0.075
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_left_bevel_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.035,
+          -0.04,
+          -0.002
+        ],
+        [
+          -0.017,
+          0.04,
+          0.0
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_right_bevel_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          0.017,
+          -0.04,
+          -0.002
+        ],
+        [
+          0.035,
+          0.04,
+          0.0
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_bottom_bevel_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.018,
+          -0.04,
+          -0.002
+        ],
+        [
+          0.018,
+          -0.021,
+          0.0
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    },
+    {
+      "path": "collision/socket_top_bevel_collision.obj",
+      "role": "collision",
+      "vertices": 10,
+      "triangles": 16,
+      "expected_aabb_m": [
+        [
+          -0.018,
+          0.021,
+          -0.002
+        ],
+        [
+          0.018,
+          0.04,
+          0.0
+        ]
+      ],
+      "watertight_required": true,
+      "convex_required": true
+    }
+  ]
+}

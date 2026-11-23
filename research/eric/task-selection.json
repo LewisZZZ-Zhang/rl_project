@@ -1,60 +1,37 @@
 {
-  "date": "2026-11-21",
-  "decision": "优先复用RoboDojo插接资产，设计独立精细接触研究变体；投硬币作为第二任务。尚无训练结果。",
-  "source": "RoboDojo shared assets; independent research checkout",
-  "candidates": {
-    "plug_in_charger": "首选；原评分包含深度、整体包围盒、姿态及回位，不能独立证明插脚对准孔位",
-    "deposit_coin": "后续；原评分为硬币处于罐体范围及回位，需要核验窄槽碰撞与通过路径",
-    "insert_key": "暂不首选；指令包含换手和转动，混入额外技能，现有成功检查并不完整覆盖文字要求",
-    "workshop": "当前共享Room和Background中未发现明确Workshop资产，未确认其他存储位置"
-  },
-  "scientific_question": "按成功率自适应提前SFT到RL的交接点，能否提高精密接触任务从原始起点的成功率与总交互效率？",
-  "pretraining_gates": [
-    "物理对照：对齐可插入；明显横向/角度错位受阻；不存在穿透成功",
-    "精确目标：插脚与孔位相对位姿、插入深度、稳定保持；原任务分数另报",
-    "获得训练分区成功示范并验证SFT能到达交接区域；共享评测布局不用于训练",
-    "先确认短后缀RL可学习，再自适应延长；保留旧阶段回放防遗忘"
-  ],
-  "proposed_controls": [
-    "SFT-only",
-    "SFT initialized full-horizon RL",
-    "fixed SFT prefix plus RL suffix",
-    "success-adaptive retreating SFT prefix plus RL suffix"
-  ],
-  "evaluation": [
-    "固定独立测试布局和随机种子",
-    "完整起点与阶段成功分开报告",
-    "所有SFT前缀、RL及重置交互计费",
-    "SFT自然交接误差必须纳入训练",
-    "至少三训练种子；不挑中途最优模型"
-  ],
-  "status": "SFT-prefix and RL-suffix protocol confirmed; previous fixture pilot withdrawn",
-  "collision_asset_audit": "插头和插座网格均声明启用SDF碰撞；尚未验证有效孔隙、接触容差与插入可行性。不能由声明推出任务可解。",
-  "demonstration_availability": "当前共享Traj未发现插接或投币示范，不能假定已有可用SFT策略；需要后续收集并验证。",
-  "task_definition": {
-    "primary": "带扰动的插脚对孔与插入",
-    "initial_scope": "使用机器人从正常起点执行已训练SFT策略，末段按action chunk切换RL；不允许用直接近终态初始化或虚拟夹具代替前段。",
-    "curriculum": "先验证末段RL，按多次评估成功率提前交接；阶段间连续变化并保留末段练习。最终拓展到抓取前的完整起点。",
-    "robustness": "留出目标位置、朝向和误差组合；摩擦变化作为后续独立因素。",
-    "fallback": "若原资产接触不可控，改用可参数化的插接几何并保留机器人，保持物理阻挡与相同目标语义。"
-  },
-  "startup_preflight": {
-    "task": "plug_in_charger",
-    "layout": 0,
-    "policy": "zero-action demo_policy; infrastructure test only, not learning baseline",
-    "steps": 400,
-    "cameras": 3,
-    "frames_per_camera": 401,
-    "exceptions": 0,
-    "unstable_layouts": 0,
-    "result": "PASS"
-  },
   "branch": "Eric",
-  "required_protocol": [
-    "先以示范训练SFT策略",
-    "每回合从正常完整起点运行SFT前缀",
-    "最后几个action chunk切换RL策略，使用SFT实际到达的状态",
-    "末段稳定成功后提前交接点，缩短SFT前缀并延长RL后缀"
-  ],
-  "publication_policy": "Failed experiments and results remain local; do not commit or push them."
+  "decision": "Copy Force horizontal pushing task; frozen actual SFT prefix plus independent goal-conditioned direct-action RL suffix.",
+  "source_commit": "111661c85dd03953ea19c611c89f7e733def0b2a",
+  "source_policy": "Force originals read-only; copied environment and native scorer unchanged.",
+  "force_sensor_input": false,
+  "method": {
+    "prefix": "Frozen trained visual Diffusion Policy actually executes from normal reset.",
+    "suffix": "Independent visual tanh Gaussian policy outputs complete7D continuous control actions. PPO updates copied visual encoder, actor and critic.",
+    "initialization": "Existing200successfulcopiedtask demonstrations; inherit vision and supervise independent action readout.",
+    "curriculum_prefix_controls": [
+      160,
+      128,
+      96,
+      64,
+      32,
+      16,
+      0
+    ],
+    "controls_per_episode": 200,
+    "advance_gate": "Fixed final checkpoint reaches at least10/12developmentepisodes; otherwise stop. Report actual handoff state.",
+    "retired_methods": [
+      "candidate-only selection",
+      "residual action refinement",
+      "diffusion denoiser PPO"
+    ]
+  },
+  "evaluation": {
+    "native_success": "Actual object displacement within1cm during final0.5s; original lateral/support constraints.",
+    "comparison": "Separately report new direct BC initializer and direct RL on identical development cases. Historical Diffusion results are not a matched new baseline.",
+    "limitation": "One training seed and twelve reused development cases; no held-out or multi-seed claim.",
+    "truth": "Object state used only for reward/scoring; policies receive two camera histories, EEF states, initial EEF, numeric goal and clock."
+  },
+  "scientific_status": "Implementation and contract validation only; no learning result is published here.",
+  "publication_policy": "Failed experiments and results remain local; never commit or push them. Completed negative findings retained in local research storyboard.",
+  "event_policy": "Register unique deterministic event before finite jobs; no background model polling."
 }
