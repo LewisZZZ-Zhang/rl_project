@@ -1,0 +1,82 @@
+{
+  "source_project": "Force",
+  "source_commit": "111661c85dd03953ea19c611c89f7e733def0b2a",
+  "selection": "Fixed training scene0, goals10,5,20cm; saved completed successful teacher demonstrations",
+  "demonstrations": [
+    {
+      "frames": 201,
+      "fps": 20,
+      "duration_s": 10.05,
+      "goal_cm": 10,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.0019224239430046164,
+        "achieved_distance_m": 0.0980775760569954,
+        "lateral_error_m": 0.0007292648023469973
+      },
+      "kind": "saved privileged teacher training demonstration; not learned SFT or RL rollout",
+      "presentation": "Saved128px camera frames enlarged for viewing; actual frame sequence unchanged.",
+      "source_demo": "train_s000_d10.h5",
+      "video": "media/task-demo-10cm.mp4",
+      "poster": "media/task-demo-10cm-poster.jpg",
+      "media_sha256": {
+        "video": "0a854f64f2bdb1da5f16b91a00282a0812939b65cc3ab3d8d702e7e8f0cdb3d8",
+        "poster": "b0b1c5f77b6fc4f531dc8546fa10f0884a7e3a810b08e18e6cc83df008bf73c9"
+      }
+    },
+    {
+      "frames": 201,
+      "fps": 20,
+      "duration_s": 10.05,
+      "goal_cm": 5,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.0010266553952306878,
+        "achieved_distance_m": 0.04897334460476931,
+        "lateral_error_m": 0.0021925579751583633
+      },
+      "kind": "saved privileged teacher training demonstration; not learned SFT or RL rollout",
+      "presentation": "Saved128px camera frames enlarged for viewing; actual frame sequence unchanged.",
+      "source_demo": "train_s000_d5.h5",
+      "video": "media/task-demo-5cm.mp4",
+      "poster": "media/task-demo-5cm-poster.jpg",
+      "media_sha256": {
+        "video": "b16d7a80cea8b57fc4a2de5980b9cd1f32708cfa3d60faa0c9cb88b0ffd7197a",
+        "poster": "ecd18845e1e83129a2085613ad2efc16e0008edee65199cd1eb64b9e5656b3cc"
+      }
+    },
+    {
+      "frames": 201,
+      "fps": 20,
+      "duration_s": 10.05,
+      "goal_cm": 20,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.0022292229742699276,
+        "achieved_distance_m": 0.1977707770257301,
+        "lateral_error_m": 0.00032514974997110735
+      },
+      "kind": "saved privileged teacher training demonstration; not learned SFT or RL rollout",
+      "presentation": "Saved128px camera frames enlarged for viewing; actual frame sequence unchanged.",
+      "source_demo": "train_s000_d20.h5",
+      "video": "media/task-demo-20cm.mp4",
+      "poster": "media/task-demo-20cm-poster.jpg",
+      "media_sha256": {
+        "video": "72fe62e932debf09c4bdba66ef1f8822418ef0d09e6f52ebd2374a5ccee8374d",
+        "poster": "aeeaa0d7db7f7c253adf16b0ab357a772aa9fd60e3e82c7058ea9f8d5e5b7279"
+      }
+    }
+  ]
+}

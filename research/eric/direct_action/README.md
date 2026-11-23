@@ -1,5 +1,7 @@
 # Frozen SFT prefix, direct action RL suffix
 
+[Watch the task demonstrations](../task_demo/index.html): recorded teacher rollouts for 5, 10 and 20 cm goals.
+
 The horizontal-distance task is copied from Force. The source project is read-only. The copied environment and native success scorer are unchanged. Both policies omit FT sensor input.
 
 A frozen visual Diffusion Policy executes the SFT prefix from the normal task reset. At handoff, an independent goal-conditioned visual policy generates the entire seven-dimensional control action at every step. PPO updates its visual encoder, actor and critic. No diffusion inference occurs after handoff; no candidate restriction, residual correction or denoiser update is involved.
