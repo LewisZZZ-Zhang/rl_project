@@ -7,7 +7,7 @@
 #SBATCH --mem=24G
 #SBATCH --time=04:00:00
 set -eu
-B=/gpfsnyu/home/yl11949/physical-rl/dp-progress-main-v16
+B=/gpfsnyu/home/yl11949/physical-rl/dp-progress-main-v17
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$B/source:$B/upstream/src"
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1

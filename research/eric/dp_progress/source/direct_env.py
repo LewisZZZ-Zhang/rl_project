@@ -31,8 +31,8 @@ class DirectActionEnv:
         sftdevice=next(self.sft.parameters()).device
         self.generator=torch.Generator(device=sftdevice).manual_seed(42000+family*100+int(goal*4))
         self.last_sft_progress=None
-        self.phase='sft'
-        if getattr(self,'frame_callback',None):self.frame_callback(self.ob,0,'sft')
+        self.phase='sft' if self.prefix_steps>0 else 'rl'
+        if getattr(self,'frame_callback',None):self.frame_callback(self.ob,0,self.phase)
         while self.t<self.prefix_steps:
             rgb,eef,initial,g,clock=self.observation()
             with torch.no_grad():chunk=self.sft.act(torch.tensor(rgb[None],device=sftdevice),torch.tensor(eef[None],device=sftdevice),torch.tensor(initial[None],device=sftdevice),torch.tensor([g],device=sftdevice),self.generator)[0,:4].cpu().numpy()
