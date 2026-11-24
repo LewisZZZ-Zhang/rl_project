@@ -58,3 +58,10 @@ PPO smoke v2通过：16交互步、4个完整3步回合、3个实际optimizer st
 继续BC73次更新后仍70%/70%，PPO60%/40%。同VFE对全部轨迹评分：BC平均终点0.6516，PPO0.6413；整体代理目标没有改善，但初态36失败末帧得分高于成功BC，局部奖励排序问题仍在。完整对照见 [报告](results/official_bc_ppo_progress_comparison_v1/REPORT.md)。
 
 下一轮仅改变critic梯度路径：CriticDetachedMlpExtractor对value分支输入detach，actor分支梯度保留。初始参数、actor/value前向逐位一致。人工critic-only一步更新测试中，原共享策略actor最大变化0.01443，新策略变化0；这只证明机制，不证明学习收益。16步PPO smoke通过。正式使用同一官方BC初始化、seed901、4env、20480步、同奖励/学习率/gamma/终端；输出learned_progress_ppo_detached_seed901_v1，最终自动评估相同10初态，并单独评分新候选，复用已冻结的原BC/PPO评分。实际optimizer步数仍记录，因为KL早停可能改变次数。
+
+
+## critic消融结果与后续方向
+
+critic-detached同样20480步完成：曾成功/终点成功60%/60%，比原PPO60%/40%有所恢复，但仍低于BC70%/70%。代理VFE平均终点0.68295高于BC0.65162，尚不能体现真实任务优势。实际108次optimizer更新，不等同于原PPO73次。小样本结果不支持把失败全部归因于优化器，也不证明所有学习奖励无效。
+
+后续优先把“时间进度”与“任务完成度”分开：准备独立训练初态轨迹及盲化原始视觉材料，研究独立完成标签或经验证的模型弱标注；禁止将30..39验证结果回流为奖励训练标签。原生成功仍只作为评估。需记录标签来源、歧义、成本和留出划分，再决定如何修改VFE的targets/输出。此监督阶段尚未实现或启动。

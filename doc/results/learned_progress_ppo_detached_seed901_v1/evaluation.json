@@ -1,0 +1,80 @@
+{
+  "complete": true,
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 103
+    },
+    {
+      "initial_state_id": 31,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 32,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 117
+    },
+    {
+      "initial_state_id": 33,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 34,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 125
+    },
+    {
+      "initial_state_id": 35,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 110
+    },
+    {
+      "initial_state_id": 36,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 121
+    },
+    {
+      "initial_state_id": 37,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 38,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 107
+    },
+    {
+      "initial_state_id": 39,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    }
+  ],
+  "success_rate": 0.6,
+  "endpoint_success_rate": 0.6,
+  "evaluation_only_action_steps": 2500,
+  "gradient_updates": 0,
+  "scope": "Same historical validation initial states as official BC; single-seed exploratory comparison"
+}

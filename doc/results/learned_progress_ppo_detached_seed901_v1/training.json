@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "transitions": 20480,
+  "optimizer_steps": 108,
+  "elapsed_seconds": 170.01642680168152,
+  "completed_episodes": 80,
+  "maximum_telescope_error": 0.0,
+  "final_action_std": [
+    0.09997859597206116,
+    0.09994925558567047,
+    0.10002685338258743,
+    0.09990768134593964,
+    0.09997699409723282,
+    0.0999535396695137,
+    0.09998051822185516
+  ],
+  "frozen_state_rms_count": 5584.0001,
+  "final_model_sha256": "345c79e6aefb58d52a261e5f3384a607196e4954c176f4a955d9d6f53ba00218",
+  "parent_peak_gpu_bytes": 261104128,
+  "offline_online_max_abs_difference": 0.0,
+  "auto_reset_reward_case_passed": true,
+  "vfe_worker": {
+    "calls": 5122,
+    "frames": 20572,
+    "inference_seconds": 61.876850605010986,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "peak_gpu_bytes": 1621455872
+  }
+}

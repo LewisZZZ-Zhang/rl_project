@@ -1,0 +1,153 @@
+{
+  "complete": true,
+  "episodes": [
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 30,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 103,
+      "initial_progress": 0.20678377151489258,
+      "final_progress": 0.7648871541023254,
+      "net_progress": 0.5581033825874329,
+      "max_progress": 0.8017588257789612,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 31,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null,
+      "initial_progress": 0.2080317735671997,
+      "final_progress": 0.5987857580184937,
+      "net_progress": 0.39075398445129395,
+      "max_progress": 0.7950456738471985,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 32,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 117,
+      "initial_progress": 0.21146422624588013,
+      "final_progress": 0.7641808390617371,
+      "net_progress": 0.5527166128158569,
+      "max_progress": 0.7982242107391357,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 33,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null,
+      "initial_progress": 0.21185362339019775,
+      "final_progress": 0.7700461149215698,
+      "net_progress": 0.5581924915313721,
+      "max_progress": 0.7797079086303711,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 34,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 125,
+      "initial_progress": 0.21191400289535522,
+      "final_progress": 0.7817984819412231,
+      "net_progress": 0.5698844790458679,
+      "max_progress": 0.7999985814094543,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 35,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 110,
+      "initial_progress": 0.2065221071243286,
+      "final_progress": 0.5990108847618103,
+      "net_progress": 0.3924887776374817,
+      "max_progress": 0.7992384433746338,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 36,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 121,
+      "initial_progress": 0.21782314777374268,
+      "final_progress": 0.7297569513320923,
+      "net_progress": 0.5119338035583496,
+      "max_progress": 0.8001028895378113,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 37,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null,
+      "initial_progress": 0.2105056643486023,
+      "final_progress": 0.6067488193511963,
+      "net_progress": 0.396243155002594,
+      "max_progress": 0.7911213636398315,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 38,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 107,
+      "initial_progress": 0.2069370150566101,
+      "final_progress": 0.5711779594421387,
+      "net_progress": 0.36424094438552856,
+      "max_progress": 0.799319326877594,
+      "state_replay_bitwise_equal": true
+    },
+    {
+      "kind": "ppo_detached",
+      "initial_state_id": 39,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null,
+      "initial_progress": 0.207741379737854,
+      "final_progress": 0.6431495547294617,
+      "net_progress": 0.43540817499160767,
+      "max_progress": 0.8001203536987305,
+      "state_replay_bitwise_equal": true
+    }
+  ],
+  "frames": 2510,
+  "worker": {
+    "calls": 320,
+    "frames": 2510,
+    "inference_seconds": 5.2398505210876465,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "peak_gpu_bytes": 1621981696
+  },
+  "means": {
+    "ppo_detached": {
+      "final_progress": 0.6829542517662048,
+      "net_progress": 0.4729965806007385,
+      "ever_success": 0.6,
+      "end_success": 0.6
+    }
+  },
+  "protocol_sha256": "7de2334e0c40250d97ed327bdee54461d47dd01da7ae3eb987f4bb10e247b4b0"
+}

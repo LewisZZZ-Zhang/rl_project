@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "ppo_detached": "/home/lewis/projects/RL/rl_project/outputs/learned_progress_ppo_detached_seed901_v1"
+  },
+  "checkpoint_sha256": "07a1a79aa0ca6b1416165c2b1f7af2e9a8b817b6c4809041433d00de98fd7f9b",
+  "source_files": {
+    "ppo_detached/state30": "ec2161844d49ab7b46b1d65b9fbfd2021c87429a5c4fb9951b96ab57d44d6b8a",
+    "ppo_detached/state31": "b6100b54e197efe7a5a5216c6ae1f84d37abe627a5f969d9e626d219d905bb09",
+    "ppo_detached/state32": "00d5d7150e86b21fb91fda2931451784dda17970ae8b2bfcf3e1c0d1c56408b3",
+    "ppo_detached/state33": "97ae5e3cc59e70bc6aadee22019ad90ca4dff81f570adf3d70e73bcca4eae1ba",
+    "ppo_detached/state34": "8bfaa225901ac35866fa322087035a163915d314b72ba8013fb5b620197c3ef9",
+    "ppo_detached/state35": "09047d855a8e751eb7715802ca51230f104da148a0845bacbe2652a7e3347222",
+    "ppo_detached/state36": "e7791d7a48aea8063f19b6b7c66ecd1d3e3f068c48546cd3b2d1324b68d3d33e",
+    "ppo_detached/state37": "0cbabb39ed24632b975cdb54404153ffe91ccda93b9bb2417e808565e7b5987f",
+    "ppo_detached/state38": "a5075f343d1bce53c0bccae639b7983b15b9b352bfd24319fccd9c36b3b90087",
+    "ppo_detached/state39": "5ad026a9381f38febdfa87be88f3a58c2e27da1de286695ce88f8e8df61b71e2"
+  },
+  "selection": "All ten original validation trajectories from each specified fixed final model; no outcome selection",
+  "alignment": "Exact replay of original recorded actions; require bitwise simulator and robot state equality",
+  "simulated_replay_actions": 2500,
+  "reset_settling_actions": 50,
+  "gradient_updates": 0,
+  "source_sha256": "8f63220bf4b06074f9057fbfad26a12b1420d73b35842b1c9aae43fc174d1479"
+}
