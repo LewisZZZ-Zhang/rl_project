@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：batch 64 的 RECAP 基线已完成三轮，拟合明显不足；下一步做 FP32 可训练参数／BF16 前向的精度对照。
+状态：batch 64 的 BF16 基线及 FP32 优化精度对照均完成三轮。MAE 0.2371 → 0.1555；下一轮从 FP32 检查点续到总计六轮，单独检验预算。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -109,3 +109,26 @@ outputs/vfe_bowl_recap_bs64_3ep_seed901_fp32amp/。基线检查点保留。
 不把未运行的候选写成已验证结论。本轮不启动 PPO。
 
 基线可视化视频保留在5090的 outputs/vfe_bowl_recap_bs64_3ep_seed901/demo_videos/，包括 demo_0、demo_25、demo_49。它们是官方训练示范上的预测叠加，不是策略 rollout；仅展示时垂直翻转 OpenGL 图像，模型输入不变。视频不提交 Git，可用 scripts/render_vfe_demo_progress.py 重建。
+
+## 精度对照结果与预算实验
+
+两版均 batch 64、seed 901、50 条示范、3 epoch / 291 updates；单种子诊断。
+
+| 模式 | 训练集 MAE | RMSE | 训练分钟 | 峰值 allocated GB |
+|---|---:|---:|---:|---:|
+| BF16 权重及 Adam 状态 | 0.23706 | 0.27201 | 14.78 | 13.42 |
+| FP32 可训练参数及 Adam，BF16 前向 | 0.15553 | 0.17931 | 15.86 | 17.42 |
+
+MAE 相对改善约 34.4%；这支持优化精度模式影响拟合，但不能将改善完全归因于
+某一种舍入机制，也不代表泛化。新增模式同时使用 autocast，属于一个整体
+优化精度模式对照。评估已验证所有优化器一二阶矩为 FP32；所有 6,208 帧均覆盖。
+
+[精度对照曲线](results/vfe_bowl/bs64_fp32amp_3ep/progress_curves.png)、
+[完整指标](results/vfe_bowl/bs64_fp32amp_3ep/metrics.json)、
+[预测分布](results/vfe_bowl/bs64_fp32amp_3ep/prediction_summary.json)已归档。
+
+下一轮预先固定总训练预算 6 epochs：从 FP32 三轮最终检查点恢复同一
+优化器与 RNG，新增 3 epochs / 291 updates / 18,624 帧曝光，累计
+582 updates / 37,248 帧曝光。保持 loss、lr、batch、数据、视觉预处理和
+精度模式不变。这是同一训练轨迹的预算检查点，不是独立随机种子。
+三轮原检查点保留，六轮输出另存；不挑中间最好分数。

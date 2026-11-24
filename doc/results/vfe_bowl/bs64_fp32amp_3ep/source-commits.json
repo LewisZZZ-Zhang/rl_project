@@ -1,0 +1,7 @@
+{
+  "parent_commit": "08d3f001a4529a734f84ce53429ff36f00f68012",
+  "vfe_commit": "58dff60a030f535899f2e1a0310613bee4fb5520",
+  "batch_size": 64,
+  "epochs": 3,
+  "precision": "fp32_trainable_bf16_autocast"
+}
