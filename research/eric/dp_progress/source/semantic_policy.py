@@ -14,7 +14,7 @@ class ProgressActionPolicy(ActionPolicy):
     def with_signal(self,obs,signal):
         c=self.cache_features(*obs)
         x=torch.cat([c[:,:512],self.proprio(c[:,512:534]),self.goal(c[:,534:]),signal],dim=-1)
-        return torch.distributions.Normal(self.actor(x),self.logstd.clamp(-4,1).exp()),self.critic(x).squeeze(-1)
+        return torch.distributions.Normal(self.actor(x),self.logstd.clamp(-4,1).exp()),self.critic(x.detach()).squeeze(-1)
     def act_signal(self,obs,signal,deterministic=False):
         dist,value=self.with_signal(obs,signal);z=dist.mean if deterministic else dist.sample()
         return z.tanh(),z,self.log_prob(dist,z),value

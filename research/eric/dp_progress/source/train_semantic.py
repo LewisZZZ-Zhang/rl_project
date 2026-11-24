@@ -9,6 +9,7 @@ from dataclasses import replace
 from dp_model import VisualDiffusionPolicy
 from semantic_policy import ProgressActionPolicy,progress_signal
 from learned_progress import DemonstrationProgress
+from rollout_video import RolloutVideo
 from direct_env import DirectActionEnv
 from forcevla_distance.environment import make_distance_env
 from forcevla_distance.protocol import DistanceEpisode
@@ -56,6 +57,8 @@ with torch.no_grad():
 if not progress_checkpoint.exists():torch.save(dict(model=snapshot(progress),supervision='successfuldemonstrationorderandendpoints; no metricfraction/no querytimepercent',training_episodes=200),progress_checkpoint)
 del cache,x,optim,params
 init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy'];policy=ProgressActionPolicy(sft,init).to(D);del init
+if (ROOT/'assets/resume-policy.pt').exists():
+ resume=torch.load(ROOT/'assets/resume-policy.pt',map_location='cpu',weights_only=False);policy.load_state_dict(resume['policy']);del resume
 env=DirectActionEnv(sft);env.prefix_steps=160
 last_progress=None;current_signal=None;vfe_calls=0;observed_progress=[]
 
@@ -75,12 +78,16 @@ def evaluate(prefix):
  rows=[]
  for family in range(3):
   for goal in [5.,10.,15.,20.]:
+   video=RolloutVideo(O/f'rollout-{family}-{goal:g}cm.mp4',goal) if (family,goal) in [(0,5.),(2,10.)] else None
+   env.frame_callback=video.write if video else None
    ob,s=reset(family,goal,'development');predictions=[]
    while True:
     predictions.append(dict(step=env.t,semantic_progress=last_progress))
     with torch.no_grad():a,_,_,_=policy.act_signal(batch([ob]),s,True)
     ob,_,done,metric=env.step(a[0].cpu().numpy());s=observe_signal(ob)
     if done:break
+   env.frame_callback=None
+   if video:video.close()
    row=dict(family=family,goal=goal,metrics=metric);rows.append(row)
    save(f'eval-prefix{prefix}-{family}-{goal}.json',dict(**row,semantic_progress=predictions,trace=env.trace,time=env.time,block_position=np.array(env.positions).tolist(),sft_calls_after_handoff=env.sft_calls-env.calls_at_handoff))
  return dict(prefix=prefix,successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
@@ -116,5 +123,5 @@ for prefix in [160,128,96,64,32,16,0]:
   if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='existingDiffusionvisualencoder + trainedsharedreferenceconditionedordinalprogress + directfullactionPPO',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Onepushingtaskfamily, sharedarchitecturewithlanguageandreference; crossskillgeneralitynotyetdemonstrated. Weakordinalstageprogress isnotcalibratedsemanticcompletionpercentage. Progress5Hz/actions20Hz. Native reward/scorer unchanged.'))
+save('result.json',dict(status='completed',method='continued mainmodel directactionPPO; critichead gradients detachedfromactorfeatures; existingsharedprogress frozen',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Onepushingtaskfamily, sharedarchitecturewithlanguageandreference; crossskillgeneralitynotyetdemonstrated. Weakordinalstageprogress isnotcalibratedsemanticcompletionpercentage. Progress5Hz/actions20Hz. Native reward/scorer unchanged.'))
 env.close()

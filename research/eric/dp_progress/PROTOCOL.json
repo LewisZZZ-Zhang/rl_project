@@ -16,5 +16,7 @@
   "efficiency": "Reusecachedvisualfeatures; GPUtraining; referencesencodedonce; nopreflighttestjobs, nohashing, no mechanicalsafetychecks",
   "cloud": "ShanghaiHPC ps147/gpu singleGPU; no modelsonPC",
   "progress_optimization": "Perfeaturestandardization fittedonexistingcachedtrainfeatures; LayerNormquery/referenceprojection; ordinalmargin.05 onprogressprobabilities; softendpointtargets.05/.95. Same sharedmodel, no distancefractions/timepercent.",
-  "runtime": "FullNVIDIAdriverlibrarybindingsforEGL; canreusecompleteprogresscheckpointforrender-onlyrepair. Allmodelscloudonly."
+  "runtime": "FullNVIDIAdriverlibrarybindingsforEGL; canreusecompleteprogresscheckpointforrender-onlyrepair. Allmodelscloudonly.",
+  "continuation": "Optionalassets/resume-policy.pt loads priorfinalmainpolicy; criticheadvaluegradientsdetachedfromactorfeaturestack. Newoptimizer; retainsharedprogresscheckpoint. Original actionspace/reward/scorer unchanged.",
+  "media": "Two fixedcases recordimagesalreadyrenderedduringnormalfinalevaluation, noextrastepsoradditionalpolicyrollouts; SFT/RLphaseslabelled."
 }
