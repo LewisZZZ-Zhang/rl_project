@@ -17,18 +17,26 @@ def write(path,obj):path.write_text(json.dumps(obj,indent=2)+'\n')
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    global SOURCES
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--source',action='append',nargs=2,metavar=('LABEL','DIRECTORY'))
+    a=p.parse_args()
+    if a.source:
+        assert len({label for label,_ in a.source})==len(a.source)
+        SOURCES={label:(ROOT/Path(directory)).resolve() for label,directory in a.source}
     a.output.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     protocol=dict(sources={k:str(v) for k,v in SOURCES.items()},checkpoint_sha256=sha(CHECKPOINT),
         source_files={f'{kind}/state{sid}':sha(path/'evaluation'/f'state{sid}.npz') for kind,path in SOURCES.items() for sid in range(30,40)},
-        selection='All ten original validation trajectories from each fixed final model; no outcome selection',
+        selection='All ten original validation trajectories from each specified fixed final model; no outcome selection',
         alignment='Exact replay of original recorded actions; require bitwise simulator and robot state equality',
-        simulated_replay_actions=5000,reset_settling_actions=100,gradient_updates=0,source_sha256=sha(__file__))
+        simulated_replay_actions=2500*len(SOURCES),reset_settling_actions=50*len(SOURCES),gradient_updates=0,source_sha256=sha(__file__))
     write(a.output/'protocol.json',protocol)
-    client=FrozenVFEClient(a.output/'vfe_worker.log');vision=SharedRLVision();rows=[];summaries=[]
+    client=FrozenVFEClient(a.output/'vfe_worker.log');assert client.ready['checkpoint_sha256']==protocol['checkpoint_sha256']
+    vision=SharedRLVision();rows=[];summaries=[]
     try:
       for kind,path in SOURCES.items():
         source=json.loads((path/'evaluation/summary.json').read_text());assert source['complete']
+        assert [r['initial_state_id'] for r in source['episodes']]==list(range(30,40))
         env=Native224LadderEnv('place_bowl','validation',250,True)
         try:
           for episode in source['episodes']:
@@ -55,10 +63,10 @@ def main():
       worker=client.close();client=None
     finally:
       if client is not None:client.close()
-    assert len(rows)==5020 and worker['checkpoint_unchanged']
+    assert len(rows)==2510*len(SOURCES) and worker['checkpoint_unchanged']
     with (a.output/'predictions.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
-    write(a.output/'summary.json',dict(complete=True,episodes=summaries,frames=5020,worker=worker,
+    write(a.output/'summary.json',dict(complete=True,episodes=summaries,frames=len(rows),worker=worker,
         means={kind:dict(final_progress=float(np.mean([r['final_progress'] for r in summaries if r['kind']==kind])),
             net_progress=float(np.mean([r['net_progress'] for r in summaries if r['kind']==kind])),
             ever_success=float(np.mean([r['ever_success'] for r in summaries if r['kind']==kind])),

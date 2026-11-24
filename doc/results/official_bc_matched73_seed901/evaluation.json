@@ -1,0 +1,82 @@
+{
+  "complete": true,
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 97
+    },
+    {
+      "initial_state_id": 31,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 32,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 112
+    },
+    {
+      "initial_state_id": 33,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 34,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 121
+    },
+    {
+      "initial_state_id": 35,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 109
+    },
+    {
+      "initial_state_id": 36,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 122
+    },
+    {
+      "initial_state_id": 37,
+      "steps": 250,
+      "ever_success": false,
+      "end_success": false,
+      "first_success": null
+    },
+    {
+      "initial_state_id": 38,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 109
+    },
+    {
+      "initial_state_id": 39,
+      "steps": 250,
+      "ever_success": true,
+      "end_success": true,
+      "first_success": 109
+    }
+  ],
+  "success_rate": 0.7,
+  "evaluation_only_action_steps": 2500,
+  "ppo_training_transitions": 0,
+  "gradient_updates": 0,
+  "evaluation_script_sha256": "0666bcf41e6d6795fae6a44cc506ce0f94b42d414610cac0a1e2f952ce12d889",
+  "endpoint_success_rate": 0.7,
+  "scope": "Historical validation initial states30..39; fixed final model, not untouched final test"
+}

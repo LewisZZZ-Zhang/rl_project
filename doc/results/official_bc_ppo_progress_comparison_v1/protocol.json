@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "bc": "/home/lewis/projects/RL/rl_project/outputs/official_bc_shared_rl224_seed901",
+    "ppo": "/home/lewis/projects/RL/rl_project/outputs/learned_progress_ppo_seed901_v1"
+  },
+  "checkpoint_sha256": "07a1a79aa0ca6b1416165c2b1f7af2e9a8b817b6c4809041433d00de98fd7f9b",
+  "source_files": {
+    "bc/state30": "58d844de8c935fccc90af70bc304d3902eb70735953732a72d375be89c76152b",
+    "bc/state31": "59d7e56b4aed1dd0cff75f3ecf19922619b3b718ce07194ae95d5a16eb511482",
+    "bc/state32": "59ce9077fade21e7aee86908bfd3e29f26cafb1f2c7ec68a54f88afc5946fbe6",
+    "bc/state33": "d0ce15d5133d2030363b748d12268ad8a74aeff5f1dc26c13efc941bc7fd9996",
+    "bc/state34": "a15d23daaee271066462736354fac958e8ee334d89b64248d669074a0a3fbee0",
+    "bc/state35": "116c06305b7b5586f76867c87084d5342e4dee96dbde60466859db381e3035b3",
+    "bc/state36": "47752a956b1d8afcca5290a503513fe47c5e19d9e7fe3108949a084171b2cc43",
+    "bc/state37": "60a35f085020123788f2e8db6d7e2688ad5a41ec06642cfd0fef834a77756ada",
+    "bc/state38": "5b41099bccab5bf4c9e6c3dc6686f2acaacb0dc1ec03fb848d9909a29b7795b4",
+    "bc/state39": "b3c1189cbf0b194df2c988790b62af17ed455159dd29d38d03e817bc842bac93",
+    "ppo/state30": "1ff73642feb38281fa159d96e5c52898f11945b19ce70920b5d92ed4ea867792",
+    "ppo/state31": "e6385a0177c0891a540565d97d6524e03cb9e077ef8f60303afccf99dfd9f8ff",
+    "ppo/state32": "6c77804d13fbd2b9f39b13a52240d1b95e7d2925a3c0e57812a48469c9d36192",
+    "ppo/state33": "fa9ee9c127d604556c9443cf4b24c2a2c740e78f0ca64c8eded2ae207b788f75",
+    "ppo/state34": "0467d05277e8ee814caf84ab80bd4232298a0695c6e12c4b05ccc2b98b094712",
+    "ppo/state35": "0c79638a5eeb6ddf97ab39cb5667f32584d78660453b676c4588c92c980bcff0",
+    "ppo/state36": "ec4bd757585a444507388477e091c8abf4ebd773975ed2f308e384ccb91cd504",
+    "ppo/state37": "ca835d6cdc9d401d9d978f27fddcd6084bdcd34e5aa7e0f516eb6ace37f56f23",
+    "ppo/state38": "b0e2b78a17e69ccd9262546fce53cfa83dc33cadeeb4eef8bb0b17574215afa6",
+    "ppo/state39": "b1da2d17dbc369f758aa14962371694f6883146b844c3e91549fca1b12b2ed7f"
+  },
+  "selection": "All ten original validation trajectories from each fixed final model; no outcome selection",
+  "alignment": "Exact replay of original recorded actions; require bitwise simulator and robot state equality",
+  "simulated_replay_actions": 5000,
+  "reset_settling_actions": 100,
+  "gradient_updates": 0,
+  "source_sha256": "5213473bb7fd27d116ced17f198f3eab0b7d947ca0dcc9b06247e294b2c547ff"
+}

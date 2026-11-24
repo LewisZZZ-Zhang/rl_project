@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "extra_optimizer_steps": 73,
+  "prior_bc_steps": 10000,
+  "extra_demo_exposures": 18688,
+  "ppo_transitions": 0,
+  "training_seconds": 0.2456369400024414,
+  "first_sampled_batch_nll": -9.660813331604004,
+  "last_sampled_batch_nll": -9.67973518371582,
+  "critic_heads_unchanged": true,
+  "state_rms_count": 5584.0001,
+  "model_sha256": "205a1e6095f57b423334054f5717504d418393ba4c6a1e15680c03248007dfa2",
+  "norm_sha256": "585d2b0a6f9279566f1c431c6af1b5d0a8462fbf81d1e55344a80f412a1226ed"
+}

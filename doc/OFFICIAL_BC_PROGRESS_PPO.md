@@ -51,3 +51,10 @@ PPO smoke v2通过：16交互步、4个完整3步回合、3个实际optimizer st
 后续若优化问题仍是主要证据，考虑隔离critic梯度对共享策略视觉投影的影响，作为单独消融；不得将这一假设写成已证实原因。
 
 初态40..49未做策略评估；尚未证明这些初态与官方训练示范的初始布局严格不重合，因此不宣称严格初态隔离的最终测试。
+
+
+## 对照结果与critic消融预注册
+
+继续BC73次更新后仍70%/70%，PPO60%/40%。同VFE对全部轨迹评分：BC平均终点0.6516，PPO0.6413；整体代理目标没有改善，但初态36失败末帧得分高于成功BC，局部奖励排序问题仍在。完整对照见 [报告](results/official_bc_ppo_progress_comparison_v1/REPORT.md)。
+
+下一轮仅改变critic梯度路径：CriticDetachedMlpExtractor对value分支输入detach，actor分支梯度保留。初始参数、actor/value前向逐位一致。人工critic-only一步更新测试中，原共享策略actor最大变化0.01443，新策略变化0；这只证明机制，不证明学习收益。16步PPO smoke通过。正式使用同一官方BC初始化、seed901、4env、20480步、同奖励/学习率/gamma/终端；输出learned_progress_ppo_detached_seed901_v1，最终自动评估相同10初态，并单独评分新候选，复用已冻结的原BC/PPO评分。实际optimizer步数仍记录，因为KL早停可能改变次数。

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "initial_parameters_identical": true,
+  "initial_actor_and_value_outputs_bitwise_equal": true,
+  "actor_feature_gradients_preserved": 55817.57612705231,
+  "shared_critic_feature_gradient_l1": 15578.48017168045,
+  "shared_actor_change_after_critic_only_step": 0.014427155256271362,
+  "detached_critic_feature_gradient_l1": 0,
+  "detached_actor_change_after_critic_only_step": 0.0,
+  "source_sha256": "b9e682b49dc82b76c7c4a12011a42928ce0f0d98ab36e3a3ee87c4edbe10e74e",
+  "policy_sha256": "1243e8dcfc4b80d51ffbdfa541d7978d9c03e82e9eb49ea0da3792395b774af6",
+  "limitation": "Mechanistic gradient test only; not evidence of improved PPO learning"
+}
