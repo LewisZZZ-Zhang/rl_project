@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "batch_size": 64,
+  "steps": 2,
+  "visual_encoder_calls": 0,
+  "projector_updated": true,
+  "vision_gradients_absent": true,
+  "optimizer_moments": "float32",
+  "peak_gpu_bytes": 7085274624,
+  "training_seconds": 2.999168634414673,
+  "independent_legacy_encoder_features_bitwise_equal": true,
+  "legacy_policy_actions_bitwise_equal": true,
+  "checked_frames": 8
+}

@@ -1,7 +1,7 @@
 # 以现有 RL 为基准统一 VFE 视觉输入
 
-用户确认：以 RL 为基础，保留已有 RL 实验的视觉配置。本文是后续实现协议，尚未完成 VFE 适配或重训。
-长期 AutoResearch 当前暂停；本次只更新方案，不自动启动新的训练。
+用户确认：以 RL 为基础，保留已有 RL 实验的视觉配置。共享视觉适配与短程工程验证已完成，正式训练结果另行记录。
+用户已恢复 AutoResearch，继续执行本方案。
 
 ## 固定公共视觉接口
 
@@ -44,3 +44,27 @@
 
 当前已经启动的旧视觉 rollout 诊断属于 SO400M/384 VFE 的历史诊断，
 不能标为本统一方案的结果；不改写其预注册协议、来源或成绩。
+
+## 实施更新：帧对齐与工程验证
+
+官方 create_dataset.py 在 env.step(action) 后收集图像和 proprio，但保存 states[valid_index]；
+对 demo_0、demo_25 的原始128渲染检查也显示 states[t+1] 通常更接近 obs[t]，仍非逐位相同。
+因此不把旧 obs[t] 与恢复的 states[t] 混合，也不靠末帧重复来补齐移位。
+新数据逐帧恢复原始 states[t]，同时生成原生224正立图像和8维 state；
+保留每条轨迹的长度、顺序、demo ID 与线性相对时间标签。
+这是同一批示范的 stored-state 重观察，不能声称与旧版 HDF5 图像同一时刻或仅替换视觉 backbone。
+末端原生成功仅用于诊断记录，不用于过滤或训练标签。
+
+工程验证已通过：8帧共享tokens池化特征和旧策略确定性动作逐位一致；
+batch64 两步训练中视觉调用为0、视觉梯度为空、投影层有更新、Adam moments为FP32。
+峰值allocated显存约6.60GiB（仅两步工程检查，不是正式训练峰值）。
+使用原RL环境生成特征缓存，训练时VFE直接读取这些冻结tokens，从而消除两套transformers版本的编码差异。
+VFE仍保留自己的Gemma与预测头；没有将RL与VFE强行变成同一个模型。
+
+正式运行：
+- 缓存及原生224衍生HDF5：`outputs/vfe_shared_rl224_v1`。
+- 模型及五条测试曲线：`outputs/vfe_bowl_shared_rl224_bs64_3ep_seed901`。
+- 固定5584训练帧、624测试帧、batch64、3epochs、264updates，最后不足64的batch不补帧。
+- 复用VFE的 gaussian_soft_ce_huber，FP32 trainable/Adam moments + BF16 forward。
+- 每个epoch覆盖训练帧恰好一次，epoch3之后才评估5条测试示范，不按测试结果选checkpoint。
+- 较上一轮同时改变编码器、图像分辨率/方向与原始帧观察时序，结果属于适配实验，不能解读为单变量视觉消融。
