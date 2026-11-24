@@ -40,6 +40,8 @@ def main():
     SMOKE=f"vfe_bowl_recap_bs{args.batch_size}_smoke_seed901"
     steps=3*math.ceil(6208/args.batch_size)
     PREP.mkdir(parents=True,exist_ok=True)
+    logs=PREP/f"bs{args.batch_size}"
+    logs.mkdir(parents=True,exist_ok=True)
     # Never silently overwrite a previous experiment or extend a completed run.
     for name in [SMOKE,RUN]:
         if (ROOT/'outputs'/name).exists():
@@ -54,31 +56,34 @@ def main():
         status('waiting_for_downloads',missing=[n for n in required if not (PREP/n).exists()])
         time.sleep(600)
     status('preflight')
-    launcher=['bash',REPO/'scripts/train_libero_bowl.sh']
-    run(launcher+['--exp-name',SMOKE,'--max-steps','8','--log-every','1'],PREP/'smoke.log')
+    launcher=["bash",REPO/"scripts/train_libero_bowl.sh","--tasks-per-batch",str(args.batch_size)]
+    run(launcher+['--exp-name',SMOKE,'--max-steps','8','--log-every','1'],logs/'smoke.log')
     smoke=ROOT/'outputs'/SMOKE
+    smoke_config=json.loads((smoke/"run_config.json").read_text())
+    if smoke_config["global_batch_size"] != args.batch_size:
+        raise RuntimeError("Preflight used the wrong batch size")
     run([PYTHON,REPO/'scripts/evaluate_libero_fit.py','--checkpoint',smoke/'checkpoints/latest.pt',
-         '--output',smoke/'fit','--max-frames','8'],PREP/'smoke-evaluation.log')
+         '--output',smoke/'fit','--max-frames','8'],logs/'smoke-evaluation.log')
     records=[json.loads(line) for line in (smoke/'metrics.jsonl').read_text().splitlines()]
     measured=[r for r in records if 'samples_per_second' in r]
     if len(measured)<2 or any(not math.isfinite(r['loss']) for r in measured if 'loss' in r):
         raise RuntimeError('Preflight metrics invalid')
     speed=sum(r['samples_per_second'] for r in measured[1:])/len(measured[1:])
-    (PREP/'preflight.json').write_text(json.dumps({'status':'passed','steps':8,
+    (logs/'preflight.json').write_text(json.dumps({'status':'passed','steps':8,
         'samples_per_second':speed,'estimated_train_seconds':18624/speed,
         'peak_allocated_gb':max(r.get('cuda_max_memory_allocated_gb',0) for r in measured)},indent=2)+'\n')
     # Preserve all smoke logs/metrics, discard its weights; formal training starts fresh.
     (smoke/'checkpoints/latest.pt').unlink()
     status('training',run=RUN,epochs=3,steps=steps,batch_size=args.batch_size,estimated_train_seconds=18624/speed)
-    run(launcher,PREP/'train.log')
+    run(launcher+["--exp-name",RUN],logs/"train.log")
     formal=ROOT/'outputs'/RUN
     ends=[json.loads(line) for line in (formal/'metrics.jsonl').read_text().splitlines()
           if json.loads(line).get('event')=='epoch_end']
-    if len(ends)!=3 or ends[-1]['global_step']!=4656:
+    if len(ends)!=3 or ends[-1]['global_step']!=steps:
         raise RuntimeError(f'Unexpected epoch coverage: {ends}')
     status('evaluating_training_fit',run=RUN)
     run([PYTHON,REPO/'scripts/evaluate_libero_fit.py','--checkpoint',formal/'checkpoints/latest.pt',
-         '--output',formal/'fit'],PREP/'fit.log')
+         '--output',formal/'fit'],logs/'fit.log')
     fit=json.loads((formal/'fit/metrics.json').read_text())
     if fit['frames']!=6208 or fit['demos']!=50:
         raise RuntimeError('Evaluation did not cover all training frames')

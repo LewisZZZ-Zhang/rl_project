@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：权重、数据和环境已准备完成；batch 32 短预检通过，准备重新开始正式训练。
+状态：5090 已恢复连接；batch 32 中断、未完成三轮。按用户要求从预训练权重重新训练 batch 64。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -15,9 +15,9 @@ EEF 世界坐标 xyz、axis-angle xyz、两指 qpos。没有动作、物体真�
 HF processor resize 到 384；以后接 PPO 时也必须 render 128 再走同样处理。
 本轮不启动 PPO，也不修改已有 RL 奖励。
 
-训练参数：batch 32、3 个完整 epoch、每 epoch 无放回访问全部帧、seed 901、
+训练参数：batch 64、3 个完整 epoch、每 epoch 无放回访问全部帧、seed 901、
 lr 1e-5、weight decay 1e-4、gradient clip 1、BF16、gradient checkpointing。
-预计 194 updates/epoch，合计 582 updates / 18,624 frame exposures。
+预计 97 updates/epoch，合计 291 updates / 18,624 frame exposures。
 先独立做 8 次更新预检并验证 checkpoint 可重新加载，正式训练重新初始化。
 
 环境 `.runtime/envs/vfe-recap-5090` 为独立 Python 包覆盖层，复用底层 Conda
@@ -28,12 +28,12 @@ lr 1e-5、weight decay 1e-4、gradient clip 1、BF16、gradient checkpointing。
 
 5090 上的入口与产物：
 
-- 工作流：`python3 scripts/run_libero_vfe_workflow.py --batch-size 32`
+- 工作流：`python3 scripts/run_libero_vfe_workflow.py --batch-size 64`
 - 完整协议：`third_party/IC-VFE/LIBERO_RECAP.md`
 - 数据配置：`third_party/IC-VFE/configs/libero_bowl_data.json`
 - 模型配置：`third_party/IC-VFE/configs/libero_bowl_recap.json`
 - 状态与日志：`outputs/vfe_recap_bowl/preparation/`
-- 正式结果：`outputs/vfe_bowl_recap_bs32_3ep_seed901/`
+- 正式结果：`outputs/vfe_bowl_recap_bs64_3ep_seed901/`
 - 权重：该结果目录下 `checkpoints/latest.pt`，每 epoch 原子替换。
 - 拟合：`fit/metrics.json`、`fit/predictions.csv`、`fit/progress_curves.png`。
 
@@ -58,3 +58,14 @@ VFE 行为，然后再讨论接 PPO。不会用同一个 VFE 分数作为最终�
 原 batch 4 稳态约 17.8 帧/秒、峰值 allocated 4.57 GB。以上是短时吞吐测量，
 不是模型质量对照。batch 32 的正式运行重新初始化，lr 保持 1e-5、总数据
 曝光保持 18,624 帧，更新次数由 4,656 降至 582。
+
+## 5090 恢复与 batch 64
+
+2026-11-24 恢复连接后，batch 32 已无训练进程；最后记录 global step 200，
+只完成第 1 个 epoch，检查点为 step 194。主机启动时间为当日 15:36:59，
+保留所有 batch 32 日志和检查点，不将其称为完成的三轮对照。
+
+按用户要求单独运行 batch 64，保持三轮、lr 1e-5 和 seed 901。修复工作流
+中未向训练命令传入 batch 参数、正式输出名和完成检查沿用 4656 步的问题；
+新增 batch 32/64 工作流回归测试。预检校验训练实际使用的 global batch。
+日志分目录保存到 `outputs/vfe_recap_bowl/preparation/bs64/`。
