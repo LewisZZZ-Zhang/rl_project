@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "transitions": 16,
+  "optimizer_steps": 3,
+  "elapsed_seconds": 0.6517860889434814,
+  "completed_episodes": 4,
+  "maximum_telescope_error": 0.0,
+  "frozen_state_rms_count": 5584.0001,
+  "final_model_sha256": "3e9a6dd41f90716e20e38993857599c44acf036b4a642e1c4ec09b2eeeb935c5",
+  "parent_peak_gpu_bytes": 255762944,
+  "offline_online_max_abs_difference": 0.0,
+  "auto_reset_reward_case_passed": true,
+  "reset_and_step_observations_bitwise_equal": true,
+  "fixed_terminal_semantics_passed": true,
+  "vfe_worker": {
+    "calls": 10,
+    "frames": 30,
+    "inference_seconds": 0.2615797519683838,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "peak_gpu_bytes": 1621455872
+  }
+}

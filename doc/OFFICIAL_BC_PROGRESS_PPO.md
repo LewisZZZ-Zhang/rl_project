@@ -33,3 +33,12 @@ BC动作拟合与任务成功分别报告。
 奖励telescope、终端bootstrap、每环境独立prev_progress、auto-reset与terminal_observation均正确。
 RL视觉使用固定旧环境版本，VFE/Gemma运行在已有独立环境；若分进程推理，验证结果与离线VFE一致。
 训练开始后使用sleep1800检查；视频保存在outputs，不入Git。
+
+
+## 执行更新
+
+官方BC完成：固定10000更新，7/10验证成功；测试动作MSE0.03145。见 [BC报告](results/official_bc_shared_rl224_seed901/REPORT.md)。
+
+PPO smoke v2通过：16交互步、4个完整3步回合、3个实际optimizer step；在线离线VFE误差0，奖励telescope误差0，RMS计数5584.0001未变。原生成功/几何诊断查询会触发训练wrapper断言。初始化使用等价状态刷新序列绕开上游set_init_state隐藏的成功查询，独立对照确认重置与步进的完整状态和图像逐位一致。v1失败保留为工程记录。
+
+正式pilot输出outputs/learned_progress_ppo_seed901_v1；固定20,480步、4env、gamma1。另保存10,240步pre-update快照，仅作可视化，不用于模型选择。VFE推理在独立固定环境中通过私有继承管道完成，不更换旧RL的视觉库版本。训练日志保存KL、损失与最终动作标准差。完成后自动评估同样10初态并保存视频。

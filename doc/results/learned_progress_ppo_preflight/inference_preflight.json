@@ -1,0 +1,6 @@
+{
+  "offline_online_max_abs_difference": 0.0,
+  "auto_reset_reward_case_passed": true,
+  "reset_and_step_observations_bitwise_equal": true,
+  "fixed_terminal_semantics_passed": true
+}

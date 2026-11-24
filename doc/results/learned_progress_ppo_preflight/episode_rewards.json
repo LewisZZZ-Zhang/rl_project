@@ -1,0 +1,34 @@
+[
+  {
+    "environment": 0,
+    "length": 3,
+    "initial_progress": 0.21184056997299194,
+    "final_progress": 0.20934343338012695,
+    "signed_return": -0.0024971365928649902,
+    "telescope_error": 0.0
+  },
+  {
+    "environment": 1,
+    "length": 3,
+    "initial_progress": 0.21431350708007812,
+    "final_progress": 0.22521048784255981,
+    "signed_return": 0.01089698076248169,
+    "telescope_error": 0.0
+  },
+  {
+    "environment": 0,
+    "length": 3,
+    "initial_progress": 0.20909708738327026,
+    "final_progress": 0.2170696258544922,
+    "signed_return": 0.007972538471221924,
+    "telescope_error": 0.0
+  },
+  {
+    "environment": 1,
+    "length": 3,
+    "initial_progress": 0.2070329785346985,
+    "final_progress": 0.2104395627975464,
+    "signed_return": 0.0034065842628479004,
+    "telescope_error": 0.0
+  }
+]

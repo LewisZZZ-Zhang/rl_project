@@ -1,0 +1,186 @@
+"""Small PPO pilot: frozen VFE signed progress, official BC initialization."""
+import argparse
+import copy
+import csv
+from functools import partial
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+import numpy as np
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.logger import configure
+from stable_baselines3.common.vec_env import SubprocVecEnv,DummyVecEnv,VecNormalize
+from rl_project.paths import ROOT
+from rl_project.frozen_bc_inputs import Raw224SpaceEnv,sha,make_encoder
+from rl_project.learned_progress_env import FixedHorizonProgressEnv,FrozenVFEClient,SharedProgressVecEnv,CHECKPOINT,progress_transition
+
+INITIAL=ROOT/'outputs/official_bc_shared_rl224_seed901'
+
+
+def write(path,data):path.write_text(json.dumps(data,indent=2)+'\n')
+
+
+def parity(client):
+    directory=ROOT/'outputs/vfe_shared_rl224_diagnostics_v2'
+    data=torch.load(directory/'ppo_state30.pt',map_location='cpu',weights_only=True,mmap=True)
+    expected=[float(x['predicted_progress']) for x in csv.DictReader((directory/'evaluation/predictions.csv').open()) if x['episode']=='ppo_state30'][:8]
+    actual=client.predict(data['tokens'][:8],data['state'][:8].numpy())
+    error=float(np.max(np.abs(actual-np.asarray(expected))))
+    if error>1e-6:raise ValueError(f'Online worker and fixed offline VFE differ: {error}')
+    # A terminal observation must take precedence over an auto-reset observation.
+    reward,new,ending=progress_transition(np.array([.2,.4],np.float32),np.array([.1,.5],np.float32),
+        np.array([True,False]),{0:np.float32(.8)})
+    assert np.allclose(reward,[.6,.1]) and np.allclose(new,[.1,.5]) and np.allclose(ending,[.8,.5])
+    return dict(offline_online_max_abs_difference=error,auto_reset_reward_case_passed=True)
+
+
+def reset_parity():
+    from rl_project.siglip_resolution import Native224LadderEnv
+    reference=Native224LadderEnv('place_bowl','train',3,True)
+    candidate=FixedHorizonProgressEnv(horizon=3)
+    try:
+        old,_=reference.reset(seed=991,options={'initial_state_id':0})
+        new,_=candidate.reset(seed=991,options={'initial_state_id':0})
+        for index in range(4):
+            assert all(np.array_equal(old[k],new[k]) for k in old)
+            assert np.array_equal(reference.native.sim.get_state().flatten(),candidate.native.sim.get_state().flatten())
+            if index==3:break
+            old,*_=reference.step(np.zeros(7,np.float32))
+            new,reward,terminated,truncated,info=candidate.step(np.zeros(7,np.float32))
+            assert reward==0 and terminated==(index==2) and not truncated and info=={}
+        return dict(reset_and_step_observations_bitwise_equal=True,fixed_terminal_semantics_passed=True)
+    finally:reference.close();candidate.close()
+
+
+class Checkpoints(BaseCallback):
+    def __init__(self,out,environment,optimizer_steps):
+        super().__init__();self.out=out;self.environment=environment;self.optimizer_steps=optimizer_steps
+
+    def _on_step(self):
+        if self.num_timesteps==10240:
+            self.model.save(self.out/'step10240_preupdate.zip')
+            write(self.out/'step10240_metadata.json',dict(step=10240,timing='Before the update using the just-completed rollout',optimizer_steps=self.optimizer_steps[0]))
+        return True
+
+    def _on_rollout_end(self):
+        row=dict(transitions=self.num_timesteps,completed_episodes=len(self.environment.episodes),
+            optimizer_steps_before_rollout_update=self.optimizer_steps[0],time=time.time())
+        with (self.out/'rollouts.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
+        write(self.out/'episode_rewards.json',self.environment.episodes)
+        print(json.dumps(row),flush=True)
+
+
+def train(out,smoke):
+    out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
+    baseline=json.loads((INITIAL/'training.json').read_text())
+    assert baseline['complete'] and not baseline['engineering_only']
+    assert sha(INITIAL/'bc_model.zip')==baseline['model_sha256'] and sha(INITIAL/'bc_vecnormalize.pkl')==baseline['norm_sha256']
+    config=dict(seed=901,engineering_only=smoke,envs=2 if smoke else 4,horizon=3 if smoke else 250,
+        steps=16 if smoke else 20480,n_steps=4 if smoke else 256,batch_size=4 if smoke else 256,
+        n_epochs=2 if smoke else 10,gamma=1.,gae_lambda=.95,learning_rate=3e-5,target_kl=.02,
+        reward='signed p(next_observation)-p(current_observation), including nonzero terminal progress',
+        terminal='fixed horizon: terminated=True, truncated=False; no bootstrap; no success early stopping',
+        normalization='BC state RMS frozen; VFE receives raw8 state; no reward normalization or clipping',
+        initialization=str(INITIAL.relative_to(ROOT)),initial_model_sha256=baseline['model_sha256'],
+        initial_norm_sha256=baseline['norm_sha256'],vfe_checkpoint_sha256=sha(CHECKPOINT),
+        initial_state_ids=list(range(30)),validation_initial_state_ids=list(range(30,40)),
+        checkpoint_selection='fixed final; intermediate checkpoint for visualization only',
+        script_sha256=sha(__file__),environment_sha256=sha(ROOT/'src/rl_project/learned_progress_env.py'),
+        worker_sha256=sha(ROOT/'scripts/vfe_reward_worker.py'),project_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        limitations=['single-seed exploratory pilot','VFE estimates temporal progress, not calibrated completion',
+            'BC-only comparison does not control extra optimizer work; no claim over matched continued BC yet'])
+    write(out/'protocol.json',config)
+    client=env=raw=reference=None
+    try:
+        client=FrozenVFEClient(out/'vfe_worker.log');assert client.ready['checkpoint_sha256']==config['vfe_checkpoint_sha256']
+        checks=parity(client)
+        if smoke:checks.update(reset_parity())
+        write(out/'inference_preflight.json',checks)
+        raw=SubprocVecEnv([partial(FixedHorizonProgressEnv,horizon=config['horizon']) for _ in range(config['envs'])],start_method='spawn')
+        shaped=SharedProgressVecEnv(raw,client)
+        reference=VecNormalize.load(INITIAL/'bc_vecnormalize.pkl',DummyVecEnv([Raw224SpaceEnv]))
+        env=VecNormalize(shaped,norm_obs_keys=['state'],norm_reward=False,gamma=1.,clip_obs=reference.clip_obs,epsilon=reference.epsilon)
+        env.obs_rms=copy.deepcopy(reference.obs_rms);env.training=False
+        before_count=float(env.obs_rms['state'].count)
+        model=PPO.load(INITIAL/'bc_model.zip',env=env,device='cuda',seed=901,gamma=1.,
+            n_steps=config['n_steps'],batch_size=config['batch_size'],n_epochs=config['n_epochs'],learning_rate=3e-5)
+        assert model.num_timesteps==0 and model._n_updates==0 and not model.policy.optimizer.state
+        assert model.rollout_buffer.gamma==1. and not env.norm_reward and not env.training
+        model.set_logger(configure(str(out/'logs'),['csv','json']))
+        optimizer_steps=[0];original_step=model.policy.optimizer.step
+        def tracked_step(*args,**kwargs):
+            result=original_step(*args,**kwargs);optimizer_steps[0]+=1;return result
+        model.policy.optimizer.step=tracked_step
+        started=time.time()
+        model.learn(total_timesteps=config['steps'],callback=Checkpoints(out,shaped,optimizer_steps),reset_num_timesteps=True)
+        elapsed=time.time()-started
+        model.logger.dump(step=model.num_timesteps)
+        assert model.num_timesteps==config['steps']==shaped.transitions
+        assert float(env.obs_rms['state'].count)==before_count
+        assert shaped.episodes and all(row['length']==config['horizon'] for row in shaped.episodes)
+        model.save(out/'final_model.zip')
+        shutil.copy2(INITIAL/'bc_vecnormalize.pkl',out/'fixed_raw_vecnormalize.pkl')
+        write(out/'episode_rewards.json',shaped.episodes)
+        result=dict(complete=True,engineering_only=smoke,transitions=model.num_timesteps,optimizer_steps=optimizer_steps[0],
+            elapsed_seconds=elapsed,completed_episodes=len(shaped.episodes),maximum_telescope_error=shaped.maximum_telescope_error,
+            final_action_std=model.policy.log_std.detach().exp().cpu().tolist(),
+            frozen_state_rms_count=before_count,final_model_sha256=sha(out/'final_model.zip'),
+            parent_peak_gpu_bytes=torch.cuda.max_memory_allocated(),**checks)
+        env.close();env=None;raw=None
+        result['vfe_worker']=client.close();client=None
+        assert result['vfe_worker']['checkpoint_unchanged'] and result['vfe_worker']['gradient_updates']==0
+        write(out/'training.json',result);print(json.dumps(result),flush=True)
+    finally:
+        for resource in [env if env is not None else raw,reference,client]:
+            if resource is None:continue
+            try:resource.close()
+            except Exception as error:
+                print('Cleanup error:',repr(error),flush=True)
+                for process in getattr(resource,'processes',[]):
+                    if process.is_alive():process.terminate()
+                    process.join(timeout=5)
+
+
+def evaluate(out):
+    import imageio.v2 as imageio
+    from PIL import Image,ImageDraw
+    from rl_project.siglip_resolution import Native224LadderEnv
+    result=json.loads((out/'training.json').read_text());assert result['complete'] and not result['engineering_only']
+    assert sha(out/'final_model.zip')==result['final_model_sha256']
+    target=out/'evaluation';target.mkdir(exist_ok=False);torch.set_num_threads(2)
+    encoder=make_encoder();raw=Native224LadderEnv('place_bowl','validation',250,True)
+    norm=VecNormalize.load(out/'fixed_raw_vecnormalize.pkl',DummyVecEnv([lambda:raw]));norm.training=False;norm.norm_reward=False
+    model=PPO.load(out/'final_model.zip',device='cuda');rows=[]
+    try:
+      for sid in range(30,40):
+        obs,_=raw.reset(seed=10000+sid-30,options={'initial_state_id':sid});actions=[];states=[];success=[];simstates=[]
+        with imageio.get_writer(target/f'state{sid}.mp4',fps=20) as writer:
+          for step in range(251):
+            states.append(obs['state'].copy());simstates.append(raw.native.sim.get_state().flatten().copy());success.append(bool(raw.control.check_success()))
+            canvas=Image.new('RGB',(448,256),'white');draw=ImageDraw.Draw(canvas)
+            draw.text((6,6),f'Learned-progress PPO | state{sid} | step{step} | success {success[-1]}',fill='black')
+            for i,key in enumerate(['agentview','wrist']):canvas.paste(Image.fromarray(obs[key].transpose(1,2,0)),(224*i,32))
+            writer.append_data(np.asarray(canvas))
+            if step==250:break
+            features=encoder.encode_observations(norm.normalize_obs({k:v[None] for k,v in obs.items()}))
+            action=model.predict(features,deterministic=True)[0][0];actions.append(action.copy());raw.control.step(action);obs=raw._observation()
+        np.savez_compressed(target/f'state{sid}.npz',actions=np.stack(actions),state=np.stack(states),simulator_states=np.stack(simstates),success=np.asarray(success))
+        row=dict(initial_state_id=sid,steps=250,ever_success=any(success),end_success=success[-1],first_success=next((i for i,x in enumerate(success) if x),None))
+        rows.append(row);print(json.dumps(row),flush=True)
+    finally:norm.close()
+    assert sha(out/'final_model.zip')==result['final_model_sha256']
+    write(target/'summary.json',dict(complete=True,episodes=rows,success_rate=sum(x['ever_success'] for x in rows)/10,
+        endpoint_success_rate=sum(x['end_success'] for x in rows)/10,evaluation_only_action_steps=2500,
+        gradient_updates=0,scope='Same historical validation initial states as official BC; single-seed exploratory comparison'))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['train','evaluate']);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--smoke',action='store_true')
+    args=parser.parse_args()
+    if args.stage=='train':train(args.output,args.smoke)
+    else:evaluate(args.output)
