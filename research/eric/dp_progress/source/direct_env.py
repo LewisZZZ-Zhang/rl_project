@@ -77,7 +77,13 @@ class DirectActionEnv:
         assert self.sft_calls==self.calls_at_handoff,'Diffusion called after RL handoff'
         error=self.error()
         # Simulator truth supplies reward only; native success scoring unchanged.
-        reward=100.*(self.previous_error-error);self.previous_error=error
+        delta=self.positions[-1]-self.positions[0]
+        along=float(delta@self.scene.axis)
+        lateral=float(np.linalg.norm(delta[:2]-along*self.scene.axis[:2]))
+        # Dense task reward encourages reaching AND staying at the requested
+        # location. Simulator truth is reward-only, never actor/progress input.
+        reward=100.*(self.previous_error-error)-.1*(error/.01)-.05*(lateral/.01)
+        self.previous_error=error
         done=self.t>=200;metric=None
         if done:
             metric=score_episode(self.scene,self.time,self.positions,initial_position=self.positions[0])

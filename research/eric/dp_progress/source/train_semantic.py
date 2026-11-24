@@ -132,8 +132,10 @@ for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
  for update in range(128):
   started=time.monotonic();buf=[]
   for _ in range(512):
-   with torch.no_grad():a,z,log,v=policy.act_signal(batch([ob]),s)
-   nextob,reward,done,metric=env.step(a[0].cpu().numpy());buf.append((ob,s[0].detach(),z[0].detach(),float(log[0]),float(v[0]),reward,done))
+   with torch.no_grad():
+    features=policy.cache_features(*batch([ob]));dist,v=policy.from_cache_signal(features,s)
+    z=dist.sample();a=z.tanh();log=policy.log_prob(dist,z)
+   nextob,reward,done,metric=env.step(a[0].cpu().numpy());buf.append((features[0].detach(),s[0].detach(),z[0].detach(),float(log[0]),float(v[0]),reward,done))
    ob=nextob;s=observe_signal(ob)
    if done:ob,s=reset()
   with torch.no_grad():nv=float(policy.with_signal(batch([ob]),s)[1][0])
@@ -141,22 +143,40 @@ for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
   for i in reversed(range(512)):
    keep=1-float(buf[i][6]);delta=buf[i][5]+.99*nv*keep-buf[i][4];gae=delta+.99*.95*keep*gae;adv[i]=gae;nv=buf[i][4]
   returns=torch.tensor(adv+np.array([b[4] for b in buf],np.float32),device=D);advantages=torch.tensor((adv-adv.mean())/(adv.std()+1e-8),device=D)
+  rollout_features=torch.stack([b[0] for b in buf])
   zs=torch.stack([b[2] for b in buf]);signals=torch.stack([b[1] for b in buf]);oldlogs=torch.tensor([b[3] for b in buf],device=D)
+  accepted_steps=0;rejected_steps=0;post_kl=0.
   stop=False;demo_loss=torch.zeros((),device=D);actor=demo_loss;vl=demo_loss
   for epoch in range(2):
    for ids in torch.randperm(512,device=D).split(32):
-    dist,values=policy.with_signal(batch([buf[int(i)][0] for i in ids]),signals[ids]);logs=policy.log_prob(dist,zs[ids]);diff=logs-oldlogs[ids];ratio=diff.exp();kl=float(((ratio-1)-diff).mean().detach())
+    dist,values=policy.from_cache_signal(rollout_features[ids],signals[ids]);logs=policy.log_prob(dist,zs[ids]);diff=logs-oldlogs[ids];ratio=diff.exp();kl=float(((ratio-1)-diff).mean().detach())
     if kl>.03:stop=True;break
     actor=-torch.minimum(ratio*advantages[ids],ratio.clamp(.8,1.2)*advantages[ids]).mean();vl=(values-returns[ids]).square().mean();demo_ids=torch.randint(len(bc_features),(128,),device=D)
     demo_dist,_=policy.from_cache_signal(bc_features[demo_ids],bc_signals[demo_ids])
     demo_loss=(demo_dist.mean.tanh()-bc_actions[demo_ids]).square().sum(-1).mean()
     loss=actor+.5*vl+demo_loss-.001*dist.entropy().sum(-1).mean()
     if not torch.isfinite(loss):raise RuntimeError('Nonfinite main-model trainingloss')
-    opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(policy.parameters(),.5);opt.step()
+    # Enforce the KL limit after the proposed update; a pre-update early stop
+    # alone permits a single minibatch to leave the trust region.
+    trainable=[p for p in policy.parameters() if p.requires_grad]
+    before=[p.detach().clone() for p in trainable];optimizer_before=copy.deepcopy(opt.state_dict())
+    opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(trainable,.5);opt.step()
+    with torch.no_grad():
+     proposed,_=policy.from_cache_signal(rollout_features,signals)
+     proposed_diff=policy.log_prob(proposed,zs)-oldlogs
+     post_kl=float((proposed_diff.exp()-1-proposed_diff).mean())
+    if not np.isfinite(post_kl) or post_kl>.03:
+     with torch.no_grad():
+      for parameter,old_parameter in zip(trainable,before):parameter.copy_(old_parameter)
+     opt.load_state_dict(optimizer_before)
+     for group in opt.param_groups:group['lr']=max(3e-7,group['lr']*.8)
+     rejected_steps+=1;stop=True;break
+    accepted_steps+=1
+    del before,optimizer_before
    if stop:break
-  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=float(vl.detach())))
+  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,proposed_post_update_KL=post_kl,accepted_optimizer_steps=accepted_steps,rejected_optimizer_steps=rejected_steps,learning_rate=opt.param_groups[0]['lr'],demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=float(vl.detach())))
   if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor restarted from existingBC with joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/reward/scorer unchanged.'))
+save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor restarted from existingBC with joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()
