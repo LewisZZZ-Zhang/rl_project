@@ -82,3 +82,8 @@ SAC 的实际价值是 replay 能反复使用示范、成功和失败；双 Q �
 ## 当前执行：单任务 VFE 预训练
 
 先执行 [放碗 VFE 实验](VFE_BOWL_EXPERIMENT.md)：官方 50 条示范做逐轨迹线性标签，RECAP 双视角配置训 3 个 epoch。本轮只验证 VFE 拟合，不启动 PPO；独立 rollout 验证与奖励接入留到下一阶段。
+
+
+## 2026-11-24：45/5 VFE 后续诊断
+
+下一步按 [冻结 VFE rollout 协议](VFE_ROLLOUT_DIAGNOSTICS.md) 收集并评估 15 条固定时长轨迹。先验证奖励信号，再决定 PPO 实验；当前不更新 VFE 或 PPO。
