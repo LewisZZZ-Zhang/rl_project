@@ -60,7 +60,7 @@ def main():
     run(launcher+['--exp-name',SMOKE,'--max-steps','8','--log-every','1'],logs/'smoke.log')
     smoke=ROOT/'outputs'/SMOKE
     smoke_config=json.loads((smoke/"run_config.json").read_text())
-    if smoke_config["global_batch_size"] != args.batch_size:
+    if smoke_config["distributed"]["global_batch_size"] != args.batch_size:
         raise RuntimeError("Preflight used the wrong batch size")
     run([PYTHON,REPO/'scripts/evaluate_libero_fit.py','--checkpoint',smoke/'checkpoints/latest.pt',
          '--output',smoke/'fit','--max-frames','8'],logs/'smoke-evaluation.log')

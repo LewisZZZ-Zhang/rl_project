@@ -27,7 +27,7 @@ def test_workflow_forwards_batch_and_uses_separate_output(tmp_path, monkeypatch,
             out = tmp_path / 'outputs' / name
             (out / 'checkpoints').mkdir(parents=True)
             (out / 'checkpoints/latest.pt').write_bytes(b'fixture')
-            (out / 'run_config.json').write_text(json.dumps({'global_batch_size': batch}))
+            (out / 'run_config.json').write_text(json.dumps({'distributed': {'global_batch_size': batch}}))
             if '--max-steps' in command:
                 rows = [{'samples_per_second': 20., 'loss': 5., 'cuda_max_memory_allocated_gb': 12.}] * 8
             else:
