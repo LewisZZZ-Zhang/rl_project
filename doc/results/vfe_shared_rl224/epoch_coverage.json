@@ -1,0 +1,26 @@
+[
+  {
+    "epoch": 1,
+    "steps": 88,
+    "epoch_steps": 88,
+    "frames": 5584,
+    "loss": 5.281669459575227,
+    "elapsed_seconds": 44.84464740753174
+  },
+  {
+    "epoch": 2,
+    "steps": 176,
+    "epoch_steps": 88,
+    "frames": 5584,
+    "loss": 4.561575314376962,
+    "elapsed_seconds": 91.29476189613342
+  },
+  {
+    "epoch": 3,
+    "steps": 264,
+    "epoch_steps": 88,
+    "frames": 5584,
+    "loss": 4.129342862733114,
+    "elapsed_seconds": 138.56264352798462
+  }
+]

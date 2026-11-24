@@ -1,0 +1,813 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "episodes": [
+    {
+      "demo": "demo_0",
+      "frames": 116,
+      "cache_sha256": "00f67542193989b926fb3e599956a1fc791f2622959a4cc1daf3b63528088b11",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.014004345388731604,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        116,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_1",
+      "frames": 119,
+      "cache_sha256": "20afe1e11034937850fba1b8995c5956024078b3e4844fc9b772940f30fc2b26",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.03344610337596188,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        119,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_2",
+      "frames": 106,
+      "cache_sha256": "84d9a923d104320ca7599a5bc9c6e87adbfb7cd1f3c3ccd97dbbdec7b49caa3d",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.03249137685918929,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        106,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_3",
+      "frames": 119,
+      "cache_sha256": "6738915ce7ecac9d5ccb2855ee3b7c2b518d862f7ca264c5322f9c46eea91a7c",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.021600682897033867,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        119,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_4",
+      "frames": 140,
+      "cache_sha256": "03093cf1faa5a8e0178eeb4e9f5e352045f4295ae0487aa8736d96e7240cfbc5",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.020102685822428544,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        140,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_5",
+      "frames": 130,
+      "cache_sha256": "8f1ef09afe487a6dd617b6ff6131097f3ae47206bee3e721634f258b3a86c080",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.01990569486418181,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        130,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_6",
+      "frames": 119,
+      "cache_sha256": "e8c7af3d311b2042bb58fef5bb60f6f2f8cd64581b346b08f2209fca9cf0873d",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.018058373569178277,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        119,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_7",
+      "frames": 127,
+      "cache_sha256": "a2b74c7c17e292c066bde204a0d84683fc9f9dda1b61ce21fe176e0ba04ea950",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.025359833843344365,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        127,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_8",
+      "frames": 171,
+      "cache_sha256": "df547430b258fcac3f82e5c58b75f193069418bed2d730fef4e4d2640a3d8484",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.031246955866367054,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        171,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_9",
+      "frames": 134,
+      "cache_sha256": "2e487b274ada951b83de8abe04a18a303e89a1374b304f38e5839918b297a634",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.015231175280345344,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        134,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_10",
+      "frames": 113,
+      "cache_sha256": "3dcc2750462943a59ba3a0d1022ae77201d59f462a33a4e68dd512cc3af5d022",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.027850090851963605,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        113,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_11",
+      "frames": 123,
+      "cache_sha256": "dafdcc120cdfec86a7496162f1cee575287fe37045d6688b2e7ea998c563d57b",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.01623628382904875,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        123,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_12",
+      "frames": 120,
+      "cache_sha256": "598b5c6310c6131002b93909dea0d558353ac749eff5827c7ca2b128d8888389",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.024037366547601996,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        120,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_13",
+      "frames": 126,
+      "cache_sha256": "a76706ea88e21533f59c65d357710cd67e40fe297dbbbe86a8cfda6c8eee047a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02305344893157242,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        126,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_14",
+      "frames": 130,
+      "cache_sha256": "8021b21da7c26249e8abaeb2465209f4eae37388d1b85e7f6c6a43b95509b32a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.026707536400609078,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        130,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_15",
+      "frames": 103,
+      "cache_sha256": "d4257f51095d1e2a1cccc000d8f0c4882ef35ac6e3abaaa5ea20c87f0d1ba1c1",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.016655918239799693,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        103,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_16",
+      "frames": 115,
+      "cache_sha256": "f23a314090a64ee977fd8d7089898b7b6299002194257200a19b6b22b33579bc",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.0231034719705287,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        115,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_17",
+      "frames": 111,
+      "cache_sha256": "ef026a84b37cad2f50452e74a07ee42103e8b55c14497bc2be2edd98606e37c3",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.016344368557911382,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        111,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_18",
+      "frames": 110,
+      "cache_sha256": "b582e538db7889c0cfbe73c0a7f21487924fa5cc9ec4209c270b4dc7ae53c507",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.01843943848437149,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        110,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_19",
+      "frames": 111,
+      "cache_sha256": "ac3fc0eef227fee36ba7bdcef9e9be0ac63c8f8fa48419901843fa8f18213498",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02780190188736535,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        111,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_20",
+      "frames": 117,
+      "cache_sha256": "efde562ed6ee4243a843cca81f5bba71bf2b86297db7c686093cd914380124d7",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02011079653353981,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        117,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_21",
+      "frames": 119,
+      "cache_sha256": "0d934a1b494c77cc93caba99472bd71eed4051dc968f507aa584792e5c4dff66",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.017998714660672543,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        119,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_22",
+      "frames": 139,
+      "cache_sha256": "c5a20921243d869fd02cc06a1c8e2a2e7fc254df18d939d45ba6b41be2544b79",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.014910190776367876,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        139,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_23",
+      "frames": 125,
+      "cache_sha256": "142be95ec4372ce8bd265bc22719b93ef9303cdd9fa8f46e29e92a2c371a28a9",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02783226590100915,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        125,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_24",
+      "frames": 128,
+      "cache_sha256": "14d0b1e9b739a7904e5a7f6c4729c4170bd60bd4f6222a402cc96a5a66c70b9c",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.024088479165944726,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        128,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_25",
+      "frames": 116,
+      "cache_sha256": "5eff21bfd2174539947288b1f8fa93ea82ea87f5d0b98c3ffc52f57bb1decfb9",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.013480376167367275,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        116,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_26",
+      "frames": 126,
+      "cache_sha256": "9654969ba5e5feb2431dda581521d907fdd8d58fcb26bbc20961ab5bf897b4dc",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.027057138149457316,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        126,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_27",
+      "frames": 121,
+      "cache_sha256": "9518489d551a1e6d824005de7bf0af61f740e3a95eb2db0c2c2ed6d5b31ca451",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.018367037497189646,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        121,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_28",
+      "frames": 113,
+      "cache_sha256": "1595d7367f03741fb73cbc9bb1685335b44d4ff82759510c44c3ae393f606b26",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.019180680845141233,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        113,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_29",
+      "frames": 116,
+      "cache_sha256": "dcaae4e0e5f203ca996d221d27f8712d27da06c24ed34d1cc726901badd6bbbc",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.016098487567077324,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        116,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_30",
+      "frames": 137,
+      "cache_sha256": "d3b8dd7aec7766bea704c431f65f784aa3a2a8cf5a8d18713a17b97a37e8bd3a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.018477247189230463,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        137,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_31",
+      "frames": 123,
+      "cache_sha256": "a4ca79a951bc5c1d757598fdab2766bbce09d088ecc7d571411b640abb637c14",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.023723919736975074,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        123,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_32",
+      "frames": 137,
+      "cache_sha256": "68e4d281c36e2e6e8b17d0a22fe735e0fff57cc0a4d380263ce09e24da8d4b1e",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.017411617157606515,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        137,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_33",
+      "frames": 121,
+      "cache_sha256": "2779ba319447b10a33ea0ecfcddb3f9b2501c68ca07bca0f0b0870dbd00836f3",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.019951387075410235,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        121,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_34",
+      "frames": 160,
+      "cache_sha256": "ab919b7b7c1e609632ced58079b7b97805ef9da738116b50cea932c3344d29b1",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.016380019226850173,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        160,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_35",
+      "frames": 125,
+      "cache_sha256": "3e9aad36d6b6dea7eaf6aff55625a9dc08340eac6390e80283ed1c91bff45ca8",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.033981112627775006,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        125,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_36",
+      "frames": 119,
+      "cache_sha256": "29c5345a6cce2cae88bfaee35ccef8843034c375c5ecde91f47f361f73098564",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.015661726248112462,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        119,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_37",
+      "frames": 116,
+      "cache_sha256": "8a4a633fde7ba67d9874be9779a5023b00d94367c102cd3365344c7022d83319",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.023342601392885375,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        116,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_38",
+      "frames": 128,
+      "cache_sha256": "9144da3ce0a6c7b632ed1f551c2429333639730c258cc15ba593154b10064e65",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02593190546839233,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        128,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_39",
+      "frames": 149,
+      "cache_sha256": "503388c0435ade1fb06c329600cde60c9309e5a9006dbf3706d664eaef29f96f",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.032975008100681436,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        149,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_40",
+      "frames": 121,
+      "cache_sha256": "82c2756deba019ce759c82782b54d6249b8f3c06638809da65d108c14b08471a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.014251418273531602,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        121,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_41",
+      "frames": 121,
+      "cache_sha256": "669e63b55b06a2b9df4e934215296b0bd7b13ed27a1a9a19f15abe68d1847b7f",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.016788097328337664,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        121,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_42",
+      "frames": 123,
+      "cache_sha256": "49b371a6872220a08e8741e1c1c439abaae31cb8208d6fb2ffb68ab96f0b292a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.025702394707709186,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        123,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_43",
+      "frames": 128,
+      "cache_sha256": "18a101b6a05554249b43ac44aeef00de2ad63d06a50eb5cec3cff7053ff3d950",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.023007284213554583,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        128,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_44",
+      "frames": 135,
+      "cache_sha256": "dca4a51ec319d6ddf613ff00559bb3e1209ea809be3e5f83451db1918b85e5c7",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.023728515643499898,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        135,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_45",
+      "frames": 129,
+      "cache_sha256": "e22933e1b466a21f92a24a9aa5a7098b2058b2ac434cae8ec9bda315ed50600d",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.03003820890374939,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        129,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_46",
+      "frames": 121,
+      "cache_sha256": "ab99ba1e4009e1d828f7bdaa1d65bddce3551581b7e34809f9c960a8e547bf1f",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.01963787989445248,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        121,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_47",
+      "frames": 116,
+      "cache_sha256": "cb0008a272d4d0f72bfc44919fe99644c5c52abaef7b20244010420226d8ae7a",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02242908676788121,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        116,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_48",
+      "frames": 122,
+      "cache_sha256": "e7515c16cd7fb81726a894258ae2a26e37d1ef6d850beaf5075ec3ce6da134a0",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.02487656187954962,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        122,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    },
+    {
+      "demo": "demo_49",
+      "frames": 114,
+      "cache_sha256": "6228ccdcd43259621a63dd5401a082ed8a41269987050f798eeda8c983ab3f91",
+      "ever_success_eval_only": true,
+      "endpoint_success_eval_only": true,
+      "original_obs_proprio_max_abs_difference": 0.018008407559460538,
+      "xml_asset_path_changes": 31,
+      "shared_tokens_shape": [
+        114,
+        2,
+        196,
+        768
+      ],
+      "rl_pooled_bitwise_equal": true
+    }
+  ],
+  "frames": 6208,
+  "source_unchanged": true,
+  "simulated_demonstration_actions": 0,
+  "environment_initialization_settling_actions": 5,
+  "protocol_sha256": "203a9e46c06119eaaf9746651da36886243e0ab33f0156fd209f8da127c64047",
+  "hdf5_sha256": "879f9897309dc0a8e2d68d9e832384cc7a6db7a0dfc8b4bd1f9f9ed6d2a6a4ff",
+  "finished_at": 1795533499.756361
+}

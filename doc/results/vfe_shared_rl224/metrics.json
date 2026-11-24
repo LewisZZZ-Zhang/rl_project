@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "evaluation_split": "test",
+  "scope": "same-task 45/5 split; historical test demos reused; rerendered stored-state observations",
+  "frames": 624,
+  "demos": 5,
+  "mae": 0.08467425260827763,
+  "rmse": 0.10344595618917808,
+  "per_demo": {
+    "demo_6": {
+      "frames": 119,
+      "mae": 0.09449340233927081,
+      "rmse": 0.11635209934274324,
+      "start": 0.20775353908538818,
+      "end": 0.7909969091415405
+    },
+    "demo_9": {
+      "frames": 134,
+      "mae": 0.08070563575044488,
+      "rmse": 0.09969546402311083,
+      "start": 0.20780479907989502,
+      "end": 0.7913317680358887
+    },
+    "demo_26": {
+      "frames": 126,
+      "mae": 0.08407807372108338,
+      "rmse": 0.09990169498730993,
+      "start": 0.2063359022140503,
+      "end": 0.7992490530014038
+    },
+    "demo_45": {
+      "frames": 129,
+      "mae": 0.07678034555080325,
+      "rmse": 0.09931944764367472,
+      "start": 0.21652328968048096,
+      "end": 0.791216254234314
+    },
+    "demo_47": {
+      "frames": 116,
+      "mae": 0.08861173873898506,
+      "rmse": 0.1019038293110743,
+      "start": 0.21060258150100708,
+      "end": 0.7867400646209717
+    }
+  },
+  "training_seconds": 141.06719756126404,
+  "steps": 264,
+  "batch_size": 64,
+  "epochs": 3,
+  "visual_encoder_calls": 0,
+  "peak_gpu_bytes": 7091264000,
+  "checkpoint_sha256": "07a1a79aa0ca6b1416165c2b1f7af2e9a8b817b6c4809041433d00de98fd7f9b"
+}
