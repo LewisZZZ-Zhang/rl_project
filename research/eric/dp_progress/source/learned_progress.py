@@ -12,7 +12,8 @@ class DemonstrationProgress(nn.Module):
   super().__init__();self.encoder=copy.deepcopy(sft.encoder).eval()
   for p in self.encoder.parameters():p.requires_grad_(False)
   self.register_buffer('state_mean',sft.state_mean.clone());self.register_buffer('state_std',sft.state_std.clone())
-  self.projection=nn.Linear(533,256)
+  self.register_buffer('feature_mean',torch.zeros(533));self.register_buffer('feature_std',torch.ones(533))
+  self.projection=nn.Sequential(nn.Linear(533,256),nn.LayerNorm(256))
   self.text_embedding=nn.Embedding(257,128,padding_idx=0);self.language=nn.GRU(128,256,batch_first=True)
   self.reference_position=nn.Parameter(torch.randn(16,256)*.02)
   layer=nn.TransformerEncoderLayer(256,4,1024,dropout=0.,batch_first=True,activation='gelu')
@@ -34,10 +35,10 @@ class DemonstrationProgress(nn.Module):
  def encode_reference(self,reference,instructions):
   tokens=self.tokens(instructions,reference.device);embedded=self.text_embedding(tokens)
   length=(tokens!=0).sum(-1)-1;sequence,_=self.language(embedded);text=sequence[torch.arange(len(tokens),device=tokens.device),length]
-  context=self.context(self.projection(reference)+self.reference_position[None]+text[:,None])
+  context=self.context(self.projection(((reference-self.feature_mean)/self.feature_std).clamp(-10,10))+self.reference_position[None]+text[:,None])
   return context,text
  def from_features(self,current,reference,instructions):
   context,text=self.encode_reference(reference,instructions);return self.from_context(current,context,text)
  def from_context(self,current,context,text):
-  q=self.projection(current)+text;aligned=self.query(q[:,None],context,context,need_weights=False)[0][:,0]
+  q=self.projection(((current-self.feature_mean)/self.feature_std).clamp(-10,10))+text;aligned=self.query(q[:,None],context,context,need_weights=False)[0][:,0]
   return self.value(torch.cat([q,aligned,text],dim=-1)).squeeze(-1)

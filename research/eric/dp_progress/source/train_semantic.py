@@ -24,6 +24,7 @@ for p in sft.parameters():p.requires_grad_(False)
 progress=DemonstrationProgress(sft).to(D).train()
 cache=torch.load(ROOT/'assets/bc-features.pt',map_location='cpu',weights_only=False)
 x=cache['features'][:,:533].reshape(200,200,533).to(D)
+progress.feature_mean.copy_(x.reshape(-1,533).mean(0));progress.feature_std.copy_(x.reshape(-1,533).std(0).clamp_min(.01))
 # Discard the cached query clock and scalar metric goal: neither enters progress.
 goals=[float(name.split('_d')[1].split('.h5')[0]) for name in cache['episodes']]
 texts=[f'Push the block {g:g} centimeters forward.' for g in goals]
@@ -31,7 +32,9 @@ references={g:[i for i,v in enumerate(goals) if v==g] for g in set(goals)}
 slots=torch.linspace(0,199,16,device=D).long()
 params=[p for p in progress.parameters() if p.requires_grad];optim=torch.optim.AdamW(params,lr=3e-4,weight_decay=1e-4)
 generator=np.random.default_rng(42)
-for update in range(4000):
+progress_checkpoint=O/'progress-model.pt'
+if progress_checkpoint.exists():progress.load_state_dict(torch.load(progress_checkpoint,map_location=D,weights_only=False)['model'])
+for update in range(0 if progress_checkpoint.exists() else 4000):
  ids=generator.integers(0,200,64)
  refids=[int(generator.choice([j for j in references[goals[i]] if j!=i])) for i in ids]
  times=generator.integers(0,200,(64,2));early=torch.tensor(times.min(1),device=D);late=torch.tensor(times.max(1),device=D);ids_t=torch.tensor(ids,device=D);ref_t=torch.tensor(refids,device=D)
@@ -39,8 +42,8 @@ for update in range(4000):
  context,text=progress.encode_reference(ref,instructions)
  left=progress.from_context(x[ids_t,early],context,text);right=progress.from_context(x[ids_t,late],context,text)
  first=progress.from_context(x[ids_t,0],context,text);last=progress.from_context(x[ids_t,199],context,text)
- ranking=nn.functional.softplus(left-right).mean()
- endpoints=.5*(nn.functional.binary_cross_entropy_with_logits(first,torch.zeros_like(first))+nn.functional.binary_cross_entropy_with_logits(last,torch.ones_like(last)))
+ ranking=nn.functional.relu(.05-(right.sigmoid()-left.sigmoid())).mean()
+ endpoints=.5*(nn.functional.binary_cross_entropy_with_logits(first,torch.full_like(first,.05))+nn.functional.binary_cross_entropy_with_logits(last,torch.full_like(last,.95)))
  loss=ranking+endpoints
  optim.zero_grad();loss.backward();nn.utils.clip_grad_norm_(params,1.);optim.step()
  if (update+1)%500==0:save('stage.json',dict(stage='shared_reference_progress_training',updates=update+1,planned=4000,ranking_loss=float(ranking.detach()),endpoint_loss=float(endpoints.detach())))
@@ -50,11 +53,11 @@ contexts={}
 with torch.no_grad():
  for g in references:
   idx=references[g][0];contexts[g]=progress.encode_reference(x[idx:idx+1,slots],[texts[idx]])
-torch.save(dict(model=snapshot(progress),supervision='successfuldemonstrationorderandendpoints; no metricfraction/no querytimepercent',training_episodes=200),O/'progress-model.pt')
+if not progress_checkpoint.exists():torch.save(dict(model=snapshot(progress),supervision='successfuldemonstrationorderandendpoints; no metricfraction/no querytimepercent',training_episodes=200),progress_checkpoint)
 del cache,x,optim,params
 init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy'];policy=ProgressActionPolicy(sft,init).to(D);del init
 env=DirectActionEnv(sft);env.prefix_steps=160
-last_progress=None;current_signal=None;vfe_calls=0
+last_progress=None;current_signal=None;vfe_calls=0;observed_progress=[]
 
 def observe_signal(ob,reset=False):
  global last_progress,current_signal,vfe_calls
@@ -62,7 +65,7 @@ def observe_signal(ob,reset=False):
   with torch.no_grad():
    context,text=contexts[float(ob[3])];logit=progress.from_context(progress.features(batch([ob])),context,text);p=float(logit.sigmoid()[0])
   previous=p if reset or last_progress is None else last_progress
-  current_signal=progress_signal(torch.tensor([p],device=D),torch.tensor([previous],device=D));last_progress=p;vfe_calls+=1
+  current_signal=progress_signal(torch.tensor([p],device=D),torch.tensor([previous],device=D));last_progress=p;vfe_calls+=1;observed_progress.append(p)
  return current_signal
 
 def reset(family=None,goal=None,regime='train'):
@@ -84,6 +87,7 @@ def evaluate(prefix):
 
 opt=torch.optim.Adam([dict(params=list(policy.encoder.parameters()),lr=3e-6),dict(params=[p for n,p in policy.named_parameters() if not n.startswith('encoder.')],lr=3e-5)],eps=1e-5)
 stages=[]
+save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),prefix=160))
 for prefix in [160,128,96,64,32,16,0]:
  env.prefix_steps=prefix;ob,s=reset()
  for update in range(32):
@@ -108,7 +112,7 @@ for prefix in [160,128,96,64,32,16,0]:
     if not torch.isfinite(loss):raise RuntimeError('Nonfinite main-model trainingloss')
     opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(policy.parameters(),.5);opt.step()
    if stop:break
-  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,last_semantic_progress=last_progress,approximate_KL=kl))
+  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl))
   if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break

@@ -14,5 +14,7 @@
   "training": "4000progressheadupdates; then16384directactionPPOcontrolsperstage; seed42. No controls.",
   "sources": "ForceandICVFEreadonly; ownprojectchangesonly",
   "efficiency": "Reusecachedvisualfeatures; GPUtraining; referencesencodedonce; nopreflighttestjobs, nohashing, no mechanicalsafetychecks",
-  "cloud": "ShanghaiHPC ps147/gpu singleGPU; no modelsonPC"
+  "cloud": "ShanghaiHPC ps147/gpu singleGPU; no modelsonPC",
+  "progress_optimization": "Perfeaturestandardization fittedonexistingcachedtrainfeatures; LayerNormquery/referenceprojection; ordinalmargin.05 onprogressprobabilities; softendpointtargets.05/.95. Same sharedmodel, no distancefractions/timepercent.",
+  "runtime": "FullNVIDIAdriverlibrarybindingsforEGL; canreusecompleteprogresscheckpointforrender-onlyrepair. Allmodelscloudonly."
 }
