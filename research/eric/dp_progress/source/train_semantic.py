@@ -59,7 +59,8 @@ del cache,x,optim,params
 init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy'];policy=ProgressActionPolicy(sft,init).to(D);del init
 if (ROOT/'assets/resume-policy.pt').exists():
  resume=torch.load(ROOT/'assets/resume-policy.pt',map_location='cpu',weights_only=False);policy.load_state_dict(resume['policy']);del resume
-env=DirectActionEnv(sft);env.prefix_steps=160
+env=DirectActionEnv(sft);env.prefix_steps=80
+handoff_threshold=.8
 last_progress=None;current_signal=None;vfe_calls=0;observed_progress=[]
 
 def observe_signal(ob,reset=False):
@@ -70,6 +71,14 @@ def observe_signal(ob,reset=False):
   previous=p if reset or last_progress is None else last_progress
   current_signal=progress_signal(torch.tensor([p],device=D),torch.tensor([previous],device=D));last_progress=p;vfe_calls+=1;observed_progress.append(p)
  return current_signal
+
+def should_handoff(ob):
+ global vfe_calls
+ with torch.no_grad():
+  context,text=contexts[float(ob[3])];p=float(progress.from_context(progress.features(batch([ob])),context,text).sigmoid()[0])
+ env.last_sft_progress=p;vfe_calls+=1
+ return p>=handoff_threshold
+env.sft_handoff_ready=should_handoff
 
 def reset(family=None,goal=None,regime='train'):
  ob=env.reset(family,goal,regime);return ob,observe_signal(ob,True)
@@ -88,16 +97,16 @@ def evaluate(prefix):
     if done:break
    env.frame_callback=None
    if video:video.close()
-   row=dict(family=family,goal=goal,metrics=metric);rows.append(row)
+   row=dict(family=family,goal=goal,metrics=metric,handoff={k:v for k,v in env.handoff.items() if k!='sft_calls'});rows.append(row)
    save(f'eval-prefix{prefix}-{family}-{goal}.json',dict(**row,semantic_progress=predictions,trace=env.trace,time=env.time,block_position=np.array(env.positions).tolist(),sft_calls_after_handoff=env.sft_calls-env.calls_at_handoff))
- return dict(prefix=prefix,successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
+ return dict(max_prefix_controls=prefix,progress_trigger=handoff_threshold,actual_prefix_controls=[r['handoff']['prefix_steps'] for r in rows],successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
 
 opt=torch.optim.Adam([dict(params=list(policy.encoder.parameters()),lr=3e-6),dict(params=[p for n,p in policy.named_parameters() if not n.startswith('encoder.')],lr=3e-5)],eps=1e-5)
 stages=[]
-save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),prefix=160))
-for prefix in [160,128,96,64,32,16,0]:
+save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),max_prefix_controls=80,initial_progress_trigger=.8))
+for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
  env.prefix_steps=prefix;ob,s=reset()
- for update in range(32):
+ for update in range(64):
   started=time.monotonic();buf=[]
   for _ in range(512):
    with torch.no_grad():a,z,log,v=policy.act_signal(batch([ob]),s)
@@ -119,9 +128,9 @@ for prefix in [160,128,96,64,32,16,0]:
     if not torch.isfinite(loss):raise RuntimeError('Nonfinite main-model trainingloss')
     opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(policy.parameters(),.5);opt.step()
    if stop:break
-  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl))
+  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl))
   if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='continued mainmodel directactionPPO; critichead gradients detachedfromactorfeatures; existingsharedprogress frozen',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Onepushingtaskfamily, sharedarchitecturewithlanguageandreference; crossskillgeneralitynotyetdemonstrated. Weakordinalstageprogress isnotcalibratedsemanticcompletionpercentage. Progress5Hz/actions20Hz. Native reward/scorer unchanged.'))
+save('result.json',dict(status='completed',method='continuedmainmodel withlearnedprogress-triggeredactualSFTprefix/directfullactionRL; criticgradientsisolated',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 32768additionalRLcontrols/stage; existingpolicyresumed. Native200controlhorizon/reward/scorer unchanged.'))
 env.close()

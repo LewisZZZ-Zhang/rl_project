@@ -11,12 +11,13 @@
   "supervision": "pairwise successfuldemonstrationordering andinitial/terminalanchors; no distancefractions orquerytimepercent labels",
   "progress_model": "copiedfrozenResNet18 +256dim2layerreferenceTransformer+textGRU+crossattention; sameweightsacrosstasks",
   "limits": "Weakstageprogress; calibratedsemanticpercent andcrossskillgeneralitynotclaimed.",
-  "training": "4000progressheadupdates; then16384directactionPPOcontrolsperstage; seed42. No controls.",
+  "training": "32768additionaldirectactionRLcontrolsperstage, latestmainpolicy resumed; original200controlhorizon/scorer/reward retained. Onlymainmodel.",
   "sources": "ForceandICVFEreadonly; ownprojectchangesonly",
   "efficiency": "Reusecachedvisualfeatures; GPUtraining; referencesencodedonce; nopreflighttestjobs, nohashing, no mechanicalsafetychecks",
   "cloud": "ShanghaiHPC ps147/gpu singleGPU; no modelsonPC",
   "progress_optimization": "Perfeaturestandardization fittedonexistingcachedtrainfeatures; LayerNormquery/referenceprojection; ordinalmargin.05 onprogressprobabilities; softendpointtargets.05/.95. Same sharedmodel, no distancefractions/timepercent.",
   "runtime": "FullNVIDIAdriverlibrarybindingsforEGL; canreusecompleteprogresscheckpointforrender-onlyrepair. Allmodelscloudonly.",
   "continuation": "Optionalassets/resume-policy.pt loads priorfinalmainpolicy; criticheadvaluegradientsdetachedfromactorfeaturestack. Newoptimizer; retainsharedprogresscheckpoint. Original actionspace/reward/scorer unchanged.",
-  "media": "Two fixedcases recordimagesalreadyrenderedduringnormalfinalevaluation, noextrastepsoradditionalpolicyrollouts; SFT/RLphaseslabelled."
+  "media": "Two fixedcases recordimagesalreadyrenderedduringnormalfinalevaluation, noextrastepsoradditionalpolicyrollouts; SFT/RLphaseslabelled.",
+  "handoff": "Uselearnedsharedstageprogress during actualSFTexecution atchunkboundaries; initialthreshold.8 orcap80controls. Then pairs(cap,threshold)=(64,.65),(48,.5),(24,.3),(0,0), advancingonlyafter>=10/12nativefinalsuccess. Thresholdislearnedstagevalue, notphysicaldistancepercent. No truth-basedselection/stateinitialization."
 }

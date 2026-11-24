@@ -30,6 +30,7 @@ class DirectActionEnv:
         self.time=[self.ob['time_s']];self.positions=[self.sim.truth()['block_position'].copy()];self.trace=[];self.t=0
         sftdevice=next(self.sft.parameters()).device
         self.generator=torch.Generator(device=sftdevice).manual_seed(42000+family*100+int(goal*4))
+        self.last_sft_progress=None
         self.phase='sft'
         if getattr(self,'frame_callback',None):self.frame_callback(self.ob,0,'sft')
         while self.t<self.prefix_steps:
@@ -39,9 +40,11 @@ class DirectActionEnv:
             for physical in chunk:
                 if self.t>=self.prefix_steps:break
                 self.execute(physical,'sft')
+            if getattr(self,'sft_handoff_ready',None) and self.sft_handoff_ready(self.observation()):break
         self.phase='rl';self.calls_at_handoff=self.sft_calls
         p=self.sim.truth()['block_position']
         self.handoff=dict(family=family,goal=goal,prefix_steps=self.t,sft_calls=self.sft_calls,
+            learned_handoff_progress=self.last_sft_progress,max_sft_controls=self.prefix_steps,
             object_shift_m=float(np.linalg.norm(p-self.positions[0])),eef_travel_m=float(np.linalg.norm(self.ob['state'][:3]-self.initial[:3])))
         self.previous_error=self.error()
         return self.observation()
