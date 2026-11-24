@@ -1,4 +1,4 @@
-"""Score the same prespecified rollout states through the unified RL visual path."""
+"""Replay the same prespecified actions through the unified RL visual path."""
 import argparse
 import csv
 import json
@@ -29,26 +29,29 @@ def collect(out):
         checkpoint=str(CHECKPOINT),checkpoint_sha256=sha(CHECKPOINT),
         paired_comparison=True,selection='All original 15 trajectories; no selection based on scores or success',
         images='native224 upright RGB, existing frozen RL encoder with fixed batches of 8 images',
-        source_script_sha256=sha(__file__),simulated_demonstration_actions=0,
-        environment_initialization_settling_actions=5,time=time.time())
+        source_script_sha256=sha(__file__),recorded_action_replay_steps=3750,
+        environment_initialization_settling_actions=75,
+        alignment='Replay original actions from original reset seeds; compare all simulator states and eight robot inputs before scoring',time=time.time())
     write(out/'protocol.json',protocol)
     vision=SharedRLVision();env=Native224LadderEnv('place_bowl','validation',250,True)
-    env.reset(seed=10000,options={'initial_state_id':30})
     rows=[]
     try:
       for episode in source['episodes']:
         path=SOURCE/episode['file'];assert sha(path)==episode['sha256']
         xml_path=SOURCE/(episode['name']+'.xml');assert sha(xml_path)==episode['xml_sha256']
         with np.load(path,allow_pickle=False) as z:
-            native=z['simulator_states'];states=z['state'];success=z['success']
-        xml,_=patched_xml(xml_path.read_text());env.native.reset_from_xml_string(xml)
+            native=z['simulator_states'];states=z['state'];success=z['success'];actions=z['actions']
+        sid=episode['initial_state_id']
+        env.reset(seed=10000+sid-30,options={'initial_state_id':sid})
         images=[]
         for i,native_state in enumerate(native):
-            env.native.sim.set_state_from_flattened(native_state);env.native.sim.forward()
             obs=env._observation()
-            assert np.allclose(obs['state'],states[i],atol=2e-6,rtol=0)
+            assert np.array_equal(obs['state'],states[i]), (episode['name'],i,'robot state mismatch')
+            env.native._get_observations(force_update=True)
+            assert np.array_equal(env.native.sim.get_state().flatten(),native_state), (episode['name'],i,'simulator state mismatch')
             assert bool(env.control.check_success())==bool(success[i])
             images.append(np.stack([obs['agentview'],obs['wrist']]))
+            if i<len(actions):env.control.step(actions[i])
         images=np.stack(images);features=[]
         for first in range(0,len(images),4):
             chunk=images[first:first+4]
@@ -58,7 +61,7 @@ def collect(out):
         torch.save(dict(tokens=torch.cat(features),state=torch.from_numpy(states),
             images=torch.from_numpy(images.transpose(0,1,3,4,2)),success=torch.from_numpy(success)),target)
         row=dict(**episode,shared_cache_file=target.name,shared_cache_sha256=sha(target),
-            restored_state_and_success_match=True)
+            replayed_state_and_success_match=True,simulator_and_robot_state_bitwise_equal=True)
         rows.append(row);print(json.dumps(row),flush=True)
     finally:env.close()
     assert sha(CHECKPOINT)==protocol['checkpoint_sha256']
