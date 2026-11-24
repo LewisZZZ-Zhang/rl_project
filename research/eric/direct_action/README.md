@@ -25,3 +25,5 @@ Copy `source/` into an independent workspace with these external assets:
 Set `PYTHONDONTWRITEBYTECODE=1`, private cache directories, and `PYTHONPATH` to `source/` and `deps/`. `test_action_policy.py` verifies bounded physical actions, exact PPO action likelihoods, trainable visual/goal/action/value networks, and SFT independence. It does not claim task success. `run_direct.py` runs the finite pipeline on CPU with a free GPU for EGL rendering and writes an atomic terminal event. Register a unique completion/failure event before launch; do not poll with the model while waiting.
 
 Checkpoints, demonstrations, caches, logs and experiment results are external and must not be committed. Preserve copied-source provenance in `SOURCE.json`, the direct-method manifest and the included Diffusion Policy license. Completed substantive evaluations belong in the local research storyboard; failed results must not be pushed.
+
+[Task-progress input experiment](../progress/README.md): matched direct-action RL with no progress, privileged true progress and learned visual progress. IC-VFE source stays read-only.

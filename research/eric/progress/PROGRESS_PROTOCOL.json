@@ -1,0 +1,34 @@
+{
+  "method": "Task-specific visual VFE progress input to independent direct-action PPO; inspired byICVFE, not literalGemma/referencevideo reproduction",
+  "read_only_sources": [
+    "Force",
+    "LewisZZZ-Zhang/IC-VFE"
+  ],
+  "reference_ICVFE_commit": "c6dd5a7319904ffb05b5b91956ecaad70bde6c5d",
+  "reference_force_commit": "111661c85dd03953ea19c611c89f7e733def0b2a",
+  "arms": [
+    "none matchedcontrol",
+    "oracletrueprogress privilegeddiagnostic",
+    "learnedvisualprogress conditionalonheldoutgate"
+  ],
+  "learned_estimator": "CopiedfrozenResNet18GN; currenttwoframe/twocamera, initialimage,EEF,goal; 790->512->256->1head predicts signeddisplacement/20cm; progress=predicteddisplacement/goal; noqueryclock/FT/groundtruthinput. Doesnotuse releasedGemmaweights.",
+  "progress_signal": [
+    "unboundedratio clippedto[-5,5]atpolicyinput",
+    "1-ratio",
+    "changepertick"
+  ],
+  "supervision": "Truth only for supervisedtraining/evaluation; 24trainfamilies and8unseentrainregimefamilies. 2episodes/family afteractualSFTprefix, BCandperturbedexploration. 3000headupdates.",
+  "gate": "Userrequestedlesspreflight: reportheldoutprogressquality, runall3RLarms regardless; interpretlearnedresultwithmeasuredpredictionerror. No additionalblockingtests.",
+  "RL": "same frozenSFT160+directRL40; native score/reward unchanged; newmatchedcontrols use16,384steps, actorLR3e-5encoder3e-6KLstop.03; seed42; nofullcurriculumadvanceinmechanismtest",
+  "publication": "Failures/results localonly; noGitpush until validated. Allmodels/data cloudonly; noLLMpolling.",
+  "files": {
+    "bootstrap.py": "61aba2ac8fd6ac829fbcc004f9a5870f15aa4505e53435e7921116f3d2e1cf09",
+    "progress_model.py": "736e669a7e6ff127bf4942b4da48d7079f17e93ccab595db295ef5e45f53e610",
+    "progress_trial.py": "853b804e94df047309de160a717a4d2c0d03558d3f3c9fa18ef35a6a5e23dd29",
+    "direct_env.py": "18902f0ac44cb939ff7bd5f25774f1f2045ee5c0ff9458b68286a842f13bfee2",
+    "run_progress.py": "106cfa46ffef241eb9ef75a6e3dfc20e316605e489d360ca8edeaeb596600cf5",
+    "test_progress.py": "48a7946eae5aa7ac242cd68dda1c1489cfd1eb39c7d08b1b1020e687703ab3d0"
+  },
+  "runtime": "SFT,visualestimator and actionmodel onCUDA; all3arms share same seededprefixCUDAnoise. CUDAprefixcan differ frompreviousCPUexperiment; compareonlywithinnewrun.",
+  "placement": "145 standaloneuserunit physical-rl-visual-progress-v3;GPU1excluded;CUDAmodels; noextraenvironmentverification"
+}

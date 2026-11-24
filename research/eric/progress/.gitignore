@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pt
+*.npz
+output/
+deps/
+cache/
+matplotlib/
+numba/
