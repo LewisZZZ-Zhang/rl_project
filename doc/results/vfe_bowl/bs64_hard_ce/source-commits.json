@@ -1,0 +1,6 @@
+{
+  "parent_commit": "9ab847fb1dda40f952f0a3d4ee456de808fc351e",
+  "vfe_commit": "821be21e719cf5cbf70adab5c4cc633df15fabe5",
+  "batch_size": 64,
+  "epochs": 3
+}

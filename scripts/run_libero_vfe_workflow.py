@@ -33,14 +33,18 @@ def main():
     global RUN, SMOKE
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch-size",type=int,default=32)
+    parser.add_argument("--fp32-trainable-parameters",action="store_true")
     args=parser.parse_args()
     if args.batch_size <= 0:
         raise ValueError("batch-size must be positive")
     RUN=f"vfe_bowl_recap_bs{args.batch_size}_3ep_seed901"
     SMOKE=f"vfe_bowl_recap_bs{args.batch_size}_smoke_seed901"
+    if args.fp32_trainable_parameters:
+        RUN += "_fp32amp"
+        SMOKE += "_fp32amp"
     steps=3*math.ceil(6208/args.batch_size)
     PREP.mkdir(parents=True,exist_ok=True)
-    logs=PREP/f"bs{args.batch_size}"
+    logs=PREP/(f"bs{args.batch_size}" + ("_fp32amp" if args.fp32_trainable_parameters else ""))
     logs.mkdir(parents=True,exist_ok=True)
     # Never silently overwrite a previous experiment or extend a completed run.
     for name in [SMOKE,RUN]:
@@ -57,6 +61,8 @@ def main():
         time.sleep(600)
     status('preflight')
     launcher=["bash",REPO/"scripts/train_libero_bowl.sh","--tasks-per-batch",str(args.batch_size)]
+    if args.fp32_trainable_parameters:
+        launcher += ["--fp32-trainable-parameters"]
     run(launcher+['--exp-name',SMOKE,'--max-steps','8','--log-every','1'],logs/'smoke.log')
     smoke=ROOT/'outputs'/SMOKE
     smoke_config=json.loads((smoke/"run_config.json").read_text())

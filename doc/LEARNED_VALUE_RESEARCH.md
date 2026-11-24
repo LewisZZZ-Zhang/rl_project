@@ -1,10 +1,10 @@
 # 学习任务进度、通用奖励与 SAC：下一阶段研究设计
 
-更新：2026-11-23。状态：文献与代码审计后的设计，尚未实现、训练或证明有效。本次不恢复已暂停的长时间 AutoResearch。
+更新：2026-11-24。AutoResearch 已由用户恢复；当前聚焦放碗任务 VFE 离线学习，尚未启动学习奖励 PPO。实际进度见 [VFE 实验记录](VFE_BOWL_EXPERIMENT.md)。
 
 ## 源码接入进度（2026-11-24）
 
-已在5090的 `third_party/IC-VFE/` 检出用户私有仓库，从确认后的 `paper-cleanup`（`c6dd5a7319904ffb05b5b91956ecaad70bde6c5d`）创建并跟踪 `rl-learned-reward`。基点与当前版本相同，未修改上游模型实现；依赖安装、权重下载、LIBERO观察适配和推理验证仍未执行。复现方式见[第三方依赖](../third_party/README.md)。
+已在5090的 third_party/IC-VFE 检出用户私有仓库，从 paper-cleanup 创建 rl-learned-reward。官方50条示范、线性标签、双视角和八维状态已接入；RECAP batch64 三轮基线完成但欠拟合。当前训练与版本以 [VFE 实验记录](VFE_BOWL_EXPERIMENT.md) 和 third_party/ic-vfe-revision.json 为准。
 
 ## 研究问题与约束
 

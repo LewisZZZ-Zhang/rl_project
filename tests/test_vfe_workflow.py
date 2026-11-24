@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.parametrize('batch,expected_steps', [(32, 582), (64, 291)])
-def test_workflow_forwards_batch_and_uses_separate_output(tmp_path, monkeypatch, batch, expected_steps):
+@pytest.mark.parametrize('batch,expected_steps,fp32', [(32, 582, False), (64, 291, False), (64, 291, True)])
+def test_workflow_forwards_batch_and_uses_separate_output(tmp_path, monkeypatch, batch, expected_steps, fp32):
     spec = importlib.util.spec_from_file_location('vfe_workflow', Path(__file__).resolve().parents[1] / 'scripts/run_libero_vfe_workflow.py')
     workflow = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(workflow)
@@ -15,7 +15,7 @@ def test_workflow_forwards_batch_and_uses_separate_output(tmp_path, monkeypatch,
     workflow.PREP.mkdir()
     for name in ['environment.json', 'downloads.json', 'gemma-download.json']:
         (workflow.PREP / name).write_text('{}')
-    monkeypatch.setattr('sys.argv', ['workflow', '--batch-size', str(batch)])
+    monkeypatch.setattr('sys.argv', ['workflow', '--batch-size', str(batch)] + (['--fp32-trainable-parameters'] if fp32 else []))
     calls = []
 
     def fake_run(command, log):
@@ -24,6 +24,8 @@ def test_workflow_forwards_batch_and_uses_separate_output(tmp_path, monkeypatch,
             assert command[command.index('--tasks-per-batch') + 1] == str(batch)
             name = command[command.index('--exp-name') + 1]
             assert f'bs{batch}_' in name
+            assert ('--fp32-trainable-parameters' in command) == fp32
+            assert name.endswith('_fp32amp') == fp32
             out = tmp_path / 'outputs' / name
             (out / 'checkpoints').mkdir(parents=True)
             (out / 'checkpoints/latest.pt').write_bytes(b'fixture')

@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：5090 已恢复连接；batch 32 中断、未完成三轮。按用户要求从预训练权重重新训练 batch 64。
+状态：batch 64 的 RECAP 基线已完成三轮，拟合明显不足；下一步做 FP32 可训练参数／BF16 前向的精度对照。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -69,3 +69,43 @@ VFE 行为，然后再讨论接 PPO。不会用同一个 VFE 分数作为最终�
 中未向训练命令传入 batch 参数、正式输出名和完成检查沿用 4656 步的问题；
 新增 batch 32/64 工作流回归测试。预检校验训练实际使用的 global batch。
 日志分目录保存到 `outputs/vfe_recap_bowl/preparation/bs64/`。
+
+## Batch 64 三轮结果与下一步（2026-11-24）
+
+正式训练 15:44 启动，三轮累计 887.06 秒（14.78 分钟），各轮 97 updates，
+最终 step 291，18,624 次帧曝光。拟合评估覆盖全部 50 条、6,208 帧。
+冻结视觉，峰值 allocated 13.42 GB，reserved 15.41 GB；约 21.2 帧/秒。
+
+| 指标 | 结果 |
+|---|---:|
+| 训练集 MAE | 0.23706 |
+| 训练集 RMSE | 0.27201 |
+| 常数 0.5 预测的 MAE | 0.25202 |
+| 全部预测范围 | 0.4444–0.5434 |
+| 平均首帧 / 末帧预测 | 0.4651 / 0.5265 |
+| 与线性标签的 Pearson 相关 | 0.8222 |
+| 相邻预测下降比例（逐 demo 平均） | 48.66% |
+
+存在粗略时间相关性，但幅度严重收缩，局部相邻帧也不稳定，不能把相关系数
+当成可用 RL 奖励的证据。以上全部是训练集拟合，不是独立成功率。
+[曲线](results/vfe_bowl/bs64_hard_ce/progress_curves.png)、
+[指标](results/vfe_bowl/bs64_hard_ce/metrics.json)、
+[参数审计](results/vfe_bowl/bs64_hard_ce/optimization_audit.json)和
+[三轮覆盖](results/vfe_bowl/bs64_hard_ce/epoch_coverage.json)已归档。
+
+审计发现 Gemma 可训练权重和 Adam 一二阶矩使用 BF16；抽查第 0、17 层
+多数矩阵只有约 8–21% 元素相对初始化发生变化，多数归一化权重完全未变。
+这提示小学习率更新可能被 BF16 舍入，但不能仅凭该现象确定欠拟合原因。
+
+下一轮只改变优化精度模式：可训练参数及 Adam 状态存 FP32，前向使用
+BF16 autocast，损失计算 FP32；冻结 SigLIP 仍为 BF16。从同样的已量化
+预训练值重新初始化，保持 seed 901、batch 64、三轮、lr 1e-5、hard CE、
+201 bins、原始图像处理、所有 50 条示范与帧顺序不变。此实验不同时改
+学习目标或训练预算。训练和离线评估共享精度工具，配置写入检查点。
+
+运行入口增加 --fp32-trainable-parameters，结果目录为
+outputs/vfe_bowl_recap_bs64_3ep_seed901_fp32amp/。基线检查点保留。
+若该对照仍无法拟合，再分别考虑更新预算、学习率和连续进度损失；
+不把未运行的候选写成已验证结论。本轮不启动 PPO。
+
+基线可视化视频保留在5090的 outputs/vfe_bowl_recap_bs64_3ep_seed901/demo_videos/，包括 demo_0、demo_25、demo_49。它们是官方训练示范上的预测叠加，不是策略 rollout；仅展示时垂直翻转 OpenGL 图像，模型输入不变。视频不提交 Git，可用 scripts/render_vfe_demo_progress.py 重建。

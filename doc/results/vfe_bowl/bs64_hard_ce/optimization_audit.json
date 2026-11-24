@@ -1,0 +1,208 @@
+{
+  "checkpoint_epoch": 3,
+  "checkpoint_step": 291,
+  "optimizer_tensor_dtypes": {
+    "torch.float32": 38,
+    "torch.bfloat16": 472
+  },
+  "language_weight_samples": [
+    {
+      "name": "impl.language_model.layers.0.self_attn.q_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.11345978081226349,
+      "mean_absolute_change": 8.64909543452086e-06,
+      "mean_absolute_initial": 0.026444101706147194
+    },
+    {
+      "name": "impl.language_model.layers.0.self_attn.k_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.09226074069738388,
+      "mean_absolute_change": 6.9448237809410784e-06,
+      "mean_absolute_initial": 0.029148543253540993
+    },
+    {
+      "name": "impl.language_model.layers.0.self_attn.v_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.080322265625,
+      "mean_absolute_change": 5.748822786699748e-06,
+      "mean_absolute_initial": 0.031118061393499374
+    },
+    {
+      "name": "impl.language_model.layers.0.self_attn.o_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.09931030124425888,
+      "mean_absolute_change": 7.932025255286135e-06,
+      "mean_absolute_initial": 0.02788556180894375
+    },
+    {
+      "name": "impl.language_model.layers.0.self_attn.q_norm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 1.1045637130737305
+    },
+    {
+      "name": "impl.language_model.layers.0.self_attn.k_norm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 1.093775749206543
+    },
+    {
+      "name": "impl.language_model.layers.0.mlp.gate_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.08161850273609161,
+      "mean_absolute_change": 6.4439786910952535e-06,
+      "mean_absolute_initial": 0.030744651332497597
+    },
+    {
+      "name": "impl.language_model.layers.0.mlp.up_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.08280105888843536,
+      "mean_absolute_change": 6.604271675314521e-06,
+      "mean_absolute_initial": 0.030845383182168007
+    },
+    {
+      "name": "impl.language_model.layers.0.mlp.down_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.15319518744945526,
+      "mean_absolute_change": 1.2641778084798716e-05,
+      "mean_absolute_initial": 0.016558105126023293
+    },
+    {
+      "name": "impl.language_model.layers.0.input_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 12.480810165405273
+    },
+    {
+      "name": "impl.language_model.layers.0.post_attention_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 0.9286117553710938
+    },
+    {
+      "name": "impl.language_model.layers.0.pre_feedforward_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 4.840258598327637
+    },
+    {
+      "name": "impl.language_model.layers.0.post_feedforward_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.004687500186264515,
+      "mean_absolute_change": 6.079673653403006e-07,
+      "mean_absolute_initial": 1.2276052236557007
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.q_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.19355162978172302,
+      "mean_absolute_change": 3.4868244256358594e-05,
+      "mean_absolute_initial": 0.022709231823682785
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.k_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.12354125827550888,
+      "mean_absolute_change": 2.1108822693349794e-05,
+      "mean_absolute_initial": 0.027550067752599716
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.v_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.09362182766199112,
+      "mean_absolute_change": 1.6516723917447962e-05,
+      "mean_absolute_initial": 0.029930615797638893
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.o_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.11909179389476776,
+      "mean_absolute_change": 2.1723397367168218e-05,
+      "mean_absolute_initial": 0.022704176604747772
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.q_norm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0078125,
+      "mean_absolute_change": 1.1324882507324219e-06,
+      "mean_absolute_initial": 1.2577495574951172
+    },
+    {
+      "name": "impl.language_model.layers.17.self_attn.k_norm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 1.8540852069854736
+    },
+    {
+      "name": "impl.language_model.layers.17.mlp.gate_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0930686965584755,
+      "mean_absolute_change": 1.5413059372804128e-05,
+      "mean_absolute_initial": 0.02896219864487648
+    },
+    {
+      "name": "impl.language_model.layers.17.mlp.up_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.082758329808712,
+      "mean_absolute_change": 1.391313890053425e-05,
+      "mean_absolute_initial": 0.03071802482008934
+    },
+    {
+      "name": "impl.language_model.layers.17.mlp.down_proj.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.2105255126953125,
+      "mean_absolute_change": 3.5217955883126706e-05,
+      "mean_absolute_initial": 0.012375826016068459
+    },
+    {
+      "name": "impl.language_model.layers.17.input_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 10.4825439453125
+    },
+    {
+      "name": "impl.language_model.layers.17.post_attention_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 134.6961212158203
+    },
+    {
+      "name": "impl.language_model.layers.17.pre_feedforward_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0015625000232830644,
+      "mean_absolute_change": 2.682209014892578e-07,
+      "mean_absolute_initial": 1.723895788192749
+    },
+    {
+      "name": "impl.language_model.layers.17.post_feedforward_layernorm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 323.0171813964844
+    },
+    {
+      "name": "impl.language_model.norm.weight",
+      "dtype": "torch.bfloat16",
+      "changed_fraction": 0.0,
+      "mean_absolute_change": 0.0,
+      "mean_absolute_initial": 25.34893798828125
+    }
+  ],
+  "prediction_summary": {
+    "min": 0.4444146752357483,
+    "max": 0.5433613061904907,
+    "std": 0.023596662851990052,
+    "pearson_vs_linear": 0.8222305678044293,
+    "mean_start": 0.46510723114013675,
+    "mean_end": 0.5264975655078888,
+    "mean_backward_step_fraction": 0.4866354486470986
+  }
+}
