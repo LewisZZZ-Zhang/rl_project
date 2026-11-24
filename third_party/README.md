@@ -23,3 +23,23 @@ bash scripts/fetch_libero.sh <commit-sha>
 - [LIBERO 源码与安装说明](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - [LIBERO 上游依赖列表](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/requirements.txt)
 - [MuJoCo Python 安装说明](https://mujoco.readthedocs.io/en/stable/python.html)
+
+## IC-VFE：学习任务进度
+
+源码位于 `third_party/IC-VFE/`，采用独立 Git checkout，与 LIBERO 相同，不将嵌套仓库源码重复提交到主项目。
+
+- 仓库：[LewisZZZ-Zhang/IC-VFE](https://github.com/LewisZZZ-Zhang/IC-VFE)（私有，需要对应读取权限）。
+- 基点：`paper-cleanup`，提交 `c6dd5a7319904ffb05b5b91956ecaad70bde6c5d`。
+- 开发分支：[`rl-learned-reward`](https://github.com/LewisZZZ-Zhang/IC-VFE/tree/rl-learned-reward)，已创建远端分支；5090 checkout 跟踪同名远端。
+- 固定版本：[ic-vfe-revision.json](ic-vfe-revision.json)。分支可能继续推进，复现以 `checkout_commit` 为准。
+- 用户确认从 `paper-cleanup` 分出新分支；后续 VFE 源码改动在开发分支提交，不修改论文基线分支。本项目环境适配代码优先放在 `src/rl_project/`。
+
+新的 checkout 可执行：
+
+```bash
+bash scripts/fetch_ic_vfe.sh
+```
+
+脚本按记录的完整提交恢复开发分支，拒绝覆盖已有目录。Git 认证沿用已配置的凭据，不将凭据写入脚本或版本记录。以后修改 IC-VFE 时，先在独立仓库提交并推送，再更新主项目的 `checkout_commit`；`base_commit` 保留最初分支基点。
+
+当前只完成源码获取和分支建立，未安装 VFE 依赖、下载模型权重或运行推理／训练。模型权重和数据仍不纳入 Git。原实现以三相机和原机器人状态为输入，接入 LIBERO 双相机与八维状态需要后续适配验证；本次没有声称可直接运行。

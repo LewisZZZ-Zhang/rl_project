@@ -16,3 +16,5 @@ wandb/
 .pytest_cache/
 .runtime/
 third_party/.libero-fetch.*/
+third_party/IC-VFE/
+third_party/.ic-vfe-fetch.*/
