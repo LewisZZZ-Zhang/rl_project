@@ -4,9 +4,27 @@ import subprocess,json,hashlib,os,time
 ROOT=Path(__file__).resolve().parent.parent;A=ROOT/'assets';A.mkdir(exist_ok=True)
 ENV=os.environ.copy();ENV['HF_HUB_DISABLE_IMPLICIT_TOKEN']='1'
 def fetch(url,dest):
+ import requests,socket,urllib3.util.connection
+ urllib3.util.connection.allowed_gai_family=lambda:socket.AF_INET
  dest.parent.mkdir(parents=True,exist_ok=True)
  if dest.exists() and (dest.name!='checkpoint_step_10000.pt' or dest.stat().st_size==2853578843):return
- subprocess.run(['curl','-4','-L','--fail','--retry','2','--connect-timeout','10','--max-time','7200','-C','-',url,'-o',str(dest)],check=True,env=ENV)
+ partial=dest.with_name(dest.name+'.partial')
+ for attempt in range(3):
+  try:
+   offset=partial.stat().st_size if partial.exists() else 0
+   headers={'Range':f'bytes={offset}-'} if offset else {}
+   with requests.get(url,headers=headers,stream=True,timeout=(15,180)) as response:
+    if response.status_code==416 and offset:
+     partial.replace(dest);return
+    response.raise_for_status()
+    with partial.open('ab' if response.status_code==206 else 'wb') as f:
+     for chunk in response.iter_content(4*1024*1024):
+      if chunk:f.write(chunk)
+     f.flush();os.fsync(f.fileno())
+   partial.replace(dest);return
+  except requests.RequestException:
+   if attempt==2:raise
+   time.sleep(10)
 def snapshot_small(repo,dest):
  meta=dest/'repo-metadata.json';fetch('https://huggingface.co/api/models/'+repo,meta);d=json.loads(meta.read_text());rev=d['sha']
  for r in d['siblings']:
