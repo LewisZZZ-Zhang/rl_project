@@ -1,5 +1,5 @@
 {
-  "status": "design_selected; distanceheadretired; originalICVFEintegrationnotyetimplemented",
+  "status": "Supersededby mainmodel implementation in../semantic; allcontrols cancelled peruser",
   "source_read_only": "LewisZZZ-Zhang/IC-VFE at c6dd5a7319904ffb05b5b91956ecaad70bde6c5d; Force source also read-only",
   "principle": "One shared task-relative semantic progress model across tasks; task specified by language and a reference demonstration supplied before execution. No per-task geometric estimator/head or hand-written distance-ratio progress.",
   "estimator": "p_hat=f_phi(currentcameraobservations,proprioception,taskinstruction,referencedemonstration) in [0,1]",
