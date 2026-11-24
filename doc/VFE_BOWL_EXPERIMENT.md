@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：数据和独立 Python 环境准备完成；等待已授权权重下载，尚未完成训练。
+状态：权重、数据和环境已准备完成；batch 32 短预检通过，准备重新开始正式训练。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -15,9 +15,9 @@ EEF 世界坐标 xyz、axis-angle xyz、两指 qpos。没有动作、物体真�
 HF processor resize 到 384；以后接 PPO 时也必须 render 128 再走同样处理。
 本轮不启动 PPO，也不修改已有 RL 奖励。
 
-训练参数：batch 4、3 个完整 epoch、每 epoch 无放回访问全部帧、seed 901、
+训练参数：batch 32、3 个完整 epoch、每 epoch 无放回访问全部帧、seed 901、
 lr 1e-5、weight decay 1e-4、gradient clip 1、BF16、gradient checkpointing。
-预计 1,552 updates/epoch，合计 4,656 updates / 18,624 frame exposures。
+预计 194 updates/epoch，合计 582 updates / 18,624 frame exposures。
 先独立做 8 次更新预检并验证 checkpoint 可重新加载，正式训练重新初始化。
 
 环境 `.runtime/envs/vfe-recap-5090` 为独立 Python 包覆盖层，复用底层 Conda
@@ -28,12 +28,12 @@ lr 1e-5、weight decay 1e-4、gradient clip 1、BF16、gradient checkpointing。
 
 5090 上的入口与产物：
 
-- 工作流：`python3 scripts/run_libero_vfe_workflow.py`
+- 工作流：`python3 scripts/run_libero_vfe_workflow.py --batch-size 32`
 - 完整协议：`third_party/IC-VFE/LIBERO_RECAP.md`
 - 数据配置：`third_party/IC-VFE/configs/libero_bowl_data.json`
 - 模型配置：`third_party/IC-VFE/configs/libero_bowl_recap.json`
 - 状态与日志：`outputs/vfe_recap_bowl/preparation/`
-- 正式结果：`outputs/vfe_bowl_recap_3ep_seed901/`
+- 正式结果：`outputs/vfe_bowl_recap_bs32_3ep_seed901/`
 - 权重：该结果目录下 `checkpoints/latest.pt`，每 epoch 原子替换。
 - 拟合：`fit/metrics.json`、`fit/predictions.csv`、`fit/progress_curves.png`。
 
@@ -43,3 +43,18 @@ VFE 行为，然后再讨论接 PPO。不会用同一个 VFE 分数作为最终�
 
 训练启动后使用 `sleep 1800`，结束后检查一次；运行中不每分钟检查。
 下载等待间隔为 600 秒。数据、模型和视频保留在 5090 本地，不提交 Git。
+
+## Batch size 调整记录
+
+用户要求改用 batch 32。原 batch 4 正式运行主动中断、保留日志，不能计为
+完成的三轮结果。batch 16/32 分别做独立 20-update 吞吐预检，忽略前 5 次
+更新的启动开销：
+
+| Batch | 帧/秒 | 峰值 allocated GB | reserved GB |
+|---|---:|---:|---:|
+| 16 | 20.53 | 5.93 | 7.21 |
+| 32 | 21.70 | 8.42 | 10.05 |
+
+原 batch 4 稳态约 17.8 帧/秒、峰值 allocated 4.57 GB。以上是短时吞吐测量，
+不是模型质量对照。batch 32 的正式运行重新初始化，lr 保持 1e-5、总数据
+曝光保持 18,624 帧，更新次数由 4,656 降至 582。

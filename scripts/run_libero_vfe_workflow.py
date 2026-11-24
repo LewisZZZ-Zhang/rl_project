@@ -1,4 +1,5 @@
 """One authorized bowl VFE experiment: prerequisites, smoke, 3 epochs, fit report."""
+import argparse
 import json
 import math
 import os
@@ -29,6 +30,15 @@ def run(command, log):
 
 
 def main():
+    global RUN, SMOKE
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--batch-size",type=int,default=32)
+    args=parser.parse_args()
+    if args.batch_size <= 0:
+        raise ValueError("batch-size must be positive")
+    RUN=f"vfe_bowl_recap_bs{args.batch_size}_3ep_seed901"
+    SMOKE=f"vfe_bowl_recap_bs{args.batch_size}_smoke_seed901"
+    steps=3*math.ceil(6208/args.batch_size)
     PREP.mkdir(parents=True,exist_ok=True)
     # Never silently overwrite a previous experiment or extend a completed run.
     for name in [SMOKE,RUN]:
@@ -59,7 +69,7 @@ def main():
         'peak_allocated_gb':max(r.get('cuda_max_memory_allocated_gb',0) for r in measured)},indent=2)+'\n')
     # Preserve all smoke logs/metrics, discard its weights; formal training starts fresh.
     (smoke/'checkpoints/latest.pt').unlink()
-    status('training',run=RUN,epochs=3,steps=4656,estimated_train_seconds=18624/speed)
+    status('training',run=RUN,epochs=3,steps=steps,batch_size=args.batch_size,estimated_train_seconds=18624/speed)
     run(launcher,PREP/'train.log')
     formal=ROOT/'outputs'/RUN
     ends=[json.loads(line) for line in (formal/'metrics.jsonl').read_text().splitlines()
@@ -72,7 +82,7 @@ def main():
     fit=json.loads((formal/'fit/metrics.json').read_text())
     if fit['frames']!=6208 or fit['demos']!=50:
         raise RuntimeError('Evaluation did not cover all training frames')
-    status('complete',run=RUN,epochs=3,steps=4656,training_frame_exposures=18624,
+    status('complete',run=RUN,epochs=3,steps=steps,batch_size=args.batch_size,training_frame_exposures=18624,
            fit_mae=fit['mae'],fit_rmse=fit['rmse'],scope=fit['scope'])
 
 

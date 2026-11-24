@@ -3,6 +3,6 @@
   "base_branch": "paper-cleanup",
   "base_commit": "c6dd5a7319904ffb05b5b91956ecaad70bde6c5d",
   "development_branch": "rl-learned-reward",
-  "checkout_commit": "21c631bce15692aa6835e5b7c36cc85b34c667aa",
+  "checkout_commit": "821be21e719cf5cbf70adab5c4cc633df15fabe5",
   "path": "third_party/IC-VFE"
 }
