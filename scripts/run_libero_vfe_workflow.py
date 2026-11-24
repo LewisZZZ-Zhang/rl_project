@@ -34,6 +34,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch-size",type=int,default=32)
     parser.add_argument("--fp32-trainable-parameters",action="store_true")
+    parser.add_argument("--progress-loss",action="store_true")
     args=parser.parse_args()
     if args.batch_size <= 0:
         raise ValueError("batch-size must be positive")
@@ -42,9 +43,12 @@ def main():
     if args.fp32_trainable_parameters:
         RUN += "_fp32amp"
         SMOKE += "_fp32amp"
+    if args.progress_loss:
+        RUN += "_softce_huber"
+        SMOKE += "_softce_huber"
     steps=3*math.ceil(6208/args.batch_size)
     PREP.mkdir(parents=True,exist_ok=True)
-    logs=PREP/(f"bs{args.batch_size}" + ("_fp32amp" if args.fp32_trainable_parameters else ""))
+    logs=PREP/(f"bs{args.batch_size}" + ("_fp32amp" if args.fp32_trainable_parameters else "") + ("_softce_huber" if args.progress_loss else ""))
     logs.mkdir(parents=True,exist_ok=True)
     # Never silently overwrite a previous experiment or extend a completed run.
     for name in [SMOKE,RUN]:
@@ -63,11 +67,16 @@ def main():
     launcher=["bash",REPO/"scripts/train_libero_bowl.sh","--tasks-per-batch",str(args.batch_size)]
     if args.fp32_trainable_parameters:
         launcher += ["--fp32-trainable-parameters"]
+    if args.progress_loss:
+        launcher += ["--vfe-preset","recap_style_libero_2cam_progress_loss"]
     run(launcher+['--exp-name',SMOKE,'--max-steps','8','--log-every','1'],logs/'smoke.log')
     smoke=ROOT/'outputs'/SMOKE
     smoke_config=json.loads((smoke/"run_config.json").read_text())
     if smoke_config["distributed"]["global_batch_size"] != args.batch_size:
         raise RuntimeError("Preflight used the wrong batch size")
+    expected_loss="gaussian_soft_ce_huber" if args.progress_loss else "hard_ce"
+    if smoke_config["loss_type"] != expected_loss or bool(smoke_config.get("fp32_trainable_parameters",False)) != args.fp32_trainable_parameters:
+        raise RuntimeError("Preflight used the wrong loss or precision mode")
     run([PYTHON,REPO/'scripts/evaluate_libero_fit.py','--checkpoint',smoke/'checkpoints/latest.pt',
          '--output',smoke/'fit','--max-frames','8'],logs/'smoke-evaluation.log')
     records=[json.loads(line) for line in (smoke/'metrics.jsonl').read_text().splitlines()]

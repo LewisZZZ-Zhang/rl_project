@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：已完成 BF16 三轮、FP32 三轮与 FP32 六轮预算对照。训练集 MAE 依次为 0.2371、0.1555、0.1121；下一步拟做连续进度损失对照，尚未启动。
+状态：已完成 BF16 三轮、FP32 三轮与 FP32 六轮预算对照。训练集 MAE 依次为 0.2371、0.1555、0.1121；连续进度损失配置已实现并验证；准备按三轮固定预算运行。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -162,3 +162,22 @@ MAE 相对改善约 34.4%；这支持优化精度模式影响拟合，但不能�
 并约束期望进度（sigma=0.01、Huber beta=0.02、weight=1）。计划从相同
 预训练初始化跑 FP32/batch64/3 epochs，与 FP32 hard-CE 三轮对照；
 不把六轮与三轮差异混称损失改进。该项尚未实现配置或启动。
+
+## 连续进度损失：启动前配置核对
+
+已实现独立 preset recap_style_libero_2cam_progress_loss。解析后的模型配置
+与三轮 FP32 hard-CE 对照只有 loss_type 不同，context 配置完全一致。
+既有 soft_label_sigma=0.01、huber_beta=0.02、huber_weight=1 在新目标中启用：
+
+L = -sum_k q_k(v) log p_k + smooth_l1(sum_k p_k*b_k, v; beta=0.02)
+
+q 是围绕同一个连续线性标签 v 的离散高斯分布，b 为原来的 201 个 bin。
+数据标签和输入不变，输出仍取分布期望；没有添加任务几何规则。
+这是一项组合损失对照，不能单独归因于标签平滑或 Huber。
+从同样预训练权重和 seed 901 重新初始化，不延续六轮 checkpoint。
+batch64、FP32优化/BF16前向、lr1e-5、3epochs、291updates固定。
+
+入口：python3 scripts/run_libero_vfe_workflow.py --batch-size 64
+--fp32-trainable-parameters --progress-loss
+输出：outputs/vfe_bowl_recap_bs64_3ep_seed901_fp32amp_softce_huber/
+预检将核对实际 loss_type、batch 和精度，再启动正式训练。
