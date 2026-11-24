@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "episodes": [
+    {
+      "clip_id": "C000",
+      "frames": 9,
+      "tokens_shape": [
+        2,
+        196,
+        768
+      ],
+      "terminal_state_equal": true
+    },
+    {
+      "clip_id": "C001",
+      "frames": 9,
+      "tokens_shape": [
+        2,
+        196,
+        768
+      ],
+      "terminal_state_equal": true
+    }
+  ],
+  "oracle_labels_collected": false,
+  "policy_updates": 0,
+  "source_sha256": "7ab6d27ec7a5e9e5e7b83f974715d33aa5f14cc537148509ffe075dda651e5ac"
+}
