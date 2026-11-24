@@ -27,3 +27,5 @@
 价值拟合与动作优化独立：critic使用独立Adam（默认3e-4）、每个真实512步rollout拟合两轮、独立梯度裁剪；actor使用独立Adam（默认3e-6）和PPO＋示范损失。动作KL越界只回滚actor及其Adam并调整actor学习率，不影响critic。旧联合优化器的actor动量按参数身份迁移；后续检查点分别保存两个优化器。记录每轮价值拟合前后MSE及两者学习率，不额外运行评估或对照。
 
 每个课程阶段完成后分别保留checkpoint-prefix{cap}.pt，以及rollout-prefix{cap}-{scene}-{goal}cm.mp4。滚动检查点原子替换后，阶段权重通过硬链接保留；后续阶段不会覆盖前一阶段。原rollout文件名仅作为最后阶段视频的兼容入口。续训可不设置actor_learning_rate以继承Adam检查点中的自适应学习率。
+
+训练批次与预算通过run-config.json配置rollout_controls、minibatch_size和updates_per_stage。当前主模型使用4096控制步rollout、256样本minibatch、每阶段32次更新（131072新增控制步），每批覆盖更多训练回合；原门槛与评分不变。训练只缓存冻结编码器的特征，扩大rollout不保留整批图像。

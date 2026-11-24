@@ -1,5 +1,5 @@
 {
-  "initial_max_prefix_controls": 24,
+  "initial_max_prefix_controls": 16,
   "curriculum": [
     [
       24,
@@ -20,5 +20,8 @@
   ],
   "main_model_only": true,
   "actor_learning_rate": 3e-06,
-  "critic_learning_rate": 0.0003
+  "critic_learning_rate": 0.0003,
+  "rollout_controls": 4096,
+  "minibatch_size": 256,
+  "updates_per_stage": 32
 }
