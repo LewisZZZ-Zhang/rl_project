@@ -26,4 +26,4 @@ Set `PYTHONDONTWRITEBYTECODE=1`, private cache directories, and `PYTHONPATH` to 
 
 Checkpoints, demonstrations, caches, logs and experiment results are external and must not be committed. Preserve copied-source provenance in `SOURCE.json`, the direct-method manifest and the included Diffusion Policy license. Completed substantive evaluations belong in the local research storyboard; failed results must not be pushed.
 
-[Task-progress input experiment](../progress/README.md): matched direct-action RL with no progress, privileged true progress and learned visual progress. IC-VFE source stays read-only.
+[General task-progress direction](../progress/GENERAL_PROGRESS_PROTOCOL.json): use one shared instruction/reference-conditioned IC-VFE semantic estimator. The earlier task-specific distance progress prototype is retired. IC-VFE source stays read-only.

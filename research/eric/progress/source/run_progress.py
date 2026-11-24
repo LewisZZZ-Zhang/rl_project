@@ -1,4 +1,5 @@
 """Finite GPU experiment wrapper with atomic terminal event; no model polling."""
+raise SystemExit('Retired task-specific distance progress prototype. Use the general IC-VFE semantic progress direction documented in GENERAL_PROGRESS_PROTOCOL.json.')
 from pathlib import Path
 import os,sys,json,time,subprocess,traceback
 b=Path(__file__).resolve().parent.parent;o=b/'output';o.mkdir(exist_ok=True)
