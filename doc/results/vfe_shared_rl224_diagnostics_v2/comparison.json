@@ -1,0 +1,18 @@
+{
+  "episodes": 15,
+  "successes": 6,
+  "failures": 9,
+  "paired_frames": 3765,
+  "all_simulator_and_robot_states_bitwise_equal": true,
+  "endpoint_ranking_auc_new": 0.9074074074074074,
+  "endpoint_ranking_auc_old": 0.9259259259259259,
+  "success_end_range": [
+    0.6841129660606384,
+    0.7957544326782227
+  ],
+  "failure_end_range": [
+    0.20739495754241943,
+    0.7669289708137512
+  ],
+  "caveat": "Three correlated initial states; historical policies; ranking diagnostic only, not calibrated completion or an independent final benchmark."
+}

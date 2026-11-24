@@ -1,0 +1,14 @@
+{
+  "source": "/home/lewis/projects/RL/rl_project/outputs/vfe_rollout_diagnostics_v1",
+  "source_collection_sha256": "f63b887469f57eb416f3aad086aae768b08d4e03e366066446ca99f1eb82616c",
+  "checkpoint": "/home/lewis/projects/RL/rl_project/outputs/vfe_bowl_shared_rl224_bs64_3ep_seed901/latest.pt",
+  "checkpoint_sha256": "07a1a79aa0ca6b1416165c2b1f7af2e9a8b817b6c4809041433d00de98fd7f9b",
+  "paired_comparison": true,
+  "selection": "All original 15 trajectories; no selection based on scores or success",
+  "images": "native224 upright RGB, existing frozen RL encoder with fixed batches of 8 images",
+  "source_script_sha256": "97390c1443e948f3c389bf84d14d026bac13c2e720690ea6416232287821f4f1",
+  "recorded_action_replay_steps": 3750,
+  "environment_initialization_settling_actions": 75,
+  "alignment": "Replay original actions from original reset seeds; compare all simulator states and eight robot inputs before scoring",
+  "time": 1795535692.587735
+}
