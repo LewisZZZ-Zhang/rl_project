@@ -91,7 +91,7 @@ def fit(out,smoke):
 
 
 def evaluate(out):
-    import av
+    import imageio.v2 as imageio
     from PIL import Image,ImageDraw
     from stable_baselines3.common.vec_env import DummyVecEnv,VecNormalize
     from rl_project.siglip_resolution import Native224LadderEnv
@@ -105,21 +105,19 @@ def evaluate(out):
     try:
       for sid in range(30,40):
         obs,_=raw.reset(seed=10000+sid-30,options={'initial_state_id':sid});actions=[];states=[];success=[];simstates=[]
-        with av.open(str(target/f'state{sid}.mp4'),'w') as container:
-            stream=container.add_stream('libx264',rate=20);stream.width=448;stream.height=256;stream.pix_fmt='yuv420p'
+        with imageio.get_writer(target/f'state{sid}.mp4',fps=20) as writer:
             for step in range(251):
                 states.append(obs['state'].copy());simstates.append(raw.native.sim.get_state().flatten().copy())
                 success.append(bool(raw.control.check_success()))
                 canvas=Image.new('RGB',(448,256),'white');draw=ImageDraw.Draw(canvas)
                 draw.text((6,6),f'Official-demo BC | state {sid} | step {step} | success {success[-1]}',fill='black')
                 for i,key in enumerate(['agentview','wrist']):canvas.paste(Image.fromarray(obs[key].transpose(1,2,0)),(224*i,32))
-                for packet in stream.encode(av.VideoFrame.from_ndarray(np.asarray(canvas),format='rgb24')):container.mux(packet)
+                writer.append_data(np.asarray(canvas))
                 if step==250:break
                 features=encoder.encode_observations(norm.normalize_obs({k:v[None] for k,v in obs.items()}))
                 action=model.predict(features,deterministic=True)[0][0];actions.append(action.copy())
                 # The native reward/done is discarded. Success does not stop a rollout.
                 raw.control.step(action);obs=raw._observation()
-            for packet in stream.encode():container.mux(packet)
         np.savez_compressed(target/f'state{sid}.npz',actions=np.stack(actions),state=np.stack(states),
             simulator_states=np.stack(simstates),success=np.asarray(success))
         row=dict(initial_state_id=sid,steps=250,ever_success=any(success),end_success=success[-1],
@@ -128,7 +126,7 @@ def evaluate(out):
     finally:norm.close()
     assert sha(out/'bc_model.zip')==training['model_sha256']
     write(target/'summary.json',dict(complete=True,episodes=rows,success_rate=sum(x['ever_success'] for x in rows)/len(rows),
-        evaluation_only_action_steps=2500,ppo_training_transitions=0,gradient_updates=0,
+        evaluation_only_action_steps=2500,ppo_training_transitions=0,gradient_updates=0,evaluation_script_sha256=sha(__file__),
         endpoint_success_rate=sum(x['end_success'] for x in rows)/len(rows),scope='Historical validation initial states30..39; fixed final model, not untouched final test'))
 
 
