@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "method": "mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff",
+  "seed": 42,
+  "run_config": {
+    "initial_max_prefix_controls": 0,
+    "curriculum": [
+      [
+        24,
+        0.3
+      ],
+      [
+        16,
+        0.2
+      ],
+      [
+        8,
+        0.1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "parent": "v16 prefix8 12/12 checkpoint",
+    "reason": "Both16and8 stagespassed12/12; nowfinal0SFT prefix mainmodel",
+    "main_model_only": true,
+    "critic_learning_rate": 0.0003,
+    "rollout_controls": 4096,
+    "minibatch_size": 256,
+    "updates_per_stage": 32
+  },
+  "additional_RL_controls": 131072,
+  "total_RL_controls": 720896,
+  "stages": [
+    {
+      "max_prefix_controls": 0,
+      "progress_trigger": 0.0,
+      "actual_prefix_controls": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successes": 11,
+      "episodes": 12,
+      "mean_error_cm": 0.4272967607613444,
+      "checkpoint": "checkpoint-prefix0.pt"
+    }
+  ],
+  "execution_contract": {
+    "episodes": 12,
+    "actual_prefix_controls": 0,
+    "RL_actions_per_episode": 200,
+    "SFT_actions_per_episode": 0,
+    "SFT_calls_after_handoff": 0
+  },
+  "scope": "Singletrainingseed, repeated12episode developmentset. Onefailed5cmcase; no claimofheldoutgeneralization orpureRLfromscratch."
+}
