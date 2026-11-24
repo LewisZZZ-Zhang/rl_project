@@ -38,6 +38,10 @@ if progress_checkpoint.exists():progress.load_state_dict(torch.load(progress_che
 for update in range(0 if progress_checkpoint.exists() else 4000):
  ids=generator.integers(0,200,64)
  refids=[int(generator.choice([j for j in references[goals[i]] if j!=i])) for i in ids]
+ # Same terminal observation, different requested task/reference. These strict
+ # distance-goal tasks are mutually exclusive; no metric-progress label is used.
+ wrong_goals=[float(generator.choice([g for g in references if g!=goals[i]])) for i in ids]
+ wrong_ids=[int(generator.choice(references[g])) for g in wrong_goals]
  times=generator.integers(0,200,(64,2));early=torch.tensor(times.min(1),device=D);late=torch.tensor(times.max(1),device=D);ids_t=torch.tensor(ids,device=D);ref_t=torch.tensor(refids,device=D)
  ref=x[ref_t][:,slots];instructions=[texts[i] for i in ids]
  context,text=progress.encode_reference(ref,instructions)
@@ -45,9 +49,13 @@ for update in range(0 if progress_checkpoint.exists() else 4000):
  first=progress.from_context(x[ids_t,0],context,text);last=progress.from_context(x[ids_t,199],context,text)
  ranking=nn.functional.relu(.05-(right.sigmoid()-left.sigmoid())).mean()
  endpoints=.5*(nn.functional.binary_cross_entropy_with_logits(first,torch.full_like(first,.05))+nn.functional.binary_cross_entropy_with_logits(last,torch.full_like(last,.95)))
- loss=ranking+endpoints
+ wrong_t=torch.tensor(wrong_ids,device=D)
+ wrong_context,wrong_text=progress.encode_reference(x[wrong_t][:,slots],[texts[i] for i in wrong_ids])
+ wrong_terminal=progress.from_context(x[ids_t,199],wrong_context,wrong_text)
+ goal_condition=nn.functional.relu(.2-(last.sigmoid()-wrong_terminal.sigmoid())).mean()
+ loss=ranking+endpoints+goal_condition
  optim.zero_grad();loss.backward();nn.utils.clip_grad_norm_(params,1.);optim.step()
- if (update+1)%500==0:save('stage.json',dict(stage='shared_reference_progress_training',updates=update+1,planned=4000,ranking_loss=float(ranking.detach()),endpoint_loss=float(endpoints.detach())))
+ if (update+1)%500==0:save('stage.json',dict(stage='shared_reference_progress_training',updates=update+1,planned=4000,ranking_loss=float(ranking.detach()),endpoint_loss=float(endpoints.detach()),goal_condition_loss=float(goal_condition.detach()),matched_terminal_progress=float(last.sigmoid().mean().detach()),wrong_goal_terminal_progress=float(wrong_terminal.sigmoid().mean().detach())))
 progress.eval()
 for p in progress.parameters():p.requires_grad_(False)
 contexts={}
@@ -132,5 +140,5 @@ for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
   if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='continuedmainmodel withlearnedprogress-triggeredactualSFTprefix/directfullactionRL; criticgradientsisolated',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 32768additionalRLcontrols/stage; existingpolicyresumed. Native200controlhorizon/reward/scorer unchanged.'))
+save('result.json',dict(status='completed',method='mainmodel withtaskconditionedsemanticnegativeprogress traininganddirectactionRL; learnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 32768additionalRLcontrols/stage; existingpolicyresumed. Native200controlhorizon/reward/scorer unchanged.'))
 env.close()

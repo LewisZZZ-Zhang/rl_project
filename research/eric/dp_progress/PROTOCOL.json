@@ -19,5 +19,6 @@
   "runtime": "FullNVIDIAdriverlibrarybindingsforEGL; canreusecompleteprogresscheckpointforrender-onlyrepair. Allmodelscloudonly.",
   "continuation": "Optionalassets/resume-policy.pt loads priorfinalmainpolicy; criticheadvaluegradientsdetachedfromactorfeaturestack. Newoptimizer; retainsharedprogresscheckpoint. Original actionspace/reward/scorer unchanged.",
   "media": "Two fixedcases recordimagesalreadyrenderedduringnormalfinalevaluation, noextrastepsoradditionalpolicyrollouts; SFT/RLphaseslabelled.",
-  "handoff": "Uselearnedsharedstageprogress during actualSFTexecution atchunkboundaries; initialthreshold.8 orcap80controls. Then pairs(cap,threshold)=(64,.65),(48,.5),(24,.3),(0,0), advancingonlyafter>=10/12nativefinalsuccess. Thresholdislearnedstagevalue, notphysicaldistancepercent. No truth-basedselection/stateinitialization."
+  "handoff": "Uselearnedsharedstageprogress during actualSFTexecution atchunkboundaries; initialthreshold.8 orcap80controls. Then pairs(cap,threshold)=(64,.65),(48,.5),(24,.3),(0,0), advancingonlyafter>=10/12nativefinalsuccess. Thresholdislearnedstagevalue, notphysicaldistancepercent. No truth-basedselection/stateinitialization.",
+  "goal_condition_training": "Addsamequeryterminalstate under matching vs different requestedtask/reference conditions; require matchingconditionprogress higher by.2 probabilitymargin. Instrictdistancegoaldata, differentgoal endpointtasksare mutuallyexclusive. Sharedmodel, notper-taskhead; no distancefraction orquerytime labels."
 }
