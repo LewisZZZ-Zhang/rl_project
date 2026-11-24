@@ -78,8 +78,11 @@ bcp=bc_progress.reshape(200,200);previous=torch.cat([bcp[:,:1],bcp[:,:-1]],dim=1
 bc_signals=progress_signal(bc_progress,previous)
 del cache,x,optim,params
 init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy'];policy=ProgressActionPolicy(sft,init).to(D);del init
-# Restart the direct actor from the trained BC initializer, rather than the
-# drifted prior actor. This is the main training run, with no baseline rollout.
+# A continuation retains the trained policy and Adam state. A fresh main run
+# initializes from BC, without any extra baseline rollout.
+resume_path=ROOT/'assets/resume-policy.pt'
+resume=torch.load(resume_path,map_location='cpu',weights_only=False) if resume_path.exists() else None
+if resume is not None:policy.load_state_dict(resume['policy'])
 for p in policy.encoder.parameters():p.requires_grad_(False)
 policy.encoder.eval()
 env=DirectActionEnv(sft);env.prefix_steps=80
@@ -125,9 +128,21 @@ def evaluate(prefix):
  return dict(max_prefix_controls=prefix,progress_trigger=handoff_threshold,actual_prefix_controls=[r['handoff']['prefix_steps'] for r in rows],successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
 
 opt=torch.optim.Adam([p for p in policy.parameters() if p.requires_grad],lr=3e-5,eps=1e-5)
-stages=[]
-save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),max_prefix_controls=80,initial_progress_trigger=.8))
-for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
+if resume is not None:opt.load_state_dict(resume['optimizer'])
+prior_controls=int(resume.get('total_RL_controls',resume['update']*512)) if resume is not None else 0
+prior_prefix=int(resume['prefix']) if resume is not None else 80
+curriculum=[(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]
+start_stage=next(i for i,(cap,_) in enumerate(curriculum) if cap==prior_prefix)
+# At most two stages per finite allocation; the native advance gate is unchanged.
+planned_stages=curriculum[start_stage:start_stage+2]
+if resume is not None:
+ if 'torch_rng_state' in resume:torch.set_rng_state(resume['torch_rng_state'])
+ if 'cuda_rng_state' in resume:torch.cuda.set_rng_state(resume['cuda_rng_state'])
+ if 'env_rng_state' in resume:env.rng.bit_generator.state=resume['env_rng_state']
+del resume
+stages=[];completed_additional_controls=0
+save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),max_prefix_controls=prior_prefix,initial_progress_trigger=planned_stages[0][1],continuation=resume_path.exists(),prior_RL_controls=prior_controls))
+for prefix,handoff_threshold in planned_stages:
  env.prefix_steps=prefix;ob,s=reset()
  for update in range(128):
   started=time.monotonic();buf=[]
@@ -175,8 +190,9 @@ for prefix,handoff_threshold in [(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]:
     del before,optimizer_before
    if stop:break
   torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,proposed_post_update_KL=post_kl,accepted_optimizer_steps=accepted_steps,rejected_optimizer_steps=rejected_steps,learning_rate=opt.param_groups[0]['lr'],demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=float(vl.detach())))
-  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
+  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1,total_RL_controls=prior_controls+completed_additional_controls+(update+1)*512,torch_rng_state=torch.get_rng_state(),cuda_rng_state=torch.cuda.get_rng_state(),env_rng_state=env.rng.bit_generator.state),O/'main-checkpoint.pt')
+ completed_additional_controls+=128*512
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor restarted from existingBC with joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
+save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()
