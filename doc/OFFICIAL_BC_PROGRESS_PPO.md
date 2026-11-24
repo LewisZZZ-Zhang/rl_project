@@ -1,0 +1,35 @@
+# 官方示范 BC 与学习进度 PPO：探索协议
+
+## BC 初始化
+
+放碗任务使用统一RL视觉缓存的官方45条训练示范，共5584个状态/动作对；其余5条624帧只在最终模型上评估动作拟合。
+输入保持8维机器人状态、冻结SigLIP-base16-224的两路2x2池化特征。策略沿用每相机128维可训练投影、actor/critic各两层64维MLP、7维OSC delta动作。
+从随机策略开始，不加载旧规则教师BC或原生奖励PPO策略。
+
+固定seed901、10000次监督更新、batch256、Gaussian NLL、Adam lr3e-4/eps1e-5。
+沿用原BC helper的梯度裁剪0.5和动作标准差范围[0.1,1]，这些是通用优化设置，不是任务规则奖励。
+state RMS只拟合45条训练数据；测试和在线评估固定归一化。
+不按测试误差或成功率选checkpoint；最终10000步模型是唯一正式BC输出。
+两步工程检查已通过，训练样本数5584，归一化计数5584.0001，PPO optimizer为空且PPO交互步数为0。
+
+最终评估：历史validation初态30..39，deterministic，每条250个动作。成功仅记日志，不早停，不反馈训练；保留10个完整视频。
+这一集合不是未经探索的最终测试集。初态40..49仍保留。
+BC动作拟合与任务成功分别报告。
+
+## 下一步小预算 PPO（需先完成实现与检查）
+
+使用相同BC初始化、冻结VFE和共享视觉；首先研究学习进度目标，不把VFE叫作成功概率。
+候选固定时域250，gamma=1，r_t=p(o_(t+1))-p(o_t)，保留负值，不做正增量裁剪，不把终端p设为0。
+于是单条完整轨迹的总奖励应严格等于p(o_T)-p(o_0)；这是新学习目标，并非已有成功奖励的策略不变塑形。
+固定时域末端terminated=True、truncated=False，停止bootstrap；不能继续使用历史按原生成功提前结束的wrapper。
+训练的reward、done与policy observation都不读任务成功/几何量；原生成功只在独立评估中计算。
+
+首个探索pilot拟用seed901、4env、20480交互步（20个1024步rollout），固定最终checkpoint。
+对照至少包含冻结BC，并准备记录实际PPO梯度更新次数，供后续继续BC计算预算对照使用。
+暂不宣称RL优于额外监督或跨任务泛化；检查奖励是否诱导近成功停滞/错误高分。
+正式三种子扩展与SAC对照应在这一pilot及奖励诊断之后。
+
+实现需验证：共享tokens只编码一次；VFE输入原始state，actor输入固定归一化state；
+奖励telescope、终端bootstrap、每环境独立prev_progress、auto-reset与terminal_observation均正确。
+RL视觉使用固定旧环境版本，VFE/Gemma运行在已有独立环境；若分进程推理，验证结果与离线VFE一致。
+训练开始后使用sleep1800检查；视频保存在outputs，不入Git。

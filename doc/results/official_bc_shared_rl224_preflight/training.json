@@ -1,0 +1,53 @@
+{
+  "gradient_steps": 2,
+  "batch_size": 256,
+  "training_samples": 5584,
+  "development_samples": 0,
+  "metrics": [
+    {
+      "gradient_steps": 0,
+      "training": {
+        "nll": 7.166002727169704,
+        "action_mse": 0.20955232221280948
+      },
+      "development": null,
+      "action_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "gradient_steps": 2,
+      "training": {
+        "nll": 7.146842563049841,
+        "action_mse": 0.20502952937947108
+      },
+      "development": null,
+      "action_std": [
+        0.99940025806427,
+        0.9994005560874939,
+        0.9994004964828491,
+        0.9994004368782043,
+        0.9994004368782043,
+        0.9994004368782043,
+        0.9997844696044922
+      ]
+    }
+  ],
+  "value_heads_unchanged": true,
+  "shared_visual_features_trained": true,
+  "ppo_optimizer_empty": true,
+  "ppo_transitions": 0,
+  "norm_observation_count": 5584.0001,
+  "training_seconds": 0.2034013271331787,
+  "complete": true,
+  "engineering_only": true,
+  "model_sha256": "a5808f7381a5e928d139a246aa832259e42fb3d35c0f5b1ffe2abf2a75565f02",
+  "norm_sha256": "a9564c112a2646d3c722be6afba50f447544f8fc5b3dbeb7163af4960d207b57",
+  "peak_gpu_bytes": 181428224
+}
