@@ -26,6 +26,13 @@ lr1e-5、batch64。每轮88次更新，三轮264次，最后批次16帧不填充
 报告归档：doc/results/vfe_bowl_holdout45_5/
 Hub入口：http://127.0.0.1:8765/experiments/rl/vfe_bowl_holdout45_5.html
 
-状态：划分与19项数据/采样检查已完成，工作流已准备，尚未启动正式训练。
-Hub专用展示已加入现有站点，结果生成后同步小型图表与报告并刷新索引。
+状态：已完成全新45/5划分训练与最终测试，并已同步至本机Experiment Hub。
+Hub专用页面展示全部五张GT/预测图、逐示范误差、划分与原始数据；旧M1–M20条目保持不变。
 训练启动确认后等待1800秒再检查，不进行每分钟轮询。
+
+## 最终结果
+
+最终测试覆盖全部5条、624帧，MAE=0.092202，RMSE=0.111976。
+三轮训练耗时 14.29 分钟，末轮固定最终checkpoint，无测试集选优。
+
+[五条测试结果与逐条误差](results/vfe_bowl_holdout45_5/REPORT.md) · [划分清单](results/vfe_bowl_holdout45_5/split_manifest.json) · [核验记录](results/vfe_bowl_holdout45_5/verification.json)。

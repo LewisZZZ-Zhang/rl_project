@@ -1,0 +1,19 @@
+{
+  "train_demo_count": 45,
+  "test_demo_count": 5,
+  "disjoint": true,
+  "fresh_pretrained_initialization": true,
+  "resume": null,
+  "epochs": 3,
+  "epoch_end_steps": [
+    88,
+    176,
+    264
+  ],
+  "test_frames": 624,
+  "all_test_frames_in_order": true,
+  "linear_gt_verified": true,
+  "plot_count": 5,
+  "test_seen_in_prior_exploratory_runs": true,
+  "train_seconds": 857.1534271240234
+}

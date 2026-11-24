@@ -1,0 +1,72 @@
+{
+  "title": "VFE · 45条训练 / 5条留出测试",
+  "task": "放碗进抽屉",
+  "train_demos": 45,
+  "test_demos": 5,
+  "train_frames": 5584,
+  "test_frames": 624,
+  "epochs": 3,
+  "batch_size": 64,
+  "seed": 901,
+  "split_seed": 20261124,
+  "mae": 0.0922017529224738,
+  "rmse": 0.11197627501229589,
+  "macro_mae": 0.09242258369524899,
+  "scope": "本轮训练未见的5条同任务示范；不是机器人任务成功率。",
+  "targets_note": "GT 为每条完整示范的 Linear Annotation：t/(L-1)，不是人工逐帧语义完成度。",
+  "prior_exploration_note": "此前全50条的探索实验使用过这些示范；本轮从预训练权重重新初始化，未用这5条做训练、预检或模型选择。",
+  "initialization": "fresh pretrained SigLIP and Gemma; random adapters/head, seed 901; no VFE checkpoint",
+  "loss": "Gaussian soft CE + Huber",
+  "plots": [
+    {
+      "demo_id": "demo_6",
+      "path": "doc/results/vfe_bowl_holdout45_5/demo_6_gt_prediction.png",
+      "frames": 119,
+      "mae": 0.11777192905169576,
+      "rmse": 0.13800224611702927,
+      "start": 0.22097784280776978,
+      "end": 0.7642769813537598,
+      "backward_step_fraction": 0.4322033898305085
+    },
+    {
+      "demo_id": "demo_9",
+      "path": "doc/results/vfe_bowl_holdout45_5/demo_9_gt_prediction.png",
+      "frames": 134,
+      "mae": 0.08909304818110679,
+      "rmse": 0.10589085289080025,
+      "start": 0.21725410223007202,
+      "end": 0.7757657766342163,
+      "backward_step_fraction": 0.40601503759398494
+    },
+    {
+      "demo_id": "demo_26",
+      "path": "doc/results/vfe_bowl_holdout45_5/demo_26_gt_prediction.png",
+      "frames": 126,
+      "mae": 0.07971027777308509,
+      "rmse": 0.09957411812903008,
+      "start": 0.21750497817993164,
+      "end": 0.7649040222167969,
+      "backward_step_fraction": 0.416
+    },
+    {
+      "demo_id": "demo_45",
+      "path": "doc/results/vfe_bowl_holdout45_5/demo_45_gt_prediction.png",
+      "frames": 129,
+      "mae": 0.09036168063333792,
+      "rmse": 0.10866184014044195,
+      "start": 0.2269294261932373,
+      "end": 0.7639060616493225,
+      "backward_step_fraction": 0.421875
+    },
+    {
+      "demo_id": "demo_47",
+      "path": "doc/results/vfe_bowl_holdout45_5/demo_47_gt_prediction.png",
+      "frames": 116,
+      "mae": 0.0851759828370193,
+      "rmse": 0.10516246872189912,
+      "start": 0.2242252230644226,
+      "end": 0.7524713277816772,
+      "backward_step_fraction": 0.3391304347826087
+    }
+  ]
+}

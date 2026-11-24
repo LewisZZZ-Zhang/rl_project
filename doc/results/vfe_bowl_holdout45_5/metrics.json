@@ -1,0 +1,56 @@
+{
+  "scope": "held-out demonstrations for this run, same task; not rollout success",
+  "evaluation_split": "test",
+  "frames": 624,
+  "demos": 5,
+  "mae": 0.0922017529224738,
+  "rmse": 0.11197627501229589,
+  "constant_half_progress_mae": 0.2520129064527842,
+  "per_demo": {
+    "demo_6": {
+      "frames": 119,
+      "mae": 0.11777192905169576,
+      "rmse": 0.13800224611702927,
+      "start": 0.22097784280776978,
+      "end": 0.7642769813537598,
+      "backward_step_fraction": 0.4322033898305085
+    },
+    "demo_9": {
+      "frames": 134,
+      "mae": 0.08909304818110679,
+      "rmse": 0.10589085289080025,
+      "start": 0.21725410223007202,
+      "end": 0.7757657766342163,
+      "backward_step_fraction": 0.40601503759398494
+    },
+    "demo_26": {
+      "frames": 126,
+      "mae": 0.07971027777308509,
+      "rmse": 0.09957411812903008,
+      "start": 0.21750497817993164,
+      "end": 0.7649040222167969,
+      "backward_step_fraction": 0.416
+    },
+    "demo_45": {
+      "frames": 129,
+      "mae": 0.09036168063333792,
+      "rmse": 0.10866184014044195,
+      "start": 0.2269294261932373,
+      "end": 0.7639060616493225,
+      "backward_step_fraction": 0.421875
+    },
+    "demo_47": {
+      "frames": 116,
+      "mae": 0.0851759828370193,
+      "rmse": 0.10516246872189912,
+      "start": 0.2242252230644226,
+      "end": 0.7524713277816772,
+      "backward_step_fraction": 0.3391304347826087
+    }
+  },
+  "vision_frozen": true,
+  "fp32_trainable_parameters": true,
+  "optimizer_moment_dtypes": [
+    "torch.float32"
+  ]
+}
