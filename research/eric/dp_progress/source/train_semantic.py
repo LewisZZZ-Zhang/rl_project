@@ -14,6 +14,7 @@ from direct_env import DirectActionEnv
 from forcevla_distance.environment import make_distance_env
 from forcevla_distance.protocol import DistanceEpisode
 ROOT=Path(__file__).resolve().parent.parent;O=ROOT/'output';O.mkdir(exist_ok=True)
+run_config=json.loads((ROOT/'run-config.json').read_text()) if (ROOT/'run-config.json').exists() else {}
 torch.set_num_threads(4);torch.manual_seed(42);D=torch.device('cuda:0')
 def save(n,x):
  p=O/(n+'.tmp');p.write_text(json.dumps(x,indent=2));p.replace(O/n)
@@ -83,6 +84,11 @@ init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['poli
 resume_path=ROOT/'assets/resume-policy.pt'
 resume=torch.load(resume_path,map_location='cpu',weights_only=False) if resume_path.exists() else None
 if resume is not None:policy.load_state_dict(resume['policy'])
+# Precision-scale exploration changes the sampling distribution, while the
+# actor continues to emit unconstrained full seven-dimensional actions.
+initial_action_std=run_config.get('initial_action_std')
+if initial_action_std is not None:
+ with torch.no_grad():policy.logstd.copy_(torch.tensor(initial_action_std,device=D).log())
 for p in policy.encoder.parameters():p.requires_grad_(False)
 policy.encoder.eval()
 env=DirectActionEnv(sft);env.prefix_steps=80
@@ -129,6 +135,7 @@ def evaluate(prefix):
 
 opt=torch.optim.Adam([p for p in policy.parameters() if p.requires_grad],lr=3e-5,eps=1e-5)
 if resume is not None:opt.load_state_dict(resume['optimizer'])
+if initial_action_std is not None:opt.state.pop(policy.logstd,None)
 prior_controls=int(resume.get('total_RL_controls',resume['update']*512)) if resume is not None else 0
 prior_prefix=int(resume['prefix']) if resume is not None else 80
 curriculum=[(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)]
@@ -141,7 +148,7 @@ if resume is not None:
  if 'env_rng_state' in resume:env.rng.bit_generator.state=resume['env_rng_state']
 del resume
 stages=[];completed_additional_controls=0
-save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),max_prefix_controls=prior_prefix,initial_progress_trigger=planned_stages[0][1],continuation=resume_path.exists(),prior_RL_controls=prior_controls))
+save('stage.json',dict(stage='direct_action_RL_sampling',progress_model_resumed=progress_checkpoint.exists(),max_prefix_controls=prior_prefix,initial_progress_trigger=planned_stages[0][1],continuation=resume_path.exists(),prior_RL_controls=prior_controls,initial_latent_action_std=policy.logstd.exp().detach().cpu().tolist()))
 for prefix,handoff_threshold in planned_stages:
  env.prefix_steps=prefix;ob,s=reset()
  for update in range(128):
@@ -194,5 +201,5 @@ for prefix,handoff_threshold in planned_stages:
  completed_additional_controls+=128*512
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
+save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. SFTcap80controls, learnedtrigger.8 thenearlieronlyaftersuccess. Correctedinitialcurriculumsetup; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()

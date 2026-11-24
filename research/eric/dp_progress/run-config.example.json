@@ -1,0 +1,12 @@
+{
+  "initial_action_std": [
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.05
+  ],
+  "main_model_only": true
+}
