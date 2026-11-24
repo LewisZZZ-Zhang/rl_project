@@ -87,3 +87,8 @@ SAC 的实际价值是 replay 能反复使用示范、成功和失败；双 Q �
 ## 2026-11-24：45/5 VFE 后续诊断
 
 下一步按 [冻结 VFE rollout 协议](VFE_ROLLOUT_DIAGNOSTICS.md) 收集并评估 15 条固定时长轨迹。先验证奖励信号，再决定 PPO 实验；当前不更新 VFE 或 PPO。
+
+
+## 2026-11-24：用户确认以 RL 为准统一视觉
+
+后续视觉适配以 [RL 公共视觉协议](VFE_SHARED_RL_VISION.md) 为准：保留原生224、SigLIP base16-224 和现有策略接口，VFE 适配并重训；不以当前 VFE 的 SO400M/384 替换 RL。该方案待实现，当前不启动训练。
