@@ -1,0 +1,5 @@
+{
+  "step": 10240,
+  "timing": "Before the update using the just-completed rollout",
+  "optimizer_steps": 30
+}
