@@ -1,6 +1,6 @@
 # 放碗任务：先训练线性进度 VFE
 
-状态：batch 64 的 BF16 基线及 FP32 优化精度对照均完成三轮。MAE 0.2371 → 0.1555；下一轮从 FP32 检查点续到总计六轮，单独检验预算。
+状态：已完成 BF16 三轮、FP32 三轮与 FP32 六轮预算对照。训练集 MAE 依次为 0.2371、0.1555、0.1121；下一步拟做连续进度损失对照，尚未启动。
 
 本轮只做 `place_bowl`：将黑碗放入已经打开的顶层抽屉。使用官方 LIBERO90
 50 条示范，共 6,208 帧，全部用于训练，不留出验证集。标签逐条轨迹计算
@@ -132,3 +132,33 @@ MAE 相对改善约 34.4%；这支持优化精度模式影响拟合，但不能�
 582 updates / 37,248 帧曝光。保持 loss、lr、batch、数据、视觉预处理和
 精度模式不变。这是同一训练轨迹的预算检查点，不是独立随机种子。
 三轮原检查点保留，六轮输出另存；不挑中间最好分数。
+
+## 六轮预算结果（2026-11-24）
+
+恢复验证通过：新日志从 epoch 4 / global step 291 开始，epoch 4/5/6
+依次结束于 global step 388/485/582。新增三轮耗时 947.27 秒（15.79 分钟），
+原三轮结果和检查点未覆盖，新增 18,624 帧曝光，总计 37,248。
+
+| 固定配置：batch 64，seed 901，hard CE | 训练集 MAE | RMSE |
+|---|---:|---:|
+| BF16 参数与 Adam，3 epochs | 0.23706 | 0.27201 |
+| FP32 参数与 Adam + BF16 前向，3 epochs | 0.15553 | 0.17931 |
+| 同一 FP32 训练轨迹延续至 6 epochs | 0.11210 | 0.12753 |
+
+相比 FP32 三轮，MAE 再改善约 27.9%。这说明增加训练预算仍有帮助；
+当前尚不能把问题完全归为奖励、视觉或标签定义。单种子、全训练集拟合，
+没有 held-out 准确率或机器人成功率，也没有启动 PPO。
+
+![三版训练集进度拟合](results/vfe_bowl/precision_budget_comparison.png)
+
+[六轮指标](results/vfe_bowl/bs64_fp32amp_6ep/metrics.json)、
+[续训来源与 SHA256](results/vfe_bowl/bs64_fp32amp_6ep/provenance.json)、
+[覆盖记录](results/vfe_bowl/bs64_fp32amp_6ep/epoch_coverage.json)已归档。
+六轮视频位于5090 outputs/vfe_bowl_recap_bs64_6ep_seed901_fp32amp/demo_videos/；
+三版都保存相同的 demo_0、demo_25、demo_49，便于比较。均为训练示范，
+不是模型控制机械臂的 rollout，显示翻转不影响模型预处理。
+
+下一项候选是既有 gaussian_soft_ce_huber 目标：对时间进度做高斯软标签
+并约束期望进度（sigma=0.01、Huber beta=0.02、weight=1）。计划从相同
+预训练初始化跑 FP32/batch64/3 epochs，与 FP32 hard-CE 三轮对照；
+不把六轮与三轮差异混称损失改进。该项尚未实现配置或启动。

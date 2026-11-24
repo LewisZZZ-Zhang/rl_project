@@ -1,0 +1,13 @@
+{
+  "source_checkpoint": "/home/lewis/projects/RL/rl_project/outputs/vfe_bowl_recap_bs64_3ep_seed901_fp32amp/checkpoints/latest.pt",
+  "source_sha256": "a27c5f85e70de6ded2eb7199cbcbaab2668a665ccfa07ccdd5c61778178c0717",
+  "source_epochs": 3,
+  "source_step": 291,
+  "target_epochs": 6,
+  "target_step": 582,
+  "additional_epochs": 3,
+  "additional_frame_exposures": 18624,
+  "total_frame_exposures": 37248,
+  "parent_commit": "64d3017085e7a1cf6dea57f95e2e17882de0b37f",
+  "vfe_commit": "58dff60a030f535899f2e1a0310613bee4fb5520"
+}

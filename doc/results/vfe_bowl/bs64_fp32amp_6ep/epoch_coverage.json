@@ -1,0 +1,23 @@
+[
+  {
+    "epoch": 4,
+    "epoch_seconds": 314.7029128074646,
+    "epoch_steps": 97,
+    "event": "epoch_end",
+    "global_step": 388
+  },
+  {
+    "epoch": 5,
+    "epoch_seconds": 317.26878476142883,
+    "epoch_steps": 97,
+    "event": "epoch_end",
+    "global_step": 485
+  },
+  {
+    "epoch": 6,
+    "epoch_seconds": 315.300448179245,
+    "epoch_steps": 97,
+    "event": "epoch_end",
+    "global_step": 582
+  }
+]
