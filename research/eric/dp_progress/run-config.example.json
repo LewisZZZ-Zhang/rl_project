@@ -1,12 +1,22 @@
 {
-  "initial_action_std": [
-    0.03,
-    0.03,
-    0.03,
-    0.03,
-    0.03,
-    0.03,
-    0.05
+  "initial_max_prefix_controls": 24,
+  "curriculum": [
+    [
+      24,
+      0.3
+    ],
+    [
+      16,
+      0.2
+    ],
+    [
+      8,
+      0.1
+    ],
+    [
+      0,
+      0
+    ]
   ],
   "main_model_only": true
 }
