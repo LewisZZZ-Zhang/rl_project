@@ -133,8 +133,23 @@ def evaluate(prefix):
    save(f'eval-prefix{prefix}-{family}-{goal}.json',dict(**row,semantic_progress=predictions,trace=env.trace,time=env.time,block_position=np.array(env.positions).tolist(),sft_calls_after_handoff=env.sft_calls-env.calls_at_handoff))
  return dict(max_prefix_controls=prefix,progress_trigger=handoff_threshold,actual_prefix_controls=[r['handoff']['prefix_steps'] for r in rows],successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
 
-opt=torch.optim.Adam([p for p in policy.parameters() if p.requires_grad],lr=3e-5,eps=1e-5)
-if resume is not None:opt.load_state_dict(resume['optimizer'])
+actor_params=[p for n,p in policy.named_parameters() if p.requires_grad and not n.startswith('critic.')]
+critic_params=list(policy.critic.parameters())
+opt=torch.optim.Adam(actor_params,lr=3e-6,eps=1e-5)
+critic_opt=torch.optim.Adam(critic_params,lr=3e-4,eps=1e-5)
+if resume is not None:
+ if 'critic_optimizer' in resume:
+  opt.load_state_dict(resume['optimizer']);critic_opt.load_state_dict(resume['critic_optimizer'])
+ else:
+  # Migrate the legacy joint Adam moments by parameter identity. The critic
+  # starts its own optimizer, so actor KL backtracking cannot freeze it.
+  legacy_opt=torch.optim.Adam([p for p in policy.parameters() if p.requires_grad],eps=1e-5)
+  legacy_opt.load_state_dict(resume['optimizer'])
+  for p in actor_params:
+   if p in legacy_opt.state:opt.state[p]=legacy_opt.state[p]
+  del legacy_opt
+for group in opt.param_groups:group['lr']=float(run_config.get('actor_learning_rate',group['lr']))
+for group in critic_opt.param_groups:group['lr']=float(run_config.get('critic_learning_rate',group['lr']))
 if initial_action_std is not None:opt.state.pop(policy.logstd,None)
 prior_controls=int(resume.get('total_RL_controls',resume['update']*512)) if resume is not None else 0
 prior_prefix=int(run_config.get('initial_max_prefix_controls',resume['prefix'] if resume is not None else 80))
@@ -167,20 +182,33 @@ for prefix,handoff_threshold in planned_stages:
   returns=torch.tensor(adv+np.array([b[4] for b in buf],np.float32),device=D);advantages=torch.tensor((adv-adv.mean())/(adv.std()+1e-8),device=D)
   rollout_features=torch.stack([b[0] for b in buf])
   zs=torch.stack([b[2] for b in buf]);signals=torch.stack([b[1] for b in buf]);oldlogs=torch.tensor([b[3] for b in buf],device=D)
+  # Fit the value head independently on this actual rollout. Its input is
+  # detached from the actor, and its step/gradient scale is independent of KL.
+  with torch.no_grad():
+   _,before_values=policy.from_cache_signal(rollout_features,signals)
+   critic_loss_before=float((before_values-returns).square().mean())
+  for critic_epoch in range(2):
+   for value_ids in torch.randperm(512,device=D).split(32):
+    _,values=policy.from_cache_signal(rollout_features[value_ids],signals[value_ids])
+    vl=(values-returns[value_ids]).square().mean()
+    critic_opt.zero_grad();(.5*vl).backward();nn.utils.clip_grad_norm_(critic_params,1.);critic_opt.step()
+  with torch.no_grad():
+   _,after_values=policy.from_cache_signal(rollout_features,signals)
+   critic_loss_after=float((after_values-returns).square().mean())
   accepted_steps=0;rejected_steps=0;post_kl=0.
-  stop=False;demo_loss=torch.zeros((),device=D);actor=demo_loss;vl=demo_loss
+  stop=False;demo_loss=torch.zeros((),device=D);actor=demo_loss
   for epoch in range(2):
    for ids in torch.randperm(512,device=D).split(32):
-    dist,values=policy.from_cache_signal(rollout_features[ids],signals[ids]);logs=policy.log_prob(dist,zs[ids]);diff=logs-oldlogs[ids];ratio=diff.exp();kl=float(((ratio-1)-diff).mean().detach())
+    dist,_=policy.from_cache_signal(rollout_features[ids],signals[ids]);logs=policy.log_prob(dist,zs[ids]);diff=logs-oldlogs[ids];ratio=diff.exp();kl=float(((ratio-1)-diff).mean().detach())
     if kl>.03:stop=True;break
-    actor=-torch.minimum(ratio*advantages[ids],ratio.clamp(.8,1.2)*advantages[ids]).mean();vl=(values-returns[ids]).square().mean();demo_ids=torch.randint(len(bc_features),(128,),device=D)
+    actor=-torch.minimum(ratio*advantages[ids],ratio.clamp(.8,1.2)*advantages[ids]).mean();demo_ids=torch.randint(len(bc_features),(128,),device=D)
     demo_dist,_=policy.from_cache_signal(bc_features[demo_ids],bc_signals[demo_ids])
     demo_loss=(demo_dist.mean.tanh()-bc_actions[demo_ids]).square().sum(-1).mean()
-    loss=actor+.5*vl+demo_loss-.001*dist.entropy().sum(-1).mean()
+    loss=actor+demo_loss-.001*dist.entropy().sum(-1).mean()
     if not torch.isfinite(loss):raise RuntimeError('Nonfinite main-model trainingloss')
     # Enforce the KL limit after the proposed update; a pre-update early stop
     # alone permits a single minibatch to leave the trust region.
-    trainable=[p for p in policy.parameters() if p.requires_grad]
+    trainable=actor_params
     before=[p.detach().clone() for p in trainable];optimizer_before=copy.deepcopy(opt.state_dict())
     opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(trainable,.5);opt.step()
     with torch.no_grad():
@@ -196,10 +224,10 @@ for prefix,handoff_threshold in planned_stages:
     accepted_steps+=1
     del before,optimizer_before
    if stop:break
-  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,proposed_post_update_KL=post_kl,accepted_optimizer_steps=accepted_steps,rejected_optimizer_steps=rejected_steps,learning_rate=opt.param_groups[0]['lr'],demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=float(vl.detach())))
-  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1,total_RL_controls=prior_controls+completed_additional_controls+(update+1)*512,torch_rng_state=torch.get_rng_state(),cuda_rng_state=torch.cuda.get_rng_state(),env_rng_state=env.rng.bit_generator.state),O/'main-checkpoint.pt')
+  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,proposed_post_update_KL=post_kl,accepted_optimizer_steps=accepted_steps,rejected_optimizer_steps=rejected_steps,learning_rate=opt.param_groups[0]['lr'],demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=critic_loss_after,critic_loss_before=critic_loss_before,critic_loss_after=critic_loss_after,critic_learning_rate=critic_opt.param_groups[0]['lr']))
+  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),critic_optimizer=critic_opt.state_dict(),prefix=prefix,update=update+1,total_RL_controls=prior_controls+completed_additional_controls+(update+1)*512,torch_rng_state=torch.get_rng_state(),cuda_rng_state=torch.cuda.get_rng_state(),env_rng_state=env.rng.bit_generator.state),O/'main-checkpoint.pt')
  completed_additional_controls+=128*512
  result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
-save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; advanceonlyafternative10/12. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. PPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
+save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; advanceonlyafternative10/12. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. Criticfitsrollouts withindependentAdam/LR/gradientclipping; actorPPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()

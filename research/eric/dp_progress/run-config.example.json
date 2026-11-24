@@ -18,5 +18,7 @@
       0
     ]
   ],
-  "main_model_only": true
+  "main_model_only": true,
+  "actor_learning_rate": 3e-06,
+  "critic_learning_rate": 0.0003
 }
