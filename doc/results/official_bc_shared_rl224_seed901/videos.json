@@ -1,0 +1,62 @@
+[
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state30.mp4",
+    "frames": 251,
+    "bytes": 339801,
+    "sha256": "43f272b3329126399a99ccf4c9be86c4e30bb88c79ce701bb8a5d2d66c5deeaa"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state31.mp4",
+    "frames": 251,
+    "bytes": 244901,
+    "sha256": "e02e84711b2eabe55cca1bb723e00aa468245dcf3cb962e54b9edb7775b39b2f"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state32.mp4",
+    "frames": 251,
+    "bytes": 375662,
+    "sha256": "5ba41e7926403af1525ef0a9f2376d8d4375d9d61f61726485d3ce3d0691eebf"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state33.mp4",
+    "frames": 251,
+    "bytes": 264752,
+    "sha256": "f1d730f02f60c33de886b8f37b18cad10b2876f250cdaeedd9788e08ecf70e7a"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state34.mp4",
+    "frames": 251,
+    "bytes": 368439,
+    "sha256": "f739c79f6942512cef5d535683b4b67ae1f5441c946505e12eedc3c7078b027a"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state35.mp4",
+    "frames": 251,
+    "bytes": 383412,
+    "sha256": "5c49a01c7a99d9f64af5759e040a1126aad70b3bfeaa66440a2a0f68159fe52c"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state36.mp4",
+    "frames": 251,
+    "bytes": 361974,
+    "sha256": "28ecfd12135a5dc268e0f49af8927addb0ec9293dd95f8fd777069878c9a4783"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state37.mp4",
+    "frames": 251,
+    "bytes": 385345,
+    "sha256": "ca7794a7fe10768aa8583db0a2a99097bbc75b1a4f6e5051eda54c39c56dcb9c"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state38.mp4",
+    "frames": 251,
+    "bytes": 322174,
+    "sha256": "23985d42bb8801f4bcb613317037bc59b9dd5280216e629b4f9d146eed81e742"
+  },
+  {
+    "path": "outputs/official_bc_shared_rl224_seed901/evaluation/state39.mp4",
+    "frames": 251,
+    "bytes": 351456,
+    "sha256": "e0191897c82fe8ce2fa736e70677422e7bf0b37ad7ba119390017730dd5aabd9"
+  }
+]

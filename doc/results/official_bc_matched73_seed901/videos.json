@@ -1,0 +1,62 @@
+[
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state30.mp4",
+    "frames": 251,
+    "bytes": 288394,
+    "sha256": "e6f12f791f776e11c383664a3606787e8e3d534c653fee52ae7598ee1f935443"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state31.mp4",
+    "frames": 251,
+    "bytes": 247208,
+    "sha256": "f926fa2b5033761133e7ce2ddf3c39aabf18209e652dcf5f03320c4b0d889189"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state32.mp4",
+    "frames": 251,
+    "bytes": 368411,
+    "sha256": "ef820c3ce98671da375bea8cb90720559d3ac19f96e3327b77eadf68782f7a40"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state33.mp4",
+    "frames": 251,
+    "bytes": 372453,
+    "sha256": "5fd9836546532b1231c0704a09c3986b94ebd65d633f2a5ecb5b902be1fe9da4"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state34.mp4",
+    "frames": 251,
+    "bytes": 348443,
+    "sha256": "c9761d1febca35c5ee2aba52f703741a7e51a47a7f88adf217afec2a4382a8e1"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state35.mp4",
+    "frames": 251,
+    "bytes": 397121,
+    "sha256": "4522cce78cb013b3c93902389fbccdd8fa987c4e08394e8db544bf7e32782e8f"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state36.mp4",
+    "frames": 251,
+    "bytes": 371928,
+    "sha256": "321ad20ac9d556b9b255bb90105503907c6146988a13d48ff2d86bd571c66047"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state37.mp4",
+    "frames": 251,
+    "bytes": 343868,
+    "sha256": "c2ef3338a941c48043b48a29afbfc90f66e3c081e50a4a076ef61d4360b605a6"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state38.mp4",
+    "frames": 251,
+    "bytes": 368363,
+    "sha256": "ea837cc45bc1e296953003e9db3e596e4361e38663a38323c0efd78c03f7968a"
+  },
+  {
+    "path": "outputs/official_bc_matched73_seed901/evaluation/state39.mp4",
+    "frames": 251,
+    "bytes": 381580,
+    "sha256": "86afdfba9f5b11077a0e7e12b673e7ed787b4287b69cb804ff7cd9f52bb351ed"
+  }
+]
