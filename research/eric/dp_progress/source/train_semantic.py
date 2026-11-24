@@ -20,6 +20,8 @@ def save(n,x):
  p=O/(n+'.tmp');p.write_text(json.dumps(x,indent=2));p.replace(O/n)
 def batch(obs):return tuple(torch.as_tensor(np.stack(z),device=D) for z in zip(*obs))
 def snapshot(m):return {k:v.detach().cpu().clone() for k,v in m.state_dict().items()}
+def save_checkpoint(payload,name='main-checkpoint.pt'):
+ temporary=O/(name+'.tmp');torch.save(payload,temporary);temporary.replace(O/name)
 save('stage.json',dict(stage='train_shared_reference_progress_on_existingDP',model_device='CUDA',model_only=True))
 sft=VisualDiffusionPolicy();ck=torch.load(ROOT/'assets/sft.pt',map_location='cpu',weights_only=False);sft.load_state_dict(ck['ema']);del ck;sft.to(D).eval()
 for p in sft.parameters():p.requires_grad_(False)
@@ -119,7 +121,8 @@ def evaluate(prefix):
  rows=[]
  for family in range(3):
   for goal in [5.,10.,15.,20.]:
-   video=RolloutVideo(O/f'rollout-{family}-{goal:g}cm.mp4',goal) if (family,goal) in [(0,5.),(2,10.)] else None
+   video_path=O/f'rollout-prefix{prefix}-{family}-{goal:g}cm.mp4'
+   video=RolloutVideo(video_path,goal) if (family,goal) in [(0,5.),(2,10.)] else None
    env.frame_callback=video.write if video else None
    ob,s=reset(family,goal,'development');predictions=[]
    while True:
@@ -128,7 +131,9 @@ def evaluate(prefix):
     ob,_,done,metric=env.step(a[0].cpu().numpy());s=observe_signal(ob)
     if done:break
    env.frame_callback=None
-   if video:video.close()
+   if video:
+    video.close()
+    alias=O/f'rollout-{family}-{goal:g}cm.mp4';alias.unlink(missing_ok=True);os.link(video_path,alias)
    row=dict(family=family,goal=goal,metrics=metric,handoff={k:v for k,v in env.handoff.items() if k!='sft_calls'});rows.append(row)
    save(f'eval-prefix{prefix}-{family}-{goal}.json',dict(**row,semantic_progress=predictions,trace=env.trace,time=env.time,block_position=np.array(env.positions).tolist(),sft_calls_after_handoff=env.sft_calls-env.calls_at_handoff))
  return dict(max_prefix_controls=prefix,progress_trigger=handoff_threshold,actual_prefix_controls=[r['handoff']['prefix_steps'] for r in rows],successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
@@ -225,9 +230,13 @@ for prefix,handoff_threshold in planned_stages:
     del before,optimizer_before
    if stop:break
   torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,handoff_progress_trigger=handoff_threshold,latest_actual_prefix=env.handoff['prefix_steps'],last_semantic_progress=last_progress,progress_min=min(observed_progress),progress_max=max(observed_progress),approximate_KL=kl,proposed_post_update_KL=post_kl,accepted_optimizer_steps=accepted_steps,rejected_optimizer_steps=rejected_steps,learning_rate=opt.param_groups[0]['lr'],demonstration_action_loss=float(demo_loss.detach()),actor_loss=float(actor.detach()),value_loss=critic_loss_after,critic_loss_before=critic_loss_before,critic_loss_after=critic_loss_after,critic_learning_rate=critic_opt.param_groups[0]['lr']))
-  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),critic_optimizer=critic_opt.state_dict(),prefix=prefix,update=update+1,total_RL_controls=prior_controls+completed_additional_controls+(update+1)*512,torch_rng_state=torch.get_rng_state(),cuda_rng_state=torch.cuda.get_rng_state(),env_rng_state=env.rng.bit_generator.state),O/'main-checkpoint.pt')
+  if (update+1)%8==0:save_checkpoint(dict(policy=snapshot(policy),optimizer=opt.state_dict(),critic_optimizer=critic_opt.state_dict(),prefix=prefix,update=update+1,total_RL_controls=prior_controls+completed_additional_controls+(update+1)*512,torch_rng_state=torch.get_rng_state(),cuda_rng_state=torch.cuda.get_rng_state(),env_rng_state=env.rng.bit_generator.state))
  completed_additional_controls+=128*512
- result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
+ result=evaluate(prefix)
+ stage_checkpoint=O/f'checkpoint-prefix{prefix}.pt'
+ stage_checkpoint.unlink(missing_ok=True);os.link(O/'main-checkpoint.pt',stage_checkpoint)
+ result['checkpoint']=stage_checkpoint.name
+ stages.append(result);save('curriculum.json',stages)
  if result['successes']<10:break
 save('result.json',dict(status='completed',method='mainmodel jointdemonstration-actionloss anddirectactionPPO; sharedlearnedSFTprefixhandoff',main_model_only=True,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress, withsuccessfulorder/endpoints and mismatchedgoal-reference ranking; no geometricfraction/no timepercentlabel',VFE_calls=vfe_calls,scope='Sharedstageprogress determines actualSFT->RLhandoff atchunkboundaries, no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; advanceonlyafternative10/12. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. 65536RLcontrols/stage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. Criticfitsrollouts withindependentAdam/LR/gradientclipping; actorPPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()

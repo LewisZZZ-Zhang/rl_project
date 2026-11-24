@@ -25,3 +25,5 @@
 当前初始化修正：通过工作区run-config.json的initial_max_prefix_controls与curriculum指定初始SFT上限24、共享进度触发0.3，后续(16,0.2)、(8,0.1)、(0,0)。这是修正过晚交接，不代表旧80步阶段已达到10/12门槛；新阶段达到同一门槛后才继续缩短。对所有场景统一采用这个配置，交接仍仅按学到的进度与控制步上限，不读物体真值。恢复父检查点的策略、Adam与已学标准差，本轮不配置initial_action_std，避免再次重置噪声。原总200步、奖励与成功判据不变。
 
 价值拟合与动作优化独立：critic使用独立Adam（默认3e-4）、每个真实512步rollout拟合两轮、独立梯度裁剪；actor使用独立Adam（默认3e-6）和PPO＋示范损失。动作KL越界只回滚actor及其Adam并调整actor学习率，不影响critic。旧联合优化器的actor动量按参数身份迁移；后续检查点分别保存两个优化器。记录每轮价值拟合前后MSE及两者学习率，不额外运行评估或对照。
+
+每个课程阶段完成后分别保留checkpoint-prefix{cap}.pt，以及rollout-prefix{cap}-{scene}-{goal}cm.mp4。滚动检查点原子替换后，阶段权重通过硬链接保留；后续阶段不会覆盖前一阶段。原rollout文件名仅作为最后阶段视频的兼容入口。续训可不设置actor_learning_rate以继承Adam检查点中的自适应学习率。
