@@ -1,0 +1,10 @@
+assets/
+runtime/
+output/
+cache/
+numba/
+matplotlib/
+__pycache__/
+*.pyc
+*.pt
+*.npz

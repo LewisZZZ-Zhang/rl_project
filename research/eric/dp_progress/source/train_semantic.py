@@ -1,0 +1,116 @@
+"""Main model only: existing DP backbone and learned reference-stage progress + direct-actionRL."""
+import bootstrap
+import os
+os.environ.setdefault('MUJOCO_GL','egl');os.environ.setdefault('PYOPENGL_PLATFORM','egl')
+from pathlib import Path
+import json,time,copy,numpy as np,torch
+from torch import nn
+from dataclasses import replace
+from dp_model import VisualDiffusionPolicy
+from semantic_policy import ProgressActionPolicy,progress_signal
+from learned_progress import DemonstrationProgress
+from direct_env import DirectActionEnv
+from forcevla_distance.environment import make_distance_env
+from forcevla_distance.protocol import DistanceEpisode
+ROOT=Path(__file__).resolve().parent.parent;O=ROOT/'output';O.mkdir(exist_ok=True)
+torch.set_num_threads(4);torch.manual_seed(42);D=torch.device('cuda:0')
+def save(n,x):
+ p=O/(n+'.tmp');p.write_text(json.dumps(x,indent=2));p.replace(O/n)
+def batch(obs):return tuple(torch.as_tensor(np.stack(z),device=D) for z in zip(*obs))
+def snapshot(m):return {k:v.detach().cpu().clone() for k,v in m.state_dict().items()}
+save('stage.json',dict(stage='train_shared_reference_progress_on_existingDP',model_device='CUDA',model_only=True))
+sft=VisualDiffusionPolicy();ck=torch.load(ROOT/'assets/sft.pt',map_location='cpu',weights_only=False);sft.load_state_dict(ck['ema']);del ck;sft.to(D).eval()
+for p in sft.parameters():p.requires_grad_(False)
+progress=DemonstrationProgress(sft).to(D).train()
+cache=torch.load(ROOT/'assets/bc-features.pt',map_location='cpu',weights_only=False)
+x=cache['features'][:,:533].reshape(200,200,533).to(D)
+# Discard the cached query clock and scalar metric goal: neither enters progress.
+goals=[float(name.split('_d')[1].split('.h5')[0]) for name in cache['episodes']]
+texts=[f'Push the block {g:g} centimeters forward.' for g in goals]
+references={g:[i for i,v in enumerate(goals) if v==g] for g in set(goals)}
+slots=torch.linspace(0,199,16,device=D).long()
+params=[p for p in progress.parameters() if p.requires_grad];optim=torch.optim.AdamW(params,lr=3e-4,weight_decay=1e-4)
+generator=np.random.default_rng(42)
+for update in range(4000):
+ ids=generator.integers(0,200,64)
+ refids=[int(generator.choice([j for j in references[goals[i]] if j!=i])) for i in ids]
+ times=generator.integers(0,200,(64,2));early=torch.tensor(times.min(1),device=D);late=torch.tensor(times.max(1),device=D);ids_t=torch.tensor(ids,device=D);ref_t=torch.tensor(refids,device=D)
+ ref=x[ref_t][:,slots];instructions=[texts[i] for i in ids]
+ context,text=progress.encode_reference(ref,instructions)
+ left=progress.from_context(x[ids_t,early],context,text);right=progress.from_context(x[ids_t,late],context,text)
+ first=progress.from_context(x[ids_t,0],context,text);last=progress.from_context(x[ids_t,199],context,text)
+ ranking=nn.functional.softplus(left-right).mean()
+ endpoints=.5*(nn.functional.binary_cross_entropy_with_logits(first,torch.zeros_like(first))+nn.functional.binary_cross_entropy_with_logits(last,torch.ones_like(last)))
+ loss=ranking+endpoints
+ optim.zero_grad();loss.backward();nn.utils.clip_grad_norm_(params,1.);optim.step()
+ if (update+1)%500==0:save('stage.json',dict(stage='shared_reference_progress_training',updates=update+1,planned=4000,ranking_loss=float(ranking.detach()),endpoint_loss=float(endpoints.detach())))
+progress.eval()
+for p in progress.parameters():p.requires_grad_(False)
+contexts={}
+with torch.no_grad():
+ for g in references:
+  idx=references[g][0];contexts[g]=progress.encode_reference(x[idx:idx+1,slots],[texts[idx]])
+torch.save(dict(model=snapshot(progress),supervision='successfuldemonstrationorderandendpoints; no metricfraction/no querytimepercent',training_episodes=200),O/'progress-model.pt')
+del cache,x,optim,params
+init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy'];policy=ProgressActionPolicy(sft,init).to(D);del init
+env=DirectActionEnv(sft);env.prefix_steps=160
+last_progress=None;current_signal=None;vfe_calls=0
+
+def observe_signal(ob,reset=False):
+ global last_progress,current_signal,vfe_calls
+ if reset or env.t%4==0:
+  with torch.no_grad():
+   context,text=contexts[float(ob[3])];logit=progress.from_context(progress.features(batch([ob])),context,text);p=float(logit.sigmoid()[0])
+  previous=p if reset or last_progress is None else last_progress
+  current_signal=progress_signal(torch.tensor([p],device=D),torch.tensor([previous],device=D));last_progress=p;vfe_calls+=1
+ return current_signal
+
+def reset(family=None,goal=None,regime='train'):
+ ob=env.reset(family,goal,regime);return ob,observe_signal(ob,True)
+
+def evaluate(prefix):
+ rows=[]
+ for family in range(3):
+  for goal in [5.,10.,15.,20.]:
+   ob,s=reset(family,goal,'development');predictions=[]
+   while True:
+    predictions.append(dict(step=env.t,semantic_progress=last_progress))
+    with torch.no_grad():a,_,_,_=policy.act_signal(batch([ob]),s,True)
+    ob,_,done,metric=env.step(a[0].cpu().numpy());s=observe_signal(ob)
+    if done:break
+   row=dict(family=family,goal=goal,metrics=metric);rows.append(row)
+   save(f'eval-prefix{prefix}-{family}-{goal}.json',dict(**row,semantic_progress=predictions,trace=env.trace,time=env.time,block_position=np.array(env.positions).tolist(),sft_calls_after_handoff=env.sft_calls-env.calls_at_handoff))
+ return dict(prefix=prefix,successes=int(sum(x['metrics']['success_1cm'] for x in rows)),episodes=12,mean_error_cm=float(np.mean([x['metrics']['mae_m'] for x in rows])*100),rows=rows)
+
+opt=torch.optim.Adam([dict(params=list(policy.encoder.parameters()),lr=3e-6),dict(params=[p for n,p in policy.named_parameters() if not n.startswith('encoder.')],lr=3e-5)],eps=1e-5)
+stages=[]
+for prefix in [160,128,96,64,32,16,0]:
+ env.prefix_steps=prefix;ob,s=reset()
+ for update in range(32):
+  started=time.monotonic();buf=[]
+  for _ in range(512):
+   with torch.no_grad():a,z,log,v=policy.act_signal(batch([ob]),s)
+   nextob,reward,done,metric=env.step(a[0].cpu().numpy());buf.append((ob,s[0].detach(),z[0].detach(),float(log[0]),float(v[0]),reward,done))
+   ob=nextob;s=observe_signal(ob)
+   if done:ob,s=reset()
+  with torch.no_grad():nv=float(policy.with_signal(batch([ob]),s)[1][0])
+  adv=np.zeros(512,np.float32);gae=0
+  for i in reversed(range(512)):
+   keep=1-float(buf[i][6]);delta=buf[i][5]+.99*nv*keep-buf[i][4];gae=delta+.99*.95*keep*gae;adv[i]=gae;nv=buf[i][4]
+  returns=torch.tensor(adv+np.array([b[4] for b in buf],np.float32),device=D);advantages=torch.tensor((adv-adv.mean())/(adv.std()+1e-8),device=D)
+  zs=torch.stack([b[2] for b in buf]);signals=torch.stack([b[1] for b in buf]);oldlogs=torch.tensor([b[3] for b in buf],device=D)
+  stop=False
+  for epoch in range(2):
+   for ids in torch.randperm(512,device=D).split(32):
+    dist,values=policy.with_signal(batch([buf[int(i)][0] for i in ids]),signals[ids]);logs=policy.log_prob(dist,zs[ids]);diff=logs-oldlogs[ids];ratio=diff.exp();kl=float(((ratio-1)-diff).mean().detach())
+    if kl>.03:stop=True;break
+    actor=-torch.minimum(ratio*advantages[ids],ratio.clamp(.8,1.2)*advantages[ids]).mean();vl=(values-returns[ids]).square().mean();loss=actor+.5*vl-.001*dist.entropy().sum(-1).mean()
+    if not torch.isfinite(loss):raise RuntimeError('Nonfinite main-model trainingloss')
+    opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(policy.parameters(),.5);opt.step()
+   if stop:break
+  torch.cuda.synchronize();save('rl-progress.json',dict(prefix=prefix,update=update+1,RL_controls=(update+1)*512,seconds_per_update=time.monotonic()-started,VFE_calls=vfe_calls,last_semantic_progress=last_progress,approximate_KL=kl))
+  if (update+1)%8==0:torch.save(dict(policy=snapshot(policy),optimizer=opt.state_dict(),prefix=prefix,update=update+1),O/'main-checkpoint.pt')
+ result=evaluate(prefix);stages.append(result);save('curriculum.json',stages)
+ if result['successes']<10:break
+save('result.json',dict(status='completed',method='existingDiffusionvisualencoder + trainedsharedreferenceconditionedordinalprogress + directfullactionPPO',main_model_only=True,seed=42,stages=stages,progress_definition='learnedsharedreferenceconditionedstageprogress; successfuldemonstrationorder+endpointweaklabels, no metricfraction/no elapsedtimepercent',VFE_calls=vfe_calls,scope='Onepushingtaskfamily, sharedarchitecturewithlanguageandreference; crossskillgeneralitynotyetdemonstrated. Weakordinalstageprogress isnotcalibratedsemanticcompletionpercentage. Progress5Hz/actions20Hz. Native reward/scorer unchanged.'))
+env.close()

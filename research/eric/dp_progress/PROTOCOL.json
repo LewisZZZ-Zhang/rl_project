@@ -1,0 +1,18 @@
+{
+  "method": "ExistingDPbackbone, learnedsharedreference/instructionconditionedordinalprogress, actualSFTprefixanddirectfullactionRL",
+  "main_model_only": true,
+  "external_model_download": false,
+  "training_data": "Existing200successdemonstrations/40000cachedDPfeatureframes. Clockandnumericalgoaldimensionsdiscardedfromprogressfeatures.",
+  "progress_inputs": [
+    "currentvisualandpropriofeatures",
+    "taskinstruction",
+    "separateavailable successfulreferencedemonstration"
+  ],
+  "supervision": "pairwise successfuldemonstrationordering andinitial/terminalanchors; no distancefractions orquerytimepercent labels",
+  "progress_model": "copiedfrozenResNet18 +256dim2layerreferenceTransformer+textGRU+crossattention; sameweightsacrosstasks",
+  "limits": "Weakstageprogress; calibratedsemanticpercent andcrossskillgeneralitynotclaimed.",
+  "training": "4000progressheadupdates; then16384directactionPPOcontrolsperstage; seed42. No controls.",
+  "sources": "ForceandICVFEreadonly; ownprojectchangesonly",
+  "efficiency": "Reusecachedvisualfeatures; GPUtraining; referencesencodedonce; nopreflighttestjobs, nohashing, no mechanicalsafetychecks",
+  "cloud": "ShanghaiHPC ps147/gpu singleGPU; no modelsonPC"
+}
