@@ -43,13 +43,18 @@ class FixedHorizonProgressEnv(Native224LadderEnv):
         self.steps=0
         return self._observation(),{}
 
-    def step(self,action):
+    def _advance(self,action):
+        """Common physics and termination, retaining the simulator reward internally."""
         action=np.asarray(action,dtype=np.float32)
         if action.shape!=(7,) or not np.isfinite(action).all():raise ValueError('Invalid action')
-        self.control.step(np.clip(action,-1,1))
+        _,native_reward,_,_=self.control.step(np.clip(action,-1,1))
         self.steps+=1
-        # A true finite-horizon endpoint, not an ongoing-task timeout.
-        return self._observation(),0.,self.steps>=self.horizon,False,{}
+        return self._observation(),float(native_reward),self.steps>=self.horizon,False,{}
+
+    def step(self,action):
+        observation,_,terminated,truncated,info=self._advance(action)
+        # The VFE branch discards the simulator's internal reward and success signal.
+        return observation,0.,terminated,truncated,info
 
 
 class FrozenVFEClient:
@@ -101,8 +106,10 @@ def progress_transition(previous,current,dones,terminal):
 
 
 class SharedProgressVecEnv(VecEnvWrapper):
-    def __init__(self,venv,client):
+    def __init__(self,venv,client,use_environment_reward=False):
         self.encoder=SharedRLVision();self.client=client
+        self.use_environment_reward=use_environment_reward
+        if use_environment_reward and client is not None:raise ValueError('Manual branch has no learned scorer')
         spaces={'state':venv.observation_space['state']}
         for key in ['agentview','wrist']:spaces[key]=gym.spaces.Box(-np.inf,np.inf,(3072,),np.float32)
         super().__init__(venv,observation_space=gym.spaces.Dict(spaces))
@@ -112,7 +119,8 @@ class SharedProgressVecEnv(VecEnvWrapper):
     def encode(self,obs):
         images=np.stack([obs['agentview'],obs['wrist']],axis=1);n=len(images)
         tokens,pooled=self.encoder.encode_images(images.reshape(-1,3,224,224))
-        progress=self.client.predict(tokens.reshape(n,2,196,768),obs['state'])
+        progress=(np.zeros(n,np.float32) if self.use_environment_reward else
+                  self.client.predict(tokens.reshape(n,2,196,768),obs['state']))
         pooled=pooled.reshape(n,2,3072)
         return dict(state=obs['state'].copy(),agentview=pooled[:,0],wrist=pooled[:,1]),progress
 
@@ -122,21 +130,25 @@ class SharedProgressVecEnv(VecEnvWrapper):
         return encoded
 
     def step_wait(self):
-        obs,_native_reward,dones,infos=self.venv.step_wait()
+        obs,environment_reward,dones,infos=self.venv.step_wait()
         ended=list(np.flatnonzero(dones))
         combined={key:np.concatenate([value,np.stack([infos[i]['terminal_observation'][key] for i in ended])]) if ended else value
                   for key,value in obs.items()}
         encoded,progress=self.encode(combined)
         terminal={i:progress[self.num_envs+j] for j,i in enumerate(ended)}
         reward,new_previous,ending=progress_transition(self.previous,progress[:self.num_envs],dones,terminal)
+        if self.use_environment_reward:reward=environment_reward.copy()
         self.previous=new_previous;self.returns+=reward;self.lengths+=1;self.transitions+=self.num_envs
         for j,i in enumerate(ended):
             expected=float(ending[i])-float(self.episode_start[i]);error=abs(self.returns[i]-expected)
+            if self.use_environment_reward:error=0.
             if error>1e-5:raise ValueError('Episode reward did not telescope to final-minus-initial progress')
             if infos[i].get('TimeLimit.truncated',False):raise ValueError('Finite-horizon terminal must not bootstrap')
             self.maximum_telescope_error=max(self.maximum_telescope_error,error)
             row=dict(environment=int(i),length=int(self.lengths[i]),initial_progress=float(self.episode_start[i]),
                 final_progress=float(ending[i]),signed_return=float(self.returns[i]),telescope_error=error)
+            if self.use_environment_reward:
+                row=dict(environment=int(i),length=int(self.lengths[i]),reward_kind='handcrafted',signed_return=float(self.returns[i]))
             self.episodes.append(row)
             infos[i]['terminal_observation']={key:value[self.num_envs+j].copy() for key,value in encoded.items()}
             self.episode_start[i]=new_previous[i];self.returns[i]=0;self.lengths[i]=0

@@ -13,7 +13,8 @@ from rl_project.siglip_resolution import Native224LadderEnv
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',type=Path,required=True);a=p.parse_args()
     protocol=json.loads((a.run/'protocol.json').read_text());training=json.loads((a.run/'training.json').read_text())
-    assert protocol['reward_kind']=='learned_completion' and training['complete'] and not training['engineering_only']
+    assert protocol.get('reward_kind','vfe') in ('vfe','handcrafted','learned_completion') and training['complete'] and not training['engineering_only']
+    label={'handcrafted':'Handcrafted PPO','learned_completion':'Completion PPO','vfe':'VFE PPO'}[protocol.get('reward_kind','vfe')]
     metadata=json.loads((a.run/'step10240_metadata.json').read_text());assert metadata['step']==10240
     checkpoint=a.run/'step10240_preupdate.zip';digest=sha(checkpoint)
     output=a.run/'midpoint_visualization';output.mkdir(exist_ok=False);torch.set_num_threads(2)
@@ -28,7 +29,7 @@ def main():
                 for step in range(251):
                     states.append(obs['state'].copy());native.append(env.native.sim.get_state().flatten().copy());success.append(bool(env.control.check_success()))
                     canvas=Image.new('RGB',(448,256),'white');draw=ImageDraw.Draw(canvas)
-                    draw.text((5,5),f'Completion PPO | 10240 pre-update | state{sid}',fill='black')
+                    draw.text((5,5),f'{label} | 10240 pre-update | state{sid}',fill='black')
                     draw.text((5,18),f'Step{step} | success {success[-1]} | visualization only',fill='black')
                     for i,key in enumerate(['agentview','wrist']):canvas.paste(Image.fromarray(obs[key].transpose(1,2,0)),(224*i,32))
                     writer.append_data(np.asarray(canvas))

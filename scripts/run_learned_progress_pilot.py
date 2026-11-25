@@ -2,6 +2,7 @@
 import argparse
 import copy
 import csv
+import hashlib
 from functools import partial
 import json
 from pathlib import Path
@@ -68,6 +69,13 @@ class Checkpoints(BaseCallback):
         return True
 
     def _on_rollout_end(self):
+        if not (self.out/'initial_rollout.json').exists():
+            buffer=self.model.rollout_buffer
+            digest=hashlib.sha256()
+            arrays={**buffer.observations,'actions':buffer.actions,'episode_starts':buffer.episode_starts,'values':buffer.values}
+            for key,value in sorted(arrays.items()):
+                digest.update(key.encode());digest.update(str(value.shape).encode());digest.update(value.tobytes())
+            write(self.out/'initial_rollout.json',dict(nonreward_sha256=digest.hexdigest(),transitions=self.num_timesteps))
         row=dict(transitions=self.num_timesteps,completed_episodes=len(self.environment.episodes),
             optimizer_steps_before_rollout_update=self.optimizer_steps[0],time=time.time())
         with (self.out/'rollouts.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
@@ -75,7 +83,9 @@ class Checkpoints(BaseCallback):
         print(json.dumps(row),flush=True)
 
 
-def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coefficient=None):
+def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coefficient=None,reward_kind="vfe"):
+    assert reward_kind in ('vfe','handcrafted')
+    if reward_kind=='handcrafted':assert completion_checkpoint is None and reference_coefficient is None and detach_critic
     out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     baseline=json.loads((INITIAL/'training.json').read_text())
     assert baseline['complete'] and not baseline['engineering_only']
@@ -114,10 +124,23 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             reference_kl_module_sha256=sha(ROOT/'src/rl_project/ppo_reference_kl.py'),
             auxiliary_train_module_sha256=sha(ROOT/'src/rl_project/ppo_aux_bc.py'),
             reference_constraint='Add coefficient * KL(current Gaussian || fixed official BC) to loss on the same rollout minibatch; rewards unchanged')
+    if reward_kind=='handcrafted':
+        config.update(reward_kind='handcrafted',reward='native_reward + 0.99*Phi(next)* - Phi(current); Phi(next)*=0 at the common true terminal',
+            vfe_checkpoint_sha256=None,worker_sha256=None,
+            handcrafted_environment_sha256=sha(ROOT/'src/rl_project/matched_reward_env.py'),
+            handcrafted_potential_sha256=sha(ROOT/'src/rl_project/grasp_pose_reward.py'),
+            handcrafted_weights_sha256=sha(ROOT/'src/rl_project/grasp_clearance_reward.py'),
+            handcrafted_transition_sha256=sha(ROOT/'src/rl_project/reward_train.py'),
+            limitations=['single-seed short-budget reward-function ablation',
+                'Whole reward functions differ, including scale, native success bonus and endpoint convention',
+                'Original handcrafted formula evaluated under the common finite-horizon protocol, not a replay of historical M18'])
     write(out/'protocol.json',config)
     client=env=raw=reference=None
     try:
-        if completion_checkpoint is None:
+        if reward_kind=='handcrafted':
+            checks=dict(handcrafted_reward='legacy_v3_on_common_fixed_horizon',no_learned_scorer=True)
+            wrapper=partial(SharedProgressVecEnv,use_environment_reward=True)
+        elif completion_checkpoint is None:
             client=FrozenVFEClient(out/'vfe_worker.log');assert client.ready['checkpoint_sha256']==config['vfe_checkpoint_sha256']
             checks=parity(client);wrapper=SharedProgressVecEnv
         else:
@@ -127,7 +150,11 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             checks=completion_parity(client);wrapper=SharedCompletionVecEnv
         if smoke:checks.update(reset_parity())
         write(out/'inference_preflight.json',checks)
-        raw=SubprocVecEnv([partial(FixedHorizonProgressEnv,horizon=config['horizon']) for _ in range(config['envs'])],start_method='spawn')
+        environment_class=FixedHorizonProgressEnv
+        if reward_kind=='handcrafted':
+            from rl_project.matched_reward_env import HandcraftedFixedHorizonEnv
+            environment_class=HandcraftedFixedHorizonEnv
+        raw=SubprocVecEnv([partial(environment_class,horizon=config['horizon']) for _ in range(config['envs'])],start_method='spawn')
         shaped=wrapper(raw,client)
         reference=VecNormalize.load(INITIAL/'bc_vecnormalize.pkl',DummyVecEnv([Raw224SpaceEnv]))
         env=VecNormalize(shaped,norm_obs_keys=['state'],norm_reward=False,gamma=1.,clip_obs=reference.clip_obs,epsilon=reference.epsilon)
@@ -146,6 +173,9 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
         if reference_coefficient is not None:
             model.configure_reference(reference_coefficient,checkpoint=INITIAL/'bc_model.zip' if reference_coefficient else None,
                 log_path=out/'reference_kl.jsonl' if reference_coefficient else None)
+        from rl_project.bc_initialize import tensor_hash
+        write(out/'initial_policy.json',dict(policy_tensor_sha256=tensor_hash(model.policy.state_dict()),
+            normalization_sha256=sha(INITIAL/'bc_vecnormalize.pkl'),optimizer_empty=not bool(model.policy.optimizer.state)))
         assert model.num_timesteps==0 and model._n_updates==0 and not model.policy.optimizer.state
         assert model.rollout_buffer.gamma==1. and not env.norm_reward and not env.training
         model.set_logger(configure(str(out/'logs'),['csv','json']))
@@ -169,9 +199,11 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             frozen_state_rms_count=before_count,final_model_sha256=sha(out/'final_model.zip'),
             parent_peak_gpu_bytes=torch.cuda.max_memory_allocated(),**checks)
         env.close();env=None;raw=None
-        scorer_key='vfe_worker' if completion_checkpoint is None else 'completion_scorer'
-        result[scorer_key]=client.close();client=None
-        assert result[scorer_key]['checkpoint_unchanged'] and result[scorer_key]['gradient_updates']==0
+        if client is not None:
+            scorer_key='vfe_worker' if completion_checkpoint is None else 'completion_scorer'
+            result[scorer_key]=client.close();client=None
+            assert result[scorer_key]['checkpoint_unchanged'] and result[scorer_key]['gradient_updates']==0
+        if reward_kind=='handcrafted':result['maximum_telescope_error']=None
         if reference_coefficient is not None:
             result['bc_reference_kl']=model.close_reference()
             if reference_coefficient>0:assert result['bc_reference_kl']['reference_minibatches']==optimizer_steps[0]
@@ -195,6 +227,7 @@ def evaluate(out):
     assert sha(out/'final_model.zip')==result['final_model_sha256']
     protocol=json.loads((out/'protocol.json').read_text())
     video_label='Learned-completion PPO' if protocol.get('reward_kind')=='learned_completion' else 'Learned-progress PPO'
+    if protocol.get('reward_kind')=='handcrafted':video_label='Handcrafted-reward PPO'
     if protocol.get('bc_reference_kl_coefficient',0)>0:video_label='BC-KL completion PPO'
     target=out/'evaluation';target.mkdir(exist_ok=False);torch.set_num_threads(2)
     encoder=make_encoder();raw=Native224LadderEnv('place_bowl','validation',250,True)
@@ -226,8 +259,9 @@ def evaluate(out):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['train','evaluate']);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--detach-critic',action='store_true')
+    parser.add_argument('--reward-kind',choices=['vfe','handcrafted'],default='vfe')
     parser.add_argument('--completion-checkpoint',type=Path)
     parser.add_argument('--bc-reference-coefficient',type=float)
     args=parser.parse_args()
-    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient)
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient,args.reward_kind)
     else:evaluate(args.output)

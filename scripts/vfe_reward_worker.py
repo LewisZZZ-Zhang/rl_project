@@ -10,13 +10,15 @@ import numpy as np
 import torch
 from vfe.model import ValueFunctionEstimator,VfeModelConfig
 from vfe.precision import configure_trainable_precision,forward_precision_context
+from rl_project.paths import ROOT
+from rl_project.relocated_assets import relocated_model_config
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--request-fd',type=int,required=True);p.add_argument('--reply-fd',type=int,required=True);p.add_argument('--checkpoint',type=Path,required=True);a=p.parse_args()
     reader=os.fdopen(a.request_fd,'rb');writer=os.fdopen(a.reply_fd,'wb');torch.set_num_threads(2)
     payload=torch.load(a.checkpoint,map_location='cpu',weights_only=False)
-    model=ValueFunctionEstimator(VfeModelConfig.from_dict(payload['model_config']))
+    model=ValueFunctionEstimator(VfeModelConfig.from_dict(relocated_model_config(payload['model_config'], ROOT)))
     configure_trainable_precision(model,enabled=True);model.load_state_dict(payload['model_state'],strict=True)
     model=model.to('cuda').eval().requires_grad_(False);del payload
     digest=hashlib.sha256(a.checkpoint.read_bytes()).hexdigest()
