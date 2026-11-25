@@ -122,3 +122,8 @@ KL=0.1完成20,480步/55次更新，曾成功60%、终点50%，仍低于BC70%；
 ## 新奖励PPO的资源等待
 
 首次正式启动在SigLIP加载阶段OOM，未开始环境采样/策略更新。5090另一个用户的sglang服务占约29.3GiB；保持原4env协议等待空闲显存，30分钟检查，已向用户说明。失败目录learned_completion_augmented_ppo_reference_kl_seed901_v1保留，后续成功重试使用v2，不把启动失败当作研究成功率结果。评分头/data结果已发布。
+
+
+## 显存释放后按原配置重试
+
+5090显存恢复空闲，准备在learned_completion_augmented_ppo_reference_kl_seed901_v2重试。核验新头SHA不变，v1仅有协议/评分预检、没有训练或rollout记录；保留4env与完整20,480步协议，不更换渲染器或初始化。启动确认后sleep1800。
