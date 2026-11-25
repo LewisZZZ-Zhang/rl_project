@@ -5,10 +5,10 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--bc-reference-coefficient',type=float);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--bc-reference-coefficient',type=float);p.add_argument('--completion-checkpoint',type=Path,default=Path('outputs/completion_input_probes_v1/completion_input_probes.pt'));a=p.parse_args()
     output=a.output.resolve();assert not output.exists()
     state=output.with_name(output.name+'.pipeline.json')
-    checkpoint='outputs/completion_input_probes_v1/completion_input_probes.pt'
+    checkpoint=str(a.completion_checkpoint)
     prefix=['bash','scripts/with_native_gpu_rendering.sh','.runtime/envs/rl-siglip-5090/bin/python']
     stages=[('train',['scripts/run_learned_progress_pilot.py','train','--output',str(output),'--detach-critic','--completion-checkpoint',checkpoint]),
             ('evaluate',['scripts/run_learned_progress_pilot.py','evaluate','--output',str(output)]),

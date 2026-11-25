@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "compared_to": "outputs/reference_kl_positive_smoke_v1",
+  "checks": {
+    "policy.pth": true,
+    "policy.optimizer.pth": true,
+    "episode_rewards": true,
+    "normalization_bytes": true
+  }
+}

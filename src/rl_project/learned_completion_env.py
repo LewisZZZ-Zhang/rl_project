@@ -58,24 +58,29 @@ class SharedCompletionVecEnv(SharedProgressVecEnv):
         return dict(state=obs['state'].copy(),agentview=pooled[:,0],wrist=pooled[:,1]),score
 
 def completion_parity(client):
-    """All180 cached samples must reproduce frozen offline predictions without native-label access."""
-    reference=json.loads((INPUT_PROBE/'inference_reference.json').read_text())
+    """Every manifest sample must reproduce frozen offline predictions without native-label access."""
+    reference=json.loads((client.checkpoint.parent/'inference_reference.json').read_text())
     assert client.ready['checkpoint_sha256']==reference['checkpoint_sha256']
-    expected={r['clip_id']:r['score'] for r in reference['predictions']};assert len(expected)==180
+    assert all(set(r)=={'clip_id','score'} for r in reference['predictions'])
+    expected={r['clip_id']:r['score'] for r in reference['predictions']};assert len(expected)==len(reference['predictions'])>0
+    datasets=reference.get('datasets',['completion_blind_training_v1','completion_intermediate_training_v1'])
+    assert len(datasets)==len(set(datasets)) and all(isinstance(k,str) and k and Path(k).name==k and k not in {'.','..'} for k in datasets)
+    seen=set()
     maximum=0.;count=0
-    for key in ['completion_blind_training_v1','completion_intermediate_training_v1']:
+    for key in datasets:
         root=ROOT/'outputs'/key;record_summary=json.loads((root/'summary.json').read_text())
         assert sha(root/'private/records.json')==record_summary['private_records_sha256']
         records=sorted(json.loads((root/'private/records.json').read_text()),key=lambda r:r['clip_id'])
         for first in range(0,len(records),8):
             batch=records[first:first+8];pooled=[];states=[]
             for row in batch:
+                assert row['clip_id'] in expected and row['clip_id'] not in seen;seen.add(row['clip_id'])
                 path=root/'cache'/(row['clip_id']+'.pt');assert sha(path)==row['cache_sha256']
                 cache=torch.load(path,map_location='cpu',weights_only=True);pooled.append(cache['pooled'].numpy());states.append(cache['state'].numpy())
             actual=client.predict_pooled(np.stack(pooled),np.stack(states))
             reference=np.asarray([expected[row['clip_id']] for row in batch])
             maximum=max(maximum,float(np.max(np.abs(actual-reference))));count+=len(batch)
-    assert count==180 and maximum<1e-6
+    assert count==len(expected) and seen==set(expected) and maximum<1e-6
     reward,new,ending=progress_transition(np.array([.2,.4],np.float32),np.array([.1,.5],np.float32),np.array([True,False]),{0:np.float32(.8)})
     assert np.allclose(reward,[.6,.1]) and np.allclose(new,[.1,.5]) and np.allclose(ending,[.8,.5])
     return dict(offline_online_max_abs_difference=maximum,parity_frames=count,auto_reset_reward_case_passed=True)

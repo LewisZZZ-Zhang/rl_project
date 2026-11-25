@@ -1,0 +1,29 @@
+{
+  "gradient_accumulation_max_error": 3.5762786865234375e-07,
+  "loss_history": [
+    {
+      "step": 1,
+      "loss": 0.6931471526622772,
+      "balanced_bce": 0.6931471526622772
+    },
+    {
+      "step": 100,
+      "loss": 0.016118146351800533,
+      "balanced_bce": 0.0001561472781759221
+    },
+    {
+      "step": 500,
+      "loss": 0.0055321538529824466,
+      "balanced_bce": 0.0013972953602205962
+    },
+    {
+      "step": 1000,
+      "loss": 0.005521678569493815,
+      "balanced_bce": 0.0013894431467633694
+    }
+  ],
+  "original_parameters_bitwise_equal": true,
+  "original_normalization_bitwise_equal": true,
+  "original_prediction_max_error": 1.1920928955078125e-07,
+  "seconds": 0.8610823154449463
+}

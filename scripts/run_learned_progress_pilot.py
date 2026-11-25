@@ -101,7 +101,7 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
         config.update(reward_kind='learned_completion',reward='signed C(next)-C(current), no clipping, including nonzero terminal score',
             completion_checkpoint=str(completion_checkpoint.relative_to(ROOT)),completion_checkpoint_sha256=sha(completion_checkpoint),
             completion_module_sha256=sha(ROOT/'src/rl_project/learned_completion_env.py'),
-            inference_reference_sha256=sha(ROOT/'outputs/completion_input_probes_v1/inference_reference.json'),
+            inference_reference_sha256=sha(completion_checkpoint.parent/'inference_reference.json'),
             vfe_checkpoint_sha256=None,worker_sha256=None,
             normalization='BC state RMS frozen; completion scorer receives raw8 state with its own frozen training statistics; rewards unnormalized',
             limitations=['single-seed exploratory diagnostic','Completion classifier has known false positives/negatives and is not calibrated',
