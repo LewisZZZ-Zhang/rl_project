@@ -5,7 +5,7 @@ case $(hostname -s) in agpu*|gpu*) ;; *) echo 'GPU node required' >&2; exit 1;; 
 [[ ${CUDA_VISIBLE_DEVICES:-} =~ ^[0-9]+$ ]] || { echo 'One scheduler-assigned GPU required' >&2; exit 1; }
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 unset PYTHONHOME
-export PYTHONNOUSERSITE=1
+export PYTHONNOUSERSITE=1 RL_REQUIRE_CLEAN_CONDA=1
 export PYTHONPATH="$project_dir/third_party/IC-VFE/src"
 source /scratch/tz2668/miniconda3/etc/profile.d/conda.sh
 conda activate rl-ppo-shhpc

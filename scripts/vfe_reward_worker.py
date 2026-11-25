@@ -5,6 +5,7 @@ import os
 import pickle
 from pathlib import Path
 import time
+import sys
 
 import numpy as np
 import torch
@@ -16,13 +17,16 @@ from rl_project.relocated_assets import relocated_model_config
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--request-fd',type=int,required=True);p.add_argument('--reply-fd',type=int,required=True);p.add_argument('--checkpoint',type=Path,required=True);a=p.parse_args()
+    if os.environ.get('RL_REQUIRE_CLEAN_CONDA')=='1':
+        assert sys.prefix==sys.base_prefix and Path(sys.prefix).name=='vfe-shhpc'
+        assert not (Path(sys.prefix)/'pyvenv.cfg').exists()
     reader=os.fdopen(a.request_fd,'rb');writer=os.fdopen(a.reply_fd,'wb');torch.set_num_threads(2)
     payload=torch.load(a.checkpoint,map_location='cpu',weights_only=False)
     model=ValueFunctionEstimator(VfeModelConfig.from_dict(relocated_model_config(payload['model_config'], ROOT)))
     configure_trainable_precision(model,enabled=True);model.load_state_dict(payload['model_state'],strict=True)
     model=model.to('cuda').eval().requires_grad_(False);del payload
     digest=hashlib.sha256(a.checkpoint.read_bytes()).hexdigest()
-    pickle.dump(dict(ready=True,checkpoint_sha256=digest),writer,protocol=5);writer.flush()
+    pickle.dump(dict(ready=True,checkpoint_sha256=digest,python_executable=sys.executable,python_prefix=sys.prefix,python_base_prefix=sys.base_prefix),writer,protocol=5);writer.flush()
     calls=frames=0;seconds=0.
     while True:
         batch=pickle.load(reader)

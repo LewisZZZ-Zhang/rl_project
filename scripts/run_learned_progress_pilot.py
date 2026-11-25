@@ -173,7 +173,7 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
     client=env=raw=reference=None
     try:
         if reward_kind=='handcrafted':
-            checks=dict(handcrafted_reward='legacy_v3_on_common_fixed_horizon',no_learned_scorer=True)
+            checks=dict(handcrafted_reward='legacy_v3_on_official_success' if official_success else 'legacy_v3_on_common_fixed_horizon',no_learned_scorer=True)
             wrapper=partial(SharedProgressVecEnv,use_environment_reward=True)
         elif completion_checkpoint is None:
             client=FrozenVFEClient(out/'vfe_worker.log');assert client.ready['checkpoint_sha256']==config['vfe_checkpoint_sha256']
