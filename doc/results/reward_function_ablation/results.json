@@ -1,0 +1,330 @@
+{
+  "complete": true,
+  "hostname": "agpu9.shanghai.nyu.edu",
+  "gpu_assignment": {
+    "site": "shanghai-hpc",
+    "cuda_visible_devices": "0",
+    "slurm_job_id": "5383585",
+    "slurm_step_gpus": "3"
+  },
+  "seed": 901,
+  "groups": [
+    {
+      "kind": "handcrafted",
+      "success_rate": 0.7,
+      "endpoint_success_rate": 0.7,
+      "episodes": 10,
+      "steps": 20480,
+      "optimizer_steps": 102,
+      "training_seconds": 281.0941605567932,
+      "videos": [
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state30.mp4",
+          "frames": 251,
+          "sha256": "b42de15dd34e5d1b3cc600942c17a2aa9f6a8afdee8c7cd25708525ebbe62480"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state31.mp4",
+          "frames": 251,
+          "sha256": "75532a03414d78c6c936d3c25abc1f10a019b904c2c8be1a5920e9f75c4b2a33"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state32.mp4",
+          "frames": 251,
+          "sha256": "fcfcba3ac875ba3899b7c1d1eac3c23b615f2940971f1829574a8099045b3cd5"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state33.mp4",
+          "frames": 251,
+          "sha256": "34e21bd4ab8b0a3a6d14fe8ff6fbcccc98ce8f42107d6ed6627a41936bbda15d"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state34.mp4",
+          "frames": 251,
+          "sha256": "4eb76a304e8cedd65b03aeb8bc8aaf9187a16e8104f5da0a26776fae3f8fa0da"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state35.mp4",
+          "frames": 251,
+          "sha256": "f6774246c8c6cfa0d00c8f4be977cce66d232c691339d4995d0f9271787244bb"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state36.mp4",
+          "frames": 251,
+          "sha256": "6e5d5c832aa689df612263f54c42633b5095e66e5b552cb3482362bc2258da77"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state37.mp4",
+          "frames": 251,
+          "sha256": "07ad3f77e2696a4606e1894f17deab75a0092a79d93bd055c106ec591464c72b"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state38.mp4",
+          "frames": 251,
+          "sha256": "0cab4f0d937c05a12435f7d5a9636637ec15eae3dc6948dae0e6c4ae59648356"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/state39.mp4",
+          "frames": 251,
+          "sha256": "05bd61b9c391d41b51019ed19c8fd60df658d0e48cd5e42e13c0dd8675f21ecd"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/midpoint_visualization/state30.mp4",
+          "frames": 251,
+          "sha256": "337cc04c8aed8b2eab6784259c9daa70647c6b5131a780827de2156a24a2922a"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/midpoint_visualization/state31.mp4",
+          "frames": 251,
+          "sha256": "8da2c43072c61cd1f8a1daa92b920694c082e73bda1c22343650049c02fcd4f8"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/midpoint_visualization/state32.mp4",
+          "frames": 251,
+          "sha256": "846637da18adc032520c7dd2686212223675aa9e258c795abcf6ba07c709a060"
+        }
+      ]
+    },
+    {
+      "kind": "vfe",
+      "success_rate": 0.7,
+      "endpoint_success_rate": 0.6,
+      "episodes": 10,
+      "steps": 20480,
+      "optimizer_steps": 80,
+      "training_seconds": 410.52294516563416,
+      "videos": [
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state30.mp4",
+          "frames": 251,
+          "sha256": "89072ffb94d35d01655997a428e61482ed96ea9c2b4436f2a126e8277c67400f"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state31.mp4",
+          "frames": 251,
+          "sha256": "f053516b3ea7d84ab8ec1d176524b513ae137608f09840204a2c01ac6ba49f35"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state32.mp4",
+          "frames": 251,
+          "sha256": "72ca15afdf6a3a677e56fddc678e8fb32e808ba3e6a9e4bd71084b285c00cd9f"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state33.mp4",
+          "frames": 251,
+          "sha256": "0278f70478cd049f95341992c8f21e7003b6df3901c8877a638827e0387015ac"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state34.mp4",
+          "frames": 251,
+          "sha256": "90e4029e8416dc6a0c00d0b57829eb1678e81f002c0f116a347c5dc2fbf79c1f"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state35.mp4",
+          "frames": 251,
+          "sha256": "67ef2c69577b290cdbbe03b171d18f47173243834911b6558df4a37ccf3fd3e4"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state36.mp4",
+          "frames": 251,
+          "sha256": "cbbd111da7548a73b4a22359f737484e5e78d1b45aa3efe2ec41b777bf0f6d97"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state37.mp4",
+          "frames": 251,
+          "sha256": "7b63b3c7b8c66155e2eeda2a5f873ac0412a1c43a7b8cc9bc946d8e31e4b8aad"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state38.mp4",
+          "frames": 251,
+          "sha256": "fb8bc8d85e5a47bc208c210704e8e556e4328d9f939a57c5c71982d4e169293f"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/state39.mp4",
+          "frames": 251,
+          "sha256": "787321fda521229b7344bdc29cf9fcef46c39318ec0774ccaab0535b2a359f01"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/midpoint_visualization/state30.mp4",
+          "frames": 251,
+          "sha256": "d7831ee06032df9389b640dd6a71d3bcd378b6e07808f94b98beb524fa86a7b7"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/midpoint_visualization/state31.mp4",
+          "frames": 251,
+          "sha256": "b33c795ce3d14a51a0bf06345307df3ea8e775748b439cd62928701e0f9547e0"
+        },
+        {
+          "path": "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/midpoint_visualization/state32.mp4",
+          "frames": 251,
+          "sha256": "c4f191e830ba3c090bafad6c5ea0472502e62967cc75447f44dee8aaa9cd3dc4"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "initial_state_id": 30,
+      "handcrafted_ever": true,
+      "vfe_ever": true,
+      "handcrafted_end": true,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 31,
+      "handcrafted_ever": false,
+      "vfe_ever": true,
+      "handcrafted_end": false,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 32,
+      "handcrafted_ever": true,
+      "vfe_ever": true,
+      "handcrafted_end": true,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 33,
+      "handcrafted_ever": false,
+      "vfe_ever": false,
+      "handcrafted_end": false,
+      "vfe_end": false
+    },
+    {
+      "initial_state_id": 34,
+      "handcrafted_ever": true,
+      "vfe_ever": true,
+      "handcrafted_end": true,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 35,
+      "handcrafted_ever": true,
+      "vfe_ever": false,
+      "handcrafted_end": true,
+      "vfe_end": false
+    },
+    {
+      "initial_state_id": 36,
+      "handcrafted_ever": true,
+      "vfe_ever": true,
+      "handcrafted_end": true,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 37,
+      "handcrafted_ever": false,
+      "vfe_ever": true,
+      "handcrafted_end": false,
+      "vfe_end": true
+    },
+    {
+      "initial_state_id": 38,
+      "handcrafted_ever": true,
+      "vfe_ever": false,
+      "handcrafted_end": true,
+      "vfe_end": false
+    },
+    {
+      "initial_state_id": 39,
+      "handcrafted_ever": true,
+      "vfe_ever": true,
+      "handcrafted_end": true,
+      "vfe_end": false
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "identical_initial_policy": {
+      "policy_tensor_sha256": "80258223fd8e6d44face7b569735b0aaed7535e84aaf97460aa00127587f16a2",
+      "normalization_sha256": "a9564c112a2646d3c722be6afba50f447544f8fc5b3dbeb7163af4960d207b57",
+      "optimizer_empty": true
+    },
+    "identical_initial_rollout": {
+      "nonreward_sha256": "c13d12f7c5b49862443709257326bc123a14cf8a7b5df3acc81d0aa954c92494",
+      "transitions": 1024
+    },
+    "common_configuration": {
+      "seed": 901,
+      "envs": 4,
+      "horizon": 250,
+      "detach_critic_from_shared_features": true,
+      "steps": 20480,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 1.0,
+      "gae_lambda": 0.95,
+      "learning_rate": 3e-05,
+      "target_kl": 0.02,
+      "terminal": "fixed horizon: terminated=True, truncated=False; no bootstrap; no success early stopping",
+      "initialization": "outputs/official_bc_shared_rl224_seed901",
+      "initial_model_sha256": "c3134fea154c46c540c652346365a2f0e645ec936089728142d98323b90e1c06",
+      "initial_norm_sha256": "a9564c112a2646d3c722be6afba50f447544f8fc5b3dbeb7163af4960d207b57",
+      "initial_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "validation_initial_state_ids": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "checkpoint_selection": "fixed final; intermediate checkpoint for visualization only",
+      "script_sha256": "6f4dc05be2b653c73fb133f316e54c809bd466face1f1a72cb1f324ff49ca0a8",
+      "environment_sha256": "6a8472d8423059a5e6573a72a6fa5f1586830792f24142e3abda1ef42d46527b",
+      "critic_policy_sha256": "1243e8dcfc4b80d51ffbdfa541d7978d9c03e82e9eb49ea0da3792395b774af6",
+      "project_commit": "7a7a8ab9e75301922da1048a7ae469025e9ae497"
+    }
+  },
+  "source_sha256": {
+    "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/protocol.json": "57f3095610d1036ba2bdd9e8d97efbce261f470d7c76dbbf7a5bed113755ffe4",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/training.json": "e2eabaf0b55ad6bdfc8e25b41b42b9022cc3b3b10d23b3eb442bbf74da1739b1",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/evaluation/summary.json": "6f47a219eb3020d1401e3d7bf79264adcde21ee047f451003e710b33f3602148",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/initial_policy.json": "31c71c691b588f48548df52178f81cc53d009e234a332cf2f060fe73bec37a78",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/handcrafted/initial_rollout.json": "b8e38ea7a293c570aec25ea249ec983f5c7e4d7439e16796b865ce13635317ce",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/protocol.json": "29a06fb9c4d206e694b29b0add51ab03e2f65d868961bec30f599e5a4802cdd8",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/training.json": "f2d8c63d4af6d2abd9194f7abe373fcd62d3f1b997616308ddb0764651db7952",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/evaluation/summary.json": "715afea16ee46425d5677731d1a896eb82457e3d40d8258652e8b118560c7402",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/initial_policy.json": "31c71c691b588f48548df52178f81cc53d009e234a332cf2f060fe73bec37a78",
+    "outputs/reward_function_ablation_shhpc_seed901_v1/vfe/initial_rollout.json": "b8e38ea7a293c570aec25ea249ec983f5c7e4d7439e16796b865ce13635317ce"
+  },
+  "scope": "Two matched short-budget PPO runs; single seed and reused ten validation states, not independent generalization testing",
+  "reward_scope": "Whole handcrafted/native-success reward versus VFE progress difference; reward scale and endpoint convention are part of this intervention"
+}
