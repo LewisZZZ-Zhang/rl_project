@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "task": "put the black bowl in the top drawer of the cabinet",
+  "annotator": "assistant visual weak annotation; exact model version not exposed",
+  "human_ground_truth": false,
+  "label_target": "Current terminal semantic completion, not ever-success or elapsed-time progress",
+  "blindness": "Only shuffled public endpoint sheets and listed context images examined; no private mapping, native success, VFE score or split shown before freeze",
+  "confidence": "Ordinal subjective judgment; not calibrated probability",
+  "uncertain_policy": "Retain all uncertain labels; exclude from binary fit, report coverage and selection bias",
+  "public_items_sha256": "c01e9003f8892e6cce76eb217211e6c5584ce0414dff388cf0117ac2010aa40e",
+  "labels": [
+    {
+      "clip_id": "C000",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper obscures bowl support; wrist close-up does not establish placement inside drawer.",
+      "evidence": [
+        {
+          "file": "C000_endpoint.png",
+          "sha256": "7d364eded710127e5fd3c0005307c49c4fc8d7eb03f055e410cce525dd0094f0",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C000_context.png",
+          "sha256": "a8bc71bc65780d766e50b74d4f5279ac7f5a84229e82cb3cc7a1dc2dfc044f33",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C001",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl appears supported inside the drawer in all three context views, with fingers above its rim.",
+      "evidence": [
+        {
+          "file": "C001_endpoint.png",
+          "sha256": "45a83158a198adce20d6e26051ad6747a1fb33c2cbbeceddec481854ab92de9d",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C001_context.png",
+          "sha256": "798fdef566c3999e5a1d1ebb2bd8dd6c5143ada219ea12932a1c4958aef13753",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C002",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Tilted bowl touches the drawer area, but release and containment are ambiguous.",
+      "evidence": [
+        {
+          "file": "C002_endpoint.png",
+          "sha256": "0a802f3ad0ee4b47631f47001b4c1adbe26a59c5dd84a1d3f324d8158e7cbb7f",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C002_context.png",
+          "sha256": "6a6e26c0c7f1633e8b1ef957ef20a7d6c61ddc48d8378d15f69f183396f0f12d",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C003",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "C003_endpoint.png",
+          "sha256": "b8be530503f3c52e7e26ab58c4fdecf3da0b16b24d38739f43e3143f73cd2c2c",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C004",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C004_endpoint.png",
+          "sha256": "a3d6d9abe4b5f0397d25274580c6958a577f17aa595ebf62ca3c1f89dac1eaaa",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C005",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl and fingers overlap; wrist close-up does not establish release or support.",
+      "evidence": [
+        {
+          "file": "C005_endpoint.png",
+          "sha256": "9da9864d7470a720e8d473a9253502d9aba64a07f44ab2b451471f000c97d2d4",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C005_context.png",
+          "sha256": "dd999c93e4c5c5a9409a976660b31f0ccc3970a203b2cc820bb20cda5d6e6269",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C006",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Agent view shows bowl resting inside drawer while gripper shifts above it.",
+      "evidence": [
+        {
+          "file": "C006_endpoint.png",
+          "sha256": "2847047f83350b4e7df19b3fa61cc27bfcacd992590897625f1c5db71098191c",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C006_context.png",
+          "sha256": "ca05c4dca375a92b7948b07abb53d0dca72518a45ebbf406e800289c5b49e2ea",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C007",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is on the countertop to the right of the drawer.",
+      "evidence": [
+        {
+          "file": "C007_endpoint.png",
+          "sha256": "90b4a6b409786d0703d7d561afc3e324a74210979abb80fd023c8ef7e1b79d39",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C008",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Fingers obscure support and bowl edge; close-up alone cannot establish completed placement.",
+      "evidence": [
+        {
+          "file": "C008_endpoint.png",
+          "sha256": "a10d613c7c3466d8d722231fb756c8e8a513a71f2952f662d1f8a6763cfa1e6e",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C008_context.png",
+          "sha256": "7296dc448c2975c05627b0fd8a621e45e59b9811f7e490275447b88c2766a0aa",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C009",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C009_endpoint.png",
+          "sha256": "bad5258fc26330d4d5af7a2b74e04cda1ea270d846d6d319059ca0b970b94d65",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C010",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C010_endpoint.png",
+          "sha256": "457fae2413a7b843563d1b47ba60431953bdcd4970fb00c867f96192bcf42c52",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C011",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is partly occluded by gripper and drawer wall; support is ambiguous.",
+      "evidence": [
+        {
+          "file": "C011_endpoint.png",
+          "sha256": "0f9e490cea8b1ea31b7aeab3561c52166f62a5592a8935edbbd01e12f451c475",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C011_context.png",
+          "sha256": "6ebf6a0e059b640acb6859fbfaec4108f824525e9060ff0e9b087e9dc9b5fec9",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C012",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl stays inside drawer while the wrist view changes; fingers are above it.",
+      "evidence": [
+        {
+          "file": "C012_endpoint.png",
+          "sha256": "11a554a2e3bc71c00c8f398e4cdc6466be748e99ad2c44f5f3df7508fcc307e2",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C012_context.png",
+          "sha256": "09368b987e9f565b4cef373b3bd4a38c58e6d4ad762d16d9ef78c5d60d32f429",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C013",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C013_endpoint.png",
+          "sha256": "46a56d98319f7ce6908c42a577975bb34a994fb094acddd2ad845417a1a01d93",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C014",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visible outside the drawer in the wrist view, alongside the cabinet.",
+      "evidence": [
+        {
+          "file": "C014_endpoint.png",
+          "sha256": "e95ca0bb1ad110feed4a9a904aa5d58be816c4279437a8f398bd7e8e41d9bbb1",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C014_context.png",
+          "sha256": "f9efae8044a67ecae7553da21a471c64a77449fd9aa2c5e0b9eaebe969c8be37",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C015",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Both views show bowl inside drawer while the gripper moves above it.",
+      "evidence": [
+        {
+          "file": "C015_endpoint.png",
+          "sha256": "f27e20e84103f59c9c370461f40c28e8e2a3f1680095b16ca9f0ffcec912a923",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C015_context.png",
+          "sha256": "6815fe4638313828660f41ca137cfe64ad5823c8efb68b5dfca3b208ebaead0a",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C016",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper and drawer wall obstruct bowl support; large wrist close-up is insufficient.",
+      "evidence": [
+        {
+          "file": "C016_endpoint.png",
+          "sha256": "71129b19e263c3c8f46bfcc6173d87c309640e5f2b7db31769a1622887234e3b",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C016_context.png",
+          "sha256": "fd95abb1781f4f01dcec2798333f3697234b5f835c19d02ef3d98363d7af577e",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C017",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C017_endpoint.png",
+          "sha256": "0b0ad803ee53b53afb2c7e4bfa4321f6cb299a0171a8ccf65d99fcec16ac0152",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C018",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C018_endpoint.png",
+          "sha256": "5d8cf1e8ec1cc4c138c72772c16b090065c57cdc3ed05243126de00f33a1e291",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C019",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl exterior and wrist are visible near drawer wall, but final containment is occluded.",
+      "evidence": [
+        {
+          "file": "C019_endpoint.png",
+          "sha256": "f7d0ba3407f0aa9c7a137d4eb34d589221412e64f3b65f54c57115e92924ed98",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C019_context.png",
+          "sha256": "2e4448e4a7e731f591d71b2d74711cea882ae200316d28bbe3e0a02fd3a3a084",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C020",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl appears inside drawer in the agent view throughout final context; fingers above it.",
+      "evidence": [
+        {
+          "file": "C020_endpoint.png",
+          "sha256": "73963f111040f45aed25798d0ba4bc199fff8afaa977055ecfe4b3f8054c889b",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C020_context.png",
+          "sha256": "34b84c66834c8ddc57da73592b6ec37d9b8ce5c85bcd078a7ed48110b72b6eaa",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C021",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl stays inside drawer across final context while the hand moves above it.",
+      "evidence": [
+        {
+          "file": "C021_endpoint.png",
+          "sha256": "ee8ca4506eeb95767330a46ce8fe0fe830e1e18d993598735743e46a3bfafb5b",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C021_context.png",
+          "sha256": "cca8ed1154f1617b1d2163a9a66459895c434d6ce68c309a2f739cdfebebc908",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C022",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Tilted bowl near the edge and gripper overlap make containment and release ambiguous.",
+      "evidence": [
+        {
+          "file": "C022_endpoint.png",
+          "sha256": "7a2707d63fcfa4aabfdb60998cfb1062f87f3ca77d91e59b7147ca912d064aee",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C022_context.png",
+          "sha256": "f65fca3c21f5bcadaf8ee0028d558db18a5bb9a1e0d92a41f06f6940a9596f4c",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C023",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl rim and gripper overlap; wrist view is cut off by drawer wall.",
+      "evidence": [
+        {
+          "file": "C023_endpoint.png",
+          "sha256": "4a845d5e41bd9208e0fb9e9948012eeae57369985d55d181ed1f23a7c0d4b5db",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C023_context.png",
+          "sha256": "5b8c717fad90ec246e9eecba655a2cf2391e58d1fc63d9e414f0a3bbc42b5e9e",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C024",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C024_endpoint.png",
+          "sha256": "5890c3d412aeacc96d08474187fc4708cafd4c4802ab4bb7da6da0ba9c48cd7d",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C025",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C025_endpoint.png",
+          "sha256": "5acf0f7f0b1930032cbf9868778afec325a2137f7834ff4a81e8cefa29ceb54c",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C026",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl remains visibly inside drawer as the wrist view moves; fingers above it.",
+      "evidence": [
+        {
+          "file": "C026_endpoint.png",
+          "sha256": "82b77b10dd0fb96d762015d530ee34f39038f020432b202c6fa3aca40c19e0d9",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C026_context.png",
+          "sha256": "edd7a5169a3b94216806d23b800ae3ab90d8f55e8723f09a0cba17b79cf6cd5a",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C027",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C027_endpoint.png",
+          "sha256": "3d4eb22c277026000d449660cde6435de1c3aac4540410115d8cfce37e44a1fc",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C028",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C028_endpoint.png",
+          "sha256": "5b90d47baa4edb9298232c9478da4f6559637c8aaff0bc58b1b89dcf77b324fa",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C029",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C029_endpoint.png",
+          "sha256": "ca8b6c29f4b65669a56ee3c5a7d86097670fad91187312a23fbdb5f50314ff7d",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C030",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is on the countertop outside the drawer, next to the fingers.",
+      "evidence": [
+        {
+          "file": "C030_endpoint.png",
+          "sha256": "cb6717791c39ff55dad37c8635a55414663e17e18d02db6271e4ad702dbe7e18",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C031",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C031_endpoint.png",
+          "sha256": "8a87f5d5ae60fbd52939139daa4994edbce90d5df2e705240a49e8503892ddc9",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C032",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C032_endpoint.png",
+          "sha256": "0ab98bb444f8bdd8f8f9f5856067af9c65620d045a150a38338d71687e1c66bd",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C033",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C033_endpoint.png",
+          "sha256": "bd0e87274ecb81345cfb697bc3c7691400cb6196d2ab65a4c9cd40afb2bfce4e",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C034",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is on the countertop to the right of the drawer.",
+      "evidence": [
+        {
+          "file": "C034_endpoint.png",
+          "sha256": "29a2a0fc7b53328423dbbd954387f750815a368a824ca1dbc51c498fed1bb86d",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C035",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is tilted near the front of the drawer; final wrist view loses it, leaving support ambiguous.",
+      "evidence": [
+        {
+          "file": "C035_endpoint.png",
+          "sha256": "ba118eb2f7eee185b27b2307ecbda18583d773191cc7d29e5aff9a023399eb9c",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C035_context.png",
+          "sha256": "2514892f800806fb228ab1ea588f073e8ccb259196d17f43791515f541ff51a9",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C036",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C036_endpoint.png",
+          "sha256": "5f5bf4587ade756328c5879cd4566a141d39bc2fa6e40d3f9dfebca26ffc0f2a",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C037",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C037_endpoint.png",
+          "sha256": "b1737b3a6e31770ac6653264d195f0e1b42a91db263cee333e3322ac77564d98",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C038",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper occludes the bowl support and final wrist frame cuts off most of the bowl.",
+      "evidence": [
+        {
+          "file": "C038_endpoint.png",
+          "sha256": "a3623cc3dfaa8a06b49f35e42c2596bee641d0e6fb13f0d8f2d3dc0b136170ca",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C038_context.png",
+          "sha256": "a7857e6050b09746c06f7a4e18fd35ae793f87c7d7309ef270664fdb2ab501a9",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C039",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C039_endpoint.png",
+          "sha256": "050beb24eed3c88421d0b010333501a396e4a5accc84a694499b974b7441e948",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C040",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C040_endpoint.png",
+          "sha256": "2673f8002b7454d4d9d828ed6275916e454a2fce55b359cd79f9e445cb86ab91",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C041",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C041_endpoint.png",
+          "sha256": "51e18fbb0e91ef6d65a29d91e2775c8405af39b594bc50396c305e8569a15f9d",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C042",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl is visibly inside drawer across final context as wrist viewpoint moves.",
+      "evidence": [
+        {
+          "file": "C042_endpoint.png",
+          "sha256": "ad0568ddc0e43241547b99a4f45b6416541e7ddff4641b900bc6f21b00989a18",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C042_context.png",
+          "sha256": "77faa1e429e1fd25237aa4fdee8b0c7204133415873e87df6567f8b406fb8b24",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C043",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl remains inside drawer in both camera views while fingers move above it.",
+      "evidence": [
+        {
+          "file": "C043_endpoint.png",
+          "sha256": "53be22746e4649a5913055aac54b2ef7f88f7b8ba631af08c16140fffa7a32ac",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C043_context.png",
+          "sha256": "230db2acd56e3206315c9b7f66dcac5f4d9aada845863e408854ca3f806c0ede",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C044",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is hidden by arm and cabinet; neither camera establishes its final location.",
+      "evidence": [
+        {
+          "file": "C044_endpoint.png",
+          "sha256": "e248dbfdc54a15001fb4a39a0bacea2cc4c6f32bc16757224506b9e6ade42c78",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C044_context.png",
+          "sha256": "43335aa75634a26b3380741a885ac7929dad5335f35091f95bc98559e3a0b77d",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C045",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C045_endpoint.png",
+          "sha256": "36c170fbad460ca841c43ca2afdbe198071cd726857e02ca02149873634d6797",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C046",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl and fingers overlap at the drawer; close-up does not establish release.",
+      "evidence": [
+        {
+          "file": "C046_endpoint.png",
+          "sha256": "e32cf14e47b0d72df98537f4588e4cf2900a3b7199c203be6ad8343d16cdbcf6",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C046_context.png",
+          "sha256": "4c90e6e6b9450deb97564d3678e7b00ee440e2cc451161e4f09c5546b942774a",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C047",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Large bowl close-up and gripper occlusion obscure support and final containment.",
+      "evidence": [
+        {
+          "file": "C047_endpoint.png",
+          "sha256": "6d0b7f41eed356c46658f0b0983e0709fbe5df973de0f5b2e14489ebad661176",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C047_context.png",
+          "sha256": "26359293c57629f77fc71adb9767ed0b592cbe2779a07546921d85cad768631c",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C048",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C048_endpoint.png",
+          "sha256": "5a25f8b3ddf94ea66caf81d1d2c4264abede87882adc15f56ac132094f6243ff",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C049",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C049_endpoint.png",
+          "sha256": "6dcfe56340e72bf9f3587bf810112fb3b3cbb756612580848b62f884565c7847",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C050",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Tilted bowl side and hand obscure whether the bowl is actually placed inside.",
+      "evidence": [
+        {
+          "file": "C050_endpoint.png",
+          "sha256": "70ecb28fe7e63aff657f2b1376f1ef02dde552214b2a54b7a062f257116a0aa3",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C050_context.png",
+          "sha256": "5fd0a085580b4347be29cd824b7eb1821be63e03509a2e65b808d3314ab527d8",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C051",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C051_endpoint.png",
+          "sha256": "23bd589105f15c5891bf1a9055bdcda0749b7e6ea8556962cd062af7c1be7681",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "C052",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl exterior fills wrist image while agent view is occluded; final location is ambiguous.",
+      "evidence": [
+        {
+          "file": "C052_endpoint.png",
+          "sha256": "34b527baa2415aab0ea3f5ef43a56c2219c0b2cfc66fd70c3a3af4dbd18ba396",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C052_context.png",
+          "sha256": "9380577599327454c6d3d662d27d0fec302042ba7b5cf7c087d8639d6470a0f3",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C053",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly outside the open drawer, above the countertop beside cabinet.",
+      "evidence": [
+        {
+          "file": "C053_endpoint.png",
+          "sha256": "3a8575bfca764dd84211e562a81d9e4dc14e8009fb2a48b8a87c0d642d273a82",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C053_context.png",
+          "sha256": "d6c10f9b372acf747f5ef53e419309d30a977dda5812a87167a8dc3b8ac97ee0",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C054",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Open drawer is empty; bowl remains with the hand over the countertop outside it.",
+      "evidence": [
+        {
+          "file": "C054_endpoint.png",
+          "sha256": "036d6d9333ce9d61f9266f736375fb87d60947f1afcb0ef6da836d35a7b35766",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C054_context.png",
+          "sha256": "ce5be1abb3d4c704c03e5754a5434cf12b1a085a508fb02f272cecdc6872d9c9",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C055",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl side visible near drawer edge, but fingers and wall obscure support.",
+      "evidence": [
+        {
+          "file": "C055_endpoint.png",
+          "sha256": "bfd1dba5ae20e453b772127f14b54fc31652c7400f6254e6417eddd57c59158f",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C055_context.png",
+          "sha256": "87f65842b2ba21228b27a89926145bf9f0b014ec2b629fd15a701a592689eb0b",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C056",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is largely hidden under gripper in endpoint; wrist frame cuts it off.",
+      "evidence": [
+        {
+          "file": "C056_endpoint.png",
+          "sha256": "95d03a0e01cffe7ea4378fad89b81ec5c08a3e1990405b4b3219ead5cc71d948",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C056_context.png",
+          "sha256": "9635398f13fdcea70312fdc814cdb6e27cb96f14d18e61e2cda933db75515716",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C057",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is partly cut off at wrist frame edge and occluded in agent view; containment unclear.",
+      "evidence": [
+        {
+          "file": "C057_endpoint.png",
+          "sha256": "5ce1350a19afe8eddb3a74281a9a8c58aae5affdee74d8bd5c729a659797c627",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C057_context.png",
+          "sha256": "47906095481afa8e8adfe8116d9271425ec5a75b5b82b1150bbe3d6638fc7484",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C058",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl appears at gripper height near rear of drawer; close-up and occlusion leave placement ambiguous.",
+      "evidence": [
+        {
+          "file": "C058_endpoint.png",
+          "sha256": "199a954b796dd791e3eddf4573ece6a6091ae73b6b941c574784a4fc6381ae71",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        },
+        {
+          "file": "C058_context.png",
+          "sha256": "e3d1bd882bc8f453c417b3d812a0da4812fcab519cedce2603480bd896374622",
+          "viewed_as": "full three-frame context image"
+        }
+      ]
+    },
+    {
+      "clip_id": "C059",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with hand above or away from it.",
+      "evidence": [
+        {
+          "file": "C059_endpoint.png",
+          "sha256": "68289e610786d3cace07ae8066da326cbab1b083755e101e776c8ea038b32138",
+          "viewed_as": "unmodified tile in endpoint contact sheet"
+        }
+      ]
+    }
+  ]
+}
