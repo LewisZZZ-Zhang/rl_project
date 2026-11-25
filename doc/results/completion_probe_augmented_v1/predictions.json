@@ -1,0 +1,2702 @@
+[
+  {
+    "clip_id": "C000",
+    "cohort": "endpoint",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7246246933937073,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.18361051380634308,
+      "progress_scalar_linear": 0.7382201552391052,
+      "old_frozen_vfe_hidden_linear": 0.9888479709625244,
+      "old_progress_scalar_linear": 0.6186490654945374
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C001",
+    "cohort": "endpoint",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7873744368553162,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9932332634925842,
+      "progress_scalar_linear": 0.7971805334091187,
+      "old_frozen_vfe_hidden_linear": 0.9989426732063293,
+      "old_progress_scalar_linear": 0.6564688086509705
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C002",
+    "cohort": "endpoint",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7746472954750061,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.781254231929779,
+      "progress_scalar_linear": 0.786074161529541,
+      "old_frozen_vfe_hidden_linear": 0.9937916398048401,
+      "old_progress_scalar_linear": 0.6489390730857849
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C003",
+    "cohort": "endpoint",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7725024819374084,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.6431167721748352,
+      "progress_scalar_linear": 0.7841595411300659,
+      "old_frozen_vfe_hidden_linear": 0.9927612543106079,
+      "old_progress_scalar_linear": 0.6476626396179199
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "C004",
+    "cohort": "endpoint",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.25833433866500854,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9719735383987427,
+      "progress_scalar_linear": 0.19301512837409973,
+      "old_frozen_vfe_hidden_linear": 0.999147891998291,
+      "old_progress_scalar_linear": 0.324489563703537
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C005",
+    "cohort": "endpoint",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7950887680053711,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9799783825874329,
+      "progress_scalar_linear": 0.8037002682685852,
+      "old_frozen_vfe_hidden_linear": 0.9986820816993713,
+      "old_progress_scalar_linear": 0.6609950661659241
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C006",
+    "cohort": "endpoint",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7913667559623718,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9900527596473694,
+      "progress_scalar_linear": 0.8005746006965637,
+      "old_frozen_vfe_hidden_linear": 0.9986050724983215,
+      "old_progress_scalar_linear": 0.6588148474693298
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C007",
+    "cohort": "endpoint",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.744916558265686,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.3911808133125305,
+      "progress_scalar_linear": 0.7584331631660461,
+      "old_frozen_vfe_hidden_linear": 0.979030430316925,
+      "old_progress_scalar_linear": 0.6310631632804871
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "C008",
+    "cohort": "endpoint",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7856111526489258,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.3671944737434387,
+      "progress_scalar_linear": 0.795667827129364,
+      "old_frozen_vfe_hidden_linear": 0.9956567287445068,
+      "old_progress_scalar_linear": 0.6554301381111145
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C009",
+    "cohort": "endpoint",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.25663846731185913,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9857873916625977,
+      "progress_scalar_linear": 0.1916213035583496,
+      "old_frozen_vfe_hidden_linear": 0.999019980430603,
+      "old_progress_scalar_linear": 0.32352009415626526
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C010",
+    "cohort": "endpoint",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.33610570430755615,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9991612434387207,
+      "progress_scalar_linear": 0.2652171850204468,
+      "old_frozen_vfe_hidden_linear": 0.9997082352638245,
+      "old_progress_scalar_linear": 0.37046340107917786
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C011",
+    "cohort": "endpoint",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7914584875106812,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.5916546583175659,
+      "progress_scalar_linear": 0.8006520867347717,
+      "old_frozen_vfe_hidden_linear": 0.9965123534202576,
+      "old_progress_scalar_linear": 0.658868670463562
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C012",
+    "cohort": "endpoint",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7823582291603088,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9971543550491333,
+      "progress_scalar_linear": 0.7928552031517029,
+      "old_frozen_vfe_hidden_linear": 0.9986273050308228,
+      "old_progress_scalar_linear": 0.6535101532936096
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C013",
+    "cohort": "endpoint",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7716452479362488,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9990525841712952,
+      "progress_scalar_linear": 0.7833909392356873,
+      "old_frozen_vfe_hidden_linear": 0.999194324016571,
+      "old_progress_scalar_linear": 0.6471518874168396
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C014",
+    "cohort": "endpoint",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5168784856796265,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0010938482591882348,
+      "progress_scalar_linear": 0.4843786060810089,
+      "old_frozen_vfe_hidden_linear": 0.0009318996453657746,
+      "old_progress_scalar_linear": 0.48540258407592773
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C015",
+    "cohort": "endpoint",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.7736466526985168,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9996587038040161,
+      "progress_scalar_linear": 0.7851824760437012,
+      "old_frozen_vfe_hidden_linear": 0.9989367127418518,
+      "old_progress_scalar_linear": 0.6483438014984131
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C016",
+    "cohort": "endpoint",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.6139957308769226,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.028997177258133888,
+      "progress_scalar_linear": 0.6109646558761597,
+      "old_frozen_vfe_hidden_linear": 0.8359113931655884,
+      "old_progress_scalar_linear": 0.5486141443252563
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C017",
+    "cohort": "endpoint",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.32891738414764404,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9996994733810425,
+      "progress_scalar_linear": 0.2578714191913605,
+      "old_frozen_vfe_hidden_linear": 0.9997153878211975,
+      "old_progress_scalar_linear": 0.3660985231399536
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C018",
+    "cohort": "endpoint",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.2384481430053711,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9513851404190063,
+      "progress_scalar_linear": 0.17715251445770264,
+      "old_frozen_vfe_hidden_linear": 0.9988924860954285,
+      "old_progress_scalar_linear": 0.3132176995277405
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C019",
+    "cohort": "endpoint",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.5689787864685059,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0027588133234530687,
+      "progress_scalar_linear": 0.5530920028686523,
+      "old_frozen_vfe_hidden_linear": 0.2986632287502289,
+      "old_progress_scalar_linear": 0.5193845629692078
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C020",
+    "cohort": "endpoint",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.7747341394424438,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.46221908926963806,
+      "progress_scalar_linear": 0.7861514687538147,
+      "old_frozen_vfe_hidden_linear": 0.9937518239021301,
+      "old_progress_scalar_linear": 0.6489906907081604
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C021",
+    "cohort": "endpoint",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7849500179290771,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9991912245750427,
+      "progress_scalar_linear": 0.7950984835624695,
+      "old_frozen_vfe_hidden_linear": 0.9991751313209534,
+      "old_progress_scalar_linear": 0.6550403833389282
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C022",
+    "cohort": "endpoint",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7830007076263428,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.630678117275238,
+      "progress_scalar_linear": 0.793412983417511,
+      "old_frozen_vfe_hidden_linear": 0.9966533780097961,
+      "old_progress_scalar_linear": 0.6538897752761841
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C023",
+    "cohort": "endpoint",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7856930494308472,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.7810226082801819,
+      "progress_scalar_linear": 0.7957382798194885,
+      "old_frozen_vfe_hidden_linear": 0.9966071844100952,
+      "old_progress_scalar_linear": 0.6554784178733826
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C024",
+    "cohort": "endpoint",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.7745440602302551,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9996042847633362,
+      "progress_scalar_linear": 0.7859823703765869,
+      "old_frozen_vfe_hidden_linear": 0.9994179010391235,
+      "old_progress_scalar_linear": 0.6488776803016663
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C025",
+    "cohort": "endpoint",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.21315360069274902,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.7710215449333191,
+      "progress_scalar_linear": 0.15847747027873993,
+      "old_frozen_vfe_hidden_linear": 0.9970134496688843,
+      "old_progress_scalar_linear": 0.2991940975189209
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C026",
+    "cohort": "endpoint",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7843823432922363,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9995052814483643,
+      "progress_scalar_linear": 0.7946087121963501,
+      "old_frozen_vfe_hidden_linear": 0.9990862607955933,
+      "old_progress_scalar_linear": 0.6547055244445801
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C027",
+    "cohort": "endpoint",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.790084719657898,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9984779953956604,
+      "progress_scalar_linear": 0.7994893193244934,
+      "old_frozen_vfe_hidden_linear": 0.9994485974311829,
+      "old_progress_scalar_linear": 0.6580623388290405
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C028",
+    "cohort": "endpoint",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7577909231185913,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9992789626121521,
+      "progress_scalar_linear": 0.770693302154541,
+      "old_frozen_vfe_hidden_linear": 0.9985033273696899,
+      "old_progress_scalar_linear": 0.6388515830039978
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C029",
+    "cohort": "endpoint",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7003225088119507,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.98272705078125,
+      "progress_scalar_linear": 0.7126210927963257,
+      "old_frozen_vfe_hidden_linear": 0.9968330264091492,
+      "old_progress_scalar_linear": 0.6035762429237366
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C030",
+    "cohort": "endpoint",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7879570722579956,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8494797945022583,
+      "progress_scalar_linear": 0.7976785898208618,
+      "old_frozen_vfe_hidden_linear": 0.9970819354057312,
+      "old_progress_scalar_linear": 0.6568116545677185
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "C031",
+    "cohort": "endpoint",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.45673197507858276,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9999032020568848,
+      "progress_scalar_linear": 0.4059440493583679,
+      "old_frozen_vfe_hidden_linear": 0.9996473789215088,
+      "old_progress_scalar_linear": 0.4463595449924469
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C032",
+    "cohort": "endpoint",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.25257742404937744,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9864111542701721,
+      "progress_scalar_linear": 0.188314750790596,
+      "old_frozen_vfe_hidden_linear": 0.9990979433059692,
+      "old_progress_scalar_linear": 0.3212047219276428
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C033",
+    "cohort": "endpoint",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.22939181327819824,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9428650140762329,
+      "progress_scalar_linear": 0.170275017619133,
+      "old_frozen_vfe_hidden_linear": 0.9987699389457703,
+      "old_progress_scalar_linear": 0.3081556260585785
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C034",
+    "cohort": "endpoint",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7778953313827515,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9883147478103638,
+      "progress_scalar_linear": 0.7889500856399536,
+      "old_frozen_vfe_hidden_linear": 0.9993816614151001,
+      "old_progress_scalar_linear": 0.6508678793907166
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "C035",
+    "cohort": "endpoint",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7859753966331482,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8327118754386902,
+      "progress_scalar_linear": 0.7959809899330139,
+      "old_frozen_vfe_hidden_linear": 0.9989499449729919,
+      "old_progress_scalar_linear": 0.6556447744369507
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C036",
+    "cohort": "endpoint",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7258084416389465,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9959189295768738,
+      "progress_scalar_linear": 0.7394287586212158,
+      "old_frozen_vfe_hidden_linear": 0.9983581900596619,
+      "old_progress_scalar_linear": 0.6193777322769165
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C037",
+    "cohort": "endpoint",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.2856868505477905,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9745612144470215,
+      "progress_scalar_linear": 0.21656346321105957,
+      "old_frozen_vfe_hidden_linear": 0.9995174407958984,
+      "old_progress_scalar_linear": 0.34032994508743286
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C038",
+    "cohort": "endpoint",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7923355102539062,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9942862391471863,
+      "progress_scalar_linear": 0.8013917207717896,
+      "old_frozen_vfe_hidden_linear": 0.9989345669746399,
+      "old_progress_scalar_linear": 0.6593829393386841
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C039",
+    "cohort": "endpoint",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.24983930587768555,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9359601140022278,
+      "progress_scalar_linear": 0.1861102133989334,
+      "old_frozen_vfe_hidden_linear": 0.9990419745445251,
+      "old_progress_scalar_linear": 0.31964850425720215
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C040",
+    "cohort": "endpoint",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.468847393989563,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9982773065567017,
+      "progress_scalar_linear": 0.42149192094802856,
+      "old_frozen_vfe_hidden_linear": 0.999244213104248,
+      "old_progress_scalar_linear": 0.4541865587234497
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C041",
+    "cohort": "endpoint",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7013530731201172,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9944762587547302,
+      "progress_scalar_linear": 0.7137365937232971,
+      "old_frozen_vfe_hidden_linear": 0.9991855025291443,
+      "old_progress_scalar_linear": 0.6042196750640869
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C042",
+    "cohort": "endpoint",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7954445481300354,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9891720414161682,
+      "progress_scalar_linear": 0.8039970993995667,
+      "old_frozen_vfe_hidden_linear": 0.9988498687744141,
+      "old_progress_scalar_linear": 0.661203145980835
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C043",
+    "cohort": "endpoint",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7259384989738464,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9878082871437073,
+      "progress_scalar_linear": 0.7395613789558411,
+      "old_frozen_vfe_hidden_linear": 0.9992119073867798,
+      "old_progress_scalar_linear": 0.6194577813148499
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C044",
+    "cohort": "endpoint",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.404927134513855,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.026872998103499413,
+      "progress_scalar_linear": 0.34189242124557495,
+      "old_frozen_vfe_hidden_linear": 0.7055391669273376,
+      "old_progress_scalar_linear": 0.413236141204834
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C045",
+    "cohort": "endpoint",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7502447366714478,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.998908281326294,
+      "progress_scalar_linear": 0.7635607123374939,
+      "old_frozen_vfe_hidden_linear": 0.9993873834609985,
+      "old_progress_scalar_linear": 0.6342950463294983
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C046",
+    "cohort": "endpoint",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7907608151435852,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9066519141197205,
+      "progress_scalar_linear": 0.8000621795654297,
+      "old_frozen_vfe_hidden_linear": 0.9968782663345337,
+      "old_progress_scalar_linear": 0.6584593057632446
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C047",
+    "cohort": "endpoint",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.6025367975234985,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0035160144325345755,
+      "progress_scalar_linear": 0.5964599847793579,
+      "old_frozen_vfe_hidden_linear": 0.0694257915019989,
+      "old_progress_scalar_linear": 0.5411975979804993
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C048",
+    "cohort": "endpoint",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7846110463142395,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9992530941963196,
+      "progress_scalar_linear": 0.7948061227798462,
+      "old_frozen_vfe_hidden_linear": 0.9996801614761353,
+      "old_progress_scalar_linear": 0.6548404097557068
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C049",
+    "cohort": "endpoint",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7171100378036499,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9864322543144226,
+      "progress_scalar_linear": 0.7304636240005493,
+      "old_frozen_vfe_hidden_linear": 0.9993446469306946,
+      "old_progress_scalar_linear": 0.6140111684799194
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C050",
+    "cohort": "endpoint",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.5696946382522583,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.13120143115520477,
+      "progress_scalar_linear": 0.5540280938148499,
+      "old_frozen_vfe_hidden_linear": 0.2923892140388489,
+      "old_progress_scalar_linear": 0.5198509693145752
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "C051",
+    "cohort": "endpoint",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.5252519845962524,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9997311234474182,
+      "progress_scalar_linear": 0.49545031785964966,
+      "old_frozen_vfe_hidden_linear": 0.999284565448761,
+      "old_progress_scalar_linear": 0.49086323380470276
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C052",
+    "cohort": "endpoint",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.6550054550170898,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.016756555065512657,
+      "progress_scalar_linear": 0.6611365079879761,
+      "old_frozen_vfe_hidden_linear": 0.3408830761909485,
+      "old_progress_scalar_linear": 0.5749581456184387
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C053",
+    "cohort": "endpoint",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.48412978649139404,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0006111745606176555,
+      "progress_scalar_linear": 0.44132447242736816,
+      "old_frozen_vfe_hidden_linear": 0.0003284846607130021,
+      "old_progress_scalar_linear": 0.46409156918525696
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C054",
+    "cohort": "endpoint",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4580073356628418,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.003592219902202487,
+      "progress_scalar_linear": 0.407572478055954,
+      "old_frozen_vfe_hidden_linear": 0.0040154121816158295,
+      "old_progress_scalar_linear": 0.4471822679042816
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "C055",
+    "cohort": "endpoint",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.6957940459251404,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.017886919900774956,
+      "progress_scalar_linear": 0.707689106464386,
+      "old_frozen_vfe_hidden_linear": 0.7941160202026367,
+      "old_progress_scalar_linear": 0.6007447838783264
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C056",
+    "cohort": "endpoint",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7912470102310181,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8670639395713806,
+      "progress_scalar_linear": 0.8004734516143799,
+      "old_frozen_vfe_hidden_linear": 0.9977136850357056,
+      "old_progress_scalar_linear": 0.6587446331977844
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C057",
+    "cohort": "endpoint",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.5424590110778809,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.001878989627584815,
+      "progress_scalar_linear": 0.5182039141654968,
+      "old_frozen_vfe_hidden_linear": 0.004508176818490028,
+      "old_progress_scalar_linear": 0.5020899176597595
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C058",
+    "cohort": "endpoint",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7576354146003723,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.13423225283622742,
+      "progress_scalar_linear": 0.7705478668212891,
+      "old_frozen_vfe_hidden_linear": 0.9810953140258789,
+      "old_progress_scalar_linear": 0.6387580037117004
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "C059",
+    "cohort": "endpoint",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.5235500335693359,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9998149275779724,
+      "progress_scalar_linear": 0.4931991994380951,
+      "old_frozen_vfe_hidden_linear": 0.9996963739395142,
+      "old_progress_scalar_linear": 0.4897530674934387
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F000",
+    "cohort": "intermediate",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.3090658187866211,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0002461957628838718,
+      "progress_scalar_linear": 0.2382856160402298,
+      "old_frozen_vfe_hidden_linear": 0.9632527828216553,
+      "old_progress_scalar_linear": 0.3541596829891205
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F001",
+    "cohort": "intermediate",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7741516828536987,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.3752480149269104,
+      "progress_scalar_linear": 0.7856329083442688,
+      "old_frozen_vfe_hidden_linear": 0.9928845167160034,
+      "old_progress_scalar_linear": 0.6486443281173706
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F002",
+    "cohort": "intermediate",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.785859227180481,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.935401439666748,
+      "progress_scalar_linear": 0.7958811521530151,
+      "old_frozen_vfe_hidden_linear": 0.9970683455467224,
+      "old_progress_scalar_linear": 0.6555763483047485
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F003",
+    "cohort": "intermediate",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.41431158781051636,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0012498468859121203,
+      "progress_scalar_linear": 0.3531511425971985,
+      "old_frozen_vfe_hidden_linear": 0.0037225750274956226,
+      "old_progress_scalar_linear": 0.41918760538101196
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F004",
+    "cohort": "intermediate",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5797780752182007,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0009341563563793898,
+      "progress_scalar_linear": 0.5671699047088623,
+      "old_frozen_vfe_hidden_linear": 0.29098814725875854,
+      "old_progress_scalar_linear": 0.5264163017272949
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F005",
+    "cohort": "intermediate",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.653873860836029,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.05018347501754761,
+      "progress_scalar_linear": 0.6597937941551208,
+      "old_frozen_vfe_hidden_linear": 0.37558701634407043,
+      "old_progress_scalar_linear": 0.5742362141609192
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F006",
+    "cohort": "intermediate",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5107894539833069,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0004877462051808834,
+      "progress_scalar_linear": 0.4763365089893341,
+      "old_frozen_vfe_hidden_linear": 0.00144442287273705,
+      "old_progress_scalar_linear": 0.48143383860588074
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F007",
+    "cohort": "intermediate",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.2895444631576538,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9919037222862244,
+      "progress_scalar_linear": 0.22004660964012146,
+      "old_frozen_vfe_hidden_linear": 0.9993768334388733,
+      "old_progress_scalar_linear": 0.3425939977169037
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F008",
+    "cohort": "intermediate",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.5857580900192261,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.003664805321022868,
+      "progress_scalar_linear": 0.5749205350875854,
+      "old_frozen_vfe_hidden_linear": 0.2815805673599243,
+      "old_progress_scalar_linear": 0.5303057432174683
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F009",
+    "cohort": "intermediate",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6485024690628052,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0692456066608429,
+      "progress_scalar_linear": 0.6533854603767395,
+      "old_frozen_vfe_hidden_linear": 0.6988053917884827,
+      "old_progress_scalar_linear": 0.5708051323890686
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F010",
+    "cohort": "intermediate",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7898937463760376,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9803138971328735,
+      "progress_scalar_linear": 0.7993273735046387,
+      "old_frozen_vfe_hidden_linear": 0.9982600808143616,
+      "old_progress_scalar_linear": 0.6579501628875732
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F011",
+    "cohort": "intermediate",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20810067653656006,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.02590535394847393,
+      "progress_scalar_linear": 0.1549443006515503,
+      "old_frozen_vfe_hidden_linear": 0.9949784874916077,
+      "old_progress_scalar_linear": 0.2964361608028412
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F012",
+    "cohort": "intermediate",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7515456676483154,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9983572363853455,
+      "progress_scalar_linear": 0.7648012042045593,
+      "old_frozen_vfe_hidden_linear": 0.9976356029510498,
+      "old_progress_scalar_linear": 0.6350823044776917
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F013",
+    "cohort": "intermediate",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7840044498443604,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9021583795547485,
+      "progress_scalar_linear": 0.7942821979522705,
+      "old_frozen_vfe_hidden_linear": 0.9968252182006836,
+      "old_progress_scalar_linear": 0.6544824838638306
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F014",
+    "cohort": "intermediate",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20809602737426758,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.04415549710392952,
+      "progress_scalar_linear": 0.15494108200073242,
+      "old_frozen_vfe_hidden_linear": 0.9965110421180725,
+      "old_progress_scalar_linear": 0.29643362760543823
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F015",
+    "cohort": "intermediate",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7968181371688843,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9956336617469788,
+      "progress_scalar_linear": 0.80513995885849,
+      "old_frozen_vfe_hidden_linear": 0.998925507068634,
+      "old_progress_scalar_linear": 0.6620058417320251
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F016",
+    "cohort": "intermediate",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4213184118270874,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0003844566235784441,
+      "progress_scalar_linear": 0.3616657853126526,
+      "old_frozen_vfe_hidden_linear": 0.0064592319540679455,
+      "old_progress_scalar_linear": 0.42364662885665894
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F017",
+    "cohort": "intermediate",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.41506797075271606,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0004676201497204602,
+      "progress_scalar_linear": 0.3540659248828888,
+      "old_frozen_vfe_hidden_linear": 0.00230331439524889,
+      "old_progress_scalar_linear": 0.4196683168411255
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F018",
+    "cohort": "intermediate",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20957309007644653,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.03171546012163162,
+      "progress_scalar_linear": 0.15596717596054077,
+      "old_frozen_vfe_hidden_linear": 0.9940979480743408,
+      "old_progress_scalar_linear": 0.297238290309906
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F019",
+    "cohort": "intermediate",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6014976501464844,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0018614765722304583,
+      "progress_scalar_linear": 0.5951358675956726,
+      "old_frozen_vfe_hidden_linear": 0.8589109778404236,
+      "old_progress_scalar_linear": 0.5405240654945374
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F020",
+    "cohort": "intermediate",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.2551323175430298,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9859839081764221,
+      "progress_scalar_linear": 0.19038985669612885,
+      "old_frozen_vfe_hidden_linear": 0.999021053314209,
+      "old_progress_scalar_linear": 0.322660356760025
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F021",
+    "cohort": "intermediate",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5139251947402954,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00030141358729451895,
+      "progress_scalar_linear": 0.4804767966270447,
+      "old_frozen_vfe_hidden_linear": 0.007248853333294392,
+      "old_progress_scalar_linear": 0.4834774136543274
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F022",
+    "cohort": "intermediate",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.753842294216156,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9986750483512878,
+      "progress_scalar_linear": 0.7669800519943237,
+      "old_frozen_vfe_hidden_linear": 0.9991633892059326,
+      "old_progress_scalar_linear": 0.636470377445221
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F023",
+    "cohort": "intermediate",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.39943552017211914,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0010803353507071733,
+      "progress_scalar_linear": 0.335384726524353,
+      "old_frozen_vfe_hidden_linear": 0.013728470541536808,
+      "old_progress_scalar_linear": 0.4097650945186615
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F024",
+    "cohort": "intermediate",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7766739726066589,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.5271270871162415,
+      "progress_scalar_linear": 0.7878720164299011,
+      "old_frozen_vfe_hidden_linear": 0.9910565614700317,
+      "old_progress_scalar_linear": 0.6501432061195374
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F025",
+    "cohort": "intermediate",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20727282762527466,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.05530061200261116,
+      "progress_scalar_linear": 0.15437161922454834,
+      "old_frozen_vfe_hidden_linear": 0.9959094524383545,
+      "old_progress_scalar_linear": 0.29598569869995117
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F026",
+    "cohort": "intermediate",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7872174978256226,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.982125997543335,
+      "progress_scalar_linear": 0.7970462441444397,
+      "old_frozen_vfe_hidden_linear": 0.9976996779441833,
+      "old_progress_scalar_linear": 0.6563764214515686
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F027",
+    "cohort": "intermediate",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5731233954429626,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.006623965688049793,
+      "progress_scalar_linear": 0.558506190776825,
+      "old_frozen_vfe_hidden_linear": 0.3684563636779785,
+      "old_progress_scalar_linear": 0.5220842957496643
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F028",
+    "cohort": "intermediate",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7552609443664551,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.28444647789001465,
+      "progress_scalar_linear": 0.7683189511299133,
+      "old_frozen_vfe_hidden_linear": 0.9855999946594238,
+      "old_progress_scalar_linear": 0.637326717376709
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F029",
+    "cohort": "intermediate",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7933306097984314,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9986590147018433,
+      "progress_scalar_linear": 0.8022283911705017,
+      "old_frozen_vfe_hidden_linear": 0.9992375373840332,
+      "old_progress_scalar_linear": 0.6599660515785217
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F030",
+    "cohort": "intermediate",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7348120212554932,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.21540158987045288,
+      "progress_scalar_linear": 0.7485026717185974,
+      "old_frozen_vfe_hidden_linear": 0.9477295279502869,
+      "old_progress_scalar_linear": 0.6249020099639893
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F031",
+    "cohort": "intermediate",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.2079639434814453,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.019465841352939606,
+      "progress_scalar_linear": 0.154849573969841,
+      "old_frozen_vfe_hidden_linear": 0.9945694804191589,
+      "old_progress_scalar_linear": 0.2963617444038391
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F032",
+    "cohort": "intermediate",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7939355969429016,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9946630001068115,
+      "progress_scalar_linear": 0.8027358651161194,
+      "old_frozen_vfe_hidden_linear": 0.9984791874885559,
+      "old_progress_scalar_linear": 0.6603203415870667
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F033",
+    "cohort": "intermediate",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.5237923264503479,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9973733425140381,
+      "progress_scalar_linear": 0.4935196340084076,
+      "old_frozen_vfe_hidden_linear": 0.9994462132453918,
+      "old_progress_scalar_linear": 0.48991110920906067
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F034",
+    "cohort": "intermediate",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7976757287979126,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9965832829475403,
+      "progress_scalar_linear": 0.8058508634567261,
+      "old_frozen_vfe_hidden_linear": 0.9992332458496094,
+      "old_progress_scalar_linear": 0.6625064611434937
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F035",
+    "cohort": "intermediate",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7956602573394775,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.3001270294189453,
+      "progress_scalar_linear": 0.8041768670082092,
+      "old_frozen_vfe_hidden_linear": 0.9968931674957275,
+      "old_progress_scalar_linear": 0.6613292098045349
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F036",
+    "cohort": "intermediate",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.33149439096450806,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00023907702416181564,
+      "progress_scalar_linear": 0.2604895532131195,
+      "old_frozen_vfe_hidden_linear": 0.6998804211616516,
+      "old_progress_scalar_linear": 0.36766085028648376
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F037",
+    "cohort": "intermediate",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.2748059034347534,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0025943864602595568,
+      "progress_scalar_linear": 0.20695465803146362,
+      "old_frozen_vfe_hidden_linear": 0.9939613938331604,
+      "old_progress_scalar_linear": 0.33398324251174927
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F038",
+    "cohort": "intermediate",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4805070757865906,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00029695709235966206,
+      "progress_scalar_linear": 0.43660369515419006,
+      "old_frozen_vfe_hidden_linear": 0.002891436219215393,
+      "old_progress_scalar_linear": 0.46174073219299316
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F039",
+    "cohort": "intermediate",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6042241454124451,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.003352874657139182,
+      "progress_scalar_linear": 0.598607063293457,
+      "old_frozen_vfe_hidden_linear": 0.7517982125282288,
+      "old_progress_scalar_linear": 0.5422909259796143
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F040",
+    "cohort": "intermediate",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7960723042488098,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9608284831047058,
+      "progress_scalar_linear": 0.8045200109481812,
+      "old_frozen_vfe_hidden_linear": 0.9984661340713501,
+      "old_progress_scalar_linear": 0.6615700721740723
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F041",
+    "cohort": "intermediate",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5642386674880981,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0004938188940286636,
+      "progress_scalar_linear": 0.5468844175338745,
+      "old_frozen_vfe_hidden_linear": 0.09810957312583923,
+      "old_progress_scalar_linear": 0.5162955522537231
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F042",
+    "cohort": "intermediate",
+    "initial_state_id": 12,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7216675281524658,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9857945442199707,
+      "progress_scalar_linear": 0.7351850867271423,
+      "old_frozen_vfe_hidden_linear": 0.9992659687995911,
+      "old_progress_scalar_linear": 0.6168265342712402
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F043",
+    "cohort": "intermediate",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7878230810165405,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9145635962486267,
+      "progress_scalar_linear": 0.7975641489028931,
+      "old_frozen_vfe_hidden_linear": 0.9968007802963257,
+      "old_progress_scalar_linear": 0.6567327976226807
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F044",
+    "cohort": "intermediate",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.49288153648376465,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0004376484430395067,
+      "progress_scalar_linear": 0.4527710974216461,
+      "old_frozen_vfe_hidden_linear": 0.0003471095988061279,
+      "old_progress_scalar_linear": 0.46977707743644714
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F045",
+    "cohort": "intermediate",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.37648171186447144,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.001579964067786932,
+      "progress_scalar_linear": 0.30887478590011597,
+      "old_frozen_vfe_hidden_linear": 0.12865765392780304,
+      "old_progress_scalar_linear": 0.39535757899284363
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F046",
+    "cohort": "intermediate",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.446804940700531,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0019608738366514444,
+      "progress_scalar_linear": 0.3933422267436981,
+      "old_frozen_vfe_hidden_linear": 0.1317674219608307,
+      "old_progress_scalar_linear": 0.4399658441543579
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F047",
+    "cohort": "intermediate",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.5442351698875427,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.998102605342865,
+      "progress_scalar_linear": 0.5205499529838562,
+      "old_frozen_vfe_hidden_linear": 0.9994449019432068,
+      "old_progress_scalar_linear": 0.5032488107681274
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F048",
+    "cohort": "intermediate",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6313743591308594,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.01179807260632515,
+      "progress_scalar_linear": 0.632585346698761,
+      "old_frozen_vfe_hidden_linear": 0.6025763750076294,
+      "old_progress_scalar_linear": 0.5598200559616089
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F049",
+    "cohort": "intermediate",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.29763615131378174,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00027048715855926275,
+      "progress_scalar_linear": 0.2274828851222992,
+      "old_frozen_vfe_hidden_linear": 0.971091628074646,
+      "old_progress_scalar_linear": 0.3473663032054901
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F050",
+    "cohort": "intermediate",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5717395544052124,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0006637688493356109,
+      "progress_scalar_linear": 0.5566999912261963,
+      "old_frozen_vfe_hidden_linear": 0.19270776212215424,
+      "old_progress_scalar_linear": 0.5211830735206604
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F051",
+    "cohort": "intermediate",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4037591218948364,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0006874090759083629,
+      "progress_scalar_linear": 0.3405032157897949,
+      "old_frozen_vfe_hidden_linear": 0.01238099206238985,
+      "old_progress_scalar_linear": 0.4124971926212311
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F052",
+    "cohort": "intermediate",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.34776562452316284,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00018617410387378186,
+      "progress_scalar_linear": 0.27741310000419617,
+      "old_frozen_vfe_hidden_linear": 0.3955182135105133,
+      "old_progress_scalar_linear": 0.3775884509086609
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F053",
+    "cohort": "intermediate",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6008459329605103,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0013346995692700148,
+      "progress_scalar_linear": 0.5943046808242798,
+      "old_frozen_vfe_hidden_linear": 0.7634603977203369,
+      "old_progress_scalar_linear": 0.5401015877723694
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F054",
+    "cohort": "intermediate",
+    "initial_state_id": 21,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7951726913452148,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.6665802001953125,
+      "progress_scalar_linear": 0.8037703037261963,
+      "old_frozen_vfe_hidden_linear": 0.9966058731079102,
+      "old_progress_scalar_linear": 0.661044180393219
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F055",
+    "cohort": "intermediate",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.42846864461898804,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00048419213271699846,
+      "progress_scalar_linear": 0.3704451620578766,
+      "old_frozen_vfe_hidden_linear": 0.0037586442194879055,
+      "old_progress_scalar_linear": 0.4282098114490509
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F056",
+    "cohort": "intermediate",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7791709899902344,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9993661046028137,
+      "progress_scalar_linear": 0.7900717854499817,
+      "old_frozen_vfe_hidden_linear": 0.9989607334136963,
+      "old_progress_scalar_linear": 0.6516241431236267
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F057",
+    "cohort": "intermediate",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4267520308494568,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0008826206321828067,
+      "progress_scalar_linear": 0.36832934617996216,
+      "old_frozen_vfe_hidden_linear": 0.003738450352102518,
+      "old_progress_scalar_linear": 0.4271131455898285
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F058",
+    "cohort": "intermediate",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.26852405071258545,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.006901301443576813,
+      "progress_scalar_linear": 0.20155245065689087,
+      "old_frozen_vfe_hidden_linear": 0.9959676265716553,
+      "old_progress_scalar_linear": 0.33034616708755493
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F059",
+    "cohort": "intermediate",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20667433738708496,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.03258080780506134,
+      "progress_scalar_linear": 0.15395866334438324,
+      "old_frozen_vfe_hidden_linear": 0.9959457516670227,
+      "old_progress_scalar_linear": 0.2956603169441223
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F060",
+    "cohort": "intermediate",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7824963331222534,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9997856020927429,
+      "progress_scalar_linear": 0.7929751873016357,
+      "old_frozen_vfe_hidden_linear": 0.9990577101707458,
+      "old_progress_scalar_linear": 0.6535918116569519
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F061",
+    "cohort": "intermediate",
+    "initial_state_id": 5,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7097039222717285,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.1219501867890358,
+      "progress_scalar_linear": 0.7226787805557251,
+      "old_frozen_vfe_hidden_linear": 0.8440918922424316,
+      "old_progress_scalar_linear": 0.6094199419021606
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F062",
+    "cohort": "intermediate",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7627632021903992,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.2739003598690033,
+      "progress_scalar_linear": 0.7753097414970398,
+      "old_frozen_vfe_hidden_linear": 0.9861636757850647,
+      "old_progress_scalar_linear": 0.6418404579162598
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F063",
+    "cohort": "intermediate",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.24857062101364136,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.026342226192355156,
+      "progress_scalar_linear": 0.18509551882743835,
+      "old_frozen_vfe_hidden_linear": 0.9974128603935242,
+      "old_progress_scalar_linear": 0.3189288377761841
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F064",
+    "cohort": "intermediate",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7534671425819397,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9990707039833069,
+      "progress_scalar_linear": 0.7666251063346863,
+      "old_frozen_vfe_hidden_linear": 0.999561607837677,
+      "old_progress_scalar_linear": 0.6362438201904297
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F065",
+    "cohort": "intermediate",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.6456488370895386,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.02467799186706543,
+      "progress_scalar_linear": 0.6499580144882202,
+      "old_frozen_vfe_hidden_linear": 0.984200656414032,
+      "old_progress_scalar_linear": 0.5689795017242432
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F066",
+    "cohort": "intermediate",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7939824461936951,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9895825386047363,
+      "progress_scalar_linear": 0.8027750849723816,
+      "old_frozen_vfe_hidden_linear": 0.999116837978363,
+      "old_progress_scalar_linear": 0.6603477597236633
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F067",
+    "cohort": "intermediate",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.2816683053970337,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.993835985660553,
+      "progress_scalar_linear": 0.21297761797904968,
+      "old_frozen_vfe_hidden_linear": 0.9993195533752441,
+      "old_progress_scalar_linear": 0.33797916769981384
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F068",
+    "cohort": "intermediate",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7530048489570618,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9995040893554688,
+      "progress_scalar_linear": 0.7661871910095215,
+      "old_frozen_vfe_hidden_linear": 0.9995019435882568,
+      "old_progress_scalar_linear": 0.6359644532203674
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F069",
+    "cohort": "intermediate",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5325308442115784,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00017594375822227448,
+      "progress_scalar_linear": 0.5050786137580872,
+      "old_frozen_vfe_hidden_linear": 0.003987476229667664,
+      "old_progress_scalar_linear": 0.49561184644699097
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F070",
+    "cohort": "intermediate",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.3759896755218506,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0007797616999596357,
+      "progress_scalar_linear": 0.3083192706108093,
+      "old_frozen_vfe_hidden_linear": 0.08113691210746765,
+      "old_progress_scalar_linear": 0.39505064487457275
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F071",
+    "cohort": "intermediate",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.49481475353240967,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0005749185220338404,
+      "progress_scalar_linear": 0.455306738615036,
+      "old_frozen_vfe_hidden_linear": 0.00036099349381402135,
+      "old_progress_scalar_linear": 0.47103410959243774
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F072",
+    "cohort": "intermediate",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5950759053230286,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0025610802695155144,
+      "progress_scalar_linear": 0.5869227647781372,
+      "old_frozen_vfe_hidden_linear": 0.6715699434280396,
+      "old_progress_scalar_linear": 0.5363585948944092
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F073",
+    "cohort": "intermediate",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7343793511390686,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9972043633460999,
+      "progress_scalar_linear": 0.7480714321136475,
+      "old_frozen_vfe_hidden_linear": 0.9972892999649048,
+      "old_progress_scalar_linear": 0.624637246131897
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F074",
+    "cohort": "intermediate",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20892351865768433,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.10719260573387146,
+      "progress_scalar_linear": 0.15551523864269257,
+      "old_frozen_vfe_hidden_linear": 0.9969227910041809,
+      "old_progress_scalar_linear": 0.2968842685222626
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F075",
+    "cohort": "intermediate",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7698930501937866,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.2705993056297302,
+      "progress_scalar_linear": 0.7818135023117065,
+      "old_frozen_vfe_hidden_linear": 0.9899740815162659,
+      "old_progress_scalar_linear": 0.6461069583892822
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F076",
+    "cohort": "intermediate",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "complete",
+    "raw_progress": 0.7814614772796631,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8999578356742859,
+      "progress_scalar_linear": 0.7920748591423035,
+      "old_frozen_vfe_hidden_linear": 0.9966744184494019,
+      "old_progress_scalar_linear": 0.6529799699783325
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F077",
+    "cohort": "intermediate",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7870244979858398,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9296175241470337,
+      "progress_scalar_linear": 0.7968809604644775,
+      "old_frozen_vfe_hidden_linear": 0.9978780746459961,
+      "old_progress_scalar_linear": 0.6562627553939819
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F078",
+    "cohort": "intermediate",
+    "initial_state_id": 16,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7944703102111816,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8579984307289124,
+      "progress_scalar_linear": 0.8031834959983826,
+      "old_frozen_vfe_hidden_linear": 0.9976173043251038,
+      "old_progress_scalar_linear": 0.6606333255767822
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F079",
+    "cohort": "intermediate",
+    "initial_state_id": 17,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7894481420516968,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9960428476333618,
+      "progress_scalar_linear": 0.7989488244056702,
+      "old_frozen_vfe_hidden_linear": 0.9987346529960632,
+      "old_progress_scalar_linear": 0.657688319683075
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F080",
+    "cohort": "intermediate",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.652383029460907,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.03981950134038925,
+      "progress_scalar_linear": 0.6580208539962769,
+      "old_frozen_vfe_hidden_linear": 0.9913774728775024,
+      "old_progress_scalar_linear": 0.5732846260070801
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F081",
+    "cohort": "intermediate",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.31369590759277344,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00012984855857212096,
+      "progress_scalar_linear": 0.2427608221769333,
+      "old_frozen_vfe_hidden_linear": 0.9439057111740112,
+      "old_progress_scalar_linear": 0.35692867636680603
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F082",
+    "cohort": "intermediate",
+    "initial_state_id": 22,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5230047106742859,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00027317574131302536,
+      "progress_scalar_linear": 0.49247798323631287,
+      "old_frozen_vfe_hidden_linear": 0.0022633818443864584,
+      "old_progress_scalar_linear": 0.48939740657806396
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F083",
+    "cohort": "intermediate",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7933415770530701,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9994907379150391,
+      "progress_scalar_linear": 0.8022376298904419,
+      "old_frozen_vfe_hidden_linear": 0.9994171857833862,
+      "old_progress_scalar_linear": 0.6599724888801575
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F084",
+    "cohort": "intermediate",
+    "initial_state_id": 24,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.2659556269645691,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.03236754611134529,
+      "progress_scalar_linear": 0.199374258518219,
+      "old_frozen_vfe_hidden_linear": 0.9969697594642639,
+      "old_progress_scalar_linear": 0.3288649022579193
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F085",
+    "cohort": "intermediate",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.40513908863067627,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.001274593872949481,
+      "progress_scalar_linear": 0.34214481711387634,
+      "old_frozen_vfe_hidden_linear": 0.009465658105909824,
+      "old_progress_scalar_linear": 0.4133703112602234
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F086",
+    "cohort": "intermediate",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7782324552536011,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9987345337867737,
+      "progress_scalar_linear": 0.7892469167709351,
+      "old_frozen_vfe_hidden_linear": 0.9990737438201904,
+      "old_progress_scalar_linear": 0.651067852973938
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F087",
+    "cohort": "intermediate",
+    "initial_state_id": 14,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7898196578025818,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9524136781692505,
+      "progress_scalar_linear": 0.7992644309997559,
+      "old_frozen_vfe_hidden_linear": 0.997577965259552,
+      "old_progress_scalar_linear": 0.6579065918922424
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F088",
+    "cohort": "intermediate",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7896475791931152,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9969869256019592,
+      "progress_scalar_linear": 0.7991183400154114,
+      "old_frozen_vfe_hidden_linear": 0.9986811280250549,
+      "old_progress_scalar_linear": 0.6578055024147034
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F089",
+    "cohort": "intermediate",
+    "initial_state_id": 25,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.795021653175354,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.716428816318512,
+      "progress_scalar_linear": 0.8036442399024963,
+      "old_frozen_vfe_hidden_linear": 0.997133731842041,
+      "old_progress_scalar_linear": 0.6609558463096619
+    },
+    "native_current_success_eval_only": true
+  },
+  {
+    "clip_id": "F090",
+    "cohort": "intermediate",
+    "initial_state_id": 18,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.6015974283218384,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0034836807753890753,
+      "progress_scalar_linear": 0.5952630639076233,
+      "old_frozen_vfe_hidden_linear": 0.4594343602657318,
+      "old_progress_scalar_linear": 0.5405887365341187
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F091",
+    "cohort": "intermediate",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7993612885475159,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9886825680732727,
+      "progress_scalar_linear": 0.8072425127029419,
+      "old_frozen_vfe_hidden_linear": 0.9989446997642517,
+      "old_progress_scalar_linear": 0.6634894013404846
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F092",
+    "cohort": "intermediate",
+    "initial_state_id": 19,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.44430989027023315,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0010532853193581104,
+      "progress_scalar_linear": 0.3901963531970978,
+      "old_frozen_vfe_hidden_linear": 0.004663747735321522,
+      "old_progress_scalar_linear": 0.4383619427680969
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F093",
+    "cohort": "intermediate",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.20771127939224243,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.02952319011092186,
+      "progress_scalar_linear": 0.1546747088432312,
+      "old_frozen_vfe_hidden_linear": 0.994511604309082,
+      "old_progress_scalar_linear": 0.2962242364883423
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F094",
+    "cohort": "intermediate",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7419648170471191,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9775068759918213,
+      "progress_scalar_linear": 0.7555601000785828,
+      "old_frozen_vfe_hidden_linear": 0.9990193843841553,
+      "old_progress_scalar_linear": 0.629267692565918
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F095",
+    "cohort": "intermediate",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.4815025329589844,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00037313325447030365,
+      "progress_scalar_linear": 0.43789979815483093,
+      "old_frozen_vfe_hidden_linear": 0.0009235268807969987,
+      "old_progress_scalar_linear": 0.46238645911216736
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F096",
+    "cohort": "intermediate",
+    "initial_state_id": 11,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7640018463134766,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.08361809700727463,
+      "progress_scalar_linear": 0.7764495015144348,
+      "old_frozen_vfe_hidden_linear": 0.9819223880767822,
+      "old_progress_scalar_linear": 0.6425832509994507
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F097",
+    "cohort": "intermediate",
+    "initial_state_id": 0,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7847970724105835,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9995336532592773,
+      "progress_scalar_linear": 0.7949666380882263,
+      "old_frozen_vfe_hidden_linear": 0.9995926022529602,
+      "old_progress_scalar_linear": 0.6549501419067383
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F098",
+    "cohort": "intermediate",
+    "initial_state_id": 26,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.7411786913871765,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.8680199384689331,
+      "progress_scalar_linear": 0.7547910213470459,
+      "old_frozen_vfe_hidden_linear": 0.994278073310852,
+      "old_progress_scalar_linear": 0.6287888884544373
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F099",
+    "cohort": "intermediate",
+    "initial_state_id": 4,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.5625454187393188,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0004400540783535689,
+      "progress_scalar_linear": 0.5446633696556091,
+      "old_frozen_vfe_hidden_linear": 0.34682878851890564,
+      "old_progress_scalar_linear": 0.5151917934417725
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F100",
+    "cohort": "intermediate",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.3063734173774719,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0008088208851404488,
+      "progress_scalar_linear": 0.23570947349071503,
+      "old_frozen_vfe_hidden_linear": 0.9755324125289917,
+      "old_progress_scalar_linear": 0.35255399346351624
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F101",
+    "cohort": "intermediate",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.3981071710586548,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0018524396000429988,
+      "progress_scalar_linear": 0.33381983637809753,
+      "old_frozen_vfe_hidden_linear": 0.03930762782692909,
+      "old_progress_scalar_linear": 0.4089268743991852
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F102",
+    "cohort": "intermediate",
+    "initial_state_id": 8,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.2277437448501587,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.06636014580726624,
+      "progress_scalar_linear": 0.1690465211868286,
+      "old_frozen_vfe_hidden_linear": 0.9982423782348633,
+      "old_progress_scalar_linear": 0.3072393238544464
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F103",
+    "cohort": "intermediate",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7681346535682678,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9996036887168884,
+      "progress_scalar_linear": 0.7802222371101379,
+      "old_frozen_vfe_hidden_linear": 0.9990168809890747,
+      "old_progress_scalar_linear": 0.6450568437576294
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F104",
+    "cohort": "intermediate",
+    "initial_state_id": 27,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7943098545074463,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9953362345695496,
+      "progress_scalar_linear": 0.8030492067337036,
+      "old_frozen_vfe_hidden_linear": 0.9990693926811218,
+      "old_progress_scalar_linear": 0.6605393290519714
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F105",
+    "cohort": "intermediate",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.3630777597427368,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.0009884067112579942,
+      "progress_scalar_linear": 0.2939431965351105,
+      "old_frozen_vfe_hidden_linear": 0.24943269789218903,
+      "old_progress_scalar_linear": 0.3870258033275604
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F106",
+    "cohort": "intermediate",
+    "initial_state_id": 29,
+    "label_split": "validation",
+    "weak_label": "incomplete",
+    "raw_progress": 0.40862125158309937,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.001106458017602563,
+      "progress_scalar_linear": 0.3463039696216583,
+      "old_frozen_vfe_hidden_linear": 0.002821981906890869,
+      "old_progress_scalar_linear": 0.4155759811401367
+    },
+    "native_current_success_eval_only": false
+  },
+  {
+    "clip_id": "F107",
+    "cohort": "intermediate",
+    "initial_state_id": 23,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.705520510673523,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.045943036675453186,
+      "progress_scalar_linear": 0.7182207107543945,
+      "old_frozen_vfe_hidden_linear": 0.8082236051559448,
+      "old_progress_scalar_linear": 0.606817901134491
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F108",
+    "cohort": "intermediate",
+    "initial_state_id": 1,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7985447645187378,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9983470439910889,
+      "progress_scalar_linear": 0.8065693378448486,
+      "old_frozen_vfe_hidden_linear": 0.9993190765380859,
+      "old_progress_scalar_linear": 0.6630133986473083
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F109",
+    "cohort": "intermediate",
+    "initial_state_id": 20,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.2797577977180481,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.010187980718910694,
+      "progress_scalar_linear": 0.21128806471824646,
+      "old_frozen_vfe_hidden_linear": 0.9946734309196472,
+      "old_progress_scalar_linear": 0.3368643522262573
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F110",
+    "cohort": "intermediate",
+    "initial_state_id": 15,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7608953714370728,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9878217577934265,
+      "progress_scalar_linear": 0.7735833525657654,
+      "old_frozen_vfe_hidden_linear": 0.9992161989212036,
+      "old_progress_scalar_linear": 0.6407189965248108
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F111",
+    "cohort": "intermediate",
+    "initial_state_id": 6,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7432621717453003,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9989680051803589,
+      "progress_scalar_linear": 0.7568256855010986,
+      "old_frozen_vfe_hidden_linear": 0.9988383650779724,
+      "old_progress_scalar_linear": 0.6300572752952576
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F112",
+    "cohort": "intermediate",
+    "initial_state_id": 13,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7568928003311157,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9991108775138855,
+      "progress_scalar_linear": 0.7698524594306946,
+      "old_frozen_vfe_hidden_linear": 0.9983610510826111,
+      "old_progress_scalar_linear": 0.6383105516433716
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F113",
+    "cohort": "intermediate",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.24455076456069946,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.041900135576725006,
+      "progress_scalar_linear": 0.18190869688987732,
+      "old_frozen_vfe_hidden_linear": 0.9976209998130798,
+      "old_progress_scalar_linear": 0.31665417551994324
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F114",
+    "cohort": "intermediate",
+    "initial_state_id": 10,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7771464586257935,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9986264705657959,
+      "progress_scalar_linear": 0.788289487361908,
+      "old_frozen_vfe_hidden_linear": 0.9994818568229675,
+      "old_progress_scalar_linear": 0.6504235863685608
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F115",
+    "cohort": "intermediate",
+    "initial_state_id": 2,
+    "label_split": "train",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7898235321044922,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9413464069366455,
+      "progress_scalar_linear": 0.7992677092552185,
+      "old_frozen_vfe_hidden_linear": 0.9976933598518372,
+      "old_progress_scalar_linear": 0.6579088568687439
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F116",
+    "cohort": "intermediate",
+    "initial_state_id": 9,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.7845612168312073,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9996947050094604,
+      "progress_scalar_linear": 0.7947631478309631,
+      "old_frozen_vfe_hidden_linear": 0.9991610050201416,
+      "old_progress_scalar_linear": 0.6548109650611877
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F117",
+    "cohort": "intermediate",
+    "initial_state_id": 7,
+    "label_split": "train",
+    "weak_label": "complete",
+    "raw_progress": 0.5565832853317261,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9979597330093384,
+      "progress_scalar_linear": 0.5368290543556213,
+      "old_frozen_vfe_hidden_linear": 0.9993891716003418,
+      "old_progress_scalar_linear": 0.5113041996955872
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F118",
+    "cohort": "intermediate",
+    "initial_state_id": 3,
+    "label_split": "train",
+    "weak_label": "incomplete",
+    "raw_progress": 0.37698590755462646,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.00023711744870524853,
+      "progress_scalar_linear": 0.3094445765018463,
+      "old_frozen_vfe_hidden_linear": 0.025326885282993317,
+      "old_progress_scalar_linear": 0.39567217230796814
+    },
+    "native_current_success_eval_only": null
+  },
+  {
+    "clip_id": "F119",
+    "cohort": "intermediate",
+    "initial_state_id": 28,
+    "label_split": "validation",
+    "weak_label": "uncertain",
+    "raw_progress": 0.7895137071609497,
+    "scores": {
+      "frozen_vfe_hidden_linear": 0.9984301924705505,
+      "progress_scalar_linear": 0.7990045547485352,
+      "old_frozen_vfe_hidden_linear": 0.9993411898612976,
+      "old_progress_scalar_linear": 0.6577268838882446
+    },
+    "native_current_success_eval_only": false
+  }
+]

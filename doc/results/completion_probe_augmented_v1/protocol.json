@@ -1,0 +1,33 @@
+{
+  "seed": 901,
+  "checkpoint_sha256": "07a1a79aa0ca6b1416165c2b1f7af2e9a8b817b6c4809041433d00de98fd7f9b",
+  "label_sha256": {
+    "completion_blind_training_v1": "66bc7ff0e1bf292a4774ea3de97e47b8e220d50cfd1d9fa600803bd3a837e1d8",
+    "completion_intermediate_training_v1": "4bd7536ce5eb1e1c660be1b4d9941607e20e57234252d967951c80f6e0e38277"
+  },
+  "source_sha256": "e3fae59deb0ffada4d6535d746841513177c58f460c6b646f9a1dbd43c60f223",
+  "metric_helper_sha256": "12da5492ef69d49a1c4d63a0176adabc813d4b42cf925e01b9ef162eeb53fd16",
+  "variants": [
+    "frozen_vfe_hidden_linear",
+    "progress_scalar_linear"
+  ],
+  "initialization": "zero weights and bias",
+  "optimizer": "Adam",
+  "lr": 0.01,
+  "updates": 1000,
+  "effective_batch": 106,
+  "microbatch_max": 64,
+  "train_positive": 57,
+  "train_negative": 49,
+  "loss": "0.5*mean positive BCE +0.5*mean negative BCE +0.01*sum weight^2; accumulated exactly over106 samples",
+  "feature_transform": "Same per-row non-affine LayerNorm for hidden; scalar training-only mean/std",
+  "checkpoint_selection": "Fixed final1000 updates, no validation tuning; threshold0.5",
+  "change": "Add frozen intermediate weak labels; keep model, loss and optimizer budget identical to endpoint probe",
+  "native_labels_used_in_fit": false,
+  "vfe_updates": 0,
+  "policy_updates": 0,
+  "splits": "Initial-state-grouped train0..23 / validation24..29; correlated frames from same60 episodes",
+  "evaluation": "Report endpoint12 and intermediate24 separately, plus combined36; old probe scored as frozen comparator",
+  "limitations": "Adaptive historical validation, not pristine test; uncertain excluded from weak supervision; scores not calibrated probabilities",
+  "started_at": 1795575910.7454598
+}
