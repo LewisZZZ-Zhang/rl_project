@@ -30,13 +30,21 @@ def paired_receipts(root):
                 identical_initial_rollout=read(a/'initial_rollout.json'),common_configuration={k:pa[k] for k in common})
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--engineering',type=Path,required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--reuse-engineering',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--engineering',type=Path,required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--reuse-engineering',action='store_true');p.add_argument('--execution-site',choices=['nyush145','shanghai-hpc'],default='nyush145');a=p.parse_args()
     assert not (a.preflight_only and a.reuse_engineering)
-    assert os.environ.get('CUDA_VISIBLE_DEVICES')==os.environ.get('MUJOCO_EGL_DEVICE_ID')=='7'
-    assert socket.gethostname().split('.')[0]=='hw3242-gpu1'
+    host=socket.gethostname().split('.')[0]
+    if a.execution_site=='nyush145':
+        assert os.environ.get('CUDA_VISIBLE_DEVICES')==os.environ.get('MUJOCO_EGL_DEVICE_ID')=='7'
+        assert host=='hw3242-gpu1'
+    else:
+        assert os.environ.get('SLURM_JOB_ID') and host.startswith(('agpu','gpu'))
+        assert os.environ.get('CUDA_VISIBLE_DEVICES','').isdigit()
+        assert os.environ['CUDA_VISIBLE_DEVICES']==os.environ.get('MUJOCO_EGL_DEVICE_ID')
+    assignment=dict(site=a.execution_site,cuda_visible_devices=os.environ['CUDA_VISIBLE_DEVICES'],
+                    slurm_job_id=os.environ.get('SLURM_JOB_ID'),slurm_step_gpus=os.environ.get('SLURM_STEP_GPUS'))
     out=a.output.resolve();eng=a.engineering.resolve();out.mkdir(exist_ok=False,parents=True)
     assert read(eng/'environment_parity.json')['passed']
-    status={'complete':False,'started_at':time.time(),'hostname':socket.gethostname(),'physical_gpu':7,
+    status={'complete':False,'started_at':time.time(),'hostname':socket.gethostname(),'gpu_assignment':assignment,
             'project_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'objective':'PPO with handcrafted reward versus PPO with frozen VFE reward','stages':[]}
     write(out/'pipeline.json',status)
@@ -83,14 +91,14 @@ def main():
                 receipts[str(path.relative_to(ROOT))]=sha(path)
         pairs=[{'initial_state_id':x['initial_state_id'],'handcrafted_ever':x['ever_success'],'vfe_ever':y['ever_success'],
                 'handcrafted_end':x['end_success'],'vfe_end':y['end_success']} for x,y in zip(episodes['handcrafted'],episodes['vfe'])]
-        summary=dict(complete=True,hostname=socket.gethostname(),physical_gpu=7,seed=901,groups=results,pairs=pairs,
+        summary=dict(complete=True,hostname=socket.gethostname(),gpu_assignment=assignment,seed=901,groups=results,pairs=pairs,
             verification=proof,source_sha256=receipts,
             scope='Two matched short-budget PPO runs; single seed and reused ten validation states, not independent generalization testing',
             reward_scope='Whole handcrafted/native-success reward versus VFE progress difference; reward scale and endpoint convention are part of this intervention')
         write(out/'summary.json',summary)
         report=ROOT/'doc/results/reward_function_ablation';report.mkdir(exist_ok=True,parents=True)
         write(report/'results.json',summary)
-        rows=['# PPO奖励函数消融：nyush145 GPU7','',
+        rows=['# PPO奖励函数消融：'+socket.gethostname(),'',
               '固定同一初始策略、视觉输入、PPO配置与20,480步预算，只替换训练奖励函数。',
               '', '| 奖励 | 曾经成功 | 终点成功 | 实际优化步 | 交互步数 |', '|---|---:|---:|---:|---:|']
         for g in results:

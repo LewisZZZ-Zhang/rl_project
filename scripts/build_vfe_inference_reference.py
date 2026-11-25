@@ -19,7 +19,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    assert os.environ.get('CUDA_VISIBLE_DEVICES')=='7'
+    assert os.environ.get('CUDA_VISIBLE_DEVICES'), 'Explicit assigned GPU required'
     torch.set_num_threads(2)
     checkpoint=ROOT/'outputs/vfe_bowl_shared_rl224_bs64_3ep_seed901/latest.pt'
     data_path=ROOT/'outputs/vfe_shared_rl224_diagnostics_v2/ppo_state30.pt'
@@ -42,7 +42,7 @@ def main():
         frame_indices=list(range(8)),predictions=values.tolist(),historical_predictions=previous.tolist(),
         max_historical_abs_difference=float(np.abs(values-previous).max()),repeat_exact=True,
         hostname=socket.gethostname(),gpu=torch.cuda.get_device_name(0),capability=list(torch.cuda.get_device_capability(0)),
-        torch=torch.__version__,cuda=torch.version.cuda,physical_gpu=7,gradient_updates=0,
+        torch=torch.__version__,cuda=torch.version.cuda,cuda_visible_devices=os.environ['CUDA_VISIBLE_DEVICES'],slurm_job_id=os.environ.get('SLURM_JOB_ID'),gradient_updates=0,
         worker_sha256=sha(ROOT/'scripts/vfe_reward_worker.py'),script_sha256=sha(Path(__file__)),created_at=time.time(),
         scope='Independent direct-model inference in the migrated environment; no weights, labels or thresholds fitted')
     a.output.parent.mkdir(parents=True,exist_ok=True)
