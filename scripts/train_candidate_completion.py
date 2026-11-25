@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-from train_completion_probe_augmented import COHORTS,measured
+from rl_project.completion_metrics import COHORTS,measured
 from rl_project.paths import ROOT
 from rl_project.frozen_bc_inputs import sha
 
@@ -68,7 +68,7 @@ def main():
     gate.update(original_parameters_bitwise_equal=True,original_normalization_bitwise_equal=True,original_prediction_max_error=old_error,seconds=time.time()-gate_start)
     write(a.output/'original_fit_reproduction.json',gate)
     mean=states[train].mean(0);std=states[train].std(0,unbiased=False).clamp_min(1e-6);x=torch.cat([visual,(states-mean)/std],dim=1)
-    protocol=dict(seed=901,source_sha256=sha(__file__),primary_candidate=PRIMARY,baseline_checkpoint_sha256=old_digest,
+    protocol=dict(seed=901,source_sha256=sha(__file__),metric_module_sha256=sha(ROOT/"src/rl_project/completion_metrics.py"),primary_candidate=PRIMARY,baseline_checkpoint_sha256=old_digest,
         label_sha256={key:digest for _,key,digest in cohorts},new_labels_freeze_git='9a3de7af',
         initialization='zero weights and bias; original106-sample fit reproduced exactly before206-sample fit',
         optimizer='Adam',lr=.01,updates=1000,effective_batch=206,microbatch_max=64,train_positive=105,train_negative=101,
