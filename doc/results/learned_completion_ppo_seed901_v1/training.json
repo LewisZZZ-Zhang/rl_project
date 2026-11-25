@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "transitions": 20480,
+  "optimizer_steps": 78,
+  "elapsed_seconds": 103.19941878318787,
+  "completed_episodes": 80,
+  "maximum_telescope_error": 4.088360583409667e-08,
+  "final_action_std": [
+    0.10004989057779312,
+    0.09995203465223312,
+    0.10001015663146973,
+    0.09992028027772903,
+    0.10004642605781555,
+    0.09998974949121475,
+    0.10003381222486496
+  ],
+  "frozen_state_rms_count": 5584.0001,
+  "final_model_sha256": "3af19885fdf132d31f061ae30d37e3be47c017ee64118782a769ca8d42c7c0fa",
+  "parent_peak_gpu_bytes": 261104128,
+  "offline_online_max_abs_difference": 5.960464477539063e-08,
+  "parity_frames": 180,
+  "auto_reset_reward_case_passed": true,
+  "completion_scorer": {
+    "calls": 5144,
+    "frames": 20744,
+    "inference_seconds": 0.48172736167907715,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "execution": "CPU linear completion head on frozen RL features"
+  }
+}

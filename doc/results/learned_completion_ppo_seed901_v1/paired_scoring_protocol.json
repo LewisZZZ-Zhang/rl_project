@@ -1,0 +1,26 @@
+{
+  "source_sha256": "d0e25f0f5d521642745fc627001d2a5559cb1cbea5041fb06bd2a8751ecff853",
+  "sources": {
+    "official_bc": "/home/lewis/projects/RL/rl_project/outputs/official_bc_shared_rl224_seed901",
+    "completion_ppo": "/home/lewis/projects/RL/rl_project/outputs/learned_completion_ppo_seed901_v1"
+  },
+  "completion_checkpoint_sha256": "94584ac5bf523d79f4d54bcceb2f4448292fd1fe926cf2531dd0df29f9db9831",
+  "evaluation_initial_states": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "action_replays": 5000,
+  "reset_settling_steps": 100,
+  "selection": "All ten fixed final episodes per source; no outcome selection",
+  "replay": "Require bitwise raw robot, simulator and native success alignment",
+  "gradient_updates": 0,
+  "scope": "Historical policy validation, diagnostic only; no reward-label fitting or checkpoint selection"
+}

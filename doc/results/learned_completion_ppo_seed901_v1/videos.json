@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "videos": [
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state30.mp4",
+      "frames": 251,
+      "sha256": "2166681e5e45690e5ca2e34b0616d5dcbc37bc0a6cdb4c9aab6524e48a1d1491"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state31.mp4",
+      "frames": 251,
+      "sha256": "0395ac8a5487e1f5e1e711d62be320457e8b4807a81ea4a0961d814335c757be"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state32.mp4",
+      "frames": 251,
+      "sha256": "390b4b6e415f7158c7704acf85457b7a2006c57c5c7ed40a184b82eb90951b9a"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state33.mp4",
+      "frames": 251,
+      "sha256": "087e24db37ab20bd73129c0158726eddabdf2c342e86547bce8b1b304ccb953c"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state34.mp4",
+      "frames": 251,
+      "sha256": "f243b7c0c6b22aafcc2dd77a1874fd58c1a3e47fe768e9ab948465101718f643"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state35.mp4",
+      "frames": 251,
+      "sha256": "b22c92772e60c447bc22ae31a2abed118073948a1e25413432b7ff400801e2ac"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state36.mp4",
+      "frames": 251,
+      "sha256": "64b021ae7d6276b13cb9d9a05f19044d117c3f39a83cfdb060ded71083c78cf1"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state37.mp4",
+      "frames": 251,
+      "sha256": "d6a934d289aece04f390869ffc70167c06e96335b1f1c07a0f9ca645b8245ea1"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state38.mp4",
+      "frames": 251,
+      "sha256": "93f3ee2b54a8c577b9bd381237b114481edef9b4ff52d6411b7dd7e464285044"
+    },
+    {
+      "stage": "final",
+      "path": "outputs/learned_completion_ppo_seed901_v1/evaluation/state39.mp4",
+      "frames": 251,
+      "sha256": "498e1cba110326597853b2e26c109569c700108858d8484fb0859d3cb8383d2d"
+    },
+    {
+      "stage": "midpoint_preupdate",
+      "path": "outputs/learned_completion_ppo_seed901_v1/midpoint_visualization/state30.mp4",
+      "frames": 251,
+      "sha256": "ced702df61fd1ad92db5d10e1ae0ef48563e3d635a4c76c1a95c07a39e28aa35"
+    },
+    {
+      "stage": "midpoint_preupdate",
+      "path": "outputs/learned_completion_ppo_seed901_v1/midpoint_visualization/state31.mp4",
+      "frames": 251,
+      "sha256": "dc9ba55ac2d2be007fb072460730fe8cf6104fe1ed7fd27e823d3a7957c3a6b1"
+    },
+    {
+      "stage": "midpoint_preupdate",
+      "path": "outputs/learned_completion_ppo_seed901_v1/midpoint_visualization/state32.mp4",
+      "frames": 251,
+      "sha256": "422fca6b82c32b7ee6e01622df8b896bbdba1c49b6dfcf4da06a248961e8a786"
+    }
+  ]
+}

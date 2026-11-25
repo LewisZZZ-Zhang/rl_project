@@ -73,3 +73,11 @@ outputs/completion_blind_smoke_v1完成2条各8动作：视频均9帧，缓存to
 固定阈值分类与连续奖励排序不同；允许以既定主候选做有明确限制的小预算PPO诊断，不把其称作已验证奖励。
 奖励改为连续C(next)-C(current)，其余匹配critic-detached进度PPO的seed901/4env/20480步；原生成功仅独立评估。16步接入检查通过，180帧评分差最大5.96e-8。
 详见results/completion_input_probes_v1/REPORT.md及results/learned_completion_ppo_seed901_v1/REPORT.md。预指定三条中期视频与最终10条视频，不用中期选模型。
+
+
+## 学习完成度PPO结果与下一诊断
+固定主候选、20480步、78次实际更新已完成：真实曾成功/终点成功均40%，低于BC70%及隔离critic的进度PPO60%。
+同一C头下BC平均终点0.7341，新PPO0.5760；整体代理分数也下降，不能单凭本次退化宣称reward hacking。初态32失败C=0.9834仍说明局部评分问题。
+最终10条与预指定中期3条视频已保存并验证251帧。没有改选中期checkpoint。
+下一步在训练侧0–29的同初态和随机动作种子下，配对比较冻结BC与本轮最终策略的C目标，区分训练目标退化和验证泛化。若新策略轨迹用于奖励数据扩展，先盲标冻结，再查看评分或验证侧原生判据，不按成功筛轨迹。
+行为保持约束、critic优化及新策略负例补充都是候选后续，不能在这个配对诊断前断言原因。详见results/learned_completion_ppo_seed901_v1/REPORT.md。
