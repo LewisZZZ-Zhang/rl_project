@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "episodes": 2,
+  "frames": 6,
+  "scores_computed": false,
+  "oracle_labels_collected": false,
+  "gradient_updates": 0,
+  "policy_unchanged": true,
+  "normalization_unchanged": true,
+  "actor_cache_bitwise_checks": 6,
+  "action_steps": 16,
+  "contact_sheets": [
+    "observations_00.png"
+  ],
+  "protocol_sha256": "101adca932c011c9bef63a87a7b3abd3b61c45f9e6b3731288ef8429dddf930f",
+  "public_items_sha256": "1f8d85bbcd857dc93e4814c27fc44b70ca00b07ddf2d204ffc89c5c9c738a7d4",
+  "private_mapping_sha256": "71b43a24f88b9bf9ae8b6526efdb379ccfe3e581a077b099e0616e1200f6cbe6",
+  "private_records_sha256": "dae97a22ad2594dc847973c50e64cfaba7a02d08de9bcff98934d4190a16bd02",
+  "episode_records_sha256": "92585ff3380817400b044f392cc1c9f9bdc135220314094efaa9d316df7dc5e9",
+  "finished_at": 1795588342.5831735
+}

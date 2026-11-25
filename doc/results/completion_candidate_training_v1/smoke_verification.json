@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "source_sha256": "94664ae873c60ccc2ab6442ed0f62a29366bd76393b5edb72dbc6981edb8541a",
+  "resampled_episodes": 2,
+  "sampled_actions_states_simulator_bitwise_equal": true,
+  "cached_raw_state_and_target_image_bitwise_equal": true,
+  "public_schema_whitelist_passed": true,
+  "fully_decoded_videos": 2,
+  "scores_computed": false,
+  "native_outcome_queries": 0
+}
