@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/lewis/projects/RL/rl_project/scripts/run_learned_progress_pilot.py", line 232, in <module>
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient)
+  File "/home/lewis/projects/RL/rl_project/scripts/run_learned_progress_pilot.py", line 147, in train
+    model.configure_reference(reference_coefficient,checkpoint=INITIAL/'bc_model.zip' if reference_coefficient else None,
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/ppo_reference_kl.py", line 74, in configure_reference
+    require(all(th.equal(value,self._bc_stream.reference.state_dict()[key]) for key,value in self.policy.state_dict().items()),'Reference is not the exact initializer')
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/ppo_reference_kl.py", line 74, in <genexpr>
+    require(all(th.equal(value,self._bc_stream.reference.state_dict()[key]) for key,value in self.policy.state_dict().items()),'Reference is not the exact initializer')
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

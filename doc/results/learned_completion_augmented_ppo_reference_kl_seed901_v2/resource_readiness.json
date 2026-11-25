@@ -1,0 +1,33 @@
+{
+  "ready": false,
+  "reasons": [
+    "insufficient_free_gpu_memory"
+  ],
+  "minimum_free_mib": 4096,
+  "total_mib": 32607,
+  "free_mib": 2274,
+  "used_mib": 29836,
+  "compute_processes": [
+    {
+      "pid": 776527,
+      "used_memory_mib": 29812,
+      "owner": "jensen"
+    }
+  ],
+  "foreign_sglang_services": [
+    {
+      "pid": 776392,
+      "owner": "jensen",
+      "kind": "launcher",
+      "gpu_allocation_visible": true
+    },
+    {
+      "pid": 776527,
+      "owner": "jensen",
+      "kind": "scheduler",
+      "gpu_allocation_visible": true
+    }
+  ],
+  "observed_at": 1795598091.6424856,
+  "scope": "Read-only snapshot, not an exclusive resource reservation; no process signaled or changed"
+}
