@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "observations_verified": 180,
+  "videos_fully_decoded": 60,
+  "video_frames_each": 251,
+  "all_recorded_hashes_match": true,
+  "cache_shapes_finite": true,
+  "public_schema_whitelist_passed": true,
+  "labels_read": false,
+  "scores_computed": false,
+  "native_success_queried": false
+}
