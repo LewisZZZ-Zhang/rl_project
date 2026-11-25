@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "frames": 4,
+  "replay_episodes": 2,
+  "action_steps": 16,
+  "states_bitwise_equal": true,
+  "cached_state_matches_selected_frame": true,
+  "oracle_labels_collected": false
+}
