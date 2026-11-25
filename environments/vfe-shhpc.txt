@@ -1,0 +1,10 @@
+numpy==1.26.4
+transformers==5.13.0
+huggingface-hub==1.22.0
+tokenizers==0.22.2
+safetensors==0.8.0
+Pillow==12.2.0
+sentencepiece==0.2.1
+accelerate==1.14.0
+torch @ https://download.pytorch.org/whl/cu128/torch-2.7.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=d6c3cba198dc93f93422a8545f48a6697890366e4b9701f54351fc27e2304bd3
+torchvision @ https://download.pytorch.org/whl/cu128/torchvision-0.22.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=538f4db667286d939b4eee0a66d31ed21b51186668006b0e0ffe20338ecc7e00

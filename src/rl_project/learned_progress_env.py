@@ -61,7 +61,7 @@ class FrozenVFEClient:
     def __init__(self,log_path):
         request_read,request_write=os.pipe();reply_read,reply_write=os.pipe()
         self.log=Path(log_path).open('wb');self.closed=False
-        command=[str(ROOT/'.runtime/envs/vfe-recap-5090/bin/python'),str(ROOT/'scripts/vfe_reward_worker.py'),
+        command=[os.environ['RL_VFE_PYTHON'],str(ROOT/'scripts/vfe_reward_worker.py'),
             '--request-fd',str(request_read),'--reply-fd',str(reply_write),'--checkpoint',str(CHECKPOINT)]
         self.process=subprocess.Popen(command,pass_fds=(request_read,reply_write),stdout=self.log,stderr=subprocess.STDOUT,
             env={**os.environ,'HF_HUB_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false'})
@@ -106,7 +106,8 @@ def progress_transition(previous,current,dones,terminal):
 
 
 class SharedProgressVecEnv(VecEnvWrapper):
-    def __init__(self,venv,client,use_environment_reward=False):
+    def __init__(self,venv,client,use_environment_reward=False,allow_timeouts=False):
+        self.allow_timeouts=allow_timeouts
         self.encoder=SharedRLVision();self.client=client
         self.use_environment_reward=use_environment_reward
         if use_environment_reward and client is not None:raise ValueError('Manual branch has no learned scorer')
@@ -143,12 +144,13 @@ class SharedProgressVecEnv(VecEnvWrapper):
             expected=float(ending[i])-float(self.episode_start[i]);error=abs(self.returns[i]-expected)
             if self.use_environment_reward:error=0.
             if error>1e-5:raise ValueError('Episode reward did not telescope to final-minus-initial progress')
-            if infos[i].get('TimeLimit.truncated',False):raise ValueError('Finite-horizon terminal must not bootstrap')
+            if infos[i].get('TimeLimit.truncated',False) and not self.allow_timeouts:raise ValueError('Finite-horizon terminal must not bootstrap')
             self.maximum_telescope_error=max(self.maximum_telescope_error,error)
             row=dict(environment=int(i),length=int(self.lengths[i]),initial_progress=float(self.episode_start[i]),
                 final_progress=float(ending[i]),signed_return=float(self.returns[i]),telescope_error=error)
             if self.use_environment_reward:
                 row=dict(environment=int(i),length=int(self.lengths[i]),reward_kind='handcrafted',signed_return=float(self.returns[i]))
+            row.update(success=bool(infos[i].get('is_success',False)),timeout=bool(infos[i].get('TimeLimit.truncated',False)))
             self.episodes.append(row)
             infos[i]['terminal_observation']={key:value[self.num_envs+j].copy() for key,value in encoded.items()}
             self.episode_start[i]=new_previous[i];self.returns[i]=0;self.lengths[i]=0

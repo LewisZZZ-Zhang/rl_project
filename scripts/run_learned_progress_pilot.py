@@ -95,7 +95,7 @@ class Checkpoints(BaseCallback):
         print(json.dumps(row),flush=True)
 
 
-def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coefficient=None,reward_kind="vfe"):
+def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coefficient=None,reward_kind="vfe",official_success=False):
     assert reward_kind in ('vfe','handcrafted')
     if reward_kind=='handcrafted':assert completion_checkpoint is None and reference_coefficient is None and detach_critic
     out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
@@ -146,7 +146,27 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             limitations=['single-seed short-budget reward-function ablation',
                 'Whole reward functions differ, including scale, native success bonus and endpoint convention',
                 'Original handcrafted formula evaluated under the common finite-horizon protocol, not a replay of historical M18'])
+    if official_success:
+        assert completion_checkpoint is None and reference_coefficient is None
+        config.update(official_success=True,horizon=3 if smoke else 400,
+            terminal='LIBERO native done is success; success terminates, 400-step timeout truncates with critic bootstrap',
+            validation_initial_state_ids=list(range(50)),
+            evaluation_seed=7,settling_steps=10,settling_action=[0.]*6+[-1.],
+            environment_sha256=sha(ROOT/'src/rl_project/official_success_env.py'),
+            shared_wrapper_sha256=sha(ROOT/'src/rl_project/learned_progress_env.py'),
+            reward_kind=reward_kind,
+            limitations=['single training seed; 50 official benchmark initial states include training states',
+                'Whole reward functions differ, not only the progress estimator',
+                'Native224 shared vision retained; not pi0 visual preprocessing or pi0 policy',
+                'Both arms now receive native success through episode termination'])
+        if reward_kind=='handcrafted':config['reward']='native_reward + 0.99*Phi(next)* - Phi(current); zero Phi only at successful true terminals, not timeouts'
+        import sys
+        config['python_executable']=sys.executable
+        config['python_prefix']=sys.prefix
+        config['vfe_python']=os.environ['RL_VFE_PYTHON']
+        assert sys.prefix==sys.base_prefix and not (Path(sys.prefix)/'pyvenv.cfg').exists()
     if os.environ.get('RL_VFE_INFERENCE_REFERENCE'):
+
         config['inference_reference']=dict(path=os.environ['RL_VFE_INFERENCE_REFERENCE'],
             sha256=sha(Path(os.environ['RL_VFE_INFERENCE_REFERENCE'])))
     write(out/'protocol.json',config)
@@ -163,12 +183,16 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             client=FrozenCompletionScore(completion_checkpoint)
             assert client.ready['checkpoint_sha256']==config['completion_checkpoint_sha256']
             checks=completion_parity(client);wrapper=SharedCompletionVecEnv
-        if smoke:checks.update(reset_parity())
+        if smoke and not official_success:checks.update(reset_parity())
         write(out/'inference_preflight.json',checks)
         environment_class=FixedHorizonProgressEnv
         if reward_kind=='handcrafted':
             from rl_project.matched_reward_env import HandcraftedFixedHorizonEnv
             environment_class=HandcraftedFixedHorizonEnv
+        if official_success:
+            from rl_project.official_success_env import OfficialSuccessEnv,OfficialHandcraftedEnv
+            environment_class=OfficialHandcraftedEnv if reward_kind=='handcrafted' else OfficialSuccessEnv
+            wrapper=partial(SharedProgressVecEnv,use_environment_reward=reward_kind=='handcrafted',allow_timeouts=True)
         raw=SubprocVecEnv([partial(environment_class,horizon=config['horizon']) for _ in range(config['envs'])],start_method='spawn')
         shaped=wrapper(raw,client)
         reference=VecNormalize.load(INITIAL/'bc_vecnormalize.pkl',DummyVecEnv([Raw224SpaceEnv]))
@@ -204,7 +228,7 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
         model.logger.dump(step=model.num_timesteps)
         assert model.num_timesteps==config['steps']==shaped.transitions
         assert float(env.obs_rms['state'].count)==before_count
-        assert shaped.episodes and all(row['length']==config['horizon'] for row in shaped.episodes)
+        assert shaped.episodes and all(0<row['length']<=config['horizon'] if official_success else row['length']==config['horizon'] for row in shaped.episodes)
         model.save(out/'final_model.zip')
         shutil.copy2(INITIAL/'bc_vecnormalize.pkl',out/'fixed_raw_vecnormalize.pkl')
         write(out/'episode_rewards.json',shaped.episodes)
@@ -274,9 +298,10 @@ def evaluate(out):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['train','evaluate']);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--detach-critic',action='store_true')
+    parser.add_argument('--official-success',action='store_true')
     parser.add_argument('--reward-kind',choices=['vfe','handcrafted'],default='vfe')
     parser.add_argument('--completion-checkpoint',type=Path)
     parser.add_argument('--bc-reference-coefficient',type=float)
     args=parser.parse_args()
-    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient,args.reward_kind)
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient,args.reward_kind,args.official_success)
     else:evaluate(args.output)
