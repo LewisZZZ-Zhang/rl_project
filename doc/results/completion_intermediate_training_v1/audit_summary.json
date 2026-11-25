@@ -1,0 +1,294 @@
+{
+  "complete": true,
+  "label_sha256": "4bd7536ce5eb1e1c660be1b4d9941607e20e57234252d967951c80f6e0e38277",
+  "label_split_counts": {
+    "train": {
+      "incomplete": 47,
+      "uncertain": 20,
+      "complete": 29
+    },
+    "validation": {
+      "incomplete": 14,
+      "complete": 2,
+      "uncertain": 8
+    }
+  },
+  "observations": [
+    {
+      "clip_id": "F001",
+      "source_clip_id": "C009",
+      "initial_state_id": 24,
+      "frame": 139,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F009",
+      "source_clip_id": "C034",
+      "initial_state_id": 26,
+      "frame": 236,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F013",
+      "source_clip_id": "C010",
+      "initial_state_id": 25,
+      "frame": 144,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F017",
+      "source_clip_id": "C030",
+      "initial_state_id": 27,
+      "frame": 63,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F021",
+      "source_clip_id": "C024",
+      "initial_state_id": 29,
+      "frame": 76,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F022",
+      "source_clip_id": "C024",
+      "initial_state_id": 29,
+      "frame": 221,
+      "weak_label": "complete",
+      "native_current_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F025",
+      "source_clip_id": "C007",
+      "initial_state_id": 26,
+      "frame": 11,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F027",
+      "source_clip_id": "C030",
+      "initial_state_id": 27,
+      "frame": 186,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F030",
+      "source_clip_id": "C050",
+      "initial_state_id": 28,
+      "frame": 215,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F046",
+      "source_clip_id": "C007",
+      "initial_state_id": 26,
+      "frame": 212,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F060",
+      "source_clip_id": "C009",
+      "initial_state_id": 24,
+      "frame": 113,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": false,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F062",
+      "source_clip_id": "C020",
+      "initial_state_id": 28,
+      "frame": 235,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F070",
+      "source_clip_id": "C010",
+      "initial_state_id": 25,
+      "frame": 44,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F071",
+      "source_clip_id": "C008",
+      "initial_state_id": 25,
+      "frame": 62,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F073",
+      "source_clip_id": "C003",
+      "initial_state_id": 27,
+      "frame": 108,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F076",
+      "source_clip_id": "C015",
+      "initial_state_id": 24,
+      "frame": 147,
+      "weak_label": "complete",
+      "native_current_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F084",
+      "source_clip_id": "C015",
+      "initial_state_id": 24,
+      "frame": 19,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F089",
+      "source_clip_id": "C008",
+      "initial_state_id": 25,
+      "frame": 241,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F094",
+      "source_clip_id": "C050",
+      "initial_state_id": 28,
+      "frame": 92,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F095",
+      "source_clip_id": "C054",
+      "initial_state_id": 29,
+      "frame": 171,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F098",
+      "source_clip_id": "C034",
+      "initial_state_id": 26,
+      "frame": 120,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F104",
+      "source_clip_id": "C003",
+      "initial_state_id": 27,
+      "frame": 135,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": false,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F106",
+      "source_clip_id": "C054",
+      "initial_state_id": 29,
+      "frame": 93,
+      "weak_label": "incomplete",
+      "native_current_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "F119",
+      "source_clip_id": "C020",
+      "initial_state_id": 28,
+      "frame": 116,
+      "weak_label": "uncertain",
+      "native_current_success_eval_only": false,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "observation_image_bitwise_equal": true
+    }
+  ],
+  "labeled_coverage": 0.6666666666666666,
+  "conditional_accuracy": 1.0,
+  "confusion_true_pred": {
+    "False/False": 14,
+    "False/True": 0,
+    "True/False": 0,
+    "True/True": 2
+  },
+  "uncertain_native_success": 5,
+  "caveat": "24 correlated frames from12 episodes/six initial states; same validation used in prior research, selective labels",
+  "labels_unchanged": true,
+  "finished_at": 1795575581.5998735
+}

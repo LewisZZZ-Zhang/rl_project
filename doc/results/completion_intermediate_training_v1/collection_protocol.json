@@ -1,0 +1,21 @@
+{
+  "engineering_only": false,
+  "task": "put the black bowl in the top drawer of the cabinet",
+  "source_summary_sha256": "997b8bf04632ab25dc539892b797030e5de59d2321fc26405eaf849534d7b358",
+  "source_sha256": "7c9c88ae30d1f8f1bffa7fac1d63013639c5976d0dbef80c52b2b4f5b03028a6",
+  "frames": 120,
+  "replay_episodes": 60,
+  "replay_action_steps": 15000,
+  "reset_settling_steps": 300,
+  "sampling": "One uniformly random frame from1..124 and one from125..249 per source episode; no score/outcome selection",
+  "sampling_seed": 2026112601,
+  "blind_id_seed": 2026112602,
+  "labels": "Not assigned; visual weak labels complete/incomplete/uncertain to be frozen before audits",
+  "target": "Current completion at sampled observation, not progress or ever-success; time is not a label",
+  "split": "Inherit grouped initial-state train0..23 / validation24..29; no30..49",
+  "native_success_queried": false,
+  "vfe_scored": false,
+  "gradient_updates": 0,
+  "limitation": "Same source episodes, correlated frames; validation already used in earlier diagnostic iteration, not pristine test",
+  "started_at": 1795572874.1393282
+}

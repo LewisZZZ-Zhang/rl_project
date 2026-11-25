@@ -1,0 +1,32 @@
+{
+  "label_sha256": "4bd7536ce5eb1e1c660be1b4d9941607e20e57234252d967951c80f6e0e38277",
+  "source_sha256": "b60b477c2806771cf31cc1d19659ff9dc3a55371b194a952c360719973f25f83",
+  "annotation_freeze_git": "bc74cffe",
+  "purpose": "Audit only the24 reward-validation observations; no training oracle labels or label corrections",
+  "replay_episodes": 12,
+  "observations": 24,
+  "initial_states": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "action_steps": 3000,
+  "reset_settling_steps": 60,
+  "label_split_counts": {
+    "train": {
+      "incomplete": 47,
+      "uncertain": 20,
+      "complete": 29
+    },
+    "validation": {
+      "incomplete": 14,
+      "complete": 2,
+      "uncertain": 8
+    }
+  },
+  "gradient_updates": 0,
+  "started_at": 1795575560.644369
+}
