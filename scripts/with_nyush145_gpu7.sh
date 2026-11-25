@@ -8,4 +8,6 @@ export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 export HF_HUB_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
+project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+export RL_VFE_INFERENCE_REFERENCE="$project_dir/.runtime/inference_references/nyush145-vfe.json"
 exec "$@"

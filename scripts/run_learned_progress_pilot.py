@@ -3,6 +3,7 @@ import argparse
 import copy
 import csv
 import hashlib
+import os
 from functools import partial
 import json
 from pathlib import Path
@@ -30,6 +31,16 @@ def parity(client):
     directory=ROOT/'outputs/vfe_shared_rl224_diagnostics_v2'
     data=torch.load(directory/'ppo_state30.pt',map_location='cpu',weights_only=True,mmap=True)
     expected=[float(x['predicted_progress']) for x in csv.DictReader((directory/'evaluation/predictions.csv').open()) if x['episode']=='ppo_state30'][:8]
+    reference_path=os.environ.get('RL_VFE_INFERENCE_REFERENCE')
+    reference=None
+    if reference_path:
+        reference=json.loads(Path(reference_path).read_text())
+        assert reference['checkpoint_sha256']==client.ready['checkpoint_sha256']==sha(CHECKPOINT)
+        assert reference['input_sha256']==sha(directory/'ppo_state30.pt')
+        assert reference['worker_sha256']==sha(ROOT/'scripts/vfe_reward_worker.py')
+        assert reference['frame_indices']==list(range(8)) and reference['gradient_updates']==0 and reference['repeat_exact']
+        assert reference['gpu']==torch.cuda.get_device_name(0) and reference['torch']==torch.__version__
+        expected=reference['predictions']
     actual=client.predict(data['tokens'][:8],data['state'][:8].numpy())
     error=float(np.max(np.abs(actual-np.asarray(expected))))
     if error>1e-6:raise ValueError(f'Online worker and fixed offline VFE differ: {error}')
@@ -37,7 +48,8 @@ def parity(client):
     reward,new,ending=progress_transition(np.array([.2,.4],np.float32),np.array([.1,.5],np.float32),
         np.array([True,False]),{0:np.float32(.8)})
     assert np.allclose(reward,[.6,.1]) and np.allclose(new,[.1,.5]) and np.allclose(ending,[.8,.5])
-    return dict(offline_online_max_abs_difference=error,auto_reset_reward_case_passed=True)
+    return dict(inference_reference_sha256=sha(Path(reference_path)) if reference_path else None,
+        historical_hardware_difference=reference['max_historical_abs_difference'] if reference else None,offline_online_max_abs_difference=error,auto_reset_reward_case_passed=True)
 
 
 def reset_parity():
@@ -134,6 +146,9 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coe
             limitations=['single-seed short-budget reward-function ablation',
                 'Whole reward functions differ, including scale, native success bonus and endpoint convention',
                 'Original handcrafted formula evaluated under the common finite-horizon protocol, not a replay of historical M18'])
+    if os.environ.get('RL_VFE_INFERENCE_REFERENCE'):
+        config['inference_reference']=dict(path=os.environ['RL_VFE_INFERENCE_REFERENCE'],
+            sha256=sha(Path(os.environ['RL_VFE_INFERENCE_REFERENCE'])))
     write(out/'protocol.json',config)
     client=env=raw=reference=None
     try:

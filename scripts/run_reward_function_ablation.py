@@ -30,7 +30,8 @@ def paired_receipts(root):
                 identical_initial_rollout=read(a/'initial_rollout.json'),common_configuration={k:pa[k] for k in common})
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--engineering',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--engineering',type=Path,required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--reuse-engineering',action='store_true');a=p.parse_args()
+    assert not (a.preflight_only and a.reuse_engineering)
     assert os.environ.get('CUDA_VISIBLE_DEVICES')==os.environ.get('MUJOCO_EGL_DEVICE_ID')=='7'
     assert socket.gethostname().split('.')[0]=='hw3242-gpu1'
     out=a.output.resolve();eng=a.engineering.resolve();out.mkdir(exist_ok=False,parents=True)
@@ -47,9 +48,15 @@ def main():
         row.update(returncode=result.returncode,finished_at=time.time());write(out/'pipeline.json',status)
         if result.returncode:raise RuntimeError('Failed stage '+name)
     try:
-        for kind in ['handcrafted','vfe']:
-            run('engineering_'+kind,['scripts/run_learned_progress_pilot.py','train','--output',str(eng/kind),'--smoke','--detach-critic','--reward-kind',kind])
-        proof=paired_receipts(eng);write(eng/'paired_checks.json',proof)
+        if not a.reuse_engineering:
+            for kind in ['handcrafted','vfe']:
+                run('engineering_'+kind,['scripts/run_learned_progress_pilot.py','train','--output',str(eng/kind),'--smoke','--detach-critic','--reward-kind',kind])
+        proof=paired_receipts(eng)
+        assert proof['common_configuration']['project_commit']==status['project_commit']
+        assert proof['common_configuration']['script_sha256']==sha(ROOT/'scripts/run_learned_progress_pilot.py')
+        write(eng/'paired_checks.json',proof)
+        if a.preflight_only:
+            status.update(complete=True,current_stage='engineering_passed',finished_at=time.time());write(out/'pipeline.json',status);return
         for kind in ['handcrafted','vfe']:
             run('train_'+kind,['scripts/run_learned_progress_pilot.py','train','--output',str(out/kind),'--detach-critic','--reward-kind',kind])
         proof=paired_receipts(out);write(out/'paired_checks.json',proof)
