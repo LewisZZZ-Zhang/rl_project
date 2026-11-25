@@ -1,0 +1,103 @@
+{
+  "updated_at": "2026-11-25T11:12:39.256529+00:00",
+  "source_commit": "b544ac9e3e317dbb693152698648ff49e69c7aa5",
+  "task": "把黑碗放进柜子的上层抽屉",
+  "headline": "PPO尚未超过BC；新完成度评分头已改善，正式PPO对照仍待训练。",
+  "bc_explanation": "BC（行为克隆）用专家示范监督学习“观察→动作”，是机器人策略的一种SFT；本基线用45条官方示范。",
+  "architecture": "冻结SigLIP的原生224双相机视觉＋8维机械臂自身状态，输出7维末端增量动作。",
+  "policy_scope": "单种子seed901、10个历史验证初态、固定最终模型；不是独立泛化测试。各PPO均20,480交互步，实际优化步数不同。",
+  "policies": [
+    {
+      "experiment": "official_bc_shared_rl224_seed901",
+      "label": "官方45条示范BC",
+      "training_steps": 0,
+      "episodes": 10,
+      "ever_success": 0.7,
+      "endpoint_success": 0.7
+    },
+    {
+      "experiment": "official_bc_matched73_seed901",
+      "label": "BC追加73次监督更新",
+      "training_steps": 0,
+      "episodes": 10,
+      "ever_success": 0.7,
+      "endpoint_success": 0.7
+    },
+    {
+      "experiment": "learned_progress_ppo_seed901_v1",
+      "label": "VFE时间进度奖励＋PPO",
+      "training_steps": 20480,
+      "episodes": 10,
+      "ever_success": 0.6,
+      "endpoint_success": 0.4
+    },
+    {
+      "experiment": "learned_progress_ppo_detached_seed901_v1",
+      "label": "进度PPO＋隔离critic梯度",
+      "training_steps": 20480,
+      "episodes": 10,
+      "ever_success": 0.6,
+      "endpoint_success": 0.6
+    },
+    {
+      "experiment": "learned_completion_ppo_seed901_v1",
+      "label": "学习完成度PPO＋隔离critic梯度",
+      "training_steps": 20480,
+      "episodes": 10,
+      "ever_success": 0.4,
+      "endpoint_success": 0.4
+    },
+    {
+      "experiment": "learned_completion_ppo_reference_kl_seed901_v1",
+      "label": "完成度PPO＋固定BC的KL约束",
+      "training_steps": 20480,
+      "episodes": 10,
+      "ever_success": 0.6,
+      "endpoint_success": 0.5
+    }
+  ],
+  "reward_validation": [
+    {
+      "label": "旧BC轨迹验证",
+      "n": 36,
+      "old_accuracy": 0.5833333333333334,
+      "new_accuracy": 0.75,
+      "old_auc": 0.8311688311688312,
+      "new_auc": 0.9025974025974026
+    },
+    {
+      "label": "新策略轨迹验证",
+      "n": 36,
+      "old_accuracy": 0.8333333333333334,
+      "new_accuracy": 0.9166666666666666,
+      "old_auc": 0.9195046439628483,
+      "new_auc": 0.9721362229102167
+    }
+  ],
+  "reward_experiment": "completion_candidate_head_v1",
+  "data_experiment": "completion_candidate_training_v1",
+  "reward_note": "这里是奖励模型的分类准确率，不是机器人任务成功率。验证观察有相关性且已用于探索。",
+  "reward_training": "新采集60条轨迹、180个观察；标签60完成/68未完成/52不确定。新增100个明确训练样本，与旧106合计206。",
+  "vfe_conclusion": "VFE能拟合示范时间进度，但目前未证明它改善PPO任务成功率；当前完成度线性头是另一种学习奖励，不是原版Gemma/RECAP输出。",
+  "pending": {
+    "experiment": "learned_completion_augmented_ppo_reference_kl_seed901_v2",
+    "status": "资源阻塞；正式PPO尚未训练",
+    "detail": "两次尝试均在初始化阶段OOM，没有环境采样或参数更新，不能记作0%成功率。",
+    "next_step": "资源可用后从同一官方BC重新开始，保持4env、KL=0.1和20,480步，只替换新完成度头。"
+  },
+  "source_sha256": {
+    "outputs/official_bc_shared_rl224_seed901/evaluation/summary.json": "564bcc90435ed15a105d4fe7c983e0eaa22ad8ad64db63a33d5ebe3b61c2e502",
+    "outputs/official_bc_matched73_seed901/evaluation/summary.json": "fc8ba1ef9b520b5c7a13f54e43b568ab768c31df399bcd3f9e154c0575fd7dcd",
+    "outputs/learned_progress_ppo_seed901_v1/evaluation/summary.json": "047cacc02353bc8bce103c154a958cba49b167d6bf0427efec6f6dbb6194af20",
+    "outputs/learned_progress_ppo_seed901_v1/training.json": "531ba05f364c020b0ec316c43db9f393c52eae6dbba8936aadae3c66d47ba50c",
+    "outputs/learned_progress_ppo_detached_seed901_v1/evaluation/summary.json": "dbec865b2a8466ad0952fbb807f6a840b2256e12575a0547df0de93f43e8d01c",
+    "outputs/learned_progress_ppo_detached_seed901_v1/training.json": "96109737cbaf5ccbf8cd36ef98e6a8532034d98b694d58659f1beaf54951c5e8",
+    "outputs/learned_completion_ppo_seed901_v1/evaluation/summary.json": "9b810d58b2c514ec68d09f76c25034ebd46fba4eb60c2ea415a90e270882625b",
+    "outputs/learned_completion_ppo_seed901_v1/training.json": "092c862dd61c06ec906b99f1974eecb93a960d52b6e8ff963e2b1e0867a6d44a",
+    "outputs/learned_completion_ppo_reference_kl_seed901_v1/evaluation/summary.json": "dbf5bd7fb197908ac930d54f01d09b3eb8cc04fa420ed8beddf5a8f4c2b98fa9",
+    "outputs/learned_completion_ppo_reference_kl_seed901_v1/training.json": "5c8e0173f822cd6f155f373ecd064eda7bad9e086b2002aef220d98c569a2c1f",
+    "outputs/completion_candidate_head_v1/summary.json": "8d4c7dc7f46a285e470981c5774434d0c9141b2148053527a996d80fe20cd676",
+    "outputs/learned_completion_augmented_ppo_reference_kl_seed901_v1.pipeline.json": "ec5465508aacaa837e144d2674efe4f50eb95be9475292d958125fc8b8e229fe",
+    "outputs/learned_completion_augmented_ppo_reference_kl_seed901_v2.pipeline.json": "51ab30e72df9f202d4ba1326ff24945709b93dda27cd5817f2f0e65ced66e74a"
+  }
+}
