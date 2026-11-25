@@ -9,6 +9,7 @@
 | [学习进度PPO](../learned_progress_ppo_seed901_v1/REPORT.md) | 73 | 20480 | 60% | 40% | 0.6413 | 未评分 |
 | [进度PPO+隔离critic梯度](../learned_progress_ppo_detached_seed901_v1/REPORT.md) | 108 | 20480 | 60% | 60% | 0.6830 | 未评分 |
 | [学习完成度PPO+隔离critic梯度](../learned_completion_ppo_seed901_v1/REPORT.md) | 78 | 20480 | 40% | 40% | 未评分 | 0.5760 |
+| [完成度PPO+固定BC参考KL](../learned_completion_ppo_reference_kl_seed901_v1/REPORT.md) | 55 | 20480 | 60% | 50% | 未评分 | 0.8062 |
 
 p与C来自不同学习模型，不应跨列比较数值。额外更新均相对初始BC；仅73次继续BC对照匹配首轮PPO的实际更新数。
 
@@ -45,3 +46,7 @@ p与C来自不同学习模型，不应跨列比较数值。额外更新均相对
 新主候选的同预算PPO已完成：20,480步、78次实际更新，曾成功/终点成功均40%；官方BC均70%。同一C评分头下平均终点分数从BC0.7341降至PPO0.5760，整体代理分数也退化，不能简单解释为提高奖励却失败。原时间进度p与新完成度C不可直接比较。
 
 最终10条及预指定中期3条视频已保存并验证。单种子、历史10初态验证；本轮未体现RL优势。详细证据见[完成度PPO报告](../learned_completion_ppo_seed901_v1/REPORT.md)。
+
+## 固定BC参考KL的后续结果
+
+固定系数0.1、同20,480步：曾成功60%、终点成功50%，C均值0.8062高于BC0.7341，真实成功仍低于BC70%。此次出现代理评分升高而任务结果下降，不能沿用无约束PPO“平均分也下降”的解释。实际55次更新，未做55次继续BC匹配。详见[KL消融完整报告](../learned_completion_ppo_reference_kl_seed901_v1/REPORT.md)。

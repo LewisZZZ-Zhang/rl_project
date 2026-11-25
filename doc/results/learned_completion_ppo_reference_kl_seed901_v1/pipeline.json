@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "stages": [
+    {
+      "stage": "train",
+      "returncode": 0,
+      "seconds": 110.92224931716919
+    },
+    {
+      "stage": "evaluate",
+      "returncode": 0,
+      "seconds": 51.55094003677368
+    },
+    {
+      "stage": "paired_scoring",
+      "returncode": 0,
+      "seconds": 51.30788826942444
+    },
+    {
+      "stage": "midpoint_videos",
+      "returncode": 0,
+      "seconds": 18.964786529541016
+    }
+  ],
+  "started_at": 1795583894.7822876,
+  "output": "/home/lewis/projects/RL/rl_project/outputs/learned_completion_ppo_reference_kl_seed901_v1",
+  "current_stage": "complete",
+  "finished_at": 1795584127.537822
+}

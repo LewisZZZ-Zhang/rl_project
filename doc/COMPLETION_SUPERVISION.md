@@ -94,3 +94,7 @@ smoke路径问题修复后通过；详见results/training_reward_pair_v1/REPORT.
 60对训练侧轨迹已完成：BC终点C=0.7877、PPO=0.6384；23/30初态下降，未查询原生成功。候选相对BC的裁剪前Gaussian KL在BC访问状态上平均6.3864。证据见[训练侧配对报告](results/training_reward_pair_v1/REPORT.md)。
 
 下一轮固定加入0.1×KL(current||frozen official BC)，其他条件保持20,480步完成度PPO协议。零系数模型/优化器/奖励逐位等价检查和参考冻结/RNG检查通过，先记录协议再运行；不用任务规则奖励、不追加示范重放、不选最优checkpoint。详见[KL消融协议](results/learned_completion_ppo_reference_kl_seed901_v1/REPORT.md)。训练启动确认后sleep1800。
+
+## 固定BC参考KL结果与下一诊断
+
+KL=0.1完成20,480步/55次更新，曾成功60%、终点50%，仍低于BC70%；C均值0.8062高于BC0.7341，评分与任务结果分歧。已保存13条固定阶段视频。下一轮沿用原60对训练侧协议检查C目标恢复和累计KL，不查询原生成功、不重用评分已揭示轨迹作盲标。详见[结果](results/learned_completion_ppo_reference_kl_seed901_v1/REPORT.md)与[配对协议](results/training_reward_pair_reference_kl_v1/REPORT.md)。

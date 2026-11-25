@@ -34,7 +34,7 @@ def grouped_summary(pairs):
         initial_states_with_negative_delta=int((deltas<0).sum()),exploratory_state_bootstrap_interval95=interval)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--smoke',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--smoke',action='store_true');p.add_argument('--policy',type=Path,default=PILOT);a=p.parse_args();pilot=a.policy.resolve()
     a.output=a.output.resolve();a.output.mkdir(exist_ok=False,parents=True)
     for folder in ['traces','videos']:(a.output/folder).mkdir()
     torch.set_num_threads(2);horizon=8 if a.smoke else 250
@@ -43,13 +43,14 @@ def main():
     mapping=json.loads((SOURCE/'private/mapping.json').read_text());records={r['clip_id']:r for r in json.loads((SOURCE/'private/records.json').read_text())}
     if a.smoke:mapping=mapping[:2]
     else:assert len(mapping)==60 and {(r['initial_state_id'],r['repeat']) for r in mapping}=={(sid,rep) for sid in range(30) for rep in range(2)}
-    old=json.loads((BC/'training.json').read_text());new=json.loads((PILOT/'training.json').read_text());new_protocol=json.loads((PILOT/'protocol.json').read_text())
+    old=json.loads((BC/'training.json').read_text());new=json.loads((pilot/'training.json').read_text());new_protocol=json.loads((pilot/'protocol.json').read_text())
     assert old['complete'] and new['complete'] and not new['engineering_only']
-    assert sha(BC/'bc_model.zip')==old['model_sha256'] and sha(PILOT/'final_model.zip')==new['final_model_sha256']
-    assert sha(BC/'bc_vecnormalize.pkl')==sha(PILOT/'fixed_raw_vecnormalize.pkl')==old['norm_sha256']
+    assert sha(BC/'bc_model.zip')==old['model_sha256'] and sha(pilot/'final_model.zip')==new['final_model_sha256']
+    assert sha(BC/'bc_vecnormalize.pkl')==sha(pilot/'fixed_raw_vecnormalize.pkl')==old['norm_sha256']
     assert sha(REWARD)==new_protocol['completion_checkpoint_sha256']
     protocol=dict(engineering_only=a.smoke,source_sha256=sha(__file__),baseline_source_summary_sha256=sha(SOURCE/'summary.json'),
         bc_model_sha256=old['model_sha256'],ppo_model_sha256=new['final_model_sha256'],reward_checkpoint_sha256=sha(REWARD),
+        candidate_path=str(pilot),candidate_bc_reference_kl_coefficient=new_protocol.get('bc_reference_kl_coefficient',0),
         horizon=horizon,pairs=len(mapping),episodes=2*len(mapping),action_steps=2*len(mapping)*horizon,reset_settling_steps=10*len(mapping),
         initial_states=[0] if a.smoke else list(range(30)),reset_and_action_seeds='Exactly original BC collection mapping; two policy samples share random numbers',
         pairing_check='Replay BC sampling and require all historical actions/states bitwise equal; candidate reset images/state equal; standardized action-noise difference<1e-5',
@@ -59,7 +60,7 @@ def main():
         native_success_queried=False,gradient_updates=0,reward_label_training_reuse=False,
         limitation='Diagnostic only, no true training-state success measured; adaptive research, correlated repetitions, not new held-out evaluation',started_at=time.time())
     write(a.output/'protocol.json',protocol)
-    models={'bc':PPO.load(BC/'bc_model.zip',device='cuda'),'ppo':PPO.load(PILOT/'final_model.zip',device='cuda')}
+    models={'bc':PPO.load(BC/'bc_model.zip',device='cuda'),'ppo':PPO.load(pilot/'final_model.zip',device='cuda')}
     for model in models.values():
         model.policy.set_training_mode(False);model.policy.requires_grad_(False)
         assert not model.use_sde and not model.policy.squash_output
@@ -140,7 +141,7 @@ def main():
         frozen=scorer.close()
     finally:env.close();norm.close()
     assert np.array_equal(norm.obs_rms['state'].mean,rms[0]) and np.array_equal(norm.obs_rms['state'].var,rms[1]) and norm.obs_rms['state'].count==rms[2]
-    assert sha(BC/'bc_model.zip')==old['model_sha256'] and sha(PILOT/'final_model.zip')==new['final_model_sha256']
+    assert sha(BC/'bc_model.zip')==old['model_sha256'] and sha(pilot/'final_model.zip')==new['final_model_sha256']
     assert all(p.grad is None and not p.requires_grad for model in models.values() for p in model.policy.parameters())
     results=dict(all_training_states=grouped_summary(pairs),reward_fit_states=grouped_summary([r for r in pairs if r['initial_state_id']<24]),
         reward_validation_states=grouped_summary([r for r in pairs if r['initial_state_id']>=24]))

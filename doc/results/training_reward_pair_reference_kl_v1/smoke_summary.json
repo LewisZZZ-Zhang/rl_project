@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "results": {
+    "all_training_states": {
+      "episodes": 2,
+      "initial_states": 1,
+      "bc_final_score": 0.0025775583926588297,
+      "ppo_final_score": 0.0028909374959766865,
+      "mean_paired_delta": 0.0003133791033178568,
+      "initial_states_with_negative_delta": 0,
+      "exploratory_state_bootstrap_interval95": null
+    },
+    "reward_fit_states": {
+      "episodes": 2,
+      "initial_states": 1,
+      "bc_final_score": 0.0025775583926588297,
+      "ppo_final_score": 0.0028909374959766865,
+      "mean_paired_delta": 0.0003133791033178568,
+      "initial_states_with_negative_delta": 0,
+      "exploratory_state_bootstrap_interval95": null
+    },
+    "reward_validation_states": null
+  },
+  "bc_historical_actions_and_states_bitwise_equal": true,
+  "candidate_initial_images_and_states_equal": true,
+  "maximum_common_action_noise_difference": 7.748603820800781e-07,
+  "maximum_bc_cached_score_error": 0.0,
+  "mean_candidate_to_bc_kl_on_bc_states": 0.04849546244885359,
+  "normalization_unchanged": true,
+  "policies_unchanged": true,
+  "native_outcome_queries": 0,
+  "gradient_updates": 0,
+  "reward_label_training_reuse": false,
+  "scorer": {
+    "calls": 36,
+    "frames": 36,
+    "inference_seconds": 0.008650541305541992,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "execution": "CPU linear completion head on frozen RL features"
+  },
+  "protocol_sha256": "5071e757d3fb82849c6bc237a6c23a1153692a8e8645d68396349cbd0f6be4ea",
+  "pairs_sha256": "a08031b7184c868d8871888d48dbb0aade62d6847d9c49822eb7ddb3cdc89b0d",
+  "episodes_sha256": "e23d78c909a78868df4c9c30d3f007eca0119574a8069d1f8579d673431c9960",
+  "finished_at": 1795585873.745643
+}

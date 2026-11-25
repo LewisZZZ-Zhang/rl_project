@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "checkpoint_sha256": "bba502463a61d00306d3cb6ead5b06f02ea29a13dfd987e466dde6fdd618837d",
+  "checkpoint_metadata": {
+    "step": 10240,
+    "timing": "Before the update using the just-completed rollout",
+    "optimizer_steps": 19
+  },
+  "episodes": [
+    {
+      "initial_state_id": 30,
+      "frames": 251,
+      "ever_success": true,
+      "end_success": true,
+      "video_sha256": "738dba6fccbcafa54c76c35ba7ccff4f7e0ec1f7ab4a2a7a748cd23947234fc3",
+      "trace_sha256": "a934e7de84a67703bef20a53172b186edd398df2024d03796fb396e45f2a3377"
+    },
+    {
+      "initial_state_id": 31,
+      "frames": 251,
+      "ever_success": false,
+      "end_success": false,
+      "video_sha256": "8d2b06c914f5da243698c0c01927c325f836be88445608b66a4c384c62cacd77",
+      "trace_sha256": "d8e50f1ae53beb91b8d43d7bf59eb763864200ae5ee8e375f469370a4b772077"
+    },
+    {
+      "initial_state_id": 32,
+      "frames": 251,
+      "ever_success": true,
+      "end_success": true,
+      "video_sha256": "94e8f37b75acbe49b158e47339287526307f099647afa45dae988482a5bde817",
+      "trace_sha256": "febdb97bbf2ec5384d36a41680bebe0bd931146105184a05e9f2429b49fa748d"
+    }
+  ],
+  "action_steps": 750,
+  "reset_settling_steps": 15,
+  "gradient_updates": 0,
+  "selection": "Predeclared states30,31,32, no checkpoint or trajectory selection based on outcome",
+  "scope": "Visualization only; fixed final20,480-step model remains the primary evaluation"
+}
