@@ -1,0 +1,64 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "results": {
+    "all_training_states": {
+      "episodes": 60,
+      "initial_states": 30,
+      "bc_final_score": 0.7877469579339959,
+      "ppo_final_score": 0.8830789138330146,
+      "mean_paired_delta": 0.0953319558990188,
+      "initial_states_with_negative_delta": 12,
+      "exploratory_state_bootstrap_interval95": [
+        0.022677443008093788,
+        0.16999611312620497
+      ]
+    },
+    "reward_fit_states": {
+      "episodes": 48,
+      "initial_states": 24,
+      "bc_final_score": 0.7949405743226331,
+      "ppo_final_score": 0.8841569317446556,
+      "mean_paired_delta": 0.08921635742202245,
+      "initial_states_with_negative_delta": 11,
+      "exploratory_state_bootstrap_interval95": [
+        0.0060020460456144085,
+        0.1763293364094958
+      ]
+    },
+    "reward_validation_states": {
+      "episodes": 12,
+      "initial_states": 6,
+      "bc_final_score": 0.7589724923794469,
+      "ppo_final_score": 0.878766842186451,
+      "mean_paired_delta": 0.11979434980700414,
+      "initial_states_with_negative_delta": 1,
+      "exploratory_state_bootstrap_interval95": [
+        -0.02089818815390269,
+        0.28614323027431965
+      ]
+    }
+  },
+  "bc_historical_actions_and_states_bitwise_equal": true,
+  "candidate_initial_images_and_states_equal": true,
+  "maximum_common_action_noise_difference": 1.3113021850585938e-06,
+  "maximum_bc_cached_score_error": 0.0,
+  "mean_candidate_to_bc_kl_on_bc_states": 0.1550055325457673,
+  "normalization_unchanged": true,
+  "policies_unchanged": true,
+  "native_outcome_queries": 0,
+  "gradient_updates": 0,
+  "reward_label_training_reuse": false,
+  "scorer": {
+    "calls": 30180,
+    "frames": 30180,
+    "inference_seconds": 2.4867403507232666,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "execution": "CPU linear completion head on frozen RL features"
+  },
+  "protocol_sha256": "e5a73d6208392d87f66020c74c85b6a7769032b660c5605381ecb76dd4c0f87e",
+  "pairs_sha256": "76925d3347e11e235dae3bf23d23f6a775a5e022accf2f44a402e6bfc9352eca",
+  "episodes_sha256": "3c0e77080812c623f8b3442f9b509134cf1736b3523b78a4a643f728f10973ba",
+  "finished_at": 1795586610.219107
+}

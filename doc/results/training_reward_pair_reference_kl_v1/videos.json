@@ -1,0 +1,364 @@
+{
+  "videos": [
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state0_repeat0.mp4",
+      "sha256": "5a07f89cd8c53cae508d2d27b43bf26ca48524eabf8e49180b12cdb0551f0460",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state0_repeat1.mp4",
+      "sha256": "37cee51060a8d975d945149bebcd149168f358973238ff70a2ff4ecf15d584f6",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state1_repeat0.mp4",
+      "sha256": "c5670618b4f5918bcd97c5eb86fb41ab578ecabe9ccfcc8e5841b4084d80596f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state1_repeat1.mp4",
+      "sha256": "790f4a59066b0fa2bf1143a19f59c73e012867d36b29c79527a38ddf7abcb329",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state2_repeat0.mp4",
+      "sha256": "e1abb0d5c9d0ae3e816f657f6ae9f4e3adf845e9837eaf7da62819a5b5fd3e90",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state2_repeat1.mp4",
+      "sha256": "a25204628494662ec1af76a1951929e7346a809ab857c094959f770cfa2063e2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state3_repeat0.mp4",
+      "sha256": "4061c83e1d5cc7571e7d458027877ec4c2790c519345ce0734335c7001f64653",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state3_repeat1.mp4",
+      "sha256": "e2b864a1a7377ff42da46e2faf1af14147868cb52853d5ad4bcbe1c4b1cb4940",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state4_repeat0.mp4",
+      "sha256": "7cd8a8d72569ce44b779e776ba3cc78a6812ab35a6b570322170acb82cd2d93a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state4_repeat1.mp4",
+      "sha256": "6959822f56e017f988da76d18ee792563e7973412913d725e151a616e8b66c00",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state5_repeat0.mp4",
+      "sha256": "31cf3371f13adfc32c051429319d4ecb624f126b6fd85d8f3b25cb3cb6ef061d",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state5_repeat1.mp4",
+      "sha256": "2786347487ffbcfa2ea48dbc89bf61297b57051ad73e5acf2d177edcfe33c876",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state6_repeat0.mp4",
+      "sha256": "da91d287e705c52edeedbc9b3761bbf694d6985620f841ac2ddda8a9314df2f0",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state6_repeat1.mp4",
+      "sha256": "8e3b357e33b902ebfc5197ba0e702756c8aad6e263f8ba46d101de201fa8e57f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state7_repeat0.mp4",
+      "sha256": "93328c9e289aa04bd34a4cea3650ae408b6acf814b79d041640da0063c9679d4",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state7_repeat1.mp4",
+      "sha256": "08ba4ede8fe6fe43190e0d35f3c7519955d6c2897e99777529ead6d3cd51720d",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state8_repeat0.mp4",
+      "sha256": "c42de7962b315b0b7295600e6d72f084d15848dd7fbd1670e94e77f19eb96dfc",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state8_repeat1.mp4",
+      "sha256": "f09f7b0f28960d068e978cfda43af74e9594eb17943da71d3255e10797a26348",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state9_repeat0.mp4",
+      "sha256": "54ddeba1097f2bcff060b894112b4a4b258499a56f0dd67d7ffa9bf34615d5c2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state9_repeat1.mp4",
+      "sha256": "0ac2aee24d044b7d566b43a9a340e3995fc22cf51575b3e00235a26e63480d76",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state10_repeat0.mp4",
+      "sha256": "4e091910c63b099ec7c5017e6b5ea22392799bdd3af2cd7abed82998b6238a47",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state10_repeat1.mp4",
+      "sha256": "0818a4b826900ca601bc1af50754eec5aa6911297a4fd2ae83e30ad924a58b94",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state11_repeat0.mp4",
+      "sha256": "4261e96691bf55bfea3de05259117de524f89b5d79e48eaf3422a06f59c4186c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state11_repeat1.mp4",
+      "sha256": "6a8d054ef50251b28b06ae1c0a6008740db2c25fc7d5181ac3b0caa456ea0f7a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state12_repeat0.mp4",
+      "sha256": "4bbd623a14e7e7f9a3a47438ec5853089487ecdf5e1cf5900d4c4efc4d58a777",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state12_repeat1.mp4",
+      "sha256": "35fddc4e6198297c15d7317d41542f160cc938bfca4d1c5b39cc83cbdf672467",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state13_repeat0.mp4",
+      "sha256": "01dae49cfe9ac85cea8beb36451e5df3e2ae4683146d7ebb74c819ec6893ee93",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state13_repeat1.mp4",
+      "sha256": "088fbb56f7677b169dd6944a03732a817ecdc1ae1466e9bdaf5851f0dc89646a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state14_repeat0.mp4",
+      "sha256": "04ba639f8fc3e43be0bfcac79ce13398aa59a0adff2fa4ce6744abf6e497f321",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state14_repeat1.mp4",
+      "sha256": "04089baed3dda787ed5b4700451934db60b493f6f43e389ce6d999775b318695",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state15_repeat0.mp4",
+      "sha256": "bce13861f2211e8cd893477f8b458f5d2c603cd8e12ae779e83db53a4578af3f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state15_repeat1.mp4",
+      "sha256": "0e7ec027564a8669eeeb9586af25c4d1eed4eafa4c9565f461be8a9759318e3b",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state16_repeat0.mp4",
+      "sha256": "ceb84efd506d500f8132a8c8f4942d117553bac3133187c58f21fc338d4bf989",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state16_repeat1.mp4",
+      "sha256": "f548650d226667532ad29a88e263ba19057360fbf94c36989a3329a29b28ae93",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state17_repeat0.mp4",
+      "sha256": "688873bd24c03369707ba83937483218a0aba8649bd509a32eca63e1ed1cf59a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state17_repeat1.mp4",
+      "sha256": "995722adc8e52c4af916aaf9d7c66e3df3f8513d9440e8414feee9c1081cfb94",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state18_repeat0.mp4",
+      "sha256": "153b9d4d99eed16da1ec3e305f86c3651d88f133a696b198b5dfccacee4bc7dd",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state18_repeat1.mp4",
+      "sha256": "10e28aae31243502a08f2436467867d959996b5ab752c3fcf1eb82eb8e1704e3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state19_repeat0.mp4",
+      "sha256": "5c4434db6edbe7567d1b1babcf6e905670f2ba0cf657bdbc5a523e71247f96d9",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state19_repeat1.mp4",
+      "sha256": "094a8d34c494bb64d3e8f6e1464bb8aee807f3168178927aecb24e8452aa7651",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state20_repeat0.mp4",
+      "sha256": "2a9136e31bae7cc685e04c8b449e72b703e482e2c296498a53e94fb57cba0552",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state20_repeat1.mp4",
+      "sha256": "5fbdb4dc8a7cdd20382d7c4acad77573a2e40d392a90697caa11f5678de651e8",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state21_repeat0.mp4",
+      "sha256": "ed508dc70f57d18e0c68545a5cb626123c729b4bb847bcdaa81df24332b06201",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state21_repeat1.mp4",
+      "sha256": "46fd6ec1a8f7bd83cc740279c52c7f4fdd4f00c9de904bf645d7974d63d48e6f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state22_repeat0.mp4",
+      "sha256": "9b6d989f9528f44ddccfa9f778dd3c59ceb40c97aa57ce8dbccbce8274632798",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state22_repeat1.mp4",
+      "sha256": "7ff15d830a50115e959367ab305e16d47944f9e00f68ce14c1cd936ee4a64632",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state23_repeat0.mp4",
+      "sha256": "0f0fdbfcf1e375eb05d4d725eab255e469133264f3e62bb60d5cb59b7a1e8da1",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state23_repeat1.mp4",
+      "sha256": "66232df07b4c7a09f4f9197cfa3de2b8ff0e37bd02e27b171f58785d4af8c317",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state24_repeat0.mp4",
+      "sha256": "fa199ce1b9fce4d6eb47dedf957cd11c555f7cdae020dd87371325877561a709",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state24_repeat1.mp4",
+      "sha256": "7e9c5d4dff8cb3833089a92dc15f76a2ab08fd9b00c6fac9919277c466a6f3ba",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state25_repeat0.mp4",
+      "sha256": "098bdaf7d553e26f3bb03887c85a7bfe1726c3aac14e354806de75de154ccd92",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state25_repeat1.mp4",
+      "sha256": "5ec8c6f93f78d9272e75839da70df918cd17e815732aecbc6a6fe79f725a9218",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state26_repeat0.mp4",
+      "sha256": "35d321f6fd427d9e2561608ea33ed508ce358dce8c663c4fb5cec35826860ba7",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state26_repeat1.mp4",
+      "sha256": "21573a70fb53e1019263355e930b61011220682c2bd7c11f62158705482f0560",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state27_repeat0.mp4",
+      "sha256": "6815dcb872bfae67c1d6bb93e01898f88120832d57af16df79a2e33c60a8367c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state27_repeat1.mp4",
+      "sha256": "fae1bbad7ee1885cc55b1ffd5ae59420cdb6973668a9207894148587c1e7d185",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state28_repeat0.mp4",
+      "sha256": "a9b9b59bd4ed8014b10b8f2c29112396f863a1deb03e7b85414dc2802a625360",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state28_repeat1.mp4",
+      "sha256": "0654f7cd788c068bcca188c800eab6b41c79eff0017400bf609dd530f29c7b47",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state29_repeat0.mp4",
+      "sha256": "907c713df7b873c125cfdd9a327f94a494c495d54f7e1278fd7b6c5461b814e2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_reference_kl_v1/videos/state29_repeat1.mp4",
+      "sha256": "9b4d3d681d28d1a8f2868b56de0cc2afff623b1f58c7840d6a70a6dfe874b8a2",
+      "frames": 251,
+      "fully_decoded": true
+    }
+  ]
+}

@@ -98,3 +98,7 @@ smoke路径问题修复后通过；详见results/training_reward_pair_v1/REPORT.
 ## 固定BC参考KL结果与下一诊断
 
 KL=0.1完成20,480步/55次更新，曾成功60%、终点50%，仍低于BC70%；C均值0.8062高于BC0.7341，评分与任务结果分歧。已保存13条固定阶段视频。下一轮沿用原60对训练侧协议检查C目标恢复和累计KL，不查询原生成功、不重用评分已揭示轨迹作盲标。详见[结果](results/learned_completion_ppo_reference_kl_seed901_v1/REPORT.md)与[配对协议](results/training_reward_pair_reference_kl_v1/REPORT.md)。
+
+## BC-KL训练侧配对的后续结果
+
+60对训练侧比较已完成：KL-PPO终点C=0.8831，BC=0.7877（差+0.0953）；相同BC访问状态上的KL=0.1550，原无约束为6.3864。原生成功未在训练侧查询。结合历史策略验证50%<BC70%，学习目标提升仍未转化为真实收益。下一步收集新种子的候选策略视觉材料，先冻结无评分/成功泄漏的弱标签，再扩充同一完成度头训练；保持同视觉和官方BC初始化。详见doc/results/training_reward_pair_reference_kl_v1/REPORT.md。
