@@ -73,3 +73,8 @@ critic-detached同样20480步完成：曾成功/终点成功60%/60%，比原PPO6
 
 ## 完成度监督的最新状态
 视觉弱标注60条和验证审计已完成，训练只有28正例/2负例/18不确定。冻结VFE隐藏表示分类头训练100%，原生验证58.3%，对5个失败误报4个，不作为PPO奖励。接下来按固定随机方案补充同源轨迹中间观察并盲标，而不是继续延长当前PPO训练。细节与限制见COMPLETION_SUPERVISION.md及results/completion_probe_v1/REPORT.md。
+
+
+## 学习完成度奖励PPO预注册
+完成度数据扩展与输入消融后，固定原先指定的RL视觉+state分类头作连续奖励诊断，不按验证挑选最佳头。其排序分数有所区分，但分类误差依然明显，须由真实任务评估检验。
+复用critic-detached进度PPO全部预算/初始化参数，仅将奖励换为C(next)-C(current)。正式结果尚待该批训练/评估完成；见results/learned_completion_ppo_seed901_v1/REPORT.md的预注册与工程证据。

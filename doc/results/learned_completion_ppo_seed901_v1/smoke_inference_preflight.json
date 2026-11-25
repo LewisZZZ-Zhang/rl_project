@@ -1,0 +1,7 @@
+{
+  "offline_online_max_abs_difference": 5.960464477539063e-08,
+  "parity_frames": 180,
+  "auto_reset_reward_case_passed": true,
+  "reset_and_step_observations_bitwise_equal": true,
+  "fixed_terminal_semantics_passed": true
+}

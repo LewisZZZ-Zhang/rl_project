@@ -75,7 +75,7 @@ class Checkpoints(BaseCallback):
         print(json.dumps(row),flush=True)
 
 
-def train(out,smoke,detach_critic=False):
+def train(out,smoke,detach_critic=False,completion_checkpoint=None):
     out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     baseline=json.loads((INITIAL/'training.json').read_text())
     assert baseline['complete'] and not baseline['engineering_only']
@@ -96,15 +96,33 @@ def train(out,smoke,detach_critic=False):
         worker_sha256=sha(ROOT/'scripts/vfe_reward_worker.py'),project_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         limitations=['single-seed exploratory pilot','VFE estimates temporal progress, not calibrated completion',
             'BC-only comparison does not control extra optimizer work; no claim over matched continued BC yet'])
+    if completion_checkpoint is not None:
+        completion_checkpoint=Path(completion_checkpoint).resolve()
+        config.update(reward_kind='learned_completion',reward='signed C(next)-C(current), no clipping, including nonzero terminal score',
+            completion_checkpoint=str(completion_checkpoint.relative_to(ROOT)),completion_checkpoint_sha256=sha(completion_checkpoint),
+            completion_module_sha256=sha(ROOT/'src/rl_project/learned_completion_env.py'),
+            inference_reference_sha256=sha(ROOT/'outputs/completion_input_probes_v1/inference_reference.json'),
+            vfe_checkpoint_sha256=None,worker_sha256=None,
+            normalization='BC state RMS frozen; completion scorer receives raw8 state with its own frozen training statistics; rewards unnormalized',
+            limitations=['single-seed exploratory diagnostic','Completion classifier has known false positives/negatives and is not calibrated',
+                'PPO uses continuous scores, not thresholded labels; endpoint sum equals C(T)-C(0)',
+                'This diagnostic head uses frozen RL features directly, not the original RECAP/Gemma progress output',
+                'Same20,480 interactions as critic-detached progress pilot; actual optimizer steps may differ'])
     write(out/'protocol.json',config)
     client=env=raw=reference=None
     try:
-        client=FrozenVFEClient(out/'vfe_worker.log');assert client.ready['checkpoint_sha256']==config['vfe_checkpoint_sha256']
-        checks=parity(client)
+        if completion_checkpoint is None:
+            client=FrozenVFEClient(out/'vfe_worker.log');assert client.ready['checkpoint_sha256']==config['vfe_checkpoint_sha256']
+            checks=parity(client);wrapper=SharedProgressVecEnv
+        else:
+            from rl_project.learned_completion_env import FrozenCompletionScore,SharedCompletionVecEnv,completion_parity
+            client=FrozenCompletionScore(completion_checkpoint)
+            assert client.ready['checkpoint_sha256']==config['completion_checkpoint_sha256']
+            checks=completion_parity(client);wrapper=SharedCompletionVecEnv
         if smoke:checks.update(reset_parity())
         write(out/'inference_preflight.json',checks)
         raw=SubprocVecEnv([partial(FixedHorizonProgressEnv,horizon=config['horizon']) for _ in range(config['envs'])],start_method='spawn')
-        shaped=SharedProgressVecEnv(raw,client)
+        shaped=wrapper(raw,client)
         reference=VecNormalize.load(INITIAL/'bc_vecnormalize.pkl',DummyVecEnv([Raw224SpaceEnv]))
         env=VecNormalize(shaped,norm_obs_keys=['state'],norm_reward=False,gamma=1.,clip_obs=reference.clip_obs,epsilon=reference.epsilon)
         env.obs_rms=copy.deepcopy(reference.obs_rms);env.training=False
@@ -138,8 +156,9 @@ def train(out,smoke,detach_critic=False):
             frozen_state_rms_count=before_count,final_model_sha256=sha(out/'final_model.zip'),
             parent_peak_gpu_bytes=torch.cuda.max_memory_allocated(),**checks)
         env.close();env=None;raw=None
-        result['vfe_worker']=client.close();client=None
-        assert result['vfe_worker']['checkpoint_unchanged'] and result['vfe_worker']['gradient_updates']==0
+        scorer_key='vfe_worker' if completion_checkpoint is None else 'completion_scorer'
+        result[scorer_key]=client.close();client=None
+        assert result[scorer_key]['checkpoint_unchanged'] and result[scorer_key]['gradient_updates']==0
         write(out/'training.json',result);print(json.dumps(result),flush=True)
     finally:
         for resource in [env if env is not None else raw,reference,client]:
@@ -158,6 +177,8 @@ def evaluate(out):
     from rl_project.siglip_resolution import Native224LadderEnv
     result=json.loads((out/'training.json').read_text());assert result['complete'] and not result['engineering_only']
     assert sha(out/'final_model.zip')==result['final_model_sha256']
+    protocol=json.loads((out/'protocol.json').read_text())
+    video_label='Learned-completion PPO' if protocol.get('reward_kind')=='learned_completion' else 'Learned-progress PPO'
     target=out/'evaluation';target.mkdir(exist_ok=False);torch.set_num_threads(2)
     encoder=make_encoder();raw=Native224LadderEnv('place_bowl','validation',250,True)
     norm=VecNormalize.load(out/'fixed_raw_vecnormalize.pkl',DummyVecEnv([lambda:raw]));norm.training=False;norm.norm_reward=False
@@ -169,7 +190,7 @@ def evaluate(out):
           for step in range(251):
             states.append(obs['state'].copy());simstates.append(raw.native.sim.get_state().flatten().copy());success.append(bool(raw.control.check_success()))
             canvas=Image.new('RGB',(448,256),'white');draw=ImageDraw.Draw(canvas)
-            draw.text((6,6),f'Learned-progress PPO | state{sid} | step{step} | success {success[-1]}',fill='black')
+            draw.text((6,6),f'{video_label} | state{sid} | step{step} | success {success[-1]}',fill='black')
             for i,key in enumerate(['agentview','wrist']):canvas.paste(Image.fromarray(obs[key].transpose(1,2,0)),(224*i,32))
             writer.append_data(np.asarray(canvas))
             if step==250:break
@@ -188,6 +209,7 @@ def evaluate(out):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['train','evaluate']);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--detach-critic',action='store_true')
+    parser.add_argument('--completion-checkpoint',type=Path)
     args=parser.parse_args()
-    if args.stage=='train':train(args.output,args.smoke,args.detach_critic)
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint)
     else:evaluate(args.output)

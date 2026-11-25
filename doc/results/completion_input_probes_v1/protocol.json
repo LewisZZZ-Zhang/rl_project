@@ -1,0 +1,40 @@
+{
+  "seed": 901,
+  "source_sha256": "a6de48f4f4a76bf73b82e70a678cbe8d8a42ac20a199f18fdf0401fadd860857",
+  "metric_helper_sha256": "e3fae59deb0ffada4d6535d746841513177c58f460c6b646f9a1dbd43c60f223",
+  "label_sha256": {
+    "completion_blind_training_v1": "66bc7ff0e1bf292a4774ea3de97e47b8e220d50cfd1d9fa600803bd3a837e1d8",
+    "completion_intermediate_training_v1": "4bd7536ce5eb1e1c660be1b4d9941607e20e57234252d967951c80f6e0e38277"
+  },
+  "primary_candidate": "rl_visual_state_linear",
+  "comparators": [
+    "rl_visual_only_linear",
+    "robot_state_linear"
+  ],
+  "selection": "Primary fixed before observing validation predictions; no selecting winner post hoc",
+  "initialization": "zero weights and bias",
+  "optimizer": "Adam",
+  "lr": 0.01,
+  "updates": 1000,
+  "effective_batch": 106,
+  "microbatch_max": 64,
+  "loss": "0.5*mean positive BCE+0.5*mean negative BCE+0.01*sum weight^2; bias unpenalized",
+  "feature_transform": "Each camera3072 pooled features: per-sample non-affine LayerNorm; raw8-state standardized using training-only mean/std; concatenate without learned encoders",
+  "feature_dimensions": {
+    "rl_visual_state_linear": 6152,
+    "rl_visual_only_linear": 6144,
+    "robot_state_linear": 8
+  },
+  "train_positive": 57,
+  "train_negative": 49,
+  "threshold": 0.5,
+  "checkpoint_selection": "Fixed final1000 updates; no early stopping or validation tuning",
+  "native_labels_used_in_fit": false,
+  "vfe_updates": 0,
+  "vision_updates": 0,
+  "policy_updates": 0,
+  "compute": "Cached frozen RL features; only tiny linear heads trained on CPU",
+  "scope": "Single-task diagnostic completion classifier, no language conditioning; not a demonstrated universal reward",
+  "caveat": "Same adaptive validation and correlated frames; uncertain labels excluded from fit; scores not calibrated probabilities",
+  "started_at": 1795576261.3297567
+}

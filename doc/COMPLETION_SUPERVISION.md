@@ -66,3 +66,10 @@ outputs/completion_blind_smoke_v1完成2条各8动作：视频均9帧，缓存to
 ## 增加负例后的结果与输入消融预注册
 隐藏表示头训练100%，终点准确率50%、平衡准确率48.6%、AUC0.657，误报3/漏报3；仍不作为PPO奖励。详见results/completion_probe_augmented_v1/REPORT.md。
 下一步固定RL视觉+8维state为主候选，视觉单独/状态单独作诊断；保持同一106标签、固定1000更新/Adam0.01/类别平衡BCE+0.01权重L2/阈值0.5，不按验证选模。视觉每路3072特征逐样本LayerNorm，state用训练统计标准化，最大64微批。新线性头均从零初始化，原模型不更新。
+
+
+## 输入消融与PPO诊断
+视觉+state主候选全36观察排序AUC0.831、终点AUC0.771，但终点固定阈值准确率50%、误报4/漏报2，仍非可靠成功判定。状态单独阈值准确率更高，但不据验证重选主候选。
+固定阈值分类与连续奖励排序不同；允许以既定主候选做有明确限制的小预算PPO诊断，不把其称作已验证奖励。
+奖励改为连续C(next)-C(current)，其余匹配critic-detached进度PPO的seed901/4env/20480步；原生成功仅独立评估。16步接入检查通过，180帧评分差最大5.96e-8。
+详见results/completion_input_probes_v1/REPORT.md及results/learned_completion_ppo_seed901_v1/REPORT.md。预指定三条中期视频与最终10条视频，不用中期选模型。
