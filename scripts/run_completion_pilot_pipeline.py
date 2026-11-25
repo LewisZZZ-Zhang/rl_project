@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--bc-reference-coefficient',type=float);a=p.parse_args()
     output=a.output.resolve();assert not output.exists()
     state=output.with_name(output.name+'.pipeline.json')
     checkpoint='outputs/completion_input_probes_v1/completion_input_probes.pt'
@@ -14,6 +14,7 @@ def main():
             ('evaluate',['scripts/run_learned_progress_pilot.py','evaluate','--output',str(output)]),
             ('paired_scoring',['scripts/score_completion_policy_pair.py','--policy',str(output),'--checkpoint',checkpoint,'--output',str(output/'paired_scores')]),
             ('midpoint_videos',['scripts/render_completion_midpoint.py','--run',str(output)])]
+    if a.bc_reference_coefficient is not None:stages[0][1].extend(['--bc-reference-coefficient',str(a.bc_reference_coefficient)])
     status=dict(complete=False,stages=[],started_at=time.time(),output=str(output));state.write_text(json.dumps(status,indent=2)+'\n')
     for name,command in stages:
         status['current_stage']=name;state.write_text(json.dumps(status,indent=2)+'\n');started=time.time()

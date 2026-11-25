@@ -1,0 +1,44 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "transitions": 16,
+  "optimizer_steps": 3,
+  "elapsed_seconds": 0.5248196125030518,
+  "completed_episodes": 4,
+  "maximum_telescope_error": 0.0,
+  "final_action_std": [
+    0.10000614821910858,
+    0.09999456256628036,
+    0.10000832378864288,
+    0.1000080332159996,
+    0.09999869018793106,
+    0.09999441355466843,
+    0.09999684989452362
+  ],
+  "frozen_state_rms_count": 5584.0001,
+  "final_model_sha256": "a87d1d9636088a546f861b6db2e46f82a6f7143ac4be92c681ba342d90b81f36",
+  "parent_peak_gpu_bytes": 259920384,
+  "offline_online_max_abs_difference": 5.960464477539063e-08,
+  "parity_frames": 180,
+  "auto_reset_reward_case_passed": true,
+  "reset_and_step_observations_bitwise_equal": true,
+  "fixed_terminal_semantics_passed": true,
+  "completion_scorer": {
+    "calls": 32,
+    "frames": 202,
+    "inference_seconds": 0.003226041793823242,
+    "gradient_updates": 0,
+    "checkpoint_unchanged": true,
+    "execution": "CPU linear completion head on frozen RL features"
+  },
+  "bc_reference_kl": {
+    "reference_minibatches": 3,
+    "rollout_observation_exposures": 12,
+    "extra_demonstration_samples": 0,
+    "separate_optimizer_steps": 0,
+    "reference_checkpoint_sha256": "c3134fea154c46c540c652346365a2f0e645ec936089728142d98323b90e1c06",
+    "reference": "Frozen official45-demo BC; current-to-reference Gaussian KL",
+    "reference_unchanged": true,
+    "reference_gradients_absent": true
+  }
+}

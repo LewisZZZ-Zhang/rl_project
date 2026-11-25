@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "compared_to": "outputs/learned_completion_ppo_smoke_v1",
+  "checks": {
+    "policy.pth": true,
+    "policy.optimizer.pth": true,
+    "episode_rewards": true,
+    "normalization_bytes": true,
+    "training_counts": true
+  }
+}

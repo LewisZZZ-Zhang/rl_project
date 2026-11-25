@@ -48,7 +48,7 @@ class DemonstrationStream:
         self.log = Path(log_path).open('x')
         self.pending = None
 
-    def loss(self, policy):
+    def loss(self, policy, observations=None):
         require(self.pending is None, 'Uncommitted demonstration batch')
         indices = self.rng.integers(len(self.actions), size=BATCH_SIZE)
         before = float(self.norm.obs_rms['state'].count)
@@ -201,7 +201,7 @@ class AuxiliaryBCPPO(PPO):
                 # The auxiliary batch is consumed only for an actual optimizer step,
                 # after the original on-policy KL stopping decision.
                 if self.bc_coefficient > 0:
-                    auxiliary_loss = self._bc_stream.loss(self.policy)
+                    auxiliary_loss = self._bc_stream.loss(self.policy, rollout_data.observations)
                     loss = loss + self.bc_coefficient * auxiliary_loss
 
                 # Optimization step

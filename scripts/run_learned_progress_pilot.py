@@ -75,7 +75,7 @@ class Checkpoints(BaseCallback):
         print(json.dumps(row),flush=True)
 
 
-def train(out,smoke,detach_critic=False,completion_checkpoint=None):
+def train(out,smoke,detach_critic=False,completion_checkpoint=None,reference_coefficient=None):
     out.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     baseline=json.loads((INITIAL/'training.json').read_text())
     assert baseline['complete'] and not baseline['engineering_only']
@@ -108,6 +108,12 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None):
                 'PPO uses continuous scores, not thresholded labels; endpoint sum equals C(T)-C(0)',
                 'This diagnostic head uses frozen RL features directly, not the original RECAP/Gemma progress output',
                 'Same20,480 interactions as critic-detached progress pilot; actual optimizer steps may differ'])
+    if reference_coefficient is not None:
+        assert reference_coefficient in (0.,.1)
+        config.update(bc_reference_kl_coefficient=reference_coefficient,bc_reference_checkpoint_sha256=baseline['model_sha256'] if reference_coefficient else None,
+            reference_kl_module_sha256=sha(ROOT/'src/rl_project/ppo_reference_kl.py'),
+            auxiliary_train_module_sha256=sha(ROOT/'src/rl_project/ppo_aux_bc.py'),
+            reference_constraint='Add coefficient * KL(current Gaussian || fixed official BC) to loss on the same rollout minibatch; rewards unchanged')
     write(out/'protocol.json',config)
     client=env=raw=reference=None
     try:
@@ -131,8 +137,15 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None):
         if detach_critic:
             from rl_project.critic_detached_policy import CriticDetachedPolicy
             custom_objects={'policy_class':CriticDetachedPolicy}
-        model=PPO.load(INITIAL/'bc_model.zip',env=env,device='cuda',seed=901,gamma=1.,custom_objects=custom_objects,
+        algorithm=PPO
+        if reference_coefficient is not None:
+            from rl_project.ppo_reference_kl import ReferenceKLPPO
+            algorithm=ReferenceKLPPO
+        model=algorithm.load(INITIAL/'bc_model.zip',env=env,device='cuda',seed=901,gamma=1.,custom_objects=custom_objects,
             n_steps=config['n_steps'],batch_size=config['batch_size'],n_epochs=config['n_epochs'],learning_rate=3e-5)
+        if reference_coefficient is not None:
+            model.configure_reference(reference_coefficient,checkpoint=INITIAL/'bc_model.zip' if reference_coefficient else None,
+                log_path=out/'reference_kl.jsonl' if reference_coefficient else None)
         assert model.num_timesteps==0 and model._n_updates==0 and not model.policy.optimizer.state
         assert model.rollout_buffer.gamma==1. and not env.norm_reward and not env.training
         model.set_logger(configure(str(out/'logs'),['csv','json']))
@@ -159,6 +172,9 @@ def train(out,smoke,detach_critic=False,completion_checkpoint=None):
         scorer_key='vfe_worker' if completion_checkpoint is None else 'completion_scorer'
         result[scorer_key]=client.close();client=None
         assert result[scorer_key]['checkpoint_unchanged'] and result[scorer_key]['gradient_updates']==0
+        if reference_coefficient is not None:
+            result['bc_reference_kl']=model.close_reference()
+            if reference_coefficient>0:assert result['bc_reference_kl']['reference_minibatches']==optimizer_steps[0]
         write(out/'training.json',result);print(json.dumps(result),flush=True)
     finally:
         for resource in [env if env is not None else raw,reference,client]:
@@ -179,6 +195,7 @@ def evaluate(out):
     assert sha(out/'final_model.zip')==result['final_model_sha256']
     protocol=json.loads((out/'protocol.json').read_text())
     video_label='Learned-completion PPO' if protocol.get('reward_kind')=='learned_completion' else 'Learned-progress PPO'
+    if protocol.get('bc_reference_kl_coefficient',0)>0:video_label='BC-KL completion PPO'
     target=out/'evaluation';target.mkdir(exist_ok=False);torch.set_num_threads(2)
     encoder=make_encoder();raw=Native224LadderEnv('place_bowl','validation',250,True)
     norm=VecNormalize.load(out/'fixed_raw_vecnormalize.pkl',DummyVecEnv([lambda:raw]));norm.training=False;norm.norm_reward=False
@@ -210,6 +227,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['train','evaluate']);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--smoke',action='store_true')
     parser.add_argument('--detach-critic',action='store_true')
     parser.add_argument('--completion-checkpoint',type=Path)
+    parser.add_argument('--bc-reference-coefficient',type=float)
     args=parser.parse_args()
-    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint)
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient)
     else:evaluate(args.output)

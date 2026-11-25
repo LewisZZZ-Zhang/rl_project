@@ -1,0 +1,364 @@
+{
+  "videos": [
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state0_repeat0.mp4",
+      "sha256": "c7d5c9c35bf2570aa30dbf7564961834edf12aceacb6e958acd35cc19a6db92c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state0_repeat1.mp4",
+      "sha256": "62f0227668f412b7bfdd3fad965e8d522e62ced6dbbe5814893c8f0175d1bae3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state1_repeat0.mp4",
+      "sha256": "0b5464d7b787cd799ff7a834d658576a19766cb57994ff36e146e2b1211eddbd",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state1_repeat1.mp4",
+      "sha256": "2ab4482e0a7397f395136c2675f2274102440e1b3777142c91150805f55a0cef",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state2_repeat0.mp4",
+      "sha256": "9b2bbce52c9c2325393fdab24889dde57396b6707a79600468b585fc7ced2771",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state2_repeat1.mp4",
+      "sha256": "c0c6af1434e078d1a9b3b4501b320c1ee7ae0ef117510ebbaf7a60d0699d4cb1",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state3_repeat0.mp4",
+      "sha256": "d3e9926fc5b91f434f12dc3a32916b1fbd7ff3104e10b4a81789886d57afd3a4",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state3_repeat1.mp4",
+      "sha256": "1936b401809adf599bff382bec0949a1eabd0e341ff08dd696b85ad58829e5e8",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state4_repeat0.mp4",
+      "sha256": "3d4aac6f6e2621f7dd216caecc9d1a505de877631d90823ceff2a30be15b93c6",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state4_repeat1.mp4",
+      "sha256": "40ce87b4884a690fa291b6c960302810fce61098a924935a324147d7ed2808e3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state5_repeat0.mp4",
+      "sha256": "d19f1e93e686bf373625f0929ab73d11904d0eac13a8871d397724627b654af4",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state5_repeat1.mp4",
+      "sha256": "63d53ffd3118f72f691bf4c6da38c7fc2f810f7e4f25d4c0b9abf31b4bafb92f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state6_repeat0.mp4",
+      "sha256": "b34c6461d05b430fd4575506daf4589c97d86c83905838839fb2f6c53902017d",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state6_repeat1.mp4",
+      "sha256": "1386e5f3420677abef9f76a3e6c3917b25d20c754c175cf0114c84523b329f62",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state7_repeat0.mp4",
+      "sha256": "8ffcd1b28bb7a8a380de72e1e50cedd60db724c13e6b103f020db7c70989cb3e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state7_repeat1.mp4",
+      "sha256": "6c202400ab64c18584e7d497b479f425ace6515624e2591ad65be40a48a84812",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state8_repeat0.mp4",
+      "sha256": "e5f1a3632487f07430467b21e5ecfad362763a65d2a8e4cd4ccca97f4e0e4fd3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state8_repeat1.mp4",
+      "sha256": "415a5b18e4319d864d949dca2b851ce1eff048563e26fa8aea4e086950f418a0",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state9_repeat0.mp4",
+      "sha256": "346b1c4c4c485ccf590dc286cdd349329bed28d29b4503bb800469949abae71e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state9_repeat1.mp4",
+      "sha256": "d00909f890d0e8cf97268bbe20056137b57a43653716e6dc9b28f80bd4acb392",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state10_repeat0.mp4",
+      "sha256": "5c63b1c721353b66b94d29ae312873ad001f023f78a470ff1d88c86d42816f3e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state10_repeat1.mp4",
+      "sha256": "90d9617cafb7063a497901fddb4064901f07c646ddfd7e16850f68a2fad88305",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state11_repeat0.mp4",
+      "sha256": "5498642ff0e858c804c339dbe14b25819bfa25ee0f94b9a987a024767717a8c2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state11_repeat1.mp4",
+      "sha256": "18a6feab1dd5af9aa3c2256293053f34059b5085b1f64fd7a4c341b3e4d5fb87",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state12_repeat0.mp4",
+      "sha256": "3503a78a6e9d7ff4eb1e430018d6371bdafead4a113a164ba5e5c5a3f6bd8008",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state12_repeat1.mp4",
+      "sha256": "3a5623f5cf64588c94226359add85918d5ace418d43c1757da1583845f6d9c5e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state13_repeat0.mp4",
+      "sha256": "1830a7e1c9ef4415c20f9a954ce980f9ef4b5d04edf59a1f5687874000123d9f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state13_repeat1.mp4",
+      "sha256": "b74934ef41441015fb3a256a2de28a90385d2ab3179db4f28a53ff4aca22a16a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state14_repeat0.mp4",
+      "sha256": "4beb7cfafb4e27d828096d09a2d90877230541024dd5c07a747697efa3015356",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state14_repeat1.mp4",
+      "sha256": "6d5a89c4d0507ed79aeda44641219183382a589ad0f4f800e13106f7c4c1bd9c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state15_repeat0.mp4",
+      "sha256": "5ce2789e709f848f1d417f05a2419789e4f383b5a9df0db05a62b480a10ba285",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state15_repeat1.mp4",
+      "sha256": "38555e07eb67266fe0dd5508b7b20db69e791b2c0ff1089d7c279832b59c0443",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state16_repeat0.mp4",
+      "sha256": "8d07483c40ee2c4cebdd8bb0acc367b6b35ce89953591de5130a62749c587767",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state16_repeat1.mp4",
+      "sha256": "852fce663fd26453b3b3967df06f79e5dfbc6d60e03ef920f78698cece368e30",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state17_repeat0.mp4",
+      "sha256": "1581c9fc394d816ef2ed5a970106f4e98ff1f4561fe0c5a89b53fd85e902bdd5",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state17_repeat1.mp4",
+      "sha256": "4ffdc46528486bfe92b642b6b96ee9d2f868a165a2270128365ae577cfdaa06f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state18_repeat0.mp4",
+      "sha256": "b8bf4e7f982f94a95be8003c65110c6735941e702cd7309cf5f57667b87b857e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state18_repeat1.mp4",
+      "sha256": "f41da2551ba5404f213052099b60eab86706183676c29944c865a54683d5f5b3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state19_repeat0.mp4",
+      "sha256": "c4f25727c1d9fc5e0268a29b4bd62cb74776add02f53ec749268a92f8f65a0b7",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state19_repeat1.mp4",
+      "sha256": "62af68804faf7f959b0162ca5b6492394ec34d9cda76667f08ede8f824217207",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state20_repeat0.mp4",
+      "sha256": "05c08dddbe4bcddaa8b390bbcf8573782a7211fb553c41a2c38a57037a8c3860",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state20_repeat1.mp4",
+      "sha256": "bf705da4b5d123ccd9c59abc3ffe148bb49c601c663cd69a509ed4cd7df67e39",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state21_repeat0.mp4",
+      "sha256": "15588e2cbdf856011c2b645d8fe8b7f7ed7c6bf795581bec8e9890dc883b3f2b",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state21_repeat1.mp4",
+      "sha256": "8fc38989a23ec134ca215e820b753e9901df3e4b88b0a063a6c86be82478490a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state22_repeat0.mp4",
+      "sha256": "292966b6d3f18d7b0f8d1af9ebcae4b7eea75aa24e069afacdf41ca04cd6c7e0",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state22_repeat1.mp4",
+      "sha256": "bb06d004b951244f4406bedc9ade77444fc90ef226b308ccd780a9b255634d87",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state23_repeat0.mp4",
+      "sha256": "9af1ee1e77535d9bc5848e774b57b843eb20f826027a2d772357a212dfa8432c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state23_repeat1.mp4",
+      "sha256": "ea0e92c2e3d13b8589022cc3e1e2010629a9d83c6aec2bde96435088574f84ab",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state24_repeat0.mp4",
+      "sha256": "d63ab3bed0b48c37b171e330bff58b6aae23c232c0c0c1b1679ec8d91f10beaf",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state24_repeat1.mp4",
+      "sha256": "8320cec7ca67c7a5f5ae7a832cd0b385aff00b9ad15680ba8cb0eb9d93397609",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state25_repeat0.mp4",
+      "sha256": "da8b82a846743247e1a77b123bb517bd17fecac2fab77476ac8e2c94c723969a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state25_repeat1.mp4",
+      "sha256": "b881e2a1f883136fb09d62886d4e97e89673e92fe7e7367622d03c93660089f3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state26_repeat0.mp4",
+      "sha256": "35bc636a0c07cb6fbd1f1313661e2755e8e87c9ad162299060c1c69ba7996965",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state26_repeat1.mp4",
+      "sha256": "a42e8bcf62c7417ed253e480b357e76eb12dd5206faec90f79fe803f43140d61",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state27_repeat0.mp4",
+      "sha256": "216f27d4740dedc448d6ef59841dce3149fe928d121a09e6811af867a3121d45",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state27_repeat1.mp4",
+      "sha256": "c35aaa888e7f4e33a0820cebbf66ac8638aa4320c1c7f60d5ce2ec3d4c2566f3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state28_repeat0.mp4",
+      "sha256": "7ac83148a25e6a4b39c84e19afc49fba4af2f7286211174173e67e26e9b6f542",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state28_repeat1.mp4",
+      "sha256": "9b515a4293e376302a7ff75ba978e123a33c7eb27592551f3fc91941c3341ba3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state29_repeat0.mp4",
+      "sha256": "b71767d22a1935daf4623428dec8c9f2cc4316b7505e94b0f09e9cd7411a1526",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/training_reward_pair_v1/videos/state29_repeat1.mp4",
+      "sha256": "614e30bb5fbb951e69c667f0c25a4b38faf6fb89642c376f16ae8007e5d6e62b",
+      "frames": 251,
+      "fully_decoded": true
+    }
+  ]
+}

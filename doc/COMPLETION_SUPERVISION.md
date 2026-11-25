@@ -88,3 +88,9 @@ outputs/completion_blind_smoke_v1完成2条各8动作：视频均9帧，缓存to
 总30000动作，固定250时域，同冻结C评分；比较配对终点差及按初态分组的敏感性区间。另记录未裁剪Gaussian到BC的KL作行为漂移诊断。
 本批只做诊断，不查询原生成功，不回流奖励标签训练；如需扩展标签集，将另行采集并在评分前盲标冻结。
 smoke路径问题修复后通过；详见results/training_reward_pair_v1/REPORT.md。正式任务启动后sleep1800。
+
+## 固定BC参考KL：训练侧配对诊断之后
+
+60对训练侧轨迹已完成：BC终点C=0.7877、PPO=0.6384；23/30初态下降，未查询原生成功。候选相对BC的裁剪前Gaussian KL在BC访问状态上平均6.3864。证据见[训练侧配对报告](results/training_reward_pair_v1/REPORT.md)。
+
+下一轮固定加入0.1×KL(current||frozen official BC)，其他条件保持20,480步完成度PPO协议。零系数模型/优化器/奖励逐位等价检查和参考冻结/RNG检查通过，先记录协议再运行；不用任务规则奖励、不追加示范重放、不选最优checkpoint。详见[KL消融协议](results/learned_completion_ppo_reference_kl_seed901_v1/REPORT.md)。训练启动确认后sleep1800。
