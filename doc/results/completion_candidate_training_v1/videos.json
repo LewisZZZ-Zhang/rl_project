@@ -1,0 +1,365 @@
+{
+  "videos": [
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E024.mp4",
+      "sha256": "e4bf34d7215c40715893c6518d401c14fdcaa1f256b4fdf34891b60d1d95ba7f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E008.mp4",
+      "sha256": "3ee7b58b333074691b1aa16e7e8116caa77828fab6c6ef6b24182544c9946193",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E040.mp4",
+      "sha256": "1ed5d65d56297ed807f4239df75bcd8cdb1d47b60c767dfe7ea5cb4e40b03f75",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E019.mp4",
+      "sha256": "10fc7f735b672ef32321801aaf698d85eabf43ee93c5c5b41c6afb80e2ede07d",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E000.mp4",
+      "sha256": "18e0d4a70bc9499b347055226b6266312664e7b363da4787c69bfada33874c15",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E057.mp4",
+      "sha256": "da6c21a76639a3a34fb8befddb8f8e6bf83dba80ba996bb6849cd9e7476011b6",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E029.mp4",
+      "sha256": "f9ffae16e923f8b8e15d5fffe31f53a08ae5b75f8c6b85e8c67bdca4d91dfbd8",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E018.mp4",
+      "sha256": "cb84abf1db28459017a6fa112d818856619fa80f7357f3769f9e0ef8426aa22e",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E036.mp4",
+      "sha256": "8ff50bb9b95b292454cdfae01457812b477867ad32fbf9e1a4d6afe6048ff79c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E041.mp4",
+      "sha256": "4bade9ff00ec22d0b1fc21995ea5fc31dea0e0fc2c1c27808656ad0511fbeaa0",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E047.mp4",
+      "sha256": "d01450c06a70004fd6dde2e211a798733f456cda7cf6a45df98ba85e299eeded",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E028.mp4",
+      "sha256": "c49c8509833d94d5f78d99711ab8ecd40e742c47e4c32d3c6b302107a405104f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E033.mp4",
+      "sha256": "0a26a248125bf9afad60a9cefecf089c296a3b67bec9207249ae6efe0c56cdea",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E004.mp4",
+      "sha256": "6e5a6cc75eafe3683c09c44b48757fea4610dac94f01eac5a55ddde5e7b06223",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E021.mp4",
+      "sha256": "f2fdf2da3f902ba95c01859798ab351daebf2f54169f81bd6dae1f4cd82ea8a5",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E052.mp4",
+      "sha256": "415f1d6e32ebc88645bda575d8b8d606c374f8a119bb2c8dce68c49058fe4f62",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E006.mp4",
+      "sha256": "38dbc0efbb54b03fe4ea567b208082475fafe407c0549eb091f116f247037cf9",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E022.mp4",
+      "sha256": "cb325ab7050021a76812bce2d573e2271242c651ac6ca04ffea64feeba267b98",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E039.mp4",
+      "sha256": "a87659ec66ee44e7e2691bf4d4b29709734164f41ffe54be561126c35eb3f4ed",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E055.mp4",
+      "sha256": "c84e27d39657d7436f7fb1a5cefc57398ae95ffe9bc0fab78489d3d8f35b6ba1",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E059.mp4",
+      "sha256": "b6425c2eed6b3132026c60130c2d75f271e8e38ebb52e0613fb265de8a26ab59",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E023.mp4",
+      "sha256": "7f95e52527a93a52740a314731b23334686795f62522548b8ccdd6ad0142efd7",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E009.mp4",
+      "sha256": "e00a123966013eb5675f2b24033f28938939ac43781420396522c64075e7ab3a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E017.mp4",
+      "sha256": "fd8a92119d010c124825e7a93aab9e4ba9f99bfb565c610c669a1ba7c83ea2e2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E056.mp4",
+      "sha256": "dda423260e4c3f86cdee9eab1c3a9b35ba655ab24416fe2f0907a2afbe5423c7",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E046.mp4",
+      "sha256": "77936574ba7c5a3e9f2e2b07493d144abf7346f053b86ca1e7338ce64b60213b",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E001.mp4",
+      "sha256": "41cae5f32f02704492266f6240a436cc222e7e176e626330b08fc0d40d73de8c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E049.mp4",
+      "sha256": "a308b09db9dd4b829c4dad944cc946c3273319476525083d05cebf98aaa69bec",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E044.mp4",
+      "sha256": "0422af7dd7bed79bc5ef815c0ad0d6432fd2e28e065b947b007275b9d888059b",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E015.mp4",
+      "sha256": "e85acfe79cab80b6eaae98770660a2d7ac7556c8f2c27f9f063890425dcbaee1",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E050.mp4",
+      "sha256": "77de7a23a9dc49caf7d50dcab8a0bcfaa7d5451d0e0f2971d1ba23b93acbabfd",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E045.mp4",
+      "sha256": "e3e5f3df91fb25416ecf674da731d607738eff8e7989196519d4a4bd0da87426",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E013.mp4",
+      "sha256": "c661df5e850bc7a9f6cadf39d1699e53593ff82b38377e7dfe8ac523350bbfc5",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E010.mp4",
+      "sha256": "f46d02de10acb4db4cbcc66f40ec76ba53c437b87310de24f774a558d422be06",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E048.mp4",
+      "sha256": "1f1933624372099be2ca507b41ac7b17c6dc79f14ce833b29a5572d2266ff54d",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E042.mp4",
+      "sha256": "1cb2be67ec93ae55447345f7a2acc8205e366902f7de3ddf6808fded545db11c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E032.mp4",
+      "sha256": "1893f31abdf778191a5d23557c2718580e4a2bb2048f8bdc1492cf8b57d176ff",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E031.mp4",
+      "sha256": "2e4ef9508418c5115ccafc5dd31d1af154cd6bbbc6d9dc70a7b30a92f5cd5c71",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E027.mp4",
+      "sha256": "6619ad7dc15f0f6371a2c0c24fcf43b22310fee0e0f3ea6f9ba52bfa44feca0f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E026.mp4",
+      "sha256": "5c6d440e328e025dabd8eecbe65ca5bfc8aeddd5b7e3bd8298f3c54adc8c457f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E005.mp4",
+      "sha256": "1a6cf3c2dfd2856d5daac77676b6462d6a8eaf007e12e6c2dc9aaa1a5f1abc1a",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E016.mp4",
+      "sha256": "0cdf935852e735ddef8261509d96239abab4569e49618ea52fc1a0ac20e8bd87",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E043.mp4",
+      "sha256": "6ba8f5fd719e1e2fa6f8b54c914a70c817e0b8d4008ecc6e0fc398159cf72c96",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E002.mp4",
+      "sha256": "5fc65baeab1bf3628bbf77b082cbf421e2221b10f47ae291eb16249736745ece",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E012.mp4",
+      "sha256": "173e938e19fd12f48fb3ead294976e355895f761fc405a973ced39ecc65a4d8c",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E037.mp4",
+      "sha256": "7352837fbdb8e84580ce71ac92de2b372b569ee3eead8a58aad8e5818b4551b3",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E038.mp4",
+      "sha256": "ba7e76dab1751884fa732cfa96c597932f4a1efa4697fc52ad1d106d5e8f0c41",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E007.mp4",
+      "sha256": "3dda93b5705c8656ac55f5c3613080e25df73b10417501691591de0092837ed0",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E034.mp4",
+      "sha256": "d4569451461f2be42e156880b62e801db5f6983486e5c9be45c63575cf18a0bf",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E053.mp4",
+      "sha256": "a84cbd7901c049d28e89054c631f7d62160954382627628a73c3d391824b3f7f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E014.mp4",
+      "sha256": "5f8e37c400491acb8972787194d22430cda2471c8e1ef1b96da4f80bacc9db56",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E025.mp4",
+      "sha256": "c18ad18902a5a2a72315d2630feb0c5eba20e624bcbc5c1452b87574cd58c3a1",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E051.mp4",
+      "sha256": "868c015a748c9fbe244331aebe4b8a64c3114882e5b6b68b357c81488f0ae06f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E054.mp4",
+      "sha256": "df75c71cfe529a33124ad4c958d63ced3e6780d983e0faea42a52fd5df745006",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E035.mp4",
+      "sha256": "a2d1bc082eab095377514478c4596ef04a3dc15f08dd63796bfcf36437576dbe",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E003.mp4",
+      "sha256": "8eb44b9913cc0b12f57c9a253ebc403dcdfddeefbffc0392f3e30ff2ae1822cd",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E058.mp4",
+      "sha256": "61a14efd081c996be2644df799fedf94b23e85d19f6899e9e8ca13161d5716ab",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E020.mp4",
+      "sha256": "7a2084d620c438466efeb98811ccf1d5c48a46950c54aeef60311e5cc675679f",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E030.mp4",
+      "sha256": "f467ef7c5bbc6285aa048db7b527d8ac19749d817c8bae4cae5f39ff7023c5b2",
+      "frames": 251,
+      "fully_decoded": true
+    },
+    {
+      "path": "outputs/completion_candidate_training_v1/videos/E011.mp4",
+      "sha256": "57be540a73ec8d84a256de5626c73f67e1d209c3f5009042b65289d57c188489",
+      "frames": 251,
+      "fully_decoded": true
+    }
+  ],
+  "complete": true
+}

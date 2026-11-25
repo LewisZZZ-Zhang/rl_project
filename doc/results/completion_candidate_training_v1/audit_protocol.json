@@ -1,0 +1,33 @@
+{
+  "label_sha256": "b574521d01fa5d47254a888d7b43a5d9cb43c8dde1859b80aedb6226458a0522",
+  "label_freeze_git": "9a3de7af",
+  "source_sha256": "2161aeb195c7e9968a1299b49176fb591f4b802ea938dd794fe5054d47b48361",
+  "purpose": "Audit36 reward-validation observations; no training-state native labels or frozen-label corrections",
+  "replay_episodes": 12,
+  "observations": 36,
+  "initial_states": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "action_steps": 3000,
+  "reset_settling_steps": 60,
+  "label_split_counts": {
+    "train": {
+      "incomplete": 52,
+      "complete": 48,
+      "uncertain": 44
+    },
+    "validation": {
+      "incomplete": 16,
+      "uncertain": 8,
+      "complete": 12
+    }
+  },
+  "gradient_updates": 0,
+  "scores_computed": false,
+  "started_at": 1795592066.9344819
+}
