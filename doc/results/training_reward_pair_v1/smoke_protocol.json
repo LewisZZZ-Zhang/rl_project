@@ -1,0 +1,26 @@
+{
+  "engineering_only": true,
+  "source_sha256": "7590748a38d27e7d8711321f97ef7f92d511c201786f62ad5116eeab753dc8f5",
+  "baseline_source_summary_sha256": "997b8bf04632ab25dc539892b797030e5de59d2321fc26405eaf849534d7b358",
+  "bc_model_sha256": "c3134fea154c46c540c652346365a2f0e645ec936089728142d98323b90e1c06",
+  "ppo_model_sha256": "3af19885fdf132d31f061ae30d37e3be47c017ee64118782a769ca8d42c7c0fa",
+  "reward_checkpoint_sha256": "94584ac5bf523d79f4d54bcceb2f4448292fd1fe926cf2531dd0df29f9db9831",
+  "horizon": 8,
+  "pairs": 2,
+  "episodes": 4,
+  "action_steps": 32,
+  "reset_settling_steps": 20,
+  "initial_states": [
+    0
+  ],
+  "reset_and_action_seeds": "Exactly original BC collection mapping; two policy samples share random numbers",
+  "pairing_check": "Replay BC sampling and require all historical actions/states bitwise equal; candidate reset images/state equal; standardized action-noise difference<1e-5",
+  "diagnostic": "Compare same frozen continuous objective C(T)-C(0), plus candidate-to-BC Gaussian KL on visited observations",
+  "primary": "Mean paired endpoint score difference over all30 training initial states, both repetitions; also reward-fit0..23 vs reward-validation24..29",
+  "inference": "Exploratory initial-state-cluster bootstrap10000, seed901; no population/generalization guarantee",
+  "native_success_queried": false,
+  "gradient_updates": 0,
+  "reward_label_training_reuse": false,
+  "limitation": "Diagnostic only, no true training-state success measured; adaptive research, correlated repetitions, not new held-out evaluation",
+  "started_at": 1795580312.3215353
+}
