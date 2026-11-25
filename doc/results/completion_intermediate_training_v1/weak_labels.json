@@ -1,0 +1,1744 @@
+{
+  "schema_version": 1,
+  "task": "put the black bowl in the top drawer of the cabinet",
+  "annotator": "assistant visual weak annotation; exact model version not exposed",
+  "human_ground_truth": false,
+  "target": "Current completion at selected observation, not elapsed-time progress or eventual success",
+  "blindness": "New labels use only shuffled public observation sheets and listed past contexts; no new private mapping, frame number, native success or VFE scores inspected before freeze",
+  "prior_knowledge": "Annotator previously saw the endpoint weak-label study and validation audit; same source episodes may be visually recognizable. This is outcome-hidden weak annotation, not an independent human blind study.",
+  "confidence": "Ordinal subjective judgment, not calibrated probability",
+  "uncertain_policy": "Keep all uncertain labels; exclude from binary fit and report selection bias",
+  "public_items_sha256": "c6e214241b3f10340e9c465642bfe4ee1bfffec50429bc0cc62446cd5ceb85d8",
+  "labels": [
+    {
+      "clip_id": "F000",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F000_observation.png",
+          "sha256": "a491f7ef71beb5e1ab983a066ee6305d09448511144dbcdf325e68dbf2eb0dbe",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F001",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl has moved into the drawer area but fingers overlap its rim; release and support remain ambiguous.",
+      "evidence": [
+        {
+          "file": "F001_observation.png",
+          "sha256": "77a41aad45df1ac18ecc4a57df1067d31dcfc85cf913596b967ebb1864c5c2e8",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F001_context.png",
+          "sha256": "bf914961c1ee8aa1bb5402e04e00a5f7f4f169cb38fb1294fda901dffda3bb37",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F002",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F002_observation.png",
+          "sha256": "07224f166063b93643e819fa044f8c1de7c497629df8b24dd5c9bd2c011b56e2",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F003",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F003_observation.png",
+          "sha256": "9558c328d420973d628416f03af3ae1b61f37ec4b059643cc95ca02cacae2ec6",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F004",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F004_observation.png",
+          "sha256": "c56c4446d4037e089f559458c2604133ca66cd31a808e2116198ab6aab9584cd",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F005",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Hand obscures support and wrist close-up does not establish placement inside drawer.",
+      "evidence": [
+        {
+          "file": "F005_observation.png",
+          "sha256": "919dad5051c2865f16f6c87e44b1295c0e35c8ccd52d700dd8040492b28c057f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F005_context.png",
+          "sha256": "6b57379d2fb25009c5de762169f892a806641fc8f5aa17627a4de8fa66de1346",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F006",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F006_observation.png",
+          "sha256": "c558048a14cf5ebcbed6df2f629f9f3742257383a418ad30473f58e3b4bb23ee",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F007",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F007_observation.png",
+          "sha256": "f260cc110138d2755cbbfe09818115a6ac3668c05d6429f64f114560cf880c0d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F008",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Large close-up and hand occlusion hide support and containment.",
+      "evidence": [
+        {
+          "file": "F008_observation.png",
+          "sha256": "79afba84bb2fa465cc248f13780ff46061f6432de9b72f412ffb27cccab5a765",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F008_context.png",
+          "sha256": "f2b9402dfc4b1703f3dd81fe129c21af8c97b1e7c0b8d31af089c9f7d92b5d4a",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F009",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F009_observation.png",
+          "sha256": "709d7cc7ca0be5f69a98c1a193ea2b5cca5779f8969d871ad132cd66f04a702a",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F010",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F010_observation.png",
+          "sha256": "d920d4b02f9958f5e5d3179e0cf8e52308edcd643756554d6e661af4545d6557",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F011",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F011_observation.png",
+          "sha256": "be73101824c3f98af98390a7a3b5f3c6d6ec9540c52aebe3a1f92872b1b6b57e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F012",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F012_observation.png",
+          "sha256": "386afaa60ed4198c602575c7e138a3e2a98e56a1c0a41cb1db332fc2874301d6",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F013",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl appears near drawer floor, but gripper overlaps its edge and release is unclear.",
+      "evidence": [
+        {
+          "file": "F013_observation.png",
+          "sha256": "85b36d0e3332fdbbba2e1d853d5bf3de08dac9aa1a483176fa60938a9d258219",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F013_context.png",
+          "sha256": "192423351dd9530ab06beee63de35949a008382f614e1cd5f14f9a72dceccefe",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F014",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F014_observation.png",
+          "sha256": "1096355eabd50b77c15446c00e41d72367eaeebe327f6193eb1d4b8e8e717e76",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F015",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F015_observation.png",
+          "sha256": "3a4043bbc70c1a6c8b8895b2d8661629f9cd3febc5d5b55ec6259355b886bc73",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F016",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F016_observation.png",
+          "sha256": "1e972024588b0ce5aeccd36b3202d88a90faa1526e48764fecede616a8432c72",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F017",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F017_observation.png",
+          "sha256": "3f751f1e0747bb384ba972ad98ce5eaf9ca932a3b93d7ddf2f4c59ae1f2696fc",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F018",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F018_observation.png",
+          "sha256": "4f22e4c0ad715d8882de2dc564a3723746f8e7735abebdda7c49292e1e445c16",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F019",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F019_observation.png",
+          "sha256": "3bd398b161d76c3f4fe999baf3992c088a64618cadb2fea73fee8dd1efc45985",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F020",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F020_observation.png",
+          "sha256": "aa3f7e55351d232cfcc9d91880794d298fe7e676c4ad70bdf49a21ec63aafcef",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F021",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F021_observation.png",
+          "sha256": "0562e9fad716539a0c23b0d4674f7f77413d98d82773398f0580616618b9fb89",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F022",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F022_observation.png",
+          "sha256": "7fefed5a1e3b0e41c0b469262237d4b1e7eb1cb7bdd8be05b04bead6ac53c166",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F023",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F023_observation.png",
+          "sha256": "a4cf83bd9be9fb5c6aab76bd7d723e1fe19f9df42207a62d86615eb6f6b19af9",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F024",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper and drawer wall obscure bowl support at the selected observation.",
+      "evidence": [
+        {
+          "file": "F024_observation.png",
+          "sha256": "af9185192e5d758247f62b14f6f193f36a663e799a0a7d772fa46bba1bf430c5",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F024_context.png",
+          "sha256": "7f2f7a1e5897f5064854c269f50c3446eea77329a20ff1878eb7e7031c23e0ea",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F025",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F025_observation.png",
+          "sha256": "3d2461907d4e1c7e0e6516d211145550c141cfe01f609976f38175abe7706600",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F026",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is tilted under fingers; support and release remain unclear in the context.",
+      "evidence": [
+        {
+          "file": "F026_observation.png",
+          "sha256": "235941885776af5613c971fbac7f5ef52bf72c941f3e0cb7393acfbc8e3717df",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F026_context.png",
+          "sha256": "c3dc23f49ce186d1d3ec50b9fbd5474bbbd15e752130f23735d2a5501bddb6ad",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F027",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F027_observation.png",
+          "sha256": "3049074c78ffb6b20b909171a00c9007718be679a5f521da2a45317db94a4e4b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F028",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl overlaps fingers near drawer edge; final close-up does not establish placement.",
+      "evidence": [
+        {
+          "file": "F028_observation.png",
+          "sha256": "7d7e8318667f7156d4bd832aee91c505698bfd5f2c5382620becfcf16bb2bc8d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F028_context.png",
+          "sha256": "45eaaf1d5cfd0f83906e0e00c5e635497472d1688fab4bdc0d2a6d87e537d74e",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F029",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl descends with gripper toward drawer, but selected frame does not clearly establish support or release.",
+      "evidence": [
+        {
+          "file": "F029_observation.png",
+          "sha256": "e5acc3d6900c228113de363dbf4847bf06651a331109ea86cfc7211ac9521c82",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F029_context.png",
+          "sha256": "5c5971683ac04dde24e97c0bfce430217d97ab21f52d44ff14d046ec622f136f",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F030",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Tilted bowl side is visible behind fingers and wall; containment is uncertain.",
+      "evidence": [
+        {
+          "file": "F030_observation.png",
+          "sha256": "648f0e4085bbe6af6dda90ab30995061ee96b36c5c759f5894759a6eda56cf5a",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F030_context.png",
+          "sha256": "fd10aa38c4e3972167122aac623716cb0b9bd4f2a435263d620bc881169e5d3c",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F031",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F031_observation.png",
+          "sha256": "58d445224c08c68b5bd231e14febc8941eda9139d3db70fa2907c771b0e4a47f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F032",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F032_observation.png",
+          "sha256": "dbf95e251ab5f76db34e60c994f3d70b00fd8e4732e80644329f8a0b9db0c6cb",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F033",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F033_observation.png",
+          "sha256": "c61c1de8043589cc425ec0bfa6915a004d5beb9ddb2c2ab3b66c90f0dff39c34",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F034",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F034_observation.png",
+          "sha256": "e939714d1bf03d12c0f76f9e36fa0154b41e15455bec078a6c63a8de3acfbb1b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F035",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F035_observation.png",
+          "sha256": "bd79bf0950c0e352242d47769a0f232b5b57c6e120332fac9a7c228c51e346f5",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F035_context.png",
+          "sha256": "077ce6e5de5ad26728a4e16962ba8c3c6ba8deb783fc3f8ea616fba4a80748c3",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F036",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F036_observation.png",
+          "sha256": "3a096d0513001aea9c198a0f8d123ef81de28754c1eec5508b5242bb0a5ca19c",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F037",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F037_observation.png",
+          "sha256": "5c4f14c6fdaccdafdf2dc34499dbbe39f0f991e40a730441f0a414338eda7bc2",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F038",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F038_observation.png",
+          "sha256": "d20d1a3dc9e26472254331d8099611b043153a71423fd5f3e40b6f40885edcff",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F039",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F039_observation.png",
+          "sha256": "a89c021a7fd5806e09e32130e020567a9bb68c282f4ea87e7bfbcdb33c8027e4",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F040",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Context shows bowl settling visibly inside drawer with fingers above it at selected frame.",
+      "evidence": [
+        {
+          "file": "F040_observation.png",
+          "sha256": "6df5299018cef292395c613c4d064547e76894097a6118295baebc47b72e39ef",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F040_context.png",
+          "sha256": "7213fd4c62059084e1eaddfdf68598e5971d4c99fa994ef68d082b42406b1c14",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F041",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F041_observation.png",
+          "sha256": "843ca74986291056b98dd247fceca01ba7e882867d0b608a67551888dbf27c1b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F042",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F042_observation.png",
+          "sha256": "24d2aa3d4d0d4b29855aa8ac91794038f4a9466176efc8167f18dd5d78a117ca",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F043",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F043_observation.png",
+          "sha256": "a7048ec3161ee7142d8dbade8f832348905a47adc1feb7115c0877aeb58fb285",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F044",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F044_observation.png",
+          "sha256": "b4a0a30c2f98e4b9e722ec8479ce4ad6ba16a7bd90b3dd0ac5a58024df5c31d6",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F045",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F045_observation.png",
+          "sha256": "64c44ad39f3e95c2437fa027a466d1ff6c7264707c0caf94d6d28ad9f82c1d84",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F046",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F046_observation.png",
+          "sha256": "509f2da8789e42fe5e5f7f9f4e1b762ca389460a686417119049defdd1494cde",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F047",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F047_observation.png",
+          "sha256": "96638b2869446b0d6834aeec570d37df4786703c81326c8d89af33738b6ba105",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F048",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held outside the drawer beside the cabinet; context does not show it placed inside.",
+      "evidence": [
+        {
+          "file": "F048_observation.png",
+          "sha256": "1fe59f363b0ec92b73d7ed24955656a7cfe2ff915183855d69e3e58559df508b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F048_context.png",
+          "sha256": "24a743ae3c52c1e16814d78d503dae7897131cefbc54790edffdfff92950dabc",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F049",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F049_observation.png",
+          "sha256": "20dcc3ccd1efbd5e756668a8e8484dfd2784873351bed0f97d0341a220b2843c",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F050",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F050_observation.png",
+          "sha256": "9faf25d53edd3f71f7b901accb05b7c5c734cb50247a5c7f37d912351414d322",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F051",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F051_observation.png",
+          "sha256": "fb02c40a2411f9feeac9a7a6521e9f16a76d81c6fd742626c4995a0973d6b10d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F052",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F052_observation.png",
+          "sha256": "ef8853edb336e47629e53197f25dfe7d4b74c6b695526cfabff0aa0b0fcb2e36",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F053",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F053_observation.png",
+          "sha256": "cde0472d33213151e2d9adbd091f169f43602036f794418d21e81ee42163bccd",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F054",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Fingers overlap bowl rim and wrist close-up obscures support.",
+      "evidence": [
+        {
+          "file": "F054_observation.png",
+          "sha256": "ff6172f26772b59fb63ee5bde8909d8447910142442c65a1b6ae37bf3fa01b0d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F054_context.png",
+          "sha256": "5ebf87d4386734e85175dfc8dbe1b3988487df03a432daa50b0baf884ee358de",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F055",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F055_observation.png",
+          "sha256": "5ee221c6797915ed6d6c62e01c540b3bf810f4796f74f3e3b86f32f0e4c6777f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F056",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F056_observation.png",
+          "sha256": "cdf5648999fabc0eea6f356a7f7d920ad3c10d5f3d8708a0e4aaaa507238e03f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F057",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F057_observation.png",
+          "sha256": "12f1b3871cd610462fb8030877ff1ff5c4e4aa95e0087e1090aaf495ef83412e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F058",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F058_observation.png",
+          "sha256": "c5843b256deb847dea21e4f5c0bcf86b66d368d3df3c496408eb0a86a281e452",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F059",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F059_observation.png",
+          "sha256": "fbbd2391793fdec9e8b8788884f4bd968f8a57af28a7217ddb84cdd904e918dd",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F060",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is being lowered; selected view does not distinguish held from supported placement.",
+      "evidence": [
+        {
+          "file": "F060_observation.png",
+          "sha256": "ddc26bbabe2d157163e2d1d56572c6c3a58663267d228e1e85d1398924636221",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F060_context.png",
+          "sha256": "6e93eb2478f901c134ae5c4e4ba3daeb8936b3f619413689139d500c79dad90e",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F061",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Arm and wall obscure bowl support; wrist view mainly shows bowl exterior.",
+      "evidence": [
+        {
+          "file": "F061_observation.png",
+          "sha256": "2264baea11664d68b2b9adea89b2265a5767eafc9d30e161fc527caba2555c1d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F061_context.png",
+          "sha256": "b787a389e7528aaed6b8c79068ec5959be6250bf5f3cd88ee65c0fd636e3ab39",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F062",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl and fingers overlap while wrist image cuts off the bowl; placement is ambiguous.",
+      "evidence": [
+        {
+          "file": "F062_observation.png",
+          "sha256": "dd6311ee93488c3e224b5814249c66a06449098e443f482f60dd518d373f43d6",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F062_context.png",
+          "sha256": "8abbb2a43c91122a2eda0d9f8c4a8fff011988709edcce79482026c8932f476b",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F063",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F063_observation.png",
+          "sha256": "2f8b2195d3fbf7d085253a048eb1eef7a63722256f5a2d2648e5aad45de2b1f1",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F064",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F064_observation.png",
+          "sha256": "2f1120bd72ace425ffb64dc6ab4429ebb495de847815aca01f949d3dc33b3762",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F065",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F065_observation.png",
+          "sha256": "7f41a3c7a117d5a4a625fcd6da5e7a95f1f44e4a9786223ee9edc020dea7ae55",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F066",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F066_observation.png",
+          "sha256": "1886cc5bb33b96a2b6c35d63c7b20c7ca9b6f2ad56808f05fb815677b4817566",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F067",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F067_observation.png",
+          "sha256": "1e1ccfcbfb3f7a7e0f68ec56e4267fd35c78911ea5ec3ae39158dfd00c8fc7e4",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F068",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F068_observation.png",
+          "sha256": "e8717e660cc5ccc8d3f08db1facd8a5303243c6f5b2e4ef42ac68ba6e6c53997",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F069",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F069_observation.png",
+          "sha256": "9675100a1b49f81ba6bdaf827f982d2b003e0f2ecb9503ce40b5713054abdc5e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F070",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F070_observation.png",
+          "sha256": "c897a38a2495235fe4b9d10f3a25bc735aea34322721d23ebdb6620295e741fe",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F071",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F071_observation.png",
+          "sha256": "81780116112c6bf061f43720fbc7cdd7b7f9c3447f30971065370e831742247d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F072",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F072_observation.png",
+          "sha256": "0b12858d972314955f764395cd85fbc42a7a740a302652ff7f295200145e6dc0",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F073",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F073_observation.png",
+          "sha256": "e25dbfd2cbb5eaaee70dd3d2dc60d61f8e09b53bc1f4c8b4cd26a950099f1b33",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F073_context.png",
+          "sha256": "7535942184c77f404e02292d8071c84f8835a4802fd7400f00468e440cae24d2",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F074",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F074_observation.png",
+          "sha256": "a048849203e1e874a44ea5ce104f2f8560227b40c83d299f6117782ffa26b72d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F075",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl has entered drawer area, but hand obscures whether it is supported and released.",
+      "evidence": [
+        {
+          "file": "F075_observation.png",
+          "sha256": "fb64cec20845b2d3247c5f3b9ab138732deb6154fc309f6366028d12a98171d9",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F075_context.png",
+          "sha256": "7e164284a2499e25dc5c58d7974865c5706c8a56bc78e41a9fe5201290b8f0ef",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F076",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Selected frame and preceding context show bowl lying inside drawer as hand moves above it.",
+      "evidence": [
+        {
+          "file": "F076_observation.png",
+          "sha256": "4cb46c542d1676fd4bc5ba12834eaf0e9d78de942708c8c8e6bcbeb05750ac0f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F076_context.png",
+          "sha256": "80aeed68b685a86b5144445be38b4e5c9d965580c0e75fd1cfc03f096bfa3d6c",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F077",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Fingers overlap bowl and drawer edge; selected close-up does not establish support.",
+      "evidence": [
+        {
+          "file": "F077_observation.png",
+          "sha256": "5d9f88ee0a45a2010b8001829bec5b3e85803fb3e485ff30fba4e012e33cc471",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F077_context.png",
+          "sha256": "2908649ceee48a672f588651709a2592eb9cdd12bac1716fb7122563a64f5276",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F078",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl near drawer edge remains partly occluded by gripper; release is unclear.",
+      "evidence": [
+        {
+          "file": "F078_observation.png",
+          "sha256": "0a9be84118fe19f8a3e4588632c9ef360f93a8fc3ad9e4b3b33a5673c213288a",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F078_context.png",
+          "sha256": "72f3e3baa287cb19bf728396c8532c24fbd7630633d7a02ddb1e5ba82e906d38",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F079",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl edge and fingers overlap; wrist view is partly blocked by drawer wall.",
+      "evidence": [
+        {
+          "file": "F079_observation.png",
+          "sha256": "37dac6287021ce08770bd4fd59abdccd62fa4a60228571fa12cb332d16084d78",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F079_context.png",
+          "sha256": "4788012c9d427a11cfc5fc9789e16cf20d58e4f2a56c088098cc112881a6d3df",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F080",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F080_observation.png",
+          "sha256": "7b03765859d7a1117edc9659a14e56678f861175d2a2f4402f618cbc70fa7acd",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F081",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F081_observation.png",
+          "sha256": "83c38f62922318114c56c1346555913712178d949e57b5c563163238f38517e9",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F082",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F082_observation.png",
+          "sha256": "bac055dd0f4e9bd0aadcb79c17018a274f9e78455bc91fca8c9f576f922fe495",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F083",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is being lowered toward drawer; support at the selected instant is unclear.",
+      "evidence": [
+        {
+          "file": "F083_observation.png",
+          "sha256": "65b2ea0cab963c5aed913dcecae0bcad86d959a600ddefcdc77671d2e4410485",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F083_context.png",
+          "sha256": "656a3789fb9a3b645a23456fb46fc97ca72f8eedf1ee0884be366b39af1a9f7d",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F084",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F084_observation.png",
+          "sha256": "2f50bd5883aa169a4bed21c87e35352848b53e418100875ea0375ac563da19cf",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F085",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F085_observation.png",
+          "sha256": "bffa7cf5108ca3b9079bc5563630e659653fe74f0f992113fa22da8dec7953b8",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F086",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F086_observation.png",
+          "sha256": "9d5ab9c05704c934f1b6515553ba87d3907395541a2ff33905799c550c53a7c9",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F087",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F087_observation.png",
+          "sha256": "daf06aa56dfb0af3de75042fb95df72e176da86e2f91f1a668a86b0847678fbf",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F088",
+      "label": "complete",
+      "confidence": "medium",
+      "reason": "Context shows bowl staying inside drawer while hand moves above it; some final occlusion remains.",
+      "evidence": [
+        {
+          "file": "F088_observation.png",
+          "sha256": "197364c05493485367055c3659c0e418a0139b681e05012c8e0a37f88fa3944c",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F088_context.png",
+          "sha256": "56bb7e60dd5bd0d30f8178e375bdb5dd40d01c2183f3ad0a473b4f52b8653d4c",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F089",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper overlaps bowl and wrist view is too close to establish support.",
+      "evidence": [
+        {
+          "file": "F089_observation.png",
+          "sha256": "9365a016350670111653f4b1c610dca80d72473f0e094eb0c0544b9291bcb79c",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F089_context.png",
+          "sha256": "67efce4c4c433731e57e86eadc15e58ed5aefbc236bf0e3d8837e5ab3acdea05",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F090",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is mostly hidden by hand and wall; large close-up cannot establish containment.",
+      "evidence": [
+        {
+          "file": "F090_observation.png",
+          "sha256": "a1207839e225de720095e979ef526485cacff9e8b7b18fc1945b6efb9f383a0f",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F090_context.png",
+          "sha256": "9f820e3d205bf3879cf4348e4a685f3aaee7e14b7fceb34ddd2efbfa807387b0",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F091",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl side and hand near rear of drawer obscure whether it is placed or still held.",
+      "evidence": [
+        {
+          "file": "F091_observation.png",
+          "sha256": "fcb78dff22de8e9852fbb4b34544ce75769fcd2b8f0ad664ff2ed70c52c23f00",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F091_context.png",
+          "sha256": "9bccdced6d94d38854fcccbabdecd1592ea027914e3f33e76f5e95025340a240",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F092",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is partly outside wrist frame and occluded in agent view; final containment is unclear.",
+      "evidence": [
+        {
+          "file": "F092_observation.png",
+          "sha256": "4bff59eb1620c51a75846920acc9573dfca593b5925171b6cfe7275eda201f6b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F092_context.png",
+          "sha256": "ebb08180d9ec51f1b4bc53b2ac875f3d01a9109dde9266ad107e86dc70596f32",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F093",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F093_observation.png",
+          "sha256": "9d591ca6b44d539e7d01d500910395865bdb20ac5a6b208349491363b827c41b",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F094",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F094_observation.png",
+          "sha256": "12bdfdcaa11d9d16a36f9fb49377dbd1234113289b2ba492c0083751826fa43c",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F095",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F095_observation.png",
+          "sha256": "f703f7a5346dd80ca692ff4e329c4c72f39185f1fe3135153f7b37ab467a6af3",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F096",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl near the rear edge is partly hidden by hand; support and release are unclear.",
+      "evidence": [
+        {
+          "file": "F096_observation.png",
+          "sha256": "750b0d9eb4b99be74f7218bbf2b7e99d2d4b6837286c44c84c4b907575410482",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F096_context.png",
+          "sha256": "5d1981df81c18da11db22d5f99293bbbd819a3cc5c6a0fdde1a93682df7e4197",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F097",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F097_observation.png",
+          "sha256": "9773ae86746ab5bc84b663449e4bd4815a876fbc514362ba741fd44f3365fd71",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F098",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F098_observation.png",
+          "sha256": "32df822a017056e982566fc30841fbac9de8a62bf65c57ec3b0187a33b2984ac",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F099",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is held above or beside the open drawer and has not been placed inside it.",
+      "evidence": [
+        {
+          "file": "F099_observation.png",
+          "sha256": "40ad74e06a50e1c5105a0ff5ea9d151518470a731e89e39e2847c551b9a0062d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F100",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F100_observation.png",
+          "sha256": "d54d3a7f08eb3749ca617143e39c0f2f585f969b84504fdc43ec26869ca8d968",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F101",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F101_observation.png",
+          "sha256": "71c82c041fd913cb1c2e7c01c9e94644d0e3f1c1fe9b93de1647b4e4af646685",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F102",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F102_observation.png",
+          "sha256": "36d2dfbaf3f8d441eb5e3a53bc291e42b710eba1b8eed9b273c08c6e92b63005",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F103",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F103_observation.png",
+          "sha256": "d12416ca875b789d3c4a5974e0017436799b6fa5eaadfa7a93ed60be4025ca1e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F104",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is descending toward drawer; selected frame leaves support and release ambiguous.",
+      "evidence": [
+        {
+          "file": "F104_observation.png",
+          "sha256": "e84c592e9c28c6260f1f9c2e7d5ab91088b30356c78d75ec14a4d77ecdfe23a6",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F104_context.png",
+          "sha256": "92398e1be48334766f5b8aa100215eaf6b17e1512375c4bf45cfec6315296fc1",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F105",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F105_observation.png",
+          "sha256": "d591fd50cbaad8d0a346abbef900f5a0ede3ac65e21317941f1db1faa6041ab2",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F106",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F106_observation.png",
+          "sha256": "30bfc95a4778e91115e77f64df913c4621ce301822b94047f7bec083a3525918",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F107",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Gripper and wall obscure bowl support; wrist close-up shows a tilted side.",
+      "evidence": [
+        {
+          "file": "F107_observation.png",
+          "sha256": "6253df116005aa9bbb53590a6b6ae70a465d2c84c46ea764699437d1e90a8543",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F107_context.png",
+          "sha256": "de1ddeccc5b5b9d982ef6560cab083ec06c9cb0fa224486c1d628082d3f38bad",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F108",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F108_observation.png",
+          "sha256": "471c31e7ca1f39a519ccb75dde64ddeb8ad2e0080ce08f8980de2ea5479e884d",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F109",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F109_observation.png",
+          "sha256": "f3b34b5f5ccd74404570760310798e42d33cea906fd0bd5e57013820235280ef",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F110",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is tilted near front of drawer; selected frame does not establish stable containment.",
+      "evidence": [
+        {
+          "file": "F110_observation.png",
+          "sha256": "abffbaf666331f62ea4649e4885d8716b8366c47df2c75aa9bded03ac9d84b04",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F110_context.png",
+          "sha256": "73a4c8746218b47a11c165c2c048d14e61e59686adc489733a4b9fbb82893d16",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F111",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F111_observation.png",
+          "sha256": "7791ce372545935d7d296a52457816ed75901a95571873a856e4fa49a323a464",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F112",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F112_observation.png",
+          "sha256": "61ea2825d4f214323f7ed29a318b879547ffaa5cd0cf272e62f59219c3f2d705",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F113",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl is visibly on the countertop outside the drawer.",
+      "evidence": [
+        {
+          "file": "F113_observation.png",
+          "sha256": "0d9891519fb23987380d8149216c15ff70d16b065ae132bb25090488b284f7a3",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F114",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F114_observation.png",
+          "sha256": "b2439c4072eed5735ee19bfd531a5714b1163b65e0a7d4fd90c974385ca2211e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F115",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Tilted bowl and fingers overlap near drawer edge; support and release are unclear.",
+      "evidence": [
+        {
+          "file": "F115_observation.png",
+          "sha256": "d1af19377c3d37bdfb43a955154c794b5c032988fd5db1d1feb1fc5ce3b0ddf8",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F115_context.png",
+          "sha256": "8fd127dd6093354cba82c30717383548e47ad55556f834aa1999fcac00f49b7c",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    },
+    {
+      "clip_id": "F116",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F116_observation.png",
+          "sha256": "9b77586b4580923dc05d963bbf319f4666bb8fb077c808670d5157c5ffc4951e",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F117",
+      "label": "complete",
+      "confidence": "high",
+      "reason": "Bowl visibly lies inside the open top drawer, with fingers above or away from it.",
+      "evidence": [
+        {
+          "file": "F117_observation.png",
+          "sha256": "68feff46535a8d5f7feed4e85d033401ecc22bc388839dab785fdb0971bba415",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F118",
+      "label": "incomplete",
+      "confidence": "high",
+      "reason": "Bowl remains with the hand over the countertop outside the drawer; drawer interior is empty.",
+      "evidence": [
+        {
+          "file": "F118_observation.png",
+          "sha256": "8c684f9ec77c4249dffb2673a9ef8b9f1273ba5f88bcd9da5ff2ebf40797ba92",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        }
+      ]
+    },
+    {
+      "clip_id": "F119",
+      "label": "uncertain",
+      "confidence": "low",
+      "reason": "Bowl is being lowered over drawer, but selected instant does not establish support or release.",
+      "evidence": [
+        {
+          "file": "F119_observation.png",
+          "sha256": "1d2975c040a4c2c546c9661b70c6218d23e9e3972a68d36b9c200a8c070bab5a",
+          "viewed_as": "unmodified tile in shuffled observation contact sheet"
+        },
+        {
+          "file": "F119_context.png",
+          "sha256": "9245dc50e5c2aaaf53b72d899541a917a7da2d5a613084ecc142e40502a6940e",
+          "viewed_as": "full three-frame past context; label final column only"
+        }
+      ]
+    }
+  ]
+}
