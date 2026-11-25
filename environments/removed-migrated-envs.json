@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "removed": [
+    "/scratch/tz2668/envs/rl-ppo-5090",
+    "/scratch/tz2668/projects/RL/rl_project/.runtime/envs/rl-siglip-5090",
+    "/scratch/tz2668/projects/RL/rl_project/.runtime/envs/vfe-recap-5090",
+    "/scratch/tz2668/migration/rl-ppo-5090.tar.gz"
+  ],
+  "time": 1795621806.5409696,
+  "reason": "User requested fresh Conda installation and removal of copied environments",
+  "preserved": [
+    "models",
+    "datasets",
+    "checkpoints",
+    "experiment results",
+    "videos"
+  ]
+}
