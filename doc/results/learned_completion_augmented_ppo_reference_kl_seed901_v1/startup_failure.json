@@ -1,0 +1,15 @@
+{
+  "complete": false,
+  "stages": [
+    {
+      "stage": "train",
+      "returncode": 1,
+      "seconds": 8.229946374893188
+    }
+  ],
+  "started_at": 1795593111.565154,
+  "output": "/home/lewis/projects/RL/rl_project/outputs/learned_completion_augmented_ppo_reference_kl_seed901_v1",
+  "current_stage": "train",
+  "failed": true,
+  "finished_at": 1795593119.795254
+}

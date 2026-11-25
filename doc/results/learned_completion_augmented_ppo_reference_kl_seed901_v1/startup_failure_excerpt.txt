@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/lewis/projects/RL/rl_project/scripts/run_learned_progress_pilot.py", line 232, in <module>
+    if args.stage=='train':train(args.output,args.smoke,args.detach_critic,args.completion_checkpoint,args.bc_reference_coefficient)
+  File "/home/lewis/projects/RL/rl_project/scripts/run_learned_progress_pilot.py", line 131, in train
+    shaped=wrapper(raw,client)
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/learned_progress_env.py", line 105, in __init__
+    self.encoder=SharedRLVision();self.client=client
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/shared_rl_vision.py", line 9, in __init__
+    self.encoder = make_encoder()
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/frozen_bc_inputs.py", line 81, in make_encoder
+    return load_encoder(read(VISION_CONFIG))
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/siglip_resolution_train.py", line 105, in load_encoder
+    encoder=Native224Siglip(ROOT,ROOT/spec['asset_manifest'],spec['precision'],spec['fixed_image_batch'])
+  File "/home/lewis/projects/RL/rl_project/src/rl_project/siglip_features.py", line 39, in __init__
+    self.model.requires_grad_(False).eval().to('cuda',dtype=self.dtype)
+  File "/home/lewis/projects/RL/rl_project/.runtime/envs/rl-siglip-5090/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3698, in to
+    return super().to(*args, **kwargs)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1355, in to
+    return self._apply(convert)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 915, in _apply
+    module._apply(fn)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 915, in _apply
+    module._apply(fn)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 915, in _apply
+    module._apply(fn)
+  [Previous line repeated 3 more times]
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 942, in _apply
+    param_applied = fn(param)
+  File "/home/lewis/miniconda3/envs/rl-ppo-5090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1341, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 31.36 GiB of which 13.81 MiB is free. Process 730235 has 29.27 GiB memory in use. Including non-PyTorch memory, this process has 540.00 MiB memory in use. Of the allocated memory 38.35 MiB is allocated by PyTorch, and 3.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

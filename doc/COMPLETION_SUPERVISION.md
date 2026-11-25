@@ -117,3 +117,8 @@ KL=0.1完成20,480步/55次更新，曾成功60%、终点50%，仍低于BC70%；
 ## 206样本完成度头结果与固定PPO消融
 
 同主头配方，旧36验证准确率58.3%→75%、AUC0.831→0.903；新36验证83.3%→91.7%、AUC0.920→0.972，仍有错误且是自适应验证。原106拟合逐位复现，旧PPO默认短路径也逐位等价，新头360评分/终点/冻结性检查通过。下一轮从官方BC重新开始20,480步、KL=0.1，仅换新完成度头；报告真实成功和同新头BC配对评分，不能跨头比较C数值。详见[评分头结果](results/completion_candidate_head_v1/REPORT.md)与[PPO预注册](results/learned_completion_augmented_ppo_reference_kl_seed901_v1/REPORT.md)。
+
+
+## 新奖励PPO的资源等待
+
+首次正式启动在SigLIP加载阶段OOM，未开始环境采样/策略更新。5090另一个用户的sglang服务占约29.3GiB；保持原4env协议等待空闲显存，30分钟检查，已向用户说明。失败目录learned_completion_augmented_ppo_reference_kl_seed901_v1保留，后续成功重试使用v2，不把启动失败当作研究成功率结果。评分头/data结果已发布。
