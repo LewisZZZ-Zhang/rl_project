@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "engineering_only": false,
+  "episodes": 60,
+  "oracle_labels_collected": false,
+  "policy_gradient_updates": 0,
+  "action_steps": 15000,
+  "protocol_sha256": "75ac4b2b1cfb51858f661307df37c68e347f8be8db94e4cbe3e6fe4c5ef81bb1",
+  "public_items_sha256": "c01e9003f8892e6cce76eb217211e6c5584ce0414dff388cf0117ac2010aa40e",
+  "private_mapping_sha256": "2fc1f5231273c182f84c0657356b0913571508305dcb7712707c4b73b253ab57",
+  "private_records_sha256": "7cfa8a07ae06f900900bf4ba9abbd2f2dab082be62c838af8f8309e9614fb1b1",
+  "contact_sheets": [
+    "endpoints_00.png",
+    "endpoints_01.png",
+    "endpoints_02.png",
+    "endpoints_03.png",
+    "endpoints_04.png",
+    "endpoints_05.png",
+    "endpoints_06.png",
+    "endpoints_07.png",
+    "endpoints_08.png",
+    "endpoints_09.png"
+  ],
+  "finished_at": 1795550313.9361377
+}

@@ -1,0 +1,138 @@
+{
+  "complete": true,
+  "label_sha256": "66bc7ff0e1bf292a4774ea3de97e47b8e220d50cfd1d9fa600803bd3a837e1d8",
+  "label_split_counts": {
+    "train": {
+      "uncertain": 18,
+      "complete": 28,
+      "incomplete": 2
+    },
+    "validation": {
+      "complete": 5,
+      "uncertain": 2,
+      "incomplete": 5
+    }
+  },
+  "episodes": [
+    {
+      "clip_id": "C015",
+      "initial_state_id": 24,
+      "weak_label": "complete",
+      "native_end_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C009",
+      "initial_state_id": 24,
+      "weak_label": "complete",
+      "native_end_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C008",
+      "initial_state_id": 25,
+      "weak_label": "uncertain",
+      "native_end_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C010",
+      "initial_state_id": 25,
+      "weak_label": "complete",
+      "native_end_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C034",
+      "initial_state_id": 26,
+      "weak_label": "incomplete",
+      "native_end_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C007",
+      "initial_state_id": 26,
+      "weak_label": "incomplete",
+      "native_end_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C003",
+      "initial_state_id": 27,
+      "weak_label": "incomplete",
+      "native_end_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C030",
+      "initial_state_id": 27,
+      "weak_label": "incomplete",
+      "native_end_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C050",
+      "initial_state_id": 28,
+      "weak_label": "uncertain",
+      "native_end_success_eval_only": true,
+      "correct": null,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C020",
+      "initial_state_id": 28,
+      "weak_label": "complete",
+      "native_end_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C054",
+      "initial_state_id": 29,
+      "weak_label": "incomplete",
+      "native_end_success_eval_only": false,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    },
+    {
+      "clip_id": "C024",
+      "initial_state_id": 29,
+      "weak_label": "complete",
+      "native_end_success_eval_only": true,
+      "correct": true,
+      "state_replay_bitwise_equal": true,
+      "endpoint_image_bitwise_equal": true
+    }
+  ],
+  "labeled_coverage": 0.8333333333333334,
+  "conditional_accuracy": 1.0,
+  "confusion_true_pred": {
+    "False/False": 5,
+    "False/True": 0,
+    "True/False": 0,
+    "True/True": 5
+  },
+  "uncertain_native_success": 2,
+  "caveat": "12 correlated episodes from six initial states; selective coverage, not a general reward validation",
+  "labels_unchanged": true,
+  "finished_at": 1795570269.143602
+}

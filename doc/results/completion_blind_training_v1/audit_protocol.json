@@ -1,0 +1,31 @@
+{
+  "label_sha256": "66bc7ff0e1bf292a4774ea3de97e47b8e220d50cfd1d9fa600803bd3a837e1d8",
+  "source_sha256": "0246bcf19fdecd4119e588bff7a6a695833cae6097928eab89412c19eee9291f",
+  "annotation_freeze_git": "0b055b79",
+  "purpose": "Evaluate frozen visual weak labels; native outcomes are evaluation-only and never correct training labels",
+  "replay_episodes": 12,
+  "initial_states": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "action_steps": 3000,
+  "reset_settling_steps": 60,
+  "label_split_counts": {
+    "train": {
+      "uncertain": 18,
+      "complete": 28,
+      "incomplete": 2
+    },
+    "validation": {
+      "complete": 5,
+      "uncertain": 2,
+      "incomplete": 5
+    }
+  },
+  "checkpoint_updates": 0,
+  "started_at": 1795570248.0707474
+}

@@ -39,3 +39,9 @@ uncertain不进入二分类拟合，但完整保留并报告比例；若任一�
 outputs/completion_blind_smoke_v1完成2条各8动作：视频均9帧，缓存tokens形状[2,196,768]，原始末帧state与trace严格一致，奖励/终端断言通过；无任务成功标签、无参数更新。
 证据：results/completion_blind_preflight/verification.json。
 正式批次启动并确认一次后，使用sleep1800，期间不轮询或分析；结束后检查结果并继续正常AutoResearch流程。
+
+
+## 采集、盲标与审计结果
+60条已采集并冻结视觉弱标签；训练侧28完成/2未完成/18不确定，验证侧5/5/2。验证明确标签10/10与原生终点判据一致，但仅有6初态、选择性覆盖，不能泛化。
+先执行固定预算线性探针，比较冻结VFE隐藏表示与原进度标量；不修改原VFE，不接入PPO。两个线性头均零初始化、Adam0.01、1000次full-batch30、类别平衡BCE+0.01权重L2、固定阈值0.5，无验证调参。仅2条训练负例的限制必须保留。
+详见results/completion_blind_training_v1/REPORT.md。
