@@ -1,0 +1,61 @@
+"""Independently check completed native PPO artifacts before report publication."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import imageio.v2 as imageio
+import numpy as np
+
+
+def audit(run):
+    """Verify fixed budget, official states, terminal traces and actual video frames."""
+    result = json.loads((run / "result.json").read_text())
+    protocol = json.loads((run / "protocol.json").read_text())
+    final = result["official50"]
+    checks = dict(complete=result["complete"], exact_budget=result["steps"] == protocol["total_timesteps"],
+                  official50=final["completed_episodes"] == 50 and
+                  sorted(e["initial_state_id"] for e in final["episodes"]) == list(range(50)),
+                  trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
+    assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
+    for name, key in (("final_model.zip", "final_model_sha256"),
+                      ("final_normalization.pkl", "final_norm_sha256")):
+        checks["checkpoint_hashes"] &= hashlib.sha256((run / name).read_bytes()).hexdigest() == result[key]
+    videos = 0
+    for path in run.rglob("summary.json"):
+        evaluation = json.loads(path.read_text())
+        assert evaluation["complete"] and len(evaluation["episodes"]) == evaluation["planned_episodes"]
+        assert sum(e["success"] for e in evaluation["episodes"]) == evaluation["successes"]
+        assert evaluation["success_rate"] == evaluation["successes"] / evaluation["completed_episodes"]
+        for episode in evaluation["episodes"]:
+            trace = path.parent / episode["trace"]
+            checks["trace_hashes"] &= hashlib.sha256(trace.read_bytes()).hexdigest() == episode["trace_sha256"]
+            with np.load(trace) as values:
+                checks["native_returns"] &= bool(
+                    episode["return_value"] == float(episode["success"])
+                    and values["success"][-1] == episode["success"]
+                    and not values["success"][:-1].any()
+                    and values["actions"].shape == (episode["steps"], 7)
+                    and values["state"].shape == (episode["steps"] + 1, 8)
+                    and np.isfinite(values["actions"]).all() and np.isfinite(values["state"]).all()
+                    and (episode["success"] or episode["steps"] == protocol["horizon"]))
+            if episode["video"]:
+                with imageio.get_reader(path.parent / episode["video"]) as reader:
+                    checks["video_frames"] &= reader.count_frames() == episode["steps"] + 1
+                videos += 1
+    assert all(checks.values()), checks
+    data = dict(passed=True, checks=checks, verified_videos=videos, engineering_only=False)
+    (run / "artifact_audit.json").write_text(json.dumps(data, indent=2) + "\n")
+    print(json.dumps(data))
+
+
+def main():
+    """Audit only the explicit completed run, without changing its results."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    audit(parser.parse_args().run)
+
+
+if __name__ == "__main__":
+    main()

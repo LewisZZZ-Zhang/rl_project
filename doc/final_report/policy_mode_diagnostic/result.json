@@ -1,0 +1,111 @@
+{
+  "finite_outputs": true,
+  "records": [
+    {
+      "task": "T1",
+      "initial_state_id": 0,
+      "mode": "train_no_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        2.491474151611328e-05,
+        4.00543212890625e-05,
+        0.0,
+        7.939338684082031e-05,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 1.0704128361460619e-08
+    },
+    {
+      "task": "T1",
+      "initial_state_id": 0,
+      "mode": "train_checkpoint_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        2.491474151611328e-05,
+        4.00543212890625e-05,
+        0.0,
+        7.939338684082031e-05,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 1.0704128361460619e-08
+    },
+    {
+      "task": "T1",
+      "initial_state_id": 30,
+      "mode": "train_no_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        9.5367431640625e-06,
+        0.00035953521728515625,
+        0.0,
+        0.00019562244415283203,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 4.0258181899233136e-08
+    },
+    {
+      "task": "T1",
+      "initial_state_id": 30,
+      "mode": "train_checkpoint_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        9.5367431640625e-06,
+        0.00035953521728515625,
+        0.0,
+        0.00019562244415283203,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 4.0258181899233136e-08
+    },
+    {
+      "task": "T2",
+      "initial_state_id": 0,
+      "mode": "train_no_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        3.993511199951172e-06,
+        1.239776611328125e-05,
+        0.0,
+        8.80509614944458e-05,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 9.16691278440851e-09
+    },
+    {
+      "task": "T2",
+      "initial_state_id": 0,
+      "mode": "train_checkpoint_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        3.993511199951172e-06,
+        1.239776611328125e-05,
+        0.0,
+        8.80509614944458e-05,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 9.16691278440851e-09
+    },
+    {
+      "task": "T2",
+      "initial_state_id": 30,
+      "mode": "train_no_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        3.635883331298828e-06,
+        8.392333984375e-05,
+        0.0,
+        0.00012952089309692383,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 2.0138765877142362e-08
+    },
+    {
+      "task": "T2",
+      "initial_state_id": 30,
+      "mode": "train_checkpoint_grad",
+      "value_logp_entropy_mean_std_max_abs_diff": [
+        3.635883331298828e-06,
+        8.392333984375e-05,
+        0.0,
+        0.00012952089309692383,
+        0.0
+      ],
+      "same_weights_gaussian_kl": 2.0138765877142362e-08
+    }
+  ],
+  "deterministic_frozen_features": true,
+  "scope": "Read-only actual final policies on two initial observations each; excludes other possible causes of update instability."
+}

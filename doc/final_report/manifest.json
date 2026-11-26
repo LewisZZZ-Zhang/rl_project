@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "统一多模态PPO工作基准：前三项保留，第四项改为碗放盘子；围绕基准完成报告实验。",
   "updated": "2026-11-27",
-  "status": "D01已完成：关抽屉92% · D02关微波炉准备启动 · F系列未启动",
+  "status": "D01关抽屉92% · D02关微波炉4% · D03开抽屉待启动 · F系列未启动",
   "question": "以同一视觉＋语言＋8维本体PPO为基准，研究任务难度、PPO超参数和模块贡献。",
   "plan": "doc/final_report/PLAN.md",
   "sources": [
@@ -212,6 +212,10 @@
   ],
   "deliverables": [
     {
+      "title": "D02结果：关微波炉2/50（4%）与学习曲线",
+      "path": "doc/results/report_development_t2_shhpc_seed1199_v1/REPORT.md"
+    },
+    {
       "title": "D01结果：关抽屉46/50（92%）与学习曲线",
       "path": "doc/results/report_development_t1_shhpc_seed1199_v1/REPORT.md"
     },
@@ -264,7 +268,7 @@
       "任务顺序：关抽屉→关微波炉→开抽屉→碗放盘子；抽屉内放碗移为后续扩展。",
       "登记初始化、预算和核心任务，再开展F01/F02及围绕该基准的消融。"
     ],
-    "note": "统一shhpc RTX3080 Ti执行。D01：随机初始化、原生奖励、51,200步，官方50成功46/50=92%，训练留出10初态9/10；单个开发seed，不计入F系列。batch256实测显存足够，62个视频已核验。接下来D02保持架构与超参数，仅改为关微波炉；D03/D04随后诊断，四任务共享权重为独立附加计划。KL与clip fraction偏高，后续学习率对照重点检查更新稳定性。",
+    "note": "统一shhpc RTX3080 Ti执行；同一多模态架构、原生奖励、随机初始化、每任务51,200步。D01关抽屉46/50=92%；D02关微波炉2/50=4%，留出子集分别9/10与0/10。均为单个开发seed，不计入F系列。D02开发集40,960步4/10后回落，KL/clip fraction偏高；保留固定最终成绩，检查执行一致性，之后学习率对照分析稳定性。D03开抽屉和D04碗放盘子继续同协议诊断，联合权重实验另行登记。",
     "title": "当前阶段：围绕最终报告工作基准推进"
   },
   "tasks": [
@@ -284,7 +288,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "D02待启动"
+      "status": "D02完成：2/50=4%（单个开发seed）"
     },
     {
       "id": "T3",
@@ -293,7 +297,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "新基准未运行"
+      "status": "D03待启动"
     },
     {
       "id": "T4",
@@ -328,6 +332,16 @@
     {
       "id": "D02",
       "task": "T2 · 关微波炉",
+      "status": "已完成",
+      "steps": 51200,
+      "success_rate": 0.04,
+      "evaluation": "2/50；训练留出子集0/10",
+      "report": "doc/results/report_development_t2_shhpc_seed1199_v1/REPORT.md",
+      "archive": "report_development_t2_shhpc_seed1199_v1"
+    },
+    {
+      "id": "D03",
+      "task": "T3 · 开抽屉",
       "status": "待启动",
       "steps": 51200,
       "success_rate": null,
