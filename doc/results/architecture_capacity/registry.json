@@ -24,10 +24,11 @@
     {
       "number": 30,
       "label": "VFE奖励 PPO · Actor/Critic扩大至256",
-      "status": "planned",
+      "status": "running",
       "targets": [
         29
-      ]
+      ],
+      "status_label": "初始化完成 · 工程检查／评估队列已启动"
     },
     {
       "number": 31,
