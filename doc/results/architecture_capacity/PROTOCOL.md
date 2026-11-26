@@ -6,7 +6,7 @@
 |---|---|---|---|
 | M28 | 官方成功终止，冻结SigLIP＋手工奖励PPO，MLP64×64 | M29 | 已完成：22/50 |
 | M29 | 与M28相同，改用冻结VFE进度奖励 | M28 | 已完成：46/50 |
-| M30 | 保持M29的池化视觉和VFE奖励，Actor/Critic均扩大到256×256 | M29 | 初始化完成，工程验证／评估队列已启动 |
+| M30 | 保持M29的池化视觉和VFE奖励，Actor/Critic均扩大到256×256 | M29 | 已完成：BC49/50，PPO13/50 |
 | M31 | 保持256×256输出头，改为完整视觉token＋state token＋Transformer融合 | M30；M29为次级参照 | 计划；尚未训练 |
 
 M28/M29来源：`doc/results/reward_function_ablation_official50/results.json`，原始目录`outputs/reward_ablation_official50_shhpc_seed901_v1`。不可用M18、M24等不同初始化/终止/评估协议的历史成绩替代直接对照。

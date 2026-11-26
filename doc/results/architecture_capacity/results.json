@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "method": 30,
+  "control": 29,
+  "seed": 901,
+  "groups": {
+    "baseline_bc": {
+      "successes": 45,
+      "episodes": 50,
+      "success_rate": 0.9,
+      "source": "outputs/architecture_capacity_shhpc_seed901_v1/baseline_bc/evaluation_official50/summary.json"
+    },
+    "capacity_bc": {
+      "successes": 49,
+      "episodes": 50,
+      "success_rate": 0.98,
+      "source": "outputs/architecture_capacity_shhpc_seed901_v1/capacity_bc/evaluation_official50/summary.json"
+    },
+    "capacity_ppo": {
+      "successes": 13,
+      "episodes": 50,
+      "success_rate": 0.26,
+      "source": "outputs/architecture_capacity_shhpc_seed901_v1/ppo/evaluation_official50/summary.json"
+    },
+    "baseline_ppo": {
+      "successes": 46,
+      "episodes": 50,
+      "success_rate": 0.92,
+      "source": "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/evaluation_official50/summary.json"
+    }
+  },
+  "scope": "same data and BC/PPO budgets; fresh BC initializations differ; official50 includes training states",
+  "ppo_improvement": -0.72,
+  "control_ppo_improvement": 0.020000000000000018
+}

@@ -1,5 +1,5 @@
 {
-  "scope": "官方成功即终止；同一放碗任务；seed901；每最终模型50回合，含训练初态。M30/M31尚无最终结果。",
+  "scope": "官方成功即终止；同一放碗任务；seed901；每模型50回合，含训练初态。M30已完成，M31准备工程检查。",
   "results": "doc/results/reward_function_ablation_official50/results.json",
   "protocol": "doc/results/architecture_capacity/PROTOCOL.md",
   "methods": [
@@ -24,11 +24,12 @@
     {
       "number": 30,
       "label": "VFE奖励 PPO · Actor/Critic扩大至256",
-      "status": "running",
+      "status": "complete",
       "targets": [
         29
       ],
-      "status_label": "初始化完成 · 工程检查／评估队列已启动"
+      "results": "doc/results/architecture_capacity/results.json",
+      "group": "capacity_ppo"
     },
     {
       "number": 31,
