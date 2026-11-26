@@ -234,16 +234,20 @@
     {
       "title": "LIBERO 40条指令：token长度实测",
       "path": "doc/final_report/libero40_language_lengths/REPORT.md"
+    },
+    {
+      "title": "多模态PPO架构搭建记录",
+      "path": "doc/final_report/MULTIMODAL_ARCHITECTURE_BUILD.md"
     }
   ],
   "selection": {
     "status": "尚未冻结",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "使用逐位置语言特征，按视觉→状态→语言接入M31；修正状态读出索引与Attention/padding mask。",
+      "验证完整语言序列、padding mask与最后状态读出，确认Actor/Critic联合梯度及冻结SigLIP，记录可复现架构。",
       "验证LIBERO原生奖励、Critic/GAE和完整训练评估路径，不调用VFE。",
       "完成模型选型，再登记四任务共享策略训练及F系列正式实验。"
     ],
-    "note": "最新拼接设计：392个视觉token → 1个状态token → L个语言token（LIBERO40最长21，含EOS）。读取状态索引392，正确屏蔽padding；暂沿用M31的256宽度头。只做计划，尚未实现或冻结。"
+    "note": "已搭建候选：392视觉token → 21语言位置 → 1状态token，读取索引413，2层256宽融合Transformer和两个256×256 MLP。Actor/Critic均更新融合层，可训练2.324623M。CPU/GPU真实权重工程验证已通过；未启动训练实验，未冻结最终主模型。"
   }
 }

@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "experiment_started": false,
+  "environment_steps": 0,
+  "optimizer_steps": 0,
+  "sequence_shape": [
+    414,
+    256
+  ],
+  "state_index": 413,
+  "actor_mean_shape": [
+    2,
+    7
+  ],
+  "critic_shape": [
+    2,
+    1
+  ],
+  "parameters": {
+    "modules": {
+      "visual_projection": 196864,
+      "language_projection": 196864,
+      "state_projection": 34176,
+      "embeddings": 51456,
+      "transformer": 1579520,
+      "final_norm": 512,
+      "actor": 133390,
+      "critic": 131841
+    },
+    "trainable": 2324623,
+    "trainable_M": 2.324623
+  },
+  "gradients": {
+    "actor_reaches_fusion_attention_and_all_projections": true,
+    "critic_reaches_fusion_attention_and_all_projections": true
+  },
+  "padding_invariant": true,
+  "modality_feature_max_deltas": {
+    "agentview": 1.1614903211593628,
+    "wrist": 1.2724382877349854,
+    "language": 0.376353919506073,
+    "state": 4.055753707885742
+  },
+  "checkpoint_roundtrip_exact": true,
+  "versions": {
+    "python": "3.10.22",
+    "torch": "2.7.1+cu128",
+    "stable_baselines3": "2.4.1"
+  },
+  "encoder": {
+    "passed": true,
+    "input_images": "synthetic native224 RGB, not LIBERO rollout",
+    "pretrained_weights_loaded": true,
+    "frozen_parameters": 203155968,
+    "frozen_parameters_M": 203.155968,
+    "device": "cuda",
+    "precision": "bfloat16",
+    "instructions_checked": 40,
+    "token_lengths": {
+      "min": 5,
+      "max": 21
+    },
+    "repeat_encoding_exact": true,
+    "encoders_have_no_gradients": true
+  },
+  "source_sha256": {
+    "src/rl_project/multimodal_policy.py": "80199dd12be8f6a6e35ce6371587f0ab74a544026e95554e92ec08f1e04d111d",
+    "src/rl_project/multimodal_encoder.py": "1c4c07663f723dbab602443756bb97a6e587e84e61c927fd28bf324dddf97a9f",
+    "scripts/check_multimodal_architecture.py": "2e071035ebb126fdc064741257c007b9635edb800980fb2e198a240309fc58dc"
+  },
+  "base_git_commit": "b87981c98648dc3abba54cd64c7621fd39526046"
+}

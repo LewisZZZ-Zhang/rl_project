@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "experiment_started": false,
+  "environment_steps": 0,
+  "optimizer_steps": 0,
+  "sequence_shape": [
+    414,
+    256
+  ],
+  "state_index": 413,
+  "actor_mean_shape": [
+    2,
+    7
+  ],
+  "critic_shape": [
+    2,
+    1
+  ],
+  "parameters": {
+    "modules": {
+      "visual_projection": 196864,
+      "language_projection": 196864,
+      "state_projection": 34176,
+      "embeddings": 51456,
+      "transformer": 1579520,
+      "final_norm": 512,
+      "actor": 133390,
+      "critic": 131841
+    },
+    "trainable": 2324623,
+    "trainable_M": 2.324623
+  },
+  "gradients": {
+    "actor_reaches_fusion_attention_and_all_projections": true,
+    "critic_reaches_fusion_attention_and_all_projections": true
+  },
+  "padding_invariant": true,
+  "modality_feature_max_deltas": {
+    "agentview": 1.161439299583435,
+    "wrist": 1.2723431587219238,
+    "language": 0.37636733055114746,
+    "state": 4.0553436279296875
+  },
+  "checkpoint_roundtrip_exact": true,
+  "versions": {
+    "python": "3.10.22",
+    "torch": "2.5.1+cpu",
+    "stable_baselines3": "2.4.1"
+  },
+  "encoder": {
+    "checked": false
+  },
+  "source_sha256": {
+    "src/rl_project/multimodal_policy.py": "80199dd12be8f6a6e35ce6371587f0ab74a544026e95554e92ec08f1e04d111d",
+    "src/rl_project/multimodal_encoder.py": "1c4c07663f723dbab602443756bb97a6e587e84e61c927fd28bf324dddf97a9f",
+    "scripts/check_multimodal_architecture.py": "2e071035ebb126fdc064741257c007b9635edb800980fb2e198a240309fc58dc"
+  },
+  "base_git_commit": "577c8c4f8f92e66619113b728408102fc100eb54"
+}
