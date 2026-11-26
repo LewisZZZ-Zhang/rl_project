@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "统一多模态PPO工作基准：前三项保留，第四项改为碗放盘子；围绕基准完成报告实验。",
   "updated": "2026-11-27",
-  "status": "D01关抽屉92% · D02关微波炉4% · D03开抽屉0% · D04待启动",
+  "status": "四任务开发诊断完成 · F01/F02协议已登记，准备启动",
   "question": "以同一视觉＋语言＋8维本体PPO为基准，研究任务难度、PPO超参数和模块贡献。",
   "plan": "doc/final_report/PLAN.md",
   "sources": [
@@ -18,7 +18,7 @@
     {
       "title": "两组超参数 × 至少5次训练",
       "detail": "F01/F02，只改变学习率；合计10次正式训练",
-      "status": "等待训练协议登记"
+      "status": "协议已冻结，准备执行10次训练"
     },
     {
       "title": "六张图与mean±std",
@@ -64,28 +64,46 @@
     {
       "id": "F01",
       "priority": "课程核心",
-      "task": "待选定核心任务",
+      "task": "T1 · 关抽屉",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "lr=3e-4",
       "control": "F02",
       "planned_runs": 5,
-      "note": "等待训练协议登记；初始化方式待定，默认原生成功奖励",
+      "note": "协议v1已冻结：随机初始化、51,200步、seed1101–1105、官方50＋留出50，其他设置相同",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "冻结协议",
+          "path": "doc/final_report/FORMAL_PROTOCOL.md"
+        },
+        {
+          "title": "执行清单与配置哈希",
+          "path": "configs/final_report/formal_grid.json"
+        }
+      ]
     },
     {
       "id": "F02",
       "priority": "课程核心",
-      "task": "待选定核心任务",
+      "task": "T1 · 关抽屉",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅lr=3e-5",
       "control": "F01",
       "planned_runs": 5,
-      "note": "围绕固定工作基准实施；与F01配对；不预设哪组更好",
+      "note": "协议v1已冻结：随机初始化、51,200步、seed1101–1105、官方50＋留出50，其他设置相同",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "冻结协议",
+          "path": "doc/final_report/FORMAL_PROTOCOL.md"
+        },
+        {
+          "title": "执行清单与配置哈希",
+          "path": "configs/final_report/formal_grid.json"
+        }
+      ]
     },
     {
       "id": "F03",
@@ -212,6 +230,14 @@
   ],
   "deliverables": [
     {
+      "title": "正式对照协议：两学习率×五seed",
+      "path": "doc/final_report/FORMAL_PROTOCOL.md"
+    },
+    {
+      "title": "D04结果：碗放盘子0/50与完整负结果",
+      "path": "doc/results/report_development_t4_shhpc_seed1199_v1/REPORT.md"
+    },
+    {
       "title": "D03结果：开抽屉0/50与完整负结果",
       "path": "doc/results/report_development_t3_shhpc_seed1199_v1/REPORT.md"
     },
@@ -268,11 +294,11 @@
     "status": "工作基准已确定",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "414×256融合与两个256×256 MLP已接通LIBERO原生奖励；四任务真实环境和PPO更新检查通过。",
-      "任务顺序：关抽屉→关微波炉→开抽屉→碗放盘子；抽屉内放碗移为后续扩展。",
-      "登记初始化、预算和核心任务，再开展F01/F02及围绕该基准的消融。"
+      "四任务真实诊断已完成，保留随机初始化、原生奖励下的成功与失败。",
+      "按冻结协议执行F01/F02配对五seed，报告mean±std和六张课程规定图。",
+      "完成核心对照后开展容量、PPO组件及四任务共享权重等扩展。"
     ],
-    "note": "统一shhpc RTX3080 Ti执行；同一多模态架构、原生奖励、随机初始化、每任务51,200步。D01关抽屉46/50=92%；D02关微波炉2/50=4%；D03开抽屉0/50。均为单个开发seed，不计入F系列。D02存在开发评估回落，更新KL偏高；已测训练/评估分布差异极小，不能解释大幅更新。继续D04入门抓放，再确定核心任务与学习率对照；零成功不等于任务无法解决。联合权重实验另行登记。",
+    "note": "四任务开发诊断（每项单seed1199、51,200步）：关抽屉46/50=92%，关微波炉2/50=4%，开抽屉0/50，碗放盘子0/50。均保存完整负结果与视频，不计入F系列。正式核心选择T1关抽屉：两组学习率3e-4/3e-5，各5个独立seed1101–1105，预算51,200步；原模型、原生奖励、随机初始化，其他设置固定。留出10初态×5次重置和官方50分别报告，不挑中间最好模型。",
     "title": "当前阶段：围绕最终报告工作基准推进"
   },
   "tasks": [
@@ -310,7 +336,7 @@
       "task": "put_the_bowl_on_the_plate",
       "role": "新增入门Pick and Place：抓取、搬运、开放目标放置",
       "scope": "当前四任务",
-      "status": "D04待启动"
+      "status": "D04完成：0/50（单个开发seed）"
     },
     {
       "id": "T5",
@@ -356,11 +382,12 @@
     {
       "id": "D04",
       "task": "T4 · 碗放盘子",
-      "status": "待启动",
+      "status": "已完成",
       "steps": 51200,
-      "success_rate": null,
-      "evaluation": "待最终官方50",
-      "report": "doc/final_report/DEVELOPMENT_RUNS.md"
+      "success_rate": 0.0,
+      "evaluation": "0/50；训练留出子集0/10",
+      "report": "doc/results/report_development_t4_shhpc_seed1199_v1/REPORT.md",
+      "archive": "report_development_t4_shhpc_seed1199_v1"
     }
   ]
 }

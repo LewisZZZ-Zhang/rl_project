@@ -19,6 +19,12 @@ def audit(run):
                   sorted(e["initial_state_id"] for e in final["episodes"]) == list(range(50)),
                   trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
     assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
+    if protocol["phase"] == "formal_five_seed":
+        heldout = result["heldout50"]
+        assert heldout == json.loads((run / "evaluation_heldout50/summary.json").read_text())
+        checks["formal_heldout50"] = heldout["completed_episodes"] == 50 and {
+            (e["initial_state_id"], e["repeat"]) for e in heldout["episodes"]
+        } == {(sid, repeat) for sid in range(40, 50) for repeat in range(5)}
     for name, key in (("final_model.zip", "final_model_sha256"),
                       ("final_normalization.pkl", "final_norm_sha256")):
         checks["checkpoint_hashes"] &= hashlib.sha256((run / name).read_bytes()).hexdigest() == result[key]
@@ -28,6 +34,10 @@ def audit(run):
         assert evaluation["complete"] and len(evaluation["episodes"]) == evaluation["planned_episodes"]
         assert sum(e["success"] for e in evaluation["episodes"]) == evaluation["successes"]
         assert evaluation["success_rate"] == evaluation["successes"] / evaluation["completed_episodes"]
+        assert len({e["trace"] for e in evaluation["episodes"]}) == evaluation["completed_episodes"]
+        if protocol["phase"] == "formal_five_seed" and path.parent.name != "evaluation_official50":
+            assert {(e["initial_state_id"], e["repeat"]) for e in evaluation["episodes"]} == {
+                (sid, repeat) for sid in range(40, 50) for repeat in range(5)}
         for episode in evaluation["episodes"]:
             trace = path.parent / episode["trace"]
             checks["trace_hashes"] &= hashlib.sha256(trace.read_bytes()).hexdigest() == episode["trace_sha256"]

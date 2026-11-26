@@ -60,8 +60,12 @@ def make_environment(task, horizon):
     return Monitor(ReportNativeEnv(task, "train", horizon), info_keywords=("is_success", "initial_state_id"))
 
 
-def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed):
+def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
+             repeat_count=1, scope=None):
     """Evaluate fixed official initial states, stopping at the first native success."""
+    if not ids or len(set(ids)) != len(ids) or repeat_count < 1:
+        raise ValueError("Use distinct initial-state IDs and an explicit positive repeat count")
+    episode_plan = [(repeat, sid) for repeat in range(repeat_count) for sid in ids]
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     numpy_state, python_state = np.random.get_state(), random.getstate()
@@ -70,11 +74,14 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed):
     started = time.time()
     model.policy.set_training_mode(False)
     try:
-        for sid in ids:
-            obs, _ = env.reset(seed=seed + sid, options={"initial_state_id": sid})
+        for repeat, sid in episode_plan:
+            episode_seed = seed + sid + repeat * 50
+            stem = f"state{sid}" if repeat_count == 1 else f"state{sid}_repeat{repeat}"
+            obs, _ = env.reset(seed=episode_seed, options={"initial_state_id": sid})
             actions, states, successes = [], [obs["state"].copy()], [False]
             total_reward = 0.0
-            writer = imageio.get_writer(output / f"state{sid}.mp4", fps=20) if sid in video_ids else None
+            record_video = sid in video_ids and repeat == 0
+            writer = imageio.get_writer(output / f"{stem}.mp4", fps=20) if record_video else None
             try:
                 if writer:
                     writer.append_data(np.concatenate([obs[k].transpose(1, 2, 0) for k in ("agentview", "wrist")], axis=1))
@@ -97,24 +104,26 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed):
                     writer.close()
             assert terminated or (truncated and step == horizon)
             assert total_reward == float(terminated) and not any(successes[:-1])
-            trace = output / f"state{sid}.npz"
+            trace = output / f"{stem}.npz"
             np.savez_compressed(trace, actions=np.stack(actions), state=np.stack(states), success=np.asarray(successes))
             video_frames = None
-            if sid in video_ids:
-                with imageio.get_reader(output / f"state{sid}.mp4") as video:
+            if record_video:
+                with imageio.get_reader(output / f"{stem}.mp4") as video:
                     video_frames = video.count_frames()
                 assert video_frames == step + 1
-            rows.append(dict(initial_state_id=sid, seed=seed + sid, steps=step, success=bool(terminated),
+            rows.append(dict(initial_state_id=sid, repeat=repeat, seed=episode_seed, steps=step, success=bool(terminated),
                              timeout=bool(truncated), return_value=total_reward,
-                             video=f"state{sid}.mp4" if sid in video_ids else None, video_frames=video_frames,
+                             video=f"{stem}.mp4" if record_video else None, video_frames=video_frames,
                              trace=trace.name, trace_sha256=sha(trace)))
-            result = dict(complete=len(rows) == len(ids), task=task, policy_steps=int(model.num_timesteps),
-                          episodes=rows, planned_episodes=len(ids), completed_episodes=len(rows),
+            result = dict(complete=len(rows) == len(episode_plan), task=task, policy_steps=int(model.num_timesteps),
+                          episodes=rows, planned_episodes=len(episode_plan), completed_episodes=len(rows),
                           successes=sum(row["success"] for row in rows),
                           success_rate=float(np.mean([row["success"] for row in rows])),
                           mean_return=float(np.mean([row["return_value"] for row in rows])),
                           elapsed_seconds=time.time() - started, official_success=True,
-                          scope="official50 includes training states" if len(ids) == 50 else "development states; not heldout test")
+                          unique_initial_states=len(ids), repeat_count=repeat_count,
+                          scope=scope or ("official50 includes training states" if len(ids) == 50
+                                           else "development states; not heldout test"))
             write(output / "summary.json", result)
         encoder.assert_frozen()
         return result
@@ -122,6 +131,19 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed):
         env.close()
         np.random.set_state(numpy_state)
         random.setstate(python_state)
+
+
+def evaluation_settings(config):
+    """Keep development and preregistered formal heldout evaluation scopes distinct."""
+    if config["phase"] == "formal_five_seed":
+        required = dict(initial_states=list(range(40, 50)), repeat_count=5, video_ids=[40, 41, 42])
+        if config.get("evaluation") != required:
+            raise ValueError("Formal protocol requires ten heldout states, five resets each")
+        return dict(ids=required["initial_states"], video_ids=required["video_ids"], repeat_count=5,
+                    scope="training-heldout40-49, five resets each; ten unique states, not fifty independent scenes")
+    if config["phase"] != "development_not_course_five_seed":
+        raise ValueError("Unknown experiment phase")
+    return dict(ids=list(range(30, 40)), video_ids=[30, 31, 32])
 
 
 class ReportCallback(BaseCallback):
@@ -133,7 +155,8 @@ class ReportCallback(BaseCallback):
         self.output, self.config, self.norm, self.encoder = Path(output), config, norm, encoder
         self.started = time.time()
         self.retained = set()
-        self.checkpoints = set(config["development_eval_steps"] + [config["total_timesteps"] // 2])
+        self.checkpoints = set(config.get("evaluation_steps", config.get("development_eval_steps", []))
+                               + [config["total_timesteps"] // 2])
 
     def _on_step(self):
         """Log raw monitored returns before SB3 adds timeout bootstrap values."""
@@ -152,7 +175,8 @@ class ReportCallback(BaseCallback):
             self.model.save(folder / "model.zip")
             self.norm.save(folder / "normalization.pkl")
             evaluate(self.model, self.norm, self.encoder, self.config["task"], self.config["horizon"],
-                     folder / "evaluation", list(range(30, 40)), [30, 31, 32], self.config["evaluation_seed"])
+                     folder / "evaluation", seed=self.config["evaluation_seed"],
+                     **evaluation_settings(self.config))
             self.retained.add(step)
 
     def _on_rollout_end(self):
@@ -166,11 +190,12 @@ class ReportCallback(BaseCallback):
 
 
 def train(config, output, device):
-    """Run a fixed-budget, random-initialized standard PPO development experiment."""
+    """Run fixed-budget standard PPO with a registered development or formal scope."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     if config["initialization"] != "random" or config["auxiliary_bc"] or config["reward"] != "libero_native":
         raise ValueError("This runner implements random-initialized native-reward PPO only")
+    eval_settings = evaluation_settings(config)
     torch.set_num_threads(2)
     spec = task_spec(config["task"])
     encoder = make_encoder(device)
@@ -205,7 +230,7 @@ def train(config, output, device):
         norm.save(output / "initial_normalization.pkl")
         write(output / "progress.json", dict(running=True, stage="initial_evaluation", steps=0, pid=os.getpid()))
         evaluate(model, norm, encoder, config["task"], config["horizon"], output / "initial_evaluation",
-                 list(range(30, 40)), [30, 31, 32], config["evaluation_seed"])
+                 seed=config["evaluation_seed"], **eval_settings)
         callback = ReportCallback(output, config, norm, encoder)
         model.learn(config["total_timesteps"], callback=callback)
         assert model.num_timesteps == config["total_timesteps"]
@@ -215,9 +240,14 @@ def train(config, output, device):
         write(output / "progress.json", dict(running=True, stage="final_official50", steps=model.num_timesteps, pid=os.getpid()))
         final = evaluate(model, norm, encoder, config["task"], config["horizon"], output / "evaluation_official50",
                          list(range(50)), list(range(50)), config["evaluation_seed"])
+        heldout = None
+        if config["phase"] == "formal_five_seed":
+            write(output / "progress.json", dict(running=True, stage="final_heldout50", steps=model.num_timesteps, pid=os.getpid()))
+            heldout = evaluate(model, norm, encoder, config["task"], config["horizon"], output / "evaluation_heldout50",
+                               seed=config["evaluation_seed"], **eval_settings)
         write(output / "result.json", dict(complete=True, phase=config["phase"], task=config["task"],
               seed=config["seed"], steps=model.num_timesteps, success_rate=final["success_rate"],
-              official50=final, elapsed_seconds=time.time() - started,
+              official50=final, heldout50=heldout, elapsed_seconds=time.time() - started,
               final_model_sha256=sha(output / "final_model.zip"),
               final_norm_sha256=sha(output / "final_normalization.pkl"),
               heldout_subset_success_rate=float(np.mean([r["success"] for r in final["episodes"] if r["initial_state_id"] >= 40]))))
@@ -238,7 +268,8 @@ def main():
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     rollout = config["n_envs"] * config["ppo"]["n_steps"]
-    if config["total_timesteps"] % rollout or any(step % rollout for step in config["development_eval_steps"]):
+    checkpoints = config.get("evaluation_steps", config.get("development_eval_steps", [])) + [config["total_timesteps"] // 2]
+    if config["total_timesteps"] % rollout or any(step % rollout for step in checkpoints):
         raise ValueError("Budgets and evaluation checkpoints must align to complete PPO rollouts")
     try:
         train(config, args.output, args.device)

@@ -1,0 +1,56 @@
+{
+  "protocol": "F01_F02_native_multimodal_v1",
+  "output_root": "outputs/report_formal_v1",
+  "runs": [
+    {
+      "name": "F01_seed1101",
+      "config": "configs/final_report/f01_seed1101.json",
+      "config_sha256": "31e152a69f50494890fc53b294656b5e7b008134ec966a803dd119f5ee17d710"
+    },
+    {
+      "name": "F02_seed1101",
+      "config": "configs/final_report/f02_seed1101.json",
+      "config_sha256": "4b65e2b2e55c4bf7e6df7b3c7392b45969c41837b8aea1e80b5fba1ba42da1d6"
+    },
+    {
+      "name": "F01_seed1102",
+      "config": "configs/final_report/f01_seed1102.json",
+      "config_sha256": "2ae5f1dd653b28eafc0c8278166bc46262975b5875e7b769c434266f8eac8d75"
+    },
+    {
+      "name": "F02_seed1102",
+      "config": "configs/final_report/f02_seed1102.json",
+      "config_sha256": "8da61b8a11252a0fdd6759dd6f4108f2047fb23cc9798c15ab83da591f82c4f7"
+    },
+    {
+      "name": "F01_seed1103",
+      "config": "configs/final_report/f01_seed1103.json",
+      "config_sha256": "ec3c20ae84a276b104c1b3794920e8a68c05f1aa63b33a88d8034aba9afea18e"
+    },
+    {
+      "name": "F02_seed1103",
+      "config": "configs/final_report/f02_seed1103.json",
+      "config_sha256": "a2860581ecfcb3cc96d7de5cd17d32383469bc3ebb84c66710e8b6519ef35b18"
+    },
+    {
+      "name": "F01_seed1104",
+      "config": "configs/final_report/f01_seed1104.json",
+      "config_sha256": "3c9d3ceb875a2d9bcc0b5bf178c5a307610b0eb630005069e10eba001e684706"
+    },
+    {
+      "name": "F02_seed1104",
+      "config": "configs/final_report/f02_seed1104.json",
+      "config_sha256": "36a6221a4b9a468d35a744ae39afd46c533d3c6a3490fea122594d059527c1f1"
+    },
+    {
+      "name": "F01_seed1105",
+      "config": "configs/final_report/f01_seed1105.json",
+      "config_sha256": "bb5cbac1973a59563a01b1669ca0ef3b8ac766d9daeb0125252dbb4088f269be"
+    },
+    {
+      "name": "F02_seed1105",
+      "config": "configs/final_report/f02_seed1105.json",
+      "config_sha256": "e89050f25c71518b8667a58b3b4acbda9897c82420004be0b3b2452ee13bbc76"
+    }
+  ]
+}

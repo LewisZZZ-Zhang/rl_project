@@ -87,14 +87,25 @@ def main():
         peak = torch.cuda.max_memory_allocated()
         model.policy.optimizer.zero_grad(set_to_none=True)
         del values, logp, entropy, batch
-        evaluation = evaluate(model, norm, encoder, "T1", 8, args.output / "engineering_evaluation", [30, 31], [30, 31], 7000)
+        state_statistics = (norm.obs_rms["state"].count, norm.obs_rms["state"].mean.copy(), norm.obs_rms["state"].var.copy())
+        evaluation = evaluate(model, norm, encoder, "T1", 8, args.output / "engineering_evaluation", [30, 31], [30, 31], 7000,
+                              repeat_count=2, scope="engineering repeated-reset check; no research score")
+        assert evaluation["completed_episodes"] == 4 and evaluation["unique_initial_states"] == 2
+        assert {(r["initial_state_id"], r["repeat"]) for r in evaluation["episodes"]} == {(sid, rep) for sid in [30, 31] for rep in [0, 1]}
+        assert len({r["trace"] for r in evaluation["episodes"]}) == 4
+        assert norm.obs_rms["state"].count == state_statistics[0]
+        assert np.array_equal(norm.obs_rms["state"].mean, state_statistics[1])
+        assert np.array_equal(norm.obs_rms["state"].var, state_statistics[2])
         for row in evaluation["episodes"]:
-            with imageio.get_reader(args.output / "engineering_evaluation" / row["video"]) as video:
-                assert sum(1 for _ in video) == row["steps"] + 1
+            assert (args.output / "engineering_evaluation" / row["trace"]).is_file()
+            if row["video"]:
+                with imageio.get_reader(args.output / "engineering_evaluation" / row["video"]) as video:
+                    assert sum(1 for _ in video) == row["steps"] + 1
         write(args.output / "gate.json", dict(passed=True, engineering_only=True, experiment_success_rate=None,
               tasks=tasks, ppo_engineering_steps=32, ppo_batch_size=256, peak_gpu_allocated_bytes=peak,
               actual_policy_update_verified=True, frozen_encoder_gradients_absent=True,
               official_terminal_bootstrap_path_exercised=True, evaluation_video_frame_counts_verified=True,
+              repeated_initial_states_kept_separate=True, evaluation_normalization_unchanged=True,
               parameters=parameter_counts(model.policy), elapsed_seconds=time.time() - started))
     finally:
         wrapped.close()
