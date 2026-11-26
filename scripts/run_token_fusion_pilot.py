@@ -69,6 +69,11 @@ def fit(out,smoke=False):
             if (step+1)%100==0 or step+1==steps:
                 write(out/'bc_progress.json',dict(step=step+1,loss=total,elapsed_seconds=time.time()-started,
                                                 peak_gpu_bytes=torch.cuda.max_memory_allocated()))
+            if (step+1)%500==0:
+                temporary=out/'bc_resume.tmp'
+                torch.save(dict(step=step+1,policy=model.policy.state_dict(),optimizer=optimizer.state_dict(),
+                                sampling_rng=rng.bit_generator.state,protocol=protocol),temporary)
+                temporary.replace(out/'bc_resume.pt')
         assert value_head_hash(model.policy)==old_value and not model.policy.optimizer.state
         assert model.num_timesteps==0 and model._n_updates==0
         model.save(out/'bc_model.zip');norm.save(out/'bc_vecnormalize.pkl')
