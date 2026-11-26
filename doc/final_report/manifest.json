@@ -212,6 +212,10 @@
   ],
   "deliverables": [
     {
+      "title": "附加计划：四任务共享一份权重",
+      "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+    },
+    {
       "title": "D01开发实验：关抽屉原生奖励PPO",
       "path": "doc/final_report/DEVELOPMENT_RUNS.md"
     },
@@ -256,7 +260,7 @@
       "任务顺序：关抽屉→关微波炉→开抽屉→碗放盘子；抽屉内放碗移为后续扩展。",
       "登记初始化、预算和核心任务，再开展F01/F02及围绕该基准的消融。"
     ],
-    "note": "当前基准：392视觉token → 21语言位置 → 1状态token，2层4头融合Transformer，Actor/Critic均更新融合层，可训练2.324623M。CPU/GPU工程检查已通过，尚无本架构训练或成功率结果。本轮只更新计划。 用户已授权AutoResearch并指定本轮NYUSH145 GPU7；D01开发实验已登记，环境/gate通过后启动，不计入F系列完成数。",
+    "note": "当前基准：392视觉token → 21语言位置 → 1状态token，2层4头融合Transformer，Actor/Critic均更新融合层，可训练2.324623M。CPU/GPU工程检查已通过，尚无本架构训练或成功率结果。本轮只更新计划。 用户已授权AutoResearch并指定本轮NYUSH145 GPU7；D01开发实验已登记，环境/gate通过后启动，不计入F系列完成数。 新增四任务共享一份权重的附加计划，保留单任务对照；联合训练尚未启动。",
     "title": "当前阶段：围绕最终报告工作基准推进"
   },
   "tasks": [
