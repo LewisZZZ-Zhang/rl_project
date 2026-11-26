@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "experiment_success_rate": null,
+  "tasks": {
+    "T1": {
+      "instruction": "close the top drawer of the cabinet",
+      "token_length": 8,
+      "native_reward_checked": true,
+      "nonzero_native_reward_and_immediate_success_verified": true
+    },
+    "T2": {
+      "instruction": "close the microwave",
+      "token_length": 4,
+      "native_reward_checked": true
+    },
+    "T3": {
+      "instruction": "open the top drawer of the cabinet",
+      "token_length": 8,
+      "native_reward_checked": true
+    },
+    "T4": {
+      "instruction": "put the bowl on the plate",
+      "token_length": 7,
+      "native_reward_checked": true
+    }
+  },
+  "ppo_engineering_steps": 32,
+  "ppo_batch_size": 256,
+  "peak_gpu_allocated_bytes": 4027304448,
+  "actual_policy_update_verified": true,
+  "frozen_encoder_gradients_absent": true,
+  "official_terminal_bootstrap_path_exercised": true,
+  "evaluation_video_frame_counts_verified": true,
+  "parameters": {
+    "modules": {
+      "visual_projection": 196864,
+      "language_projection": 196864,
+      "state_projection": 34176,
+      "embeddings": 51456,
+      "transformer": 1579520,
+      "final_norm": 512,
+      "actor": 133390,
+      "critic": 131841
+    },
+    "trainable": 2324623,
+    "trainable_M": 2.324623
+  },
+  "elapsed_seconds": 22.796127557754517
+}

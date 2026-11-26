@@ -44,7 +44,10 @@ def main():
                 env.reset(seed=1199, options={"initial_state_id": 0})
                 # Engineering-only intervention to exercise the nonzero native
                 # reward branch, never used for sampling, training or evaluation.
-                env.native.sim.data.set_joint_qpos("wooden_cabinet_1_top_level", 0.0)
+                # Official WoodenCabinet.is_close is strictly qpos > 0, so
+                # zero is the boundary, not a successful fixture.
+                env.native.sim.data.set_joint_qpos("wooden_cabinet_1_top_level", 0.001)
+                env.native.sim.data.set_joint_qvel("wooden_cabinet_1_top_level", 0.0)
                 env.native.sim.forward()
                 _, reward, terminated, truncated, _ = env.step(DUMMY_ACTION)
                 assert reward == 1 and terminated and not truncated
