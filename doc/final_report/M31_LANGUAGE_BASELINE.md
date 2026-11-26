@@ -8,6 +8,10 @@
 
 LIBERO Task.language提供官方任务自然语言描述，使用该字段而非整数任务ID、目标物体坐标或VFE进度。四任务为关抽屉、关微波炉、开抽屉、放碗进抽屉。冻结SiglipTextModel编码原始instruction，按官方tokenizer固定padding到64，检查无截断；保存instruction、tokenizer版本及缓存来源。取模型自带pooler_output作为768维句向量，不自行随机初始化文本编码器。
 
+## 长度实测更新：先统计，再决定拼接
+
+用户要求暂不决定整句压缩或逐token拼接。仅统计LIBERO-Spatial/Object/Goal/10共40条，不含LIBERO-90；实测最长21个token（含EOS），详情见[长度报告](libero40_language_lengths/REPORT.md)。下方单语言token仅为早先候选，不是已选定的结构。
+
 ## 第一版最小架构改动
 
 视觉保持M31的两张原生224图像、同一冻结SigLIP和每图196×768 patch特征；可训练共享视觉Linear 768→256，形成392×256。八维状态保持相同归一化和8→128→256投影，形成1×256。新增冻结文本句向量768，经可训练Linear 768→256，形成1×256语言token。

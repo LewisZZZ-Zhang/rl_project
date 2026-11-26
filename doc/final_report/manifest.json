@@ -230,6 +230,10 @@
     {
       "title": "课堂补充要求",
       "path": "doc/FinalProject-20260103.md"
+    },
+    {
+      "title": "LIBERO 40条指令：token长度实测",
+      "path": "doc/final_report/libero40_language_lengths/REPORT.md"
     }
   ],
   "selection": {
