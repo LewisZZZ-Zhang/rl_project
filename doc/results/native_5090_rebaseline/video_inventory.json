@@ -1,35 +1,5 @@
 [
   {
-    "path": "course_ab/replay/A_seed101/state_30.mp4",
-    "bytes": 45144,
-    "sha256": "dff7580c84d0daf0250e0fc937f7665b7e9efcee241f2a6afd400c520375efc8"
-  },
-  {
-    "path": "course_ab/replay/A_seed101/state_31.mp4",
-    "bytes": 41255,
-    "sha256": "603b08f4bda76ff6012f434d37b12dc51f24ff88d5d695637e82f2944bafb78f"
-  },
-  {
-    "path": "course_ab/replay/A_seed101/state_32.mp4",
-    "bytes": 45024,
-    "sha256": "296b3e12d992a6e1160734075eddb12730143fcc8f0413935ba42c7af51882e7"
-  },
-  {
-    "path": "course_ab/replay/B_seed101/state_30.mp4",
-    "bytes": 239347,
-    "sha256": "84c5966540be9a9cbba302abe4b99b2ca1725a831b9503bd6755e6a1151b1b09"
-  },
-  {
-    "path": "course_ab/replay/B_seed101/state_31.mp4",
-    "bytes": 60044,
-    "sha256": "2e831c42121c50584be5b57e02137643ef45112202a75ae099de478ee4be0b4c"
-  },
-  {
-    "path": "course_ab/replay/B_seed101/state_32.mp4",
-    "bytes": 57373,
-    "sha256": "a80327106cb90705aa0b8f233768440818eb3fb35c1f5c28ce29aa1ce47c3e9c"
-  },
-  {
     "path": "bowl_state_pilot/replay/state_30.mp4",
     "bytes": 224520,
     "sha256": "ef1d3172be95d697ce4812fe4618b1b660d455198d3f5cf74e25f8db77c9dbd9"

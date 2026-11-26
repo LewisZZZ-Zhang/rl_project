@@ -12,23 +12,6 @@ def main():
     directory.mkdir(parents=True, exist_ok=False)
     stages = []
     references = {}
-    for name, seed, rate in (
-        ("pilot_lr3e4_seed0", 0, .0003), ("pilot_lr3e4_seed1", 1, .0003),
-        ("pilot_lr1e3_seed0", 0, .001), ("pilot_lr3e3_seed0", 0, .003)):
-        stages.append(dict(name=name, kind="pilot", seed=seed, learning_rate=rate,
-                           steps=200704, training_runs=1))
-    source = ROOT / "configs/study-v2-lr-confirmatory.json"
-    study = json.loads(source.read_text())
-    actual = implementation_fingerprint()
-    check_runtime_change({k: study[k] for k in actual}, actual)
-    study.update(actual)
-    study["replication_note"] = "Fixed A/B platform replication; test states and historical results were previously inspected."
-    target = directory / source.name
-    target.write_text(json.dumps(study, indent=2) + "\n")
-    references[str(target.relative_to(ROOT))] = str(source.relative_to(ROOT))
-    stages.append(dict(name="course_ab", kind="study", config=str(target.relative_to(ROOT)),
-                       steps=study["steps"], training_runs=10))
-
     legacy = [
         ("bowl_state_pilot", "bowl-proprio-pilot.json", "bowl"),
         ("drawer_close_state", "drawer-proprio-pilot.json", "drawer"),

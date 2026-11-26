@@ -15,46 +15,6 @@
   },
   "stages": [
     {
-      "name": "pilot_lr3e4_seed0",
-      "kind": "pilot",
-      "seed": 0,
-      "learning_rate": 0.0003,
-      "steps": 200704,
-      "training_runs": 1
-    },
-    {
-      "name": "pilot_lr3e4_seed1",
-      "kind": "pilot",
-      "seed": 1,
-      "learning_rate": 0.0003,
-      "steps": 200704,
-      "training_runs": 1
-    },
-    {
-      "name": "pilot_lr1e3_seed0",
-      "kind": "pilot",
-      "seed": 0,
-      "learning_rate": 0.001,
-      "steps": 200704,
-      "training_runs": 1
-    },
-    {
-      "name": "pilot_lr3e3_seed0",
-      "kind": "pilot",
-      "seed": 0,
-      "learning_rate": 0.003,
-      "steps": 200704,
-      "training_runs": 1
-    },
-    {
-      "name": "course_ab",
-      "kind": "study",
-      "config": "configs/native-5090/rebaseline/study-v2-lr-confirmatory.json",
-      "steps": 200704,
-      "training_runs": 10,
-      "config_sha256": "9289dd3cfd0f7290f72dc0a913a3091ba792302b57b6b30ae98bb5ab8a3de005"
-    },
-    {
       "name": "bowl_state_pilot",
       "kind": "bowl",
       "config": "configs/native-5090/rebaseline/bowl-proprio-pilot.json",
@@ -143,10 +103,9 @@
       "config_sha256": "b8a8453d73cf6d6e1e64906739fc20ee6e4b5059d39baad3dce60d84f32bed51"
     }
   ],
-  "total_training_runs": 47,
-  "total_training_transitions": 23435264,
+  "total_training_runs": 33,
+  "total_training_transitions": 20625408,
   "references": {
-    "configs/native-5090/rebaseline/study-v2-lr-confirmatory.json": "configs/study-v2-lr-confirmatory.json",
     "configs/native-5090/rebaseline/bowl-proprio-pilot.json": "configs/bowl-proprio-pilot.json",
     "configs/native-5090/rebaseline/drawer-proprio-pilot.json": "configs/drawer-proprio-pilot.json",
     "configs/native-5090/rebaseline/ladder-microwave-proprio.json": "configs/ladder-microwave-proprio.json",
@@ -160,7 +119,6 @@
     "configs/native-5090/rebaseline/reward-place-bowl-visual-long.json": "configs/reward-place-bowl-visual-long.json"
   },
   "source_config_sha256": {
-    "configs/study-v2-lr-confirmatory.json": "7dfd539f39244021a8886f7632fb3dc5e13bed9b0d8a09dbf772e4b44076309b",
     "configs/bowl-proprio-pilot.json": "aee9ea35553fc1e04b2af65537edd9b6f0f93011697b9245c97c58bf88d2acf0",
     "configs/drawer-proprio-pilot.json": "c7685f621e31d76cdf630a00ccee328bd34fd7062109325742d8250c9ff7280a",
     "configs/ladder-microwave-proprio.json": "34137bd6c1430394810ac4173f9a2ba6ed12f1fd3bfeffd156bb6813f8bd2bb3",
@@ -173,7 +131,6 @@
     "configs/reward-place-bowl-visual-short.json": "9bc9e38919545bea2f21f310d206f27e81d80665ea09e712817b29009692d5b5",
     "configs/reward-place-bowl-visual-long.json": "ca50e231581f66bf6ff546225e7bd701967d0e4ed3aa54318b5a0d60c10e0228"
   },
-  "generator_sha256": "943418d53377df5ee31d93e33317c58d1ae53003db1efe6a9c4de700064c6954",
   "scheduler_sha256": "4ee2d77ba77d8da242be77c64f30d00666f52ae8091df13c322cf2b90b1a14ff",
-  "scope": "All valid report-bearing experiments, fixed historical seeds and budgets. Old faulty v1 runs and engineering probes remain historical diagnostics. All listed stages run regardless of intermediate success."
+  "scope": "Retained 8D proprioception and 8D-plus-vision stages only; filtered 2026-11-26. Individual original run manifests are unchanged. This is not the original campaign integrity receipt."
 }

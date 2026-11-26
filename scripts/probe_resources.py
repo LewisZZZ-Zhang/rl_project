@@ -36,7 +36,7 @@ def memory():
 def main():
     """Measure a bounded time window; throughput includes evaluation pauses."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--runs", type=Path, default=Path("outputs/study_v2_lr"))
+    parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
