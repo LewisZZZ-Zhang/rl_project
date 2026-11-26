@@ -240,10 +240,10 @@
     "status": "尚未冻结",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "补齐冻结SigLIP文本编码与任务instruction，把语言接入M31。",
+      "使用逐位置语言特征，按视觉→状态→语言接入M31；修正状态读出索引与Attention/padding mask。",
       "验证LIBERO原生奖励、Critic/GAE和完整训练评估路径，不调用VFE。",
       "完成模型选型，再登记四任务共享策略训练及F系列正式实验。"
     ],
-    "note": "首版候选：M31增加1个语言token（共394），保留256宽度头；PPO原生Critic＋GAE，LIBERO原生奖励，零VFE。尚未实现或冻结。"
+    "note": "最新拼接设计：392个视觉token → 1个状态token → L个语言token（LIBERO40最长21，含EOS）。读取状态索引392，正确屏蔽padding；暂沿用M31的256宽度头。只做计划，尚未实现或冻结。"
   }
 }
