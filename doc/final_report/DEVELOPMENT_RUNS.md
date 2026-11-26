@@ -4,7 +4,7 @@
 
 ## D01：关抽屉，随机初始化的原生奖励PPO
 
-- 资源：NYUSH145 GPU7，RTX6000 Ada 48GB；独立正常安装Conda环境`/home/tz2668/miniconda3/envs/rl-report`，CUDA12.6 PyTorch2.7.1兼容驱动560。不能调用迁移复制的旧环境。
+- 当前资源：用户于2026-11-27 02:10 CST改为shhpc，Slurm 5392495/agpu9，RTX3080 Ti 12GB，8 CPU/32GB RAM；正常安装Conda `/scratch/tz2668/envs/rl-ppo-shhpc`，Torch2.7.1+cu128。NYUSH145只完成工程gate，没有启动D01。不能调用迁移复制的旧环境。
 - 配置：[development_t1.json](../../configs/final_report/development_t1.json)。开发seed1199，不计入课程F01/F02五seed；初始随机策略，不加载旧BC或PPO权重，没有辅助BC损失。
 - 模型：已搭建414×256三模态基准，两个256×256 MLP；Actor/Critic共同更新融合层；视觉/文本SigLIP冻结。
 - 原生成功奖励1/0，成功立即终止；400步horizon，10步不计回报的静置。只接收机器人8维状态和两路原生224相机、官方Task.language。
@@ -12,7 +12,7 @@
 - 训练初态0–29；每20,480步及25,600步中点使用30–39开发评估，初始也评估30–39；保存固定0/50/100%阶段与额外开发检查点。最终按官方0–49各一次评估50回合，另报告其中40–49子集，但不冒充正式留出50回合协议。
 - 初始/中间各保存30/31/32初态视频，最终50回合全部保存双相机视频与动作/state8 trace，核对视频帧数与策略步数；所有权重、视频、原始trace留在outputs，不进Git。
 - 启动前门槛：T1–T4真实环境、各指令21位置上限、成功非零奖励、终止/超时、真实PPO更新、冻结编码器、batch256显存与视频检查全部通过。工程任务状态干预只用于检查reward=1分支，不能用于任何训练或成绩。
-- gate输出：`outputs/report_native_gate_145_v3`。运行目标：`outputs/report_development_t1_145_seed1199_v1`。二者独立；gate不提供研究成功率。
+- gate输出：145为`outputs/report_native_gate_145_v3`；本轮shhpc为`outputs/report_native_gate_shhpc_v1`。实际运行目标改为`outputs/report_development_t1_shhpc_seed1199_v1`，原145目标未启动。gate与研究实验独立；gate不提供研究成功率。
 
 本开发实验用于确认新基准的端到端行为及初步可学习性，不替代课程正式多seed对照。结束后检查完整预算、官方50、视频和全部诊断，再决定延长预登记预算、开展同协议T2或调整独立因素；不能挑中间最好分数当最终成绩。训练确认正常后sleep1800，结束统一检查；不在等待期间继续开发或轮询。
 
@@ -21,3 +21,13 @@
 新环境安装与pip check通过，实际Python位于`/home/tz2668/miniconda3/envs/rl-report/bin/python`，Torch2.7.1+cu126、GPU7已验证。v3完整工程检查通过：T1–T4原生环境/奖励，指令长度分别8/4/8/7，32步真实PPO更新，batch256显存分配峰值4,027,304,448字节，冻结编码器无梯度、终态bootstrap和视频帧数核验。见[gate.json](report_native_gate_145_v3/gate.json)。
 
 v1/v2未通过的原因是工程成功夹具：官方关闭要求qpos严格大于0，0在边界；0.003经过物理步后反弹为负。独立诊断证明0.001在下一步仍满足官方成功；仅修正测试夹具，原生奖励、成功判定与训练环境不变。旧失败目录保留，夹具干预不进入任何训练或评估。实际环境依赖见仓库根`requirements-report-145-lock.txt`。
+
+## 当前执行状态（2026-11-27 02:06 CST）
+
+环境安装于01:48完成；D01启动前检查发现GPU7被其他用户任务占用，保护性退出，尚未创建训练输出、日志或PID。02:06复查该进程仍运行，GPU利用率95%，显存37,744MiB；此前显存曾达到约47GB，因此不能按瞬时剩余显存启动并抢占。等待GPU7可用，不停止其他用户任务。工程gate通过不等于D01训练完成，不计为任何成功率。
+
+## 切换shhpc（2026-11-27 02:10 CST）
+
+用户明确改为shhpc执行。已有分配5392495运行于agpu9，结束时间2026-11-27 19:34:28 CST，GPU初始显存11MiB、利用率0%。模型、seed、预算、奖励及batch256保持原登记；仅执行硬件与对应正常Conda改变。先运行本机实际环境、PPO反向传播、视频gate，通过后启动D01。145不启动并行重复实验。
+
+shhpc gate已通过（[gate.json](report_native_gate_shhpc_v1/gate.json)）：四任务、真实32步PPO、batch256反向、冻结编码器与视频帧数均通过，PyTorch分配显存峰值4,027,304,448字节（4.03GB，不含全部驱动/渲染开销）。D01通过Slurm分配5392495启动，入口`scripts/with_report_conda.sh`，输出`outputs/report_development_t1_shhpc_seed1199_v1`；执行代码提交a6fefafd，环境通过pip check。启动先执行随机策略开发初态评估，再进入51,200步训练，最后官方50回合；中间结果不能当作最终成功率。
