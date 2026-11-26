@@ -40,6 +40,9 @@ def run_grid(manifest_path, min_remaining):
             write(snapshot, manifest)
         completed = []
         for entry in manifest["runs"]:
+            for source, digest in manifest.get("source_sha256", {}).items():
+                if sha(source) != digest:
+                    raise RuntimeError(f"Registered source changed: {source}")
             name, config_path = entry["name"], Path(entry["config"])
             if not re.fullmatch(r"F0[12]_seed110[1-5]", name):
                 raise ValueError("This grid is scoped to F01/F02 seeds 1101-1105")

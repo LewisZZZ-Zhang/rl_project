@@ -52,5 +52,14 @@
       "config": "configs/final_report/f02_seed1105.json",
       "config_sha256": "e89050f25c71518b8667a58b3b4acbda9897c82420004be0b3b2452ee13bbc76"
     }
-  ]
+  ],
+  "source_sha256": {
+    "scripts/run_report_grid.py": "0ba40248ba14a08b7d30a6eeaea50485b9f80d8085a24efa74c51be8558de402",
+    "scripts/run_report_ppo.py": "309e748f21fdf5189850737ffc57c6d59c5ba0869888e1fc114de3d66c974e55",
+    "scripts/with_report_conda.sh": "cb08083be7c302dacae68e2fd2ecfbd725bc08c6ae86ae1963d476463cd3f293",
+    "scripts/audit_report_development.py": "513979b9678779867b525bef8d89c2eababa8485b882e8e2c5aba01abb15a862",
+    "src/rl_project/report_native_env.py": "b0262d66e92566e8c383ed31b94713c4c7bca819fd64fd653ee4f22ec7584679",
+    "src/rl_project/multimodal_policy.py": "80199dd12be8f6a6e35ce6371587f0ab74a544026e95554e92ec08f1e04d111d",
+    "src/rl_project/multimodal_encoder.py": "1c4c07663f723dbab602443756bb97a6e587e84e61c927fd28bf324dddf97a9f"
+  }
 }
