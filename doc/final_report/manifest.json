@@ -216,6 +216,10 @@
       "path": "doc/final_report/PLAN.md"
     },
     {
+      "title": "M31语言输入与原生奖励方案",
+      "path": "doc/final_report/M31_LANGUAGE_BASELINE.md"
+    },
+    {
       "title": "课程交付核对",
       "path": "doc/COURSE_DELIVERY.md"
     },
@@ -232,10 +236,10 @@
     "status": "尚未冻结",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "比较视觉/语言压缩与融合方式，以及Actor/Critic容量。",
-      "按开发集表现、PPO稳定性、端到端速度和显存选定主模型。",
-      "冻结完整模型与训练协议后，才启动F01–F06。"
+      "补齐冻结SigLIP文本编码与任务instruction，把语言接入M31。",
+      "验证LIBERO原生奖励、Critic/GAE和完整训练评估路径，不调用VFE。",
+      "完成模型选型，再登记四任务共享策略训练及F系列正式实验。"
     ],
-    "note": "64×64和256×256都只是候选。纯八维作为输入消融；VFE暂停。"
+    "note": "首版候选：M31增加1个语言token（共394），保留256宽度头；PPO原生Critic＋GAE，LIBERO原生奖励，零VFE。尚未实现或冻结。"
   }
 }
