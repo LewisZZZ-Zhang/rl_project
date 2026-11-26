@@ -1,0 +1,48 @@
+{
+  "experiment_id": "D01",
+  "task": "T1",
+  "seed": 1199,
+  "phase": "development_not_course_five_seed",
+  "steps": 51200,
+  "official50_successes": 46,
+  "official50_success_rate": 0.92,
+  "heldout10_success_rate": 0.9,
+  "final_development10_success_rate": 0.9,
+  "checkpoints": [
+    {
+      "steps": 0,
+      "success_rate": 0.0,
+      "episodes": 10,
+      "path": "initial_evaluation/summary.json"
+    },
+    {
+      "steps": 20480,
+      "success_rate": 0.1,
+      "episodes": 10,
+      "path": "step20480/evaluation/summary.json"
+    },
+    {
+      "steps": 25600,
+      "success_rate": 0.3,
+      "episodes": 10,
+      "path": "step25600/evaluation/summary.json"
+    },
+    {
+      "steps": 40960,
+      "success_rate": 1.0,
+      "episodes": 10,
+      "path": "step40960/evaluation/summary.json"
+    }
+  ],
+  "failed_initial_states": [
+    0,
+    21,
+    39,
+    48
+  ],
+  "elapsed_minutes": 46.772932136058806,
+  "verified_videos": 62,
+  "output_directory": "outputs/report_development_t1_shhpc_seed1199_v1",
+  "source_commit": "a6fefafd6ba361009e773b02da6a994e9e7373cc",
+  "scope": "One development seed; official50 includes training states; not F01/F02."
+}

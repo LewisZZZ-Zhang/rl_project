@@ -31,3 +31,21 @@ v1/v2未通过的原因是工程成功夹具：官方关闭要求qpos严格大�
 用户明确改为shhpc执行。已有分配5392495运行于agpu9，结束时间2026-11-27 19:34:28 CST，GPU初始显存11MiB、利用率0%。模型、seed、预算、奖励及batch256保持原登记；仅执行硬件与对应正常Conda改变。先运行本机实际环境、PPO反向传播、视频gate，通过后启动D01。145不启动并行重复实验。
 
 shhpc gate已通过（[gate.json](report_native_gate_shhpc_v1/gate.json)）：四任务、真实32步PPO、batch256反向、冻结编码器与视频帧数均通过，PyTorch分配显存峰值4,027,304,448字节（4.03GB，不含全部驱动/渲染开销）。D01通过Slurm分配5392495启动，入口`scripts/with_report_conda.sh`，输出`outputs/report_development_t1_shhpc_seed1199_v1`；执行代码提交a6fefafd，环境通过pip check。启动先执行随机策略开发初态评估，再进入51,200步训练，最后官方50回合；中间结果不能当作最终成功率。
+
+## D01完成与下一步（2026-11-27）
+
+D01在shhpc完成51,200步，固定最终模型官方50回合46/50=92%；本轮训练留出40–49子集9/10=90%。总耗时46.8分钟。初始开发成功0/10，20,480步1/10，25,600步3/10，40,960步10/10；最终官方50中开发子集为9/10，保留这种回落，不挑中间最好值。62个视频、90个trace、最终模型哈希已独立核验。详见[完整结果](../results/report_development_t1_shhpc_seed1199_v1/REPORT.md)。
+
+最近训练日志approx KL约0.98、clip fraction约0.76，说明更新幅度值得关注，不能把clip=0.2解释为硬KL约束；暂不改变已登记配置或声称收敛稳定。之后学习率对照需要重点分析这些诊断。单任务结果不能证明语言作用。
+
+## D02–D04：相同配置的任务诊断
+
+执行平台统一为shhpc RTX3080 Ti，正常Conda与D01相同。按顺序分别重新随机初始化，不加载其他任务权重；仅task改变，其他模型、seed1199、51,200步预算、4环境、batch256、10epoch、lr3e-4、原生奖励和评估协议不变。每个结束核验官方50、视频、训练诊断后再决定下一项；不是四任务共享权重实验。
+
+| 编号 | 任务 | 配置 | 运行目录 |
+|---|---|---|---|
+| D02 | T2关微波炉 | [development_t2.json](../../configs/final_report/development_t2.json) | `outputs/report_development_t2_shhpc_seed1199_v1` |
+| D03 | T3开抽屉 | [development_t3.json](../../configs/final_report/development_t3.json) | `outputs/report_development_t3_shhpc_seed1199_v1` |
+| D04 | T4碗放盘子 | [development_t4.json](../../configs/final_report/development_t4.json) | `outputs/report_development_t4_shhpc_seed1199_v1` |
+
+D02优先启动；D03/D04为预登记候选，不能把登记当作已完成。保留零成功和失败结果；不依据官方50挑checkpoint或改写结果。联合四任务路线与正式F系列另行登记。

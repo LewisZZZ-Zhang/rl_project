@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "统一多模态PPO工作基准：前三项保留，第四项改为碗放盘子；围绕基准完成报告实验。",
   "updated": "2026-11-27",
-  "status": "shhpc显存检查通过 · D01已提交启动 · F系列未启动",
+  "status": "D01已完成：关抽屉92% · D02关微波炉准备启动 · F系列未启动",
   "question": "以同一视觉＋语言＋8维本体PPO为基准，研究任务难度、PPO超参数和模块贡献。",
   "plan": "doc/final_report/PLAN.md",
   "sources": [
@@ -212,6 +212,10 @@
   ],
   "deliverables": [
     {
+      "title": "D01结果：关抽屉46/50（92%）与学习曲线",
+      "path": "doc/results/report_development_t1_shhpc_seed1199_v1/REPORT.md"
+    },
+    {
       "title": "附加计划：四任务共享一份权重",
       "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
     },
@@ -260,7 +264,7 @@
       "任务顺序：关抽屉→关微波炉→开抽屉→碗放盘子；抽屉内放碗移为后续扩展。",
       "登记初始化、预算和核心任务，再开展F01/F02及围绕该基准的消融。"
     ],
-    "note": "当前基准：392视觉token → 21语言位置 → 1状态token，2层4头融合Transformer，Actor/Critic均更新融合层，可训练2.324623M。shhpc RTX3080 Ti 12GB已通过四任务原生奖励、PPO更新、batch256反向和视频检查，PyTorch分配显存峰值4.03GB。D01已在分配5392495提交启动，保持4环境、batch256、51,200步；先初始评估再训练，最终官方50回合。D01不计入F系列完成数，尚无最终成功率。四任务共享权重为附加计划，联合训练尚未启动。",
+    "note": "统一shhpc RTX3080 Ti执行。D01：随机初始化、原生奖励、51,200步，官方50成功46/50=92%，训练留出10初态9/10；单个开发seed，不计入F系列。batch256实测显存足够，62个视频已核验。接下来D02保持架构与超参数，仅改为关微波炉；D03/D04随后诊断，四任务共享权重为独立附加计划。KL与clip fraction偏高，后续学习率对照重点检查更新稳定性。",
     "title": "当前阶段：围绕最终报告工作基准推进"
   },
   "tasks": [
@@ -271,7 +275,7 @@
       "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
       "role": "接触并推回；保留历史简单起点",
       "scope": "当前四任务",
-      "status": "新基准未运行"
+      "status": "D01完成：46/50=92%（单个开发seed）"
     },
     {
       "id": "T2",
@@ -280,7 +284,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "新基准未运行"
+      "status": "D02待启动"
     },
     {
       "id": "T3",
@@ -308,6 +312,27 @@
       "role": "后续困难扩展；初始抽屉已打开，考查受限空间放置",
       "scope": "后续扩展",
       "status": "新基准未运行"
+    }
+  ],
+  "development": [
+    {
+      "id": "D01",
+      "task": "T1 · 关抽屉",
+      "status": "已完成",
+      "steps": 51200,
+      "success_rate": 0.92,
+      "evaluation": "46/50；训练留出子集9/10",
+      "report": "doc/results/report_development_t1_shhpc_seed1199_v1/REPORT.md",
+      "archive": "report_development_t1_shhpc_seed1199_v1"
+    },
+    {
+      "id": "D02",
+      "task": "T2 · 关微波炉",
+      "status": "待启动",
+      "steps": 51200,
+      "success_rate": null,
+      "evaluation": "待最终官方50",
+      "report": "doc/final_report/DEVELOPMENT_RUNS.md"
     }
   ]
 }
