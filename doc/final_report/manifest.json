@@ -1,9 +1,9 @@
 {
   "title": "最终报告",
-  "subtitle": "固定PPO主模型，以课程要求组织正式实验与交付。",
+  "subtitle": "先选定视觉＋语言＋8维本体主模型，再开展课程正式实验。",
   "updated": "2026-11-26",
-  "status": "计划已登记 · 正式实验未启动",
-  "question": "8维部分观测下，PPO的学习率、网络容量与优势归一化如何影响操作任务的学习和稳定性？",
+  "status": "主模型选型中 · MLP尚未确定 · 正式实验等待选型",
+  "question": "先确定多模态输入如何融合、Actor/Critic用什么结构，再研究PPO超参数、容量和任务表现。",
   "plan": "doc/final_report/PLAN.md",
   "sources": [
     "doc/RL_Fall_2026_Final_Project_Instructions.md",
@@ -12,13 +12,13 @@
   "requirements": [
     {
       "title": "算法与环境",
-      "detail": "PPO＋固定LIBERO关抽屉；描述MDP及8维部分观测",
+      "detail": "PPO＋LIBERO；模型选型后固定核心任务，解释多模态部分观测",
       "status": "方案已整理"
     },
     {
       "title": "两组超参数 × 至少5次训练",
       "detail": "F01/F02，只改变学习率；合计10次正式训练",
-      "status": "待运行"
+      "status": "等待主模型选定"
     },
     {
       "title": "六张图与mean±std",
@@ -48,28 +48,28 @@
   ],
   "models": [
     {
-      "name": "S · 主模型",
-      "actor": "8 → 64 → 64 → 7 + log_std",
-      "critic": "8 → 64 → 64 → 1",
-      "role": "核心超参数对照；8维输入、Tanh"
+      "name": "候选A · 紧凑MLP（未选定）",
+      "actor": "D → 64 → 64 → 7 + log_std",
+      "critic": "D → 64 → 64 → 1",
+      "role": "D为视觉＋语言＋本体融合维度，尚未冻结"
     },
     {
-      "name": "L · 容量对照",
-      "actor": "8 → 256 → 256 → 7 + log_std",
-      "critic": "8 → 256 → 256 → 1",
-      "role": "仅扩大两头，保持任务和训练条件"
+      "name": "候选B · 较宽MLP（未选定）",
+      "actor": "D → 256 → 256 → 7 + log_std",
+      "critic": "D → 256 → 256 → 1",
+      "role": "宽度、深度及是否两头等宽均待比较"
     }
   ],
   "experiments": [
     {
       "id": "F01",
       "priority": "课程核心",
-      "task": "关抽屉",
-      "model": "S：64×64",
+      "task": "待选定核心任务",
+      "model": "待选定多模态主模型",
       "change": "lr=3e-4",
       "control": "F02",
       "planned_runs": 5,
-      "note": "主配置；随机初始化、原生成功奖励",
+      "note": "等待模型选定与协议冻结；初始化方式待定，默认原生成功奖励",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -77,12 +77,12 @@
     {
       "id": "F02",
       "priority": "课程核心",
-      "task": "关抽屉",
-      "model": "S：64×64",
+      "task": "待选定核心任务",
+      "model": "待选定多模态主模型",
       "change": "仅lr=3e-5",
       "control": "F01",
       "planned_runs": 5,
-      "note": "与F01配对；不预设哪组更好",
+      "note": "模型选定后实施；与F01配对；不预设哪组更好",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -90,12 +90,12 @@
     {
       "id": "F03",
       "priority": "优先扩展",
-      "task": "关抽屉",
-      "model": "L：256×256",
-      "change": "仅Actor/Critic宽度",
+      "task": "待选定核心任务",
+      "model": "主模型的容量变体（待定）",
+      "change": "仅改变MLP容量，宽度待定",
       "control": "F01",
       "planned_runs": 5,
-      "note": "两头一起扩大，不能分离两者贡献",
+      "note": "模型选定后实施；两头一起扩大，不能分离两者贡献",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -103,12 +103,12 @@
     {
       "id": "F04",
       "priority": "优先扩展",
-      "task": "关抽屉",
-      "model": "S：64×64",
+      "task": "待选定核心任务",
+      "model": "待选定多模态主模型",
       "change": "仅关闭优势归一化",
       "control": "F01",
       "planned_runs": 5,
-      "note": "PPO实现组件消融，保留clip目标",
+      "note": "模型选定后实施；PPO实现组件消融，保留clip目标",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -116,12 +116,12 @@
     {
       "id": "F05",
       "priority": "可选扩展",
-      "task": "关微波炉、开抽屉",
-      "model": "S：64×64",
+      "task": "预先选定的任务难度阶梯",
+      "model": "待选定多模态主模型",
       "change": "仅任务，分别重新训练",
       "control": "F01",
       "planned_runs": 10,
-      "note": "每任务5seed；任务间比较不算超参数消融",
+      "note": "模型冻结后确定任务；每任务5seed，当前次数为两任务占位",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -129,12 +129,12 @@
     {
       "id": "F06",
       "priority": "条件扩展",
-      "task": "开抽屉",
-      "model": "S头＋冻结SigLIP",
-      "change": "8维 vs 8维＋视觉",
+      "task": "匹配的多任务/指令集合",
+      "model": "8维 / 8维＋视觉 / 三模态",
+      "change": "视觉与语言输入消融",
       "control": "F05",
-      "planned_runs": 5,
-      "note": "固定任务、奖励和头宽；视觉组新增5seed",
+      "planned_runs": 10,
+      "note": "模型选定后登记配对分组；每配置5seed，暂估新增两组，单任务恒定指令不能证明语言作用",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -205,10 +205,10 @@
     }
   ],
   "boundaries": [
-    "暂时不用VFE；核心也不使用视觉、BC或手工塑形。视觉作为后续受控扩展。",
-    "官方成功即终止，每模型最终官方50初态评估；另报本轮留出10初态×5重置，明确只有10个独特初态。",
-    "5次独立训练不同于50个评估episode；历史数据不会自动充当新实验成绩。",
-    "先完成核心10次训练和六图；扩展完成后再入主文，未跑不记0%。"
+    "当前优先选型：视觉＋语言＋8维本体为主模型目标；纯八维和无语言模型作为输入消融。",
+    "64×64与256×256均未选定；输入维度D、融合方式、初始化及正式任务待冻结。",
+    "VFE暂停；选型采用一致的非VFE奖励和训练条件，历史M30/M31不直接决定新模型优劣。",
+    "先选模型，再跑五seed课程对照；50个评估episode不等于50次独立训练。"
   ],
   "deliverables": [
     {
@@ -227,5 +227,15 @@
       "title": "课堂补充要求",
       "path": "doc/FinalProject-20260103.md"
     }
-  ]
+  ],
+  "selection": {
+    "status": "尚未冻结",
+    "input": "视觉＋任务instruction语言＋8维机器人自身状态",
+    "steps": [
+      "比较视觉/语言压缩与融合方式，以及Actor/Critic容量。",
+      "按开发集表现、PPO稳定性、端到端速度和显存选定主模型。",
+      "冻结完整模型与训练协议后，才启动F01–F06。"
+    ],
+    "note": "64×64和256×256都只是候选。纯八维作为输入消融；VFE暂停。"
+  }
 }
