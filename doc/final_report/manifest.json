@@ -1,0 +1,231 @@
+{
+  "title": "最终报告",
+  "subtitle": "固定PPO主模型，以课程要求组织正式实验与交付。",
+  "updated": "2026-11-26",
+  "status": "计划已登记 · 正式实验未启动",
+  "question": "8维部分观测下，PPO的学习率、网络容量与优势归一化如何影响操作任务的学习和稳定性？",
+  "plan": "doc/final_report/PLAN.md",
+  "sources": [
+    "doc/RL_Fall_2026_Final_Project_Instructions.md",
+    "doc/FinalProject-20260103.md"
+  ],
+  "requirements": [
+    {
+      "title": "算法与环境",
+      "detail": "PPO＋固定LIBERO关抽屉；描述MDP及8维部分观测",
+      "status": "方案已整理"
+    },
+    {
+      "title": "两组超参数 × 至少5次训练",
+      "detail": "F01/F02，只改变学习率；合计10次正式训练",
+      "status": "待运行"
+    },
+    {
+      "title": "六张图与mean±std",
+      "detail": "每组训练/测试回报、任务sanity、更新sanity各1张",
+      "status": "待生成"
+    },
+    {
+      "title": "结果与局限",
+      "detail": "固定最终模型、失败分析、数据及评估边界",
+      "status": "待正式结果"
+    },
+    {
+      "title": "完整论文",
+      "detail": "引言、环境、算法/伪代码、实验/解释、结论",
+      "status": "待重组"
+    },
+    {
+      "title": "源码与复现",
+      "detail": "提交范围内每个class/function有docstring；依赖和AI披露",
+      "status": "待审计"
+    },
+    {
+      "title": "10分钟展示与slides",
+      "detail": "3–4人、全员参与；名单、分工和截止时间待补",
+      "status": "待补信息"
+    }
+  ],
+  "models": [
+    {
+      "name": "S · 主模型",
+      "actor": "8 → 64 → 64 → 7 + log_std",
+      "critic": "8 → 64 → 64 → 1",
+      "role": "核心超参数对照；8维输入、Tanh"
+    },
+    {
+      "name": "L · 容量对照",
+      "actor": "8 → 256 → 256 → 7 + log_std",
+      "critic": "8 → 256 → 256 → 1",
+      "role": "仅扩大两头，保持任务和训练条件"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "F01",
+      "priority": "课程核心",
+      "task": "关抽屉",
+      "model": "S：64×64",
+      "change": "lr=3e-4",
+      "control": "F02",
+      "planned_runs": 5,
+      "note": "主配置；随机初始化、原生成功奖励",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F02",
+      "priority": "课程核心",
+      "task": "关抽屉",
+      "model": "S：64×64",
+      "change": "仅lr=3e-5",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "与F01配对；不预设哪组更好",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F03",
+      "priority": "优先扩展",
+      "task": "关抽屉",
+      "model": "L：256×256",
+      "change": "仅Actor/Critic宽度",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "两头一起扩大，不能分离两者贡献",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F04",
+      "priority": "优先扩展",
+      "task": "关抽屉",
+      "model": "S：64×64",
+      "change": "仅关闭优势归一化",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "PPO实现组件消融，保留clip目标",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F05",
+      "priority": "可选扩展",
+      "task": "关微波炉、开抽屉",
+      "model": "S：64×64",
+      "change": "仅任务，分别重新训练",
+      "control": "F01",
+      "planned_runs": 10,
+      "note": "每任务5seed；任务间比较不算超参数消融",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F06",
+      "priority": "条件扩展",
+      "task": "开抽屉",
+      "model": "S头＋冻结SigLIP",
+      "change": "8维 vs 8维＋视觉",
+      "control": "F05",
+      "planned_runs": 5,
+      "note": "固定任务、奖励和头宽；视觉组新增5seed",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "F01-return",
+      "title": "F01 · 训练 / 测试回报",
+      "status": "待生成",
+      "path": null
+    },
+    {
+      "id": "F01-task",
+      "title": "F01 · 任务成功 sanity check",
+      "status": "待生成",
+      "path": null
+    },
+    {
+      "id": "F01-update",
+      "title": "F01 · KL / clip fraction sanity check",
+      "status": "待生成",
+      "path": null
+    },
+    {
+      "id": "F02-return",
+      "title": "F02 · 训练 / 测试回报",
+      "status": "待生成",
+      "path": null
+    },
+    {
+      "id": "F02-task",
+      "title": "F02 · 任务成功 sanity check",
+      "status": "待生成",
+      "path": null
+    },
+    {
+      "id": "F02-update",
+      "title": "F02 · KL / clip fraction sanity check",
+      "status": "待生成",
+      "path": null
+    }
+  ],
+  "history": [
+    {
+      "method": 1,
+      "role": "八维任务阶梯起点；历史协议，不计新五seed核心结果"
+    },
+    {
+      "method": 13,
+      "role": "开抽屉稀疏奖励的已有局限证据；历史协议"
+    },
+    {
+      "method": 19,
+      "role": "冻结视觉＋辅助BC＋原生奖励的历史扩展，不是纯PPO对照"
+    },
+    {
+      "method": 20,
+      "role": "延长训练预算的历史对照；含辅助BC"
+    },
+    {
+      "method": 30,
+      "role": "容量探索的负结果；使用VFE，不纳入本轮正式表"
+    },
+    {
+      "method": 31,
+      "role": "token融合探索；沿用旧VFE协议，不纳入本轮正式表"
+    }
+  ],
+  "boundaries": [
+    "暂时不用VFE；核心也不使用视觉、BC或手工塑形。视觉作为后续受控扩展。",
+    "官方成功即终止，每模型最终官方50初态评估；另报本轮留出10初态×5重置，明确只有10个独特初态。",
+    "5次独立训练不同于50个评估episode；历史数据不会自动充当新实验成绩。",
+    "先完成核心10次训练和六图；扩展完成后再入主文，未跑不记0%。"
+  ],
+  "deliverables": [
+    {
+      "title": "正式实验计划",
+      "path": "doc/final_report/PLAN.md"
+    },
+    {
+      "title": "课程交付核对",
+      "path": "doc/COURSE_DELIVERY.md"
+    },
+    {
+      "title": "课程正式说明",
+      "path": "doc/RL_Fall_2026_Final_Project_Instructions.md"
+    },
+    {
+      "title": "课堂补充要求",
+      "path": "doc/FinalProject-20260103.md"
+    }
+  ]
+}
