@@ -105,6 +105,7 @@ def gate(out):
         with torch.no_grad():
             small={k:v[:2] for k,v in obs.items()};one=model.policy.get_distribution(small).distribution.mean
             model.save(out/'roundtrip.zip');other=PPO.load(out/'roundtrip.zip',device='cuda')
+            other.policy.set_training_mode(False)
             two=other.policy.get_distribution(small).distribution.mean
             assert torch.equal(one,two)
         # Use actual frozen frames to verify inference/rollout adapters see identical tokens and rewards.
