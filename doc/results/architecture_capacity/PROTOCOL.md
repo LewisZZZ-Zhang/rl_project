@@ -7,7 +7,7 @@
 | M28 | 官方成功终止，冻结SigLIP＋手工奖励PPO，MLP64×64 | M29 | 已完成：22/50 |
 | M29 | 与M28相同，改用冻结VFE进度奖励 | M28 | 已完成：46/50 |
 | M30 | 保持M29的池化视觉和VFE奖励，Actor/Critic均扩大到256×256 | M29 | 已完成：BC49/50，PPO13/50 |
-| M31 | 保持256×256输出头，改为完整视觉token＋state token＋Transformer融合 | M30；M29为次级参照 | 计划；尚未训练 |
+| M31 | 保持256×256输出头，改为完整视觉token＋state token＋Transformer融合 | M30；M29为次级参照 | 工程检查通过，BC/PPO评估队列已启动 |
 
 M28/M29来源：`doc/results/reward_function_ablation_official50/results.json`，原始目录`outputs/reward_ablation_official50_shhpc_seed901_v1`。不可用M18、M24等不同初始化/终止/评估协议的历史成绩替代直接对照。
 
@@ -36,3 +36,5 @@ M31相对M30同时改变空间信息保留和融合方式，是整体架构比�
 先在shhpc/agpu9现有Slurm分配的RTX3080Ti 12GB执行工程检查。若实际OOM或必要训练批次无法容纳，转至nyush145物理GPU7，避免使用该服务器课程保留的GPU0–3。单进程设置CUDA_VISIBLE_DEVICES=7后，PyTorch使用进程内cuda:0；MuJoCo/EGL绑定需单独验证，不凭逻辑编号推断。
 
 切换不得擅自删除视觉token、降低分辨率或缩小模型以绕过显存约束。保持数据、初始化预算、PPO设置、VFE权重和官方评估协议；在145使用正常安装的独立Conda环境，不复制旧环境目录。切换前验证空闲显存、环境依赖、视觉/VFE推理及终止逻辑。跨GPU数值变化需要记录，主要对照M29须在新平台重跑或验证后明确按平台分别报告，不能把平台差异解释为架构收益。
+
+M31工程门禁通过：实际256样本前向/反向、保存重载精确一致、训练/评估token精确一致、冻结VFE奖励精确一致、Critic梯度隔离。主进程PyTorch峰值3022466048字节，VFE独立进程另计；12GB当前足够通过门禁。BC使用32样本microbatch×8梯度累积，保持256逻辑batch、相同抽样序列与10,000优化步；PPO保持256 minibatch。每500次BC更新保留恢复检查点。
