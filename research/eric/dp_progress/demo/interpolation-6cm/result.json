@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "evaluation_only": true,
+  "optimizer_updates": 0,
+  "progress_enabled": false,
+  "VFE_calls": 0,
+  "checkpoint": "no-vfe-ablation-v1/output/checkpoint-prefix24.pt",
+  "training_goals_cm": [
+    5,
+    7.5,
+    10,
+    15,
+    20
+  ],
+  "evaluation_goal_cm": 6.0,
+  "prefix_controls": 24,
+  "episodes": 3,
+  "successes": 3,
+  "mean_error_cm": 0.31404119775268413,
+  "rows": [
+    {
+      "family": 0,
+      "goal_cm": 6.0,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.0015557419827047364,
+        "achieved_distance_m": 0.06155574198270474,
+        "lateral_error_m": 0.0021289181952669507
+      },
+      "handoff": {
+        "family": 0,
+        "goal": 6.0,
+        "prefix_steps": 24,
+        "sft_calls": 6,
+        "learned_handoff_progress": null,
+        "max_sft_controls": 24,
+        "object_shift_m": 0.03330966086719383,
+        "eef_travel_m": 0.04909297823905945
+      },
+      "sft_calls_after_handoff": 0
+    },
+    {
+      "family": 1,
+      "goal_cm": 6.0,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.004174712617602641,
+        "achieved_distance_m": 0.05582528738239736,
+        "lateral_error_m": 0.0011819331209481044
+      },
+      "handoff": {
+        "family": 1,
+        "goal": 6.0,
+        "prefix_steps": 24,
+        "sft_calls": 12,
+        "learned_handoff_progress": null,
+        "max_sft_controls": 24,
+        "object_shift_m": 0.04041945410500756,
+        "eef_travel_m": 0.05620015412569046
+      },
+      "sft_calls_after_handoff": 0
+    },
+    {
+      "family": 2,
+      "goal_cm": 6.0,
+      "metrics": {
+        "protocol": "distance_v1",
+        "complete": true,
+        "supported": true,
+        "success_1cm": true,
+        "success_2cm": true,
+        "mae_m": 0.0036907813322731467,
+        "achieved_distance_m": 0.05630921866772686,
+        "lateral_error_m": 0.00032786366975560966
+      },
+      "handoff": {
+        "family": 2,
+        "goal": 6.0,
+        "prefix_steps": 24,
+        "sft_calls": 18,
+        "learned_handoff_progress": null,
+        "max_sft_controls": 24,
+        "object_shift_m": 0.04261242984547291,
+        "eef_travel_m": 0.05838989093899727
+      },
+      "sft_calls_after_handoff": 0
+    }
+  ]
+}
