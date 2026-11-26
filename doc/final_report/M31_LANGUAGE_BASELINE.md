@@ -1,12 +1,14 @@
 # M31加入语言：最终报告基准候选
 
+2026-11-27更新：本架构已确定为后续最终报告实验的工作基准；任务集合更新为关抽屉、关微波炉、开抽屉、碗放盘子。原放碗进抽屉移至第五项扩展。以[下一步计划](NEXT_STEPS.md)为准；训练未启动，任务效果尚未验证。
+
 2026-11-26，用户确认：最终主模型必须带语言输入；基准使用PPO自身的Actor、Critic和GAE，奖励由LIBERO原生环境提供，完全不使用VFE。本文件是代码与官方文档核对后的具体方案，本轮已实现架构并做工程检查，尚未启动实验训练，不把候选写成已验证有效的最终模型。
 
 ## 已核实的资产与接口
 
 现有google/siglip-base-patch16-224固定revision为7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed。读取现有safetensors文件头确认同时存在视觉与文本权重；text token embedding为32000×768、position embedding为64×768、文本head为768×768。现有程序仅加载SiglipVisionModel，未使用文本分支。同revision tokenizer资产已在语言长度审计中补齐；现有视觉资产清单保持不变。
 
-LIBERO Task.language提供官方任务自然语言描述，使用该字段而非整数任务ID、目标物体坐标或VFE进度。四任务为关抽屉、关微波炉、开抽屉、放碗进抽屉。冻结SiglipTextModel编码原始instruction，按官方tokenizer固定padding到64，检查无截断；保存instruction、tokenizer版本及缓存来源。读取last_hidden_state逐位置特征；不使用pooler_output，不自行随机初始化文本编码器。
+LIBERO Task.language提供官方任务自然语言描述，使用该字段而非整数任务ID、目标物体坐标或VFE进度。当前四任务为关抽屉、关微波炉、开抽屉、碗放盘子（libero_goal/put_the_bowl_on_the_plate）。冻结SiglipTextModel编码原始instruction，按官方tokenizer固定padding到64，检查无截断；保存instruction、tokenizer版本及缓存来源。读取last_hidden_state逐位置特征；不使用pooler_output，不自行随机初始化文本编码器。
 
 ## 长度实测更新：先统计，再决定拼接
 
@@ -50,7 +52,7 @@ PPO训练器新增native奖励路径，不启动FrozenVFEClient、不要求VFE c
 
 先验证官方instruction获取、文本权重完整加载及缓存一致；再核对BC/rollout/eval视觉语言路径相同，三模态到Actor/Critic输出形状正确，语言投影收到梯度且冻结编码器无梯度。奖励测试必须包含成功和非成功转移、原生奖励逐项一致、成功即结束、超时bootstrap和autoreset终态；同时核验VFE调用次数为零。工程测试不当作正式成功率。
 
-已有M31（无语言＋VFE）与新候选（语言＋原生奖励）同时改变输入和奖励，不能标成单因素奖励消融。若需要奖励对照，须在同一有语言模型及相同初始化下比较；当前VFE暂停，后续F系列在主模型选定后再冻结。此前无语言四任务训练尚未启动，本次完成架构搭建与工程检查，实验运行仍未开始。
+已有M31（无语言＋VFE）与新候选（语言＋原生奖励）同时改变输入和奖励，不能标成单因素奖励消融。若需要奖励对照，须在同一有语言模型及相同初始化下比较；当前VFE暂停，后续F系列围绕此工作基准登记训练协议。此前无语言四任务训练尚未启动，本次完成架构搭建与工程检查，实验运行仍未开始。
 
 ## 参考
 

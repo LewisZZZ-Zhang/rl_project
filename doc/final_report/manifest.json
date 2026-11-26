@@ -1,9 +1,9 @@
 {
   "title": "最终报告",
-  "subtitle": "先选定视觉＋语言＋8维本体主模型，再开展课程正式实验。",
-  "updated": "2026-11-26",
-  "status": "主模型选型中 · MLP尚未确定 · 正式实验等待选型",
-  "question": "先确定多模态输入如何融合、Actor/Critic用什么结构，再研究PPO超参数、容量和任务表现。",
+  "subtitle": "统一多模态PPO工作基准：前三项保留，第四项改为碗放盘子；围绕基准完成报告实验。",
+  "updated": "2026-11-27",
+  "status": "工作基准架构已确定 · 训练协议待登记 · 正式实验未启动",
+  "question": "以同一视觉＋语言＋8维本体PPO为基准，研究任务难度、PPO超参数和模块贡献。",
   "plan": "doc/final_report/PLAN.md",
   "sources": [
     "doc/RL_Fall_2026_Final_Project_Instructions.md",
@@ -12,13 +12,13 @@
   "requirements": [
     {
       "title": "算法与环境",
-      "detail": "PPO＋LIBERO；模型选型后固定核心任务，解释多模态部分观测",
-      "status": "方案已整理"
+      "detail": "同一多模态PPO基准＋LIBERO任务阶梯，解释部分观测",
+      "status": "工作基准已确定"
     },
     {
       "title": "两组超参数 × 至少5次训练",
       "detail": "F01/F02，只改变学习率；合计10次正式训练",
-      "status": "等待主模型选定"
+      "status": "等待训练协议登记"
     },
     {
       "title": "六张图与mean±std",
@@ -48,16 +48,16 @@
   ],
   "models": [
     {
-      "name": "候选A · 紧凑MLP（未选定）",
-      "actor": "D → 64 → 64 → 7 + log_std",
-      "critic": "D → 64 → 64 → 1",
-      "role": "D为视觉＋语言＋本体融合维度，尚未冻结"
+      "name": "报告工作基准 · 多模态PPO",
+      "actor": "256 → 256 → 256 → 7 + log_std",
+      "critic": "256 → 256 → 256 → 1",
+      "role": "默认用于四任务和PPO超参数比较；冻结SigLIP，共享融合层接受两种梯度。"
     },
     {
-      "name": "候选B · 较宽MLP（未选定）",
-      "actor": "D → 256 → 256 → 7 + log_std",
-      "critic": "D → 256 → 256 → 1",
-      "role": "宽度、深度及是否两头等宽均待比较"
+      "name": "容量消融候选 · 小MLP",
+      "actor": "256 → 64 → 64 → 7 + log_std",
+      "critic": "256 → 64 → 64 → 1",
+      "role": "仅改变隐藏宽度，作为基准变体；未启动，不替换默认主模型。"
     }
   ],
   "experiments": [
@@ -65,11 +65,11 @@
       "id": "F01",
       "priority": "课程核心",
       "task": "待选定核心任务",
-      "model": "待选定多模态主模型",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "lr=3e-4",
       "control": "F02",
       "planned_runs": 5,
-      "note": "等待模型选定与协议冻结；初始化方式待定，默认原生成功奖励",
+      "note": "等待训练协议登记；初始化方式待定，默认原生成功奖励",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -78,11 +78,11 @@
       "id": "F02",
       "priority": "课程核心",
       "task": "待选定核心任务",
-      "model": "待选定多模态主模型",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅lr=3e-5",
       "control": "F01",
       "planned_runs": 5,
-      "note": "模型选定后实施；与F01配对；不预设哪组更好",
+      "note": "围绕固定工作基准实施；与F01配对；不预设哪组更好",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -91,11 +91,11 @@
       "id": "F03",
       "priority": "优先扩展",
       "task": "待选定核心任务",
-      "model": "主模型的容量变体（待定）",
-      "change": "仅改变MLP容量，宽度待定",
+      "model": "工作基准的MLP容量变体",
+      "change": "仅隐藏宽度256×256→64×64（候选）",
       "control": "F01",
       "planned_runs": 5,
-      "note": "模型选定后实施；两头一起扩大，不能分离两者贡献",
+      "note": "其他设置与F01相同；两头同时缩小，不能分离各自贡献。",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -104,11 +104,11 @@
       "id": "F04",
       "priority": "优先扩展",
       "task": "待选定核心任务",
-      "model": "待选定多模态主模型",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅关闭优势归一化",
       "control": "F01",
       "planned_runs": 5,
-      "note": "模型选定后实施；PPO实现组件消融，保留clip目标",
+      "note": "围绕固定工作基准实施；PPO实现组件消融，保留clip目标",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -116,12 +116,12 @@
     {
       "id": "F05",
       "priority": "可选扩展",
-      "task": "预先选定的任务难度阶梯",
-      "model": "待选定多模态主模型",
+      "task": "T1–T4任务阶梯；T5后续扩展",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅任务，分别重新训练",
       "control": "F01",
-      "planned_runs": 10,
-      "note": "模型冻结后确定任务；每任务5seed，当前次数为两任务占位",
+      "planned_runs": 15,
+      "note": "同架构分别训练；暂按核心任务合规复用F01、另三任务各5seed计15次。若不满足复用条件，启动前重新登记预算。",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -134,7 +134,7 @@
       "change": "视觉与语言输入消融",
       "control": "F05",
       "planned_runs": 10,
-      "note": "模型选定后登记配对分组；每配置5seed，暂估新增两组，单任务恒定指令不能证明语言作用",
+      "note": "围绕工作基准登记配对分组；每配置5seed，暂估新增两组，单任务恒定指令不能证明语言作用",
       "status": "未启动",
       "completed_runs": 0,
       "artifacts": []
@@ -205,12 +205,16 @@
     }
   ],
   "boundaries": [
-    "当前优先选型：视觉＋语言＋8维本体为主模型目标；纯八维和无语言模型作为输入消融。",
-    "64×64与256×256均未选定；输入维度D、融合方式、初始化及正式任务待冻结。",
-    "VFE暂停；选型采用一致的非VFE奖励和训练条件，历史M30/M31不直接决定新模型优劣。",
-    "先选模型，再跑五seed课程对照；50个评估episode不等于50次独立训练。"
+    "后续实验围绕已搭建的视觉＋语言＋8维本体PPO工作基准；架构变更必须明确标为消融。",
+    "当前T1–T4：关抽屉、关微波炉、开抽屉、碗放盘子；抽屉放碗为后续T5扩展。",
+    "使用LIBERO原生成功奖励、PPO Critic/GAE；不使用VFE、手工塑形或87维输入。",
+    "结构确定不等于性能验证；初始化和预算待登记，50个评估episode不等于50个训练seed。"
   ],
   "deliverables": [
+    {
+      "title": "下一步：四任务与最终报告基准",
+      "path": "doc/final_report/NEXT_STEPS.md"
+    },
     {
       "title": "正式实验计划",
       "path": "doc/final_report/PLAN.md"
@@ -241,13 +245,61 @@
     }
   ],
   "selection": {
-    "status": "尚未冻结",
+    "status": "工作基准已确定",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "验证完整语言序列、padding mask与最后状态读出，确认Actor/Critic联合梯度及冻结SigLIP，记录可复现架构。",
-      "验证LIBERO原生奖励、Critic/GAE和完整训练评估路径，不调用VFE。",
-      "完成模型选型，再登记四任务共享策略训练及F系列正式实验。"
+      "保持已验证的414×256融合与两个256×256 MLP，接通实际LIBERO原生奖励和终止流程。",
+      "任务顺序：关抽屉→关微波炉→开抽屉→碗放盘子；抽屉内放碗移为后续扩展。",
+      "登记初始化、预算和核心任务，再开展F01/F02及围绕该基准的消融。"
     ],
-    "note": "已搭建候选：392视觉token → 21语言位置 → 1状态token，读取索引413，2层256宽融合Transformer和两个256×256 MLP。Actor/Critic均更新融合层，可训练2.324623M。CPU/GPU真实权重工程验证已通过；未启动训练实验，未冻结最终主模型。"
-  }
+    "note": "当前基准：392视觉token → 21语言位置 → 1状态token，2层4头融合Transformer，Actor/Critic均更新融合层，可训练2.324623M。CPU/GPU工程检查已通过，尚无本架构训练或成功率结果。本轮只更新计划。",
+    "title": "当前阶段：围绕最终报告工作基准推进"
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "关上最上层抽屉",
+      "suite": "libero_90",
+      "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+      "role": "接触并推回；保留历史简单起点",
+      "scope": "当前四任务",
+      "status": "新基准未运行"
+    },
+    {
+      "id": "T2",
+      "name": "关闭微波炉门",
+      "suite": "libero_90",
+      "task": "KITCHEN_SCENE6_close_the_microwave",
+      "role": "绕铰链关门",
+      "scope": "当前四任务",
+      "status": "新基准未运行"
+    },
+    {
+      "id": "T3",
+      "name": "打开最上层抽屉",
+      "suite": "libero_90",
+      "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+      "role": "接近把手并拉开",
+      "scope": "当前四任务",
+      "status": "新基准未运行"
+    },
+    {
+      "id": "T4",
+      "name": "把碗放到盘子上",
+      "suite": "libero_goal",
+      "task": "put_the_bowl_on_the_plate",
+      "role": "新增入门Pick and Place：抓取、搬运、开放目标放置",
+      "scope": "当前四任务",
+      "status": "新基准未运行"
+    },
+    {
+      "id": "T5",
+      "name": "把黑碗放进最上层抽屉",
+      "suite": "libero_90",
+      "task": "KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+      "role": "后续困难扩展；初始抽屉已打开，考查受限空间放置",
+      "scope": "后续扩展",
+      "status": "新基准未运行"
+    }
+  ]
 }
