@@ -1,7 +1,8 @@
 from pathlib import Path
 import os,sys,time,json,subprocess,traceback
 b=Path(__file__).resolve().parent.parent;o=b/'output';o.mkdir(exist_ok=True)
-r={'status':'running','started_at':time.time(),'scope':'mainmodelonly; existingDP backbone, trained shared demonstrationconditioned progress, actualSFTprefix anddirectactionRL; mainmodelonly','slurm_job_id':os.environ.get('SLURM_JOB_ID')}
+config=json.loads((b/'run-config.json').read_text()) if (b/'run-config.json').exists() else {}
+r={'status':'running','started_at':time.time(),'scope':'noVFEablation; freshBC initialization, actualSFTprefix anddirectactionRL' if config.get('progress_enabled',True) is False else 'mainmodel; existingDP backbone, shared progress anddirectactionRL','slurm_job_id':os.environ.get('SLURM_JOB_ID')}
 (o/'execution.json').write_text(json.dumps(r))
 try:
  code=subprocess.call([sys.executable,'-u',str(b/'source/train_semantic.py')]);r.update(status='completed' if code==0 else 'failed',exit_code=code,finished_at=time.time())
