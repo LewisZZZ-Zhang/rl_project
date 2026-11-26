@@ -1,0 +1,517 @@
+{
+  "complete": true,
+  "groups": [
+    {
+      "kind": "handcrafted",
+      "successes": 22,
+      "episodes": 50,
+      "success_rate": 0.44,
+      "steps": 20480,
+      "optimizer_steps": 102,
+      "training_seconds": 532.617996931076,
+      "videos": 53
+    },
+    {
+      "kind": "vfe",
+      "successes": 46,
+      "episodes": 50,
+      "success_rate": 0.92,
+      "steps": 20480,
+      "optimizer_steps": 113,
+      "training_seconds": 687.5279285907745,
+      "videos": 53
+    }
+  ],
+  "pairs": [
+    {
+      "initial_state_id": 0,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 119
+    },
+    {
+      "initial_state_id": 1,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 113
+    },
+    {
+      "initial_state_id": 2,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 96,
+      "vfe_steps": 117
+    },
+    {
+      "initial_state_id": 3,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 121,
+      "vfe_steps": 126
+    },
+    {
+      "initial_state_id": 4,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 103
+    },
+    {
+      "initial_state_id": 5,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 96,
+      "vfe_steps": 101
+    },
+    {
+      "initial_state_id": 6,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 118,
+      "vfe_steps": 117
+    },
+    {
+      "initial_state_id": 7,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 109
+    },
+    {
+      "initial_state_id": 8,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 104,
+      "vfe_steps": 117
+    },
+    {
+      "initial_state_id": 9,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 120
+    },
+    {
+      "initial_state_id": 10,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 110,
+      "vfe_steps": 118
+    },
+    {
+      "initial_state_id": 11,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 110
+    },
+    {
+      "initial_state_id": 12,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 109
+    },
+    {
+      "initial_state_id": 13,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 98
+    },
+    {
+      "initial_state_id": 14,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 159,
+      "vfe_steps": 158
+    },
+    {
+      "initial_state_id": 15,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 103,
+      "vfe_steps": 114
+    },
+    {
+      "initial_state_id": 16,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 105
+    },
+    {
+      "initial_state_id": 17,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 105,
+      "vfe_steps": 100
+    },
+    {
+      "initial_state_id": 18,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 110,
+      "vfe_steps": 115
+    },
+    {
+      "initial_state_id": 19,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 100
+    },
+    {
+      "initial_state_id": 20,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 110,
+      "vfe_steps": 105
+    },
+    {
+      "initial_state_id": 21,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 104,
+      "vfe_steps": 103
+    },
+    {
+      "initial_state_id": 22,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 109
+    },
+    {
+      "initial_state_id": 23,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 103
+    },
+    {
+      "initial_state_id": 24,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 110,
+      "vfe_steps": 122
+    },
+    {
+      "initial_state_id": 25,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 109
+    },
+    {
+      "initial_state_id": 26,
+      "handcrafted": false,
+      "vfe": false,
+      "handcrafted_steps": 400,
+      "vfe_steps": 400
+    },
+    {
+      "initial_state_id": 27,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 200
+    },
+    {
+      "initial_state_id": 28,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 103
+    },
+    {
+      "initial_state_id": 29,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 120
+    },
+    {
+      "initial_state_id": 30,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 107
+    },
+    {
+      "initial_state_id": 31,
+      "handcrafted": false,
+      "vfe": false,
+      "handcrafted_steps": 400,
+      "vfe_steps": 400
+    },
+    {
+      "initial_state_id": 32,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 129
+    },
+    {
+      "initial_state_id": 33,
+      "handcrafted": false,
+      "vfe": false,
+      "handcrafted_steps": 400,
+      "vfe_steps": 400
+    },
+    {
+      "initial_state_id": 34,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 127
+    },
+    {
+      "initial_state_id": 35,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 102
+    },
+    {
+      "initial_state_id": 36,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 113,
+      "vfe_steps": 109
+    },
+    {
+      "initial_state_id": 37,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 101,
+      "vfe_steps": 110
+    },
+    {
+      "initial_state_id": 38,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 123,
+      "vfe_steps": 101
+    },
+    {
+      "initial_state_id": 39,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 112
+    },
+    {
+      "initial_state_id": 40,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 120
+    },
+    {
+      "initial_state_id": 41,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 109,
+      "vfe_steps": 137
+    },
+    {
+      "initial_state_id": 42,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 113,
+      "vfe_steps": 106
+    },
+    {
+      "initial_state_id": 43,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 105
+    },
+    {
+      "initial_state_id": 44,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 123,
+      "vfe_steps": 100
+    },
+    {
+      "initial_state_id": 45,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 117,
+      "vfe_steps": 126
+    },
+    {
+      "initial_state_id": 46,
+      "handcrafted": false,
+      "vfe": false,
+      "handcrafted_steps": 400,
+      "vfe_steps": 400
+    },
+    {
+      "initial_state_id": 47,
+      "handcrafted": false,
+      "vfe": true,
+      "handcrafted_steps": 400,
+      "vfe_steps": 111
+    },
+    {
+      "initial_state_id": 48,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 112,
+      "vfe_steps": 118
+    },
+    {
+      "initial_state_id": 49,
+      "handcrafted": true,
+      "vfe": true,
+      "handcrafted_steps": 145,
+      "vfe_steps": 168
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "identical_initial_policy": {
+      "policy_tensor_sha256": "80258223fd8e6d44face7b569735b0aaed7535e84aaf97460aa00127587f16a2",
+      "normalization_sha256": "a9564c112a2646d3c722be6afba50f447544f8fc5b3dbeb7163af4960d207b57",
+      "optimizer_empty": true
+    },
+    "identical_initial_rollout": {
+      "nonreward_sha256": "81f091b6de7ae6baefecf0329c6f56f7999d7908b0d2c12eb5cc82f64e97a857",
+      "transitions": 1024
+    },
+    "common_configuration": {
+      "seed": 901,
+      "envs": 4,
+      "horizon": 400,
+      "detach_critic_from_shared_features": true,
+      "steps": 20480,
+      "n_steps": 256,
+      "batch_size": 256,
+      "n_epochs": 10,
+      "gamma": 1.0,
+      "gae_lambda": 0.95,
+      "learning_rate": 3e-05,
+      "target_kl": 0.02,
+      "terminal": "LIBERO native done is success; success terminates, 400-step timeout truncates with critic bootstrap",
+      "initialization": "outputs/official_bc_shared_rl224_seed901",
+      "initial_model_sha256": "c3134fea154c46c540c652346365a2f0e645ec936089728142d98323b90e1c06",
+      "initial_norm_sha256": "a9564c112a2646d3c722be6afba50f447544f8fc5b3dbeb7163af4960d207b57",
+      "initial_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "validation_initial_state_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "checkpoint_selection": "fixed final; intermediate checkpoint for visualization only",
+      "script_sha256": "9c16ec4234ce03848f99ede01ae3ab7826fcab5f69719c1ffc8cab8bfb815b51",
+      "environment_sha256": "c8baaed06ec3ce6c4b06b5151421cc42eff0d32091d8168b26ca4640bd62381f",
+      "critic_policy_sha256": "1243e8dcfc4b80d51ffbdfa541d7978d9c03e82e9eb49ea0da3792395b774af6",
+      "project_commit": "92ee6f5c0d73f6373b8574b1d2d3d151d5134445"
+    }
+  },
+  "source_sha256": {
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/protocol.json": "b8c523519971748cf343edc93fd3cf2e4d0f408157c3c2ac906412e06661f6eb",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/training.json": "d0b36b69699750b095fdd16704571616ba93f0c5f43214b335d99c63f58ae84a",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/evaluation_official50/summary.json": "52c8bd48ed039d88b8a79da5109a8d84c0a0a0ba97ba9aec0043f2f8f830c7f5",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/midpoint_official/summary.json": "1402338b97cf88193ed4ef220f4ae47b61072e2abe08cd7f42f50558d3d59978",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/initial_policy.json": "31c71c691b588f48548df52178f81cc53d009e234a332cf2f060fe73bec37a78",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/handcrafted/initial_rollout.json": "eb7c6d21a71bd0e91611d27c9cea36a6e83d8443f91157571f77b05203e329a0",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/protocol.json": "cca36e00decdc85af7e392ee62a382f597afece403379f54428fac8024ee56d5",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/training.json": "eb8e3f3509b50508a6c602e9cb43dafd69d00a9f95a0d7e8a92904db9c76f4a5",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/evaluation_official50/summary.json": "330644bf626eefeb1b02dd78639a963c1fa54bd2aec5a4a9637d68a653719f4f",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/midpoint_official/summary.json": "7355e2d44bfd632fb93090967ccd2bb9c9660468c1eef905be2f52455fab0fac",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/initial_policy.json": "31c71c691b588f48548df52178f81cc53d009e234a332cf2f060fe73bec37a78",
+    "outputs/reward_ablation_official50_shhpc_seed901_v1/vfe/initial_rollout.json": "eb7c6d21a71bd0e91611d27c9cea36a6e83d8443f91157571f77b05203e329a0"
+  },
+  "seed": 901,
+  "evaluation_seed": 7,
+  "hostname": "agpu9.shanghai.nyu.edu",
+  "project_commit": "92ee6f5c0d73f6373b8574b1d2d3d151d5134445",
+  "protocol": "Official LIBERO native success ends episode; 10 dummy steps; 400-action cap; 50 official initial states",
+  "scope": "Single task and training seed; benchmark initial states overlap training. Not held-out generalization or a pi0 policy comparison.",
+  "reward_scope": "Whole handwritten/native reward versus VFE progress difference; shared native success termination in both arms"
+}
