@@ -1,0 +1,47 @@
+{
+  "progress_enabled": false,
+  "main_model_only": false,
+  "experiment_kind": "language_conditioned_direct_action",
+  "seed": 42,
+  "initial_max_prefix_controls": 24,
+  "curriculum": [
+    [
+      24,
+      0.3
+    ],
+    [
+      16,
+      0.2
+    ],
+    [
+      8,
+      0.1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "max_stages_per_job": 4,
+  "rollout_controls": 4096,
+  "minibatch_size": 256,
+  "updates_per_stage": 32,
+  "actor_learning_rate": 3e-06,
+  "critic_learning_rate": 0.0003,
+  "initial_action_std": [
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.05
+  ],
+  "initialization": "original BC visual/state/middle action weights; new text encoder and text input weights; refit by BC",
+  "comparison": "existingprogressmodelresults as historical reference; finalfixed trainingrecipe, one noVFE arm only",
+  "language_bc_updates": 10000,
+  "final_stage_gate": null,
+  "policy_goal": "text only; no scalar distance",
+  "text_encoder": "byte Embedding128 + GRU256 + LayerNorm; supervised from scratch then frozen for PPO",
+  "legacy_SFT_teacher": "numeric-conditioned DP prefix only"
+}
