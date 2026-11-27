@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "E01–E06与X01已完成 · E07–E09运行中 · E10排队",
+  "status": "E01–E06与X01完成 · E07–E10在145 GPU7运行中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -479,7 +479,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
+      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -488,7 +488,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
+      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -497,16 +497,16 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
+      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E10",
       "task": "T2 · 纯PPO预算翻倍，从头训练",
-      "status": "排队中",
+      "status": "运行中",
       "steps": 401408,
       "success_rate": null,
-      "evaluation": "GPU7已有其他用户负载，等E07–09释放空位后启动；各检查点50回合",
+      "evaluation": "GPU7资源释放后已启动；从头训练401,408步，各检查点50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
