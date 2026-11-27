@@ -11,6 +11,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from rl_project.evaluation_protocol import approved_evaluations
+
 
 def summarize(run, output, experiment_id):
     """Preserve raw evidence and plot one seed's learning and update diagnostics."""
@@ -24,7 +26,9 @@ def summarize(run, output, experiment_id):
     assert final["completed_episodes"] == 50
     assert sorted(e["initial_state_id"] for e in final["episodes"]) == list(range(50))
     checkpoints = []
-    for path in run.rglob("summary.json"):
+    approved=approved_evaluations(run, protocol)
+    for entry in approved:
+        path = run/entry['summary']
         data = json.loads(path.read_text())
         if path.parent.name != "evaluation_official50":
             checkpoints.append(dict(steps=data["policy_steps"], success_rate=data["success_rate"],
@@ -64,8 +68,8 @@ def summarize(run, output, experiment_id):
         ax.set(title=title, xlabel="Environment transitions")
         ax.grid(alpha=0.25)
     axes[0, 0].plot([x["steps"] for x in checkpoints] + [result["steps"]],
-                    [x["success_rate"] for x in checkpoints] + [final_dev_rate],
-                    "o-", label="Development states 30-39")
+                    [x["success_rate"] for x in checkpoints] + [result['success_rate']],
+                    "o-", label="Official50 at every checkpoint")
     axes[0, 0].scatter([result["steps"]], [result["success_rate"]], marker="*", s=100,
                        label="Final official50")
     axes[0, 0].set_ylim(-0.03, 1.03)
@@ -74,8 +78,7 @@ def summarize(run, output, experiment_id):
     fig.savefig(output / "learning_diagnostics.png", dpi=170)
     plt.close(fig)
     lines = [f"# {experiment_id} · {protocol['task']} · 原生奖励多模态PPO开发结果", "",
-             f"固定最终模型：**{final['successes']}/50 = {result['success_rate']:.0%}**；"
-             f"本轮训练留出初态40–49为{result['heldout_subset_success_rate']:.0%}（仅10个不同初态）。",
+             f"固定最终模型：**{final['successes']}/50 = {result['success_rate']:.0%}**；所有研究检查点均使用同样50个官方初态各一次。",
              f"单个开发seed {protocol['seed']}，{result['steps']:,}步，"
              f"总耗时{summary['elapsed_minutes']:.1f}分钟，不计入F01/F02五seed统计。", "",
              "## 配置与范围", "",
@@ -90,19 +93,20 @@ def summarize(run, output, experiment_id):
              f"执行源码：`{protocol['git_commit']}`。", "",
              "[完整协议](protocol.json) · [逐回合最终结果](result.json) · "
              "[独立产物核验](artifact_audit.json) · [训练CSV](training.csv)", "",
-             "## 学习过程", "", "| 步数 | 开发10回合成功率 |", "|---|---|",
+             "## 学习过程", "", "| 步数 | 官方50回合成功率 |", "|---|---|",
              *[f"| {x['steps']:,} | {x['success_rate']:.0%} |" for x in checkpoints],
-             f"| {result['steps']:,}（最终官方50中的开发子集） | {final_dev_rate:.0%} |", "",
+             f"| {result['steps']:,}（最终官方50） | {result['success_rate']:.0%} |", "",
              "![学习和更新诊断](learning_diagnostics.png)", "",
-             "训练曲线为最近100回合滚动统计；开发点为固定10初态，不能与官方50混用。"
+             "训练采样曲线为最近100回合滚动统计，不是独立评测；所有独立评测点均为官方50初态各一次。"
              "SB3日志中的更新诊断对应日志写出前已完成的更新，不冒充最终checkpoint重测值。", "",
              f"最终失败初态：`{summary['failed_initial_states']}`。", "",
              "## 视频与核验", "",
              f"核验{audit['verified_videos']}个视频帧数、trace哈希、成功终止和最终权重哈希。"
              "视频和权重留在outputs，不进入Git。", "",
              "| 选取规则 | 视频 |", "|---|---|"]
-    candidates = [("固定初态30 · 初始", "initial_evaluation/state30.mp4"),
-                  ("固定初态30 · 训练50%", f"step{result['steps']//2}/evaluation/state30.mp4"),
+    paths_by_step={entry['steps']:str(Path(entry['summary']).parent/'state30.mp4') for entry in approved}
+    candidates = [("固定初态30 · 初始", paths_by_step[0]),
+                  ("固定初态30 · 训练50%", paths_by_step[result['steps']//2]),
                   ("固定初态30 · 最终", "evaluation_official50/state30.mp4")]
     failed = summary["failed_initial_states"]
     if failed:

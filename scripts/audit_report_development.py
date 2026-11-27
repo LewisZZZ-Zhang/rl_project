@@ -8,6 +8,8 @@ from pathlib import Path
 import imageio.v2 as imageio
 import numpy as np
 
+from rl_project.evaluation_protocol import approved_evaluations, require_official50
+
 
 def audit(run):
     """Verify fixed budget, official states, terminal traces and actual video frames."""
@@ -19,6 +21,9 @@ def audit(run):
                   sorted(e["initial_state_id"] for e in final["episodes"]) == list(range(50)),
                   trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
     assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
+    require_official50(final)
+    approved = approved_evaluations(run, protocol)
+    checks['every_research_checkpoint_official50'] = True
     if protocol['initialization'] == 'bc':
         bc = json.loads((run/'bc_initialization.json').read_text())
         rows = [json.loads(line) for line in (run/'bc_metrics.jsonl').read_text().splitlines()]
@@ -29,7 +34,7 @@ def audit(run):
             and bc['critic_heads_and_log_std_unchanged'] and bc['ppo_optimizer_empty']
             and bc['ppo_steps'] == 0 and not protocol['auxiliary_bc']
             and not bc['dataset']['engineering_only'])
-    if protocol["phase"] == "formal_five_seed":
+    if protocol["phase"] == "formal_five_seed" and protocol.get('research_evaluation_protocol') != 'official50_every_checkpoint_v2':
         heldout = result["heldout50"]
         assert heldout == json.loads((run / "evaluation_heldout50/summary.json").read_text())
         checks["formal_heldout50"] = heldout["completed_episodes"] == 50 and {
@@ -39,15 +44,17 @@ def audit(run):
                       ("final_normalization.pkl", "final_norm_sha256")):
         checks["checkpoint_hashes"] &= hashlib.sha256((run / name).read_bytes()).hexdigest() == result[key]
     videos = 0
-    for path in run.rglob("summary.json"):
+    for entry in approved:
+        path = run / entry['summary']
         evaluation = json.loads(path.read_text())
+        require_official50(evaluation)
+        for field in ('model', 'normalization'):
+            if field+'_sha256' in entry:
+                checks['checkpoint_hashes'] &= hashlib.sha256((run/entry[field]).read_bytes()).hexdigest()==entry[field+'_sha256']
         assert evaluation["complete"] and len(evaluation["episodes"]) == evaluation["planned_episodes"]
         assert sum(e["success"] for e in evaluation["episodes"]) == evaluation["successes"]
         assert evaluation["success_rate"] == evaluation["successes"] / evaluation["completed_episodes"]
         assert len({e["trace"] for e in evaluation["episodes"]}) == evaluation["completed_episodes"]
-        if protocol["phase"] == "formal_five_seed" and path.parent.name != "evaluation_official50":
-            assert {(e["initial_state_id"], e["repeat"]) for e in evaluation["episodes"]} == {
-                (sid, repeat) for sid in range(40, 50) for repeat in range(5)}
         for episode in evaluation["episodes"]:
             trace = path.parent / episode["trace"]
             checks["trace_hashes"] &= hashlib.sha256(trace.read_bytes()).hexdigest() == episode["trace_sha256"]

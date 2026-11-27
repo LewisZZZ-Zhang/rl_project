@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "基础模型探索优先 · E01–E03纯PPO运行中 · E04–E06 BC初始化对照排程中",
+  "status": "所有研究评测统一官方50 · E01–E04阶段成绩待补评 · E05/E06按新协议排程",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -309,7 +309,8 @@
       "停止后续F系列排程，保存已有结果；当前shhpc低学习率短预算实验只收尾。",
       "145 GPU7已并行启动E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步。短测试总吞吐85.9转移/秒，约为单路2.2倍。",
       "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。",
-      "新增E04–E06：对应E01–E03的BC初始化→纯PPO对照；架构/奖励/PPO预算不变，无辅助BC loss。"
+      "新增E04–E06：对应E01–E03的BC初始化→纯PPO对照；架构/奖励/PPO预算不变，无辅助BC loss。",
+      "所有训练前、BC后、中途及最终评测统一官方50初态各一次；E01–E04旧10回合成绩作废为研究证据，保存checkpoint补评。"
     ],
     "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。 用户新增BC初始化消融E04–E06；此前“无BC”仅适用于E01–E03。",
     "title": "当前优先：固定架构，先掌握前三任务"
@@ -408,7 +409,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
+      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -417,7 +418,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
+      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -426,7 +427,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
+      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -435,7 +436,7 @@
       "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "30 epoch BC已完成，已进入纯PPO；最终官方50回合尚未完成",
+      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -444,7 +445,7 @@
       "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "官方50条示范原生224缓存已完成；等待GPU7并发空位",
+      "evaluation": "已改为所有检查点官方50初态各一次；缓存就绪，排队中",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -453,7 +454,7 @@
       "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "官方50条示范原生224缓存已完成；等待GPU7并发空位",
+      "evaluation": "已改为所有检查点官方50初态各一次；缓存就绪，排队中",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],

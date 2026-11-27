@@ -134,16 +134,16 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
 
 
 def evaluation_settings(config):
-    """Keep development and preregistered formal heldout evaluation scopes distinct."""
-    if config["phase"] == "formal_five_seed":
-        required = dict(initial_states=list(range(40, 50)), repeat_count=5, video_ids=[40, 41, 42])
-        if config.get("evaluation") != required:
-            raise ValueError("Formal protocol requires ten heldout states, five resets each")
-        return dict(ids=required["initial_states"], video_ids=required["video_ids"], repeat_count=5,
-                    scope="training-heldout40-49, five resets each; ten unique states, not fifty independent scenes")
-    if config["phase"] != "development_not_course_five_seed":
+    """Every research checkpoint uses each of the 50 official states exactly once."""
+    if config["phase"] not in ("development_not_course_five_seed", "formal_five_seed"):
         raise ValueError("Unknown experiment phase")
-    return dict(ids=list(range(30, 40)), video_ids=[30, 31, 32])
+    if config.get('research_evaluation_protocol') != 'official50_every_checkpoint_v2':
+        raise ValueError('Explicit official50_every_checkpoint_v2 registration is required')
+    required = dict(initial_states=list(range(50)), repeat_count=1, video_ids=[30, 31, 32])
+    if config.get('evaluation') != required:
+        raise ValueError('Every research evaluation requires official states 0..49 once; re-register legacy 10-state configs')
+    return dict(ids=required['initial_states'], repeat_count=1, video_ids=required['video_ids'],
+                scope='official50 unique initial states; includes training states; protocol v2')
 
 
 class ReportCallback(BaseCallback):
@@ -252,10 +252,6 @@ def train(config, output, device):
         final = evaluate(model, norm, encoder, config["task"], config["horizon"], output / "evaluation_official50",
                          list(range(50)), list(range(50)), config["evaluation_seed"])
         heldout = None
-        if config["phase"] == "formal_five_seed":
-            write(output / "progress.json", dict(running=True, stage="final_heldout50", steps=model.num_timesteps, pid=os.getpid()))
-            heldout = evaluate(model, norm, encoder, config["task"], config["horizon"], output / "evaluation_heldout50",
-                               seed=config["evaluation_seed"], **eval_settings)
         write(output / "result.json", dict(complete=True, phase=config["phase"], task=config["task"],
               seed=config["seed"], steps=model.num_timesteps, success_rate=final["success_rate"],
               official50=final, heldout50=heldout, elapsed_seconds=time.time() - started,
