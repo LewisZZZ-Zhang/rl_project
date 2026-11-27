@@ -1,0 +1,68 @@
+{
+  "experiment_id": "E14",
+  "task": "T3",
+  "seed": 1101,
+  "phase": "development_not_course_five_seed",
+  "steps": 401408,
+  "official50_successes": 50,
+  "official50_success_rate": 1.0,
+  "heldout10_success_rate": 1.0,
+  "final_development10_success_rate": 1.0,
+  "checkpoints": [
+    {
+      "steps": 0,
+      "success_rate": 0.86,
+      "episodes": 50,
+      "path": "initial_evaluation/summary.json"
+    },
+    {
+      "steps": 50176,
+      "success_rate": 0.6,
+      "episodes": 50,
+      "path": "step50176/evaluation/summary.json"
+    },
+    {
+      "steps": 100352,
+      "success_rate": 0.86,
+      "episodes": 50,
+      "path": "step100352/evaluation/summary.json"
+    },
+    {
+      "steps": 150528,
+      "success_rate": 0.78,
+      "episodes": 50,
+      "path": "step150528/evaluation/summary.json"
+    },
+    {
+      "steps": 200704,
+      "success_rate": 0.88,
+      "episodes": 50,
+      "path": "step200704/evaluation/summary.json"
+    },
+    {
+      "steps": 250880,
+      "success_rate": 0.96,
+      "episodes": 50,
+      "path": "step250880/evaluation/summary.json"
+    },
+    {
+      "steps": 301056,
+      "success_rate": 1.0,
+      "episodes": 50,
+      "path": "step301056/evaluation/summary.json"
+    },
+    {
+      "steps": 351232,
+      "success_rate": 1.0,
+      "episodes": 50,
+      "path": "step351232/evaluation/summary.json"
+    }
+  ],
+  "failed_initial_states": [],
+  "elapsed_minutes": 395.6876980026563,
+  "verified_videos": 74,
+  "output_directory": "outputs/base_exploration_e14_t3_bc_lr3e6_kl001_401408_seed1101_145_v1",
+  "source_commit": "baa59b4be796061ec1263608cdfeef26acd36eea",
+  "initialization": "bc",
+  "scope": "One development seed; official50 includes training states; not F01/F02. Demonstration overlap with official states is unverified."
+}

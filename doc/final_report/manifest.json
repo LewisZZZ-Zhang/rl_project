@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "E15–E17负结果已归档 · E14及E18–E20在145 GPU7运行",
+  "status": "T1/T3已有最终50/50 · T2 E19最终48/50 · E21–E23已登记",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -332,7 +332,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "E02纯PPO与E05 BC→PPO均最终40/50；均未达50/50"
+      "status": "E19固定最终48/50；GAE λ=1改善，E21将延长预算"
     },
     {
       "id": "T3",
@@ -341,7 +341,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "E13固定最终49/50；改善至接近目标，E14将延长稳定配置预算"
+      "status": "E14固定最终50/50，9检查点均已审计；独立seed复验待做"
     },
     {
       "id": "T4",
@@ -546,11 +546,12 @@
     {
       "id": "E14",
       "task": "T3 · E13稳定配置，预算翻倍",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 401408,
-      "success_rate": null,
-      "evaluation": "已在GPU7启动；每个检查点50回合；暂无完整结果",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 1.0,
+      "evaluation": "最终50/50；9个检查点各50回合已审计；单seed",
+      "report": "doc/results/base_exploration_e14_t3_bc_lr3e6_kl001_401408_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e14_t3_bc_lr3e6_kl001_401408_seed1101_145_v1"
     },
     {
       "id": "E15",
@@ -594,11 +595,12 @@
     {
       "id": "E19",
       "task": "T2 · E15基础上仅GAE λ=1",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "GPU7已启动；每检查点50回合；同一E05 BC初始化",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.96,
+      "evaluation": "最终48/50；5个检查点各50回合已审计；单seed",
+      "report": "doc/results/base_exploration_e19_t2_bc_gae1_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e19_t2_bc_gae1_200704_seed1101_145_v1"
     },
     {
       "id": "E20",
@@ -607,6 +609,33 @@
       "steps": 200704,
       "success_rate": null,
       "evaluation": "GPU7已启动；每检查点50回合；同一E05 BC初始化",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E21",
+      "task": "T2 · E19有效配置预算翻倍",
+      "status": "已登记",
+      "steps": 401408,
+      "success_rate": null,
+      "evaluation": "每检查点50回合；按GPU7空位排程",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E22",
+      "task": "T2 · 纯PPO相对E16仅GAE λ=1",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每检查点50回合；按GPU7空位排程",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E23",
+      "task": "T2 · 相对E19仅取消KL限制",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每检查点50回合；按GPU7空位排程",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
