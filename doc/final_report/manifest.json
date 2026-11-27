@@ -415,10 +415,10 @@
     {
       "id": "E02",
       "task": "T2 · 关微波炉 · 低lr长预算",
-      "status": "最终已核验",
+      "status": "已完成",
       "steps": 200704,
       "success_rate": 0.8,
-      "evaluation": "40/50；最终已核验，初始/中途50回合补评中",
+      "evaluation": "最终40/50；全部5个检查点各50回合已核验，62段视频",
       "report": "doc/results/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/REPORT.md",
       "archive": "base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1"
     },

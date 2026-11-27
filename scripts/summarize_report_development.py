@@ -50,6 +50,8 @@ def summarize(run, output, experiment_id):
     output.mkdir(parents=True, exist_ok=True)
     for name in ("result.json", "protocol.json", "artifact_audit.json"):
         shutil.copy2(run / name, output / name)
+    if (run/'all_checkpoints_official50.json').exists():
+        shutil.copy2(run/'all_checkpoints_official50.json',output/'all_checkpoints_official50.json')
     if bc:
         for name in ('bc_initialization.json', 'bc_metrics.jsonl'):
             shutil.copy2(run/name, output/name)
@@ -87,12 +89,14 @@ def summarize(run, output, experiment_id):
              "PPO两种损失更新融合器；标准PPO Critic/GAE，无辅助BC、VFE或手工塑形。",
              ("示范45/5划分独立于官方初态ID；40–49仅对RL训练留出，未证明对BC示范未见。"
               "额外示范成本见[BC记录](bc_initialization.json)。" if bc else ""),
-             "官方成功奖励1/0，首次成功即终止，400步超时；训练初态0–29，开发30–39。"
+             "官方成功奖励1/0，首次成功即终止，400步超时；训练初态0–29，所有研究检查点评测官方0–49各一次。"
              "官方50包含训练初态，不能称为纯测试集。单任务恒定指令不证明语言理解。",
              f"执行设备：{protocol['gpu_name']}；正常Conda：`{protocol['conda_prefix']}`。",
              f"执行源码：`{protocol['git_commit']}`。", "",
              "[完整协议](protocol.json) · [逐回合最终结果](result.json) · "
              "[独立产物核验](artifact_audit.json) · [训练CSV](training.csv)", "",
+             ("[所有检查点50回合补评索引](all_checkpoints_official50.json)：原protocol保留实际训练历史，旧10回合成绩已被此索引中的完整50回合评测替代。"
+              if (run/'all_checkpoints_official50.json').exists() else ""), "",
              "## 学习过程", "", "| 步数 | 官方50回合成功率 |", "|---|---|",
              *[f"| {x['steps']:,} | {x['success_rate']:.0%} |" for x in checkpoints],
              f"| {result['steps']:,}（最终官方50） | {result['success_rate']:.0%} |", "",

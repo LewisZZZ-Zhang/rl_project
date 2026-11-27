@@ -1,64 +1,43 @@
-# E02 · T2 · 固定最终模型评测
+# E02 · T2 · 原生奖励多模态PPO开发结果
 
-官方50个初态各一次：**40/50 = 80%**。最终权重、trace、官方成功终止及50个视频帧数已核验；初始和中途检查点仍在完整50回合补评，暂不发布整条学习曲线。
+固定最终模型：**40/50 = 80%**；所有研究检查点均使用同样50个官方初态各一次。
+单个开发seed 1101，200,704步，总耗时138.5分钟，不计入F01/F02五seed统计。
 
-随机初始化的视觉＋语言＋state8模型；标准PPO/GAE，原生稀疏成功奖励，无BC/VFE/手工塑形。seed1101，lr3e-5，PPO batch256，4环境，固定200,704步。执行版本 `9e5f0365b5f69f9015e7a91ba568be0a07e37edb`。
+## 配置与范围
 
-训练采样共有602个完整回合，其中147次成功；这是采样统计，不是独立评测。最终失败初态：`[3, 11, 13, 30, 32, 33, 34, 35, 37, 44]`。
+随机初始化；冻结SigLIP视觉/语言＋state8，414×256融合，Actor/Critic各256×256。PPO两种损失更新融合器；标准PPO Critic/GAE，无辅助BC、VFE或手工塑形。
 
-[完整协议](protocol.json) · [逐回合结果](result.json) · [最终产物核验](final_artifact_audit.json)
+官方成功奖励1/0，首次成功即终止，400步超时；训练初态0–29，所有研究检查点评测官方0–49各一次。官方50包含训练初态，不能称为纯测试集。单任务恒定指令不证明语言理解。
+执行设备：NVIDIA RTX 6000 Ada Generation；正常Conda：`/home/tz2668/miniconda3/envs/rl-report`。
+执行源码：`9e5f0365b5f69f9015e7a91ba568be0a07e37edb`。
 
-下一步：与E05的BC初始化→纯PPO按相同最终预算和官方50回合比较；现有结果还未达到目标50/50。
+[完整协议](protocol.json) · [逐回合最终结果](result.json) · [独立产物核验](artifact_audit.json) · [训练CSV](training.csv)
 
-| 初态 | 成功 | 步数 | 视频 |
-|---|---|---|---|
-| 0 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state0.mp4) |
-| 1 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state1.mp4) |
-| 2 | 是 | 111 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state2.mp4) |
-| 3 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state3.mp4) |
-| 4 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state4.mp4) |
-| 5 | 是 | 51 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state5.mp4) |
-| 6 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state6.mp4) |
-| 7 | 是 | 37 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state7.mp4) |
-| 8 | 是 | 48 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state8.mp4) |
-| 9 | 是 | 117 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state9.mp4) |
-| 10 | 是 | 53 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state10.mp4) |
-| 11 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state11.mp4) |
-| 12 | 是 | 47 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state12.mp4) |
-| 13 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state13.mp4) |
-| 14 | 是 | 84 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state14.mp4) |
-| 15 | 是 | 62 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state15.mp4) |
-| 16 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state16.mp4) |
-| 17 | 是 | 30 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state17.mp4) |
-| 18 | 是 | 35 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state18.mp4) |
-| 19 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state19.mp4) |
-| 20 | 是 | 47 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state20.mp4) |
-| 21 | 是 | 33 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state21.mp4) |
-| 22 | 是 | 41 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state22.mp4) |
-| 23 | 是 | 53 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state23.mp4) |
-| 24 | 是 | 73 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state24.mp4) |
-| 25 | 是 | 38 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state25.mp4) |
-| 26 | 是 | 39 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state26.mp4) |
-| 27 | 是 | 36 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state27.mp4) |
-| 28 | 是 | 39 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state28.mp4) |
-| 29 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state29.mp4) |
-| 30 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state30.mp4) |
-| 31 | 是 | 40 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state31.mp4) |
-| 32 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state32.mp4) |
-| 33 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state33.mp4) |
-| 34 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state34.mp4) |
-| 35 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state35.mp4) |
-| 36 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state36.mp4) |
-| 37 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state37.mp4) |
-| 38 | 是 | 28 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state38.mp4) |
-| 39 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state39.mp4) |
-| 40 | 是 | 54 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state40.mp4) |
-| 41 | 是 | 50 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state41.mp4) |
-| 42 | 是 | 33 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state42.mp4) |
-| 43 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state43.mp4) |
-| 44 | 否 | 400 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state44.mp4) |
-| 45 | 是 | 35 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state45.mp4) |
-| 46 | 是 | 37 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state46.mp4) |
-| 47 | 是 | 34 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state47.mp4) |
-| 48 | 是 | 29 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state48.mp4) |
-| 49 | 是 | 32 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state49.mp4) |
+[所有检查点50回合补评索引](all_checkpoints_official50.json)：原protocol保留实际训练历史，旧10回合成绩已被此索引中的完整50回合评测替代。
+
+## 学习过程
+
+| 步数 | 官方50回合成功率 |
+|---|---|
+| 0 | 0% |
+| 50,176 | 0% |
+| 100,352 | 16% |
+| 150,528 | 6% |
+| 200,704（最终官方50） | 80% |
+
+![学习和更新诊断](learning_diagnostics.png)
+
+训练采样曲线为最近100回合滚动统计，不是独立评测；所有独立评测点均为官方50初态各一次。SB3日志中的更新诊断对应日志写出前已完成的更新，不冒充最终checkpoint重测值。
+
+最终失败初态：`[3, 11, 13, 30, 32, 33, 34, 35, 37, 44]`。
+
+## 视频与核验
+
+核验62个视频帧数、trace哈希、成功终止和最终权重哈希。视频和权重留在outputs，不进入Git。
+
+| 选取规则 | 视频 |
+|---|---|
+| 固定初态30 · 初始 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/reevaluation_official50_v2/initial/state30.mp4) |
+| 固定初态30 · 训练50% | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/reevaluation_official50_v2/step100352/state30.mp4) |
+| 固定初态30 · 最终 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state30.mp4) |
+| 按ID排序的首个最终失败 | [播放](../../../outputs/base_exploration_e02_t2_lr3e5_200704_seed1101_145_v1/evaluation_official50/state3.mp4) |
