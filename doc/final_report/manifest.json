@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "E02/E03/E05/E06完整结果已核验 · E01/E04训练中 · X01退化诊断准备中",
+  "status": "E02/E03/E05/E06已完成 · E01/E04继续训练 · X01退化诊断运行中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -464,10 +464,10 @@
     {
       "id": "X01",
       "task": "T3 · BC退化诊断",
-      "status": "准备中",
+      "status": "运行中",
       "steps": 0,
       "success_rate": null,
-      "evaluation": "固定权重；4组各50回合，分离噪声与normalizer敏感性",
+      "evaluation": "已在GPU7启动；4组各50回合，固定checkpoint，不更新权重",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
