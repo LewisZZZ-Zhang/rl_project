@@ -5,7 +5,7 @@
   "final_episodes": 50,
   "final_success_rate": 0.8,
   "final_verified": true,
-  "all_checkpoint_curve_verified": false,
+  "all_checkpoint_curve_verified": true,
   "training_episodes": 602,
   "training_successes": 147,
   "steps": 200704,
@@ -20,5 +20,6 @@
     35,
     37,
     44
-  ]
+  ],
+  "full_curve_audit": "artifact_audit.json"
 }

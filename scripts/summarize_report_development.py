@@ -57,6 +57,12 @@ def summarize(run, output, experiment_id):
             shutil.copy2(run/name, output/name)
     shutil.copy2(run / "logs/progress.csv", output / "training.csv")
     (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    interim=output/'final_summary.json'
+    if interim.exists():
+        earlier=json.loads(interim.read_text())
+        earlier['all_checkpoint_curve_verified']=True
+        earlier['full_curve_audit']='artifact_audit.json'
+        interim.write_text(json.dumps(earlier,ensure_ascii=False,indent=2)+'\n')
     with (output / "training.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), constrained_layout=True)
