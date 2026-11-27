@@ -11,7 +11,7 @@ import numpy as np
 from rl_project.evaluation_protocol import approved_evaluations, require_official50
 
 
-def audit(run):
+def audit(run, final_only=False):
     """Verify fixed budget, official states, terminal traces and actual video frames."""
     result = json.loads((run / "result.json").read_text())
     protocol = json.loads((run / "protocol.json").read_text())
@@ -22,8 +22,10 @@ def audit(run):
                   trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
     assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
     require_official50(final)
-    approved = approved_evaluations(run, protocol)
-    checks['every_research_checkpoint_official50'] = True
+    approved = ([dict(steps=protocol['total_timesteps'],model='final_model.zip',normalization='final_normalization.pkl',
+                      summary='evaluation_official50/summary.json')] if final_only else approved_evaluations(run, protocol))
+    if not final_only:
+        checks['every_research_checkpoint_official50'] = True
     if protocol['initialization'] == 'bc':
         bc = json.loads((run/'bc_initialization.json').read_text())
         rows = [json.loads(line) for line in (run/'bc_metrics.jsonl').read_text().splitlines()]
@@ -72,8 +74,10 @@ def audit(run):
                     checks["video_frames"] &= reader.count_frames() == episode["steps"] + 1
                 videos += 1
     assert all(checks.values()), checks
-    data = dict(passed=True, checks=checks, verified_videos=videos, engineering_only=False)
-    (run / "artifact_audit.json").write_text(json.dumps(data, indent=2) + "\n")
+    data = dict(passed=True, checks=checks, verified_videos=videos, engineering_only=False,
+                scope='final_official50_only' if final_only else 'all_registered_checkpoints_official50')
+    name='final_artifact_audit.json' if final_only else 'artifact_audit.json'
+    (run / name).write_text(json.dumps(data, indent=2) + "\n")
     print(json.dumps(data))
 
 
@@ -81,7 +85,9 @@ def main():
     """Audit only the explicit completed run, without changing its results."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
-    audit(parser.parse_args().run)
+    parser.add_argument('--final-only',action='store_true',help='Audit final50 separately while earlier checkpoints await reevaluation')
+    args=parser.parse_args()
+    audit(args.run,args.final_only)
 
 
 if __name__ == "__main__":

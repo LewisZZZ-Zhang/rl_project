@@ -1,0 +1,24 @@
+{
+  "experiment_id": "E02",
+  "task": "T2",
+  "final_successes": 40,
+  "final_episodes": 50,
+  "final_success_rate": 0.8,
+  "final_verified": true,
+  "all_checkpoint_curve_verified": false,
+  "training_episodes": 602,
+  "training_successes": 147,
+  "steps": 200704,
+  "failed_initial_states": [
+    3,
+    11,
+    13,
+    30,
+    32,
+    33,
+    34,
+    35,
+    37,
+    44
+  ]
+}
