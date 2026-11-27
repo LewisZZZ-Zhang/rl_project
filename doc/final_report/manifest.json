@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "E01–E06完成并通过全50回合审计 · X01诊断完成 · E07–E10已登记",
+  "status": "E01–E06与X01已完成 · E07–E09运行中 · E10排队",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -476,37 +476,37 @@
     {
       "id": "E07",
       "task": "T3 · 同一BC→PPO，仅初始std0.1",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E08",
       "task": "T3 · 同一BC→PPO，仅冻结state归一化",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E09",
       "task": "T3 · 同一BC→PPO，std0.1＋冻结state归一化",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "evaluation": "GPU7已启动；每个检查点50回合，暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E10",
       "task": "T2 · 纯PPO预算翻倍，从头训练",
-      "status": "已登记",
+      "status": "排队中",
       "steps": 401408,
       "success_rate": null,
-      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "evaluation": "GPU7已有其他用户负载，等E07–09释放空位后启动；各检查点50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
