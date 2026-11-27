@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "E11/E12/E13最终46/0/49（各50回合） · E14–E17已登记",
+  "status": "E13最终49/50已归档 · E14–E17在145 GPU7运行",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -546,37 +546,37 @@
     {
       "id": "E14",
       "task": "T3 · E13稳定配置，预算翻倍",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 401408,
       "success_rate": null,
-      "evaluation": "每检查点50回合；尚未启动",
+      "evaluation": "已在GPU7启动；每个检查点50回合；暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E15",
       "task": "T2 · BC＋低lr＋KL限制，迁移E13配置",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；尚未启动",
+      "evaluation": "已在GPU7启动；每个检查点50回合；暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E16",
       "task": "T2 · 纯PPO仅添加KL限制",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；尚未启动",
+      "evaluation": "已在GPU7启动；每个检查点50回合；暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E17",
       "task": "T2 · E15去掉KL限制的单因素对照",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；尚未启动",
+      "evaluation": "已在GPU7启动；每个检查点50回合；暂无完整结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],

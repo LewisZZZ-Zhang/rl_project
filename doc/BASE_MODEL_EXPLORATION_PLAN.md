@@ -232,3 +232,5 @@ E14从同一BC checkpoint重新开始PPO，不是从E13最终模型续训；seed
 E15/E17复用E05初始模型SHA `6723bf250a5207bac1869adf7b35b56928b673091538a8ba04571cd67eb2239c` 与normalizer SHA `472f0e420932c67ffcde79ef01161d9b14c58a2cde755cacaea8b11ebb3b139c`；不重复BC梯度更新。E15对E05是组合干预，不能把其收益单独归因于某一个因素；E15对E16也不是仅BC有无的严格单因素对照，学习率/std/归一化均有差别。E15↔E17才是单因素KL对照。所有任务本轮仍各自独立权重。
 
 维持4环境、batch256、10epoch上限及其他参数。单seed不是跨seed稳定结论；前三任务达到固定最终50/50之后再做独立seed复验。长训练按真实sleep1800等待，不增加检查频率。
+
+E14–E17已启动，执行版本`baa59b4b`，PID依次933920/933924/933932/933939，输出记录`outputs/base_transfer_cohort_145_v1/launch.json`。GPU7启动前空闲，四项各自独立权重和4个环境；训练继续sleep1800集中检查。
