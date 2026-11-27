@@ -432,10 +432,10 @@
     {
       "id": "E04",
       "task": "T1 · BC初始化→纯PPO（对照E01）",
-      "status": "排程中",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
+      "evaluation": "30 epoch BC已完成，已进入纯PPO；最终官方50回合尚未完成",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -444,7 +444,7 @@
       "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
+      "evaluation": "官方50条示范原生224缓存已完成；等待GPU7并发空位",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -453,7 +453,7 @@
       "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
+      "evaluation": "官方50条示范原生224缓存已完成；等待GPU7并发空位",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
