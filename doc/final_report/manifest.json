@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "官方50统一评测 · E02最终40/50、E03最终0/50已核验 · E01/E04–E06运行中",
+  "status": "E02/E03/E05/E06完整结果已核验 · E01/E04训练中 · X01退化诊断准备中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -332,7 +332,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "D02历史结果保留；E02已在145 GPU7并行启动，目标最终50/50"
+      "status": "E02纯PPO与E05 BC→PPO均最终40/50；均未达50/50"
     },
     {
       "id": "T3",
@@ -341,7 +341,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "D03历史结果保留；E03已在145 GPU7并行启动，目标最终50/50"
+      "status": "E03与E06最终均0/50；E06 BC后43/50，启动X01诊断退化"
     },
     {
       "id": "T4",
@@ -444,19 +444,30 @@
     {
       "id": "E05",
       "task": "T2 · BC初始化→纯PPO（对照E02）",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "已启动BC→PPO；所有检查点均按官方50初态各一次评测",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.8,
+      "evaluation": "最终40/50；BC后40/50；5个检查点×50均已核验",
+      "report": "doc/results/base_exploration_e05_t2_bc_ppo_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e05_t2_bc_ppo_200704_seed1101_145_v1"
     },
     {
       "id": "E06",
       "task": "T3 · BC初始化→纯PPO（对照E03）",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
+      "success_rate": 0.0,
+      "evaluation": "最终0/50；BC后43/50；5个检查点×50均已核验",
+      "report": "doc/results/base_exploration_e06_t3_bc_ppo_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e06_t3_bc_ppo_200704_seed1101_145_v1"
+    },
+    {
+      "id": "X01",
+      "task": "T3 · BC退化诊断",
+      "status": "准备中",
+      "steps": 0,
       "success_rate": null,
-      "evaluation": "已启动BC→PPO；所有检查点均按官方50初态各一次评测",
+      "evaluation": "固定权重；4组各50回合，分离噪声与normalizer敏感性",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],

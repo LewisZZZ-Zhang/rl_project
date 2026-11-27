@@ -1,0 +1,25 @@
+{
+  "bc_before_ppo_successes": 40,
+  "bc_ppo_final_successes": 40,
+  "episodes_each": 50,
+  "gained_initial_states": [
+    4,
+    7,
+    8,
+    20,
+    29,
+    36,
+    39
+  ],
+  "lost_initial_states": [
+    5,
+    10,
+    22,
+    24,
+    25,
+    26,
+    46
+  ],
+  "pure_ppo_baseline": "E02",
+  "scope": "one matched training seed; extra demonstration data/BC compute in treatment"
+}

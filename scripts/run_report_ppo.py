@@ -61,7 +61,7 @@ def make_environment(task, horizon):
 
 
 def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
-             repeat_count=1, scope=None):
+             repeat_count=1, scope=None, deterministic=True):
     """Evaluate fixed official initial states, stopping at the first native success."""
     if not ids or len(set(ids)) != len(ids) or repeat_count < 1:
         raise ValueError("Use distinct initial-state IDs and an explicit positive repeat count")
@@ -69,6 +69,8 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     numpy_state, python_state = np.random.get_state(), random.getstate()
+    torch_state = torch.get_rng_state() if not deterministic else None
+    cuda_states = torch.cuda.get_rng_state_all() if not deterministic and torch.cuda.is_available() else None
     env = ReportNativeEnv(task, "official50", horizon)
     rows = []
     started = time.time()
@@ -76,6 +78,8 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
     try:
         for repeat, sid in episode_plan:
             episode_seed = seed + sid + repeat * 50
+            if not deterministic:
+                torch.manual_seed(episode_seed)
             stem = f"state{sid}" if repeat_count == 1 else f"state{sid}_repeat{repeat}"
             obs, _ = env.reset(seed=episode_seed, options={"initial_state_id": sid})
             actions, states, successes = [], [obs["state"].copy()], [False]
@@ -88,7 +92,7 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
                 for step in range(1, horizon + 1):
                     batch = norm.normalize_obs({key: value[None] for key, value in obs.items()})
                     encoded = encoder.encode_observations(batch, [env.instruction])
-                    action = model.predict(encoded, deterministic=True)[0][0]
+                    action = model.predict(encoded, deterministic=deterministic)[0][0]
                     obs, reward, terminated, truncated, info = env.step(action)
                     assert info["is_success"] == terminated and reward == float(terminated)
                     total_reward += reward
@@ -121,6 +125,7 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
                           success_rate=float(np.mean([row["success"] for row in rows])),
                           mean_return=float(np.mean([row["return_value"] for row in rows])),
                           elapsed_seconds=time.time() - started, official_success=True,
+                          action_selection='deterministic' if deterministic else 'stochastic',
                           unique_initial_states=len(ids), repeat_count=repeat_count,
                           scope=scope or ("official50 includes training states" if len(ids) == 50
                                            else "development states; not heldout test"))
@@ -131,6 +136,10 @@ def evaluate(model, norm, encoder, task, horizon, output, ids, video_ids, seed,
         env.close()
         np.random.set_state(numpy_state)
         random.setstate(python_state)
+        if torch_state is not None:
+            torch.set_rng_state(torch_state)
+        if cuda_states is not None:
+            torch.cuda.set_rng_state_all(cuda_states)
 
 
 def evaluation_settings(config):

@@ -47,6 +47,8 @@ def approved_evaluations(run, protocol):
             raise ValueError('Reevaluation must use the registered model/normalizer pair')
         data=json.loads((run/entry['summary']).read_text())
         require_official50(data)
+        if data.get('action_selection','deterministic')!='deterministic':
+            raise ValueError('Stochastic policy diagnostics cannot replace deterministic baseline evaluation')
         if data['policy_steps']!=entry['steps'] or data['task']!=protocol['task']:
             raise ValueError('Evaluation and checkpoint task/steps differ')
         if any(e['seed'] != protocol['evaluation_seed']+e['initial_state_id'] for e in data['episodes']):
