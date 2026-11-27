@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "基础模型探索优先 · E01–E03已在145 GPU7并行启动 · 正式排程暂停",
+  "status": "基础模型探索优先 · E01–E03纯PPO运行中 · E04–E06 BC初始化对照排程中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -432,28 +432,28 @@
     {
       "id": "E04",
       "task": "T1 · BC初始化→纯PPO（对照E01）",
-      "status": "准备中",
+      "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
+      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E05",
       "task": "T2 · BC初始化→纯PPO（对照E02）",
-      "status": "准备中",
+      "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
+      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E06",
       "task": "T3 · BC初始化→纯PPO（对照E03）",
-      "status": "准备中",
+      "status": "排程中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
+      "evaluation": "官方示范已核验；自动流程已启动，依次准备原生224缓存→BC→纯PPO，尚无最终结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
