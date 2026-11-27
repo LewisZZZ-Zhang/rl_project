@@ -1,0 +1,61 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "experiment_success_rate": null,
+  "task": "T2",
+  "source_run": "outputs/base_exploration_e15_t2_bc_lr3e6_kl001_200704_seed1101_145_v1",
+  "source_sha256": {
+    "initial_model.zip": "89458df0f52b21edcd3e35b9e657d96730b85f9743efd4a59b1ce6e0f4c81c1c",
+    "initial_normalization.pkl": "001bb0db85356b67ecef0957aea8ffcd15105ffc165655c85f09deef6325e6ed"
+  },
+  "transitions": 1024,
+  "optimizer_updates": 0,
+  "weights_and_normalizer_unchanged": true,
+  "scope": "first rollout, before first optimizer step; not evidence of whole-training dominance",
+  "minibatches": [
+    {
+      "batch_size": 256,
+      "actor_loss": 9.388849139213562e-05,
+      "unweighted_value_loss": 0.11720114946365356,
+      "vf_coef": 0.5,
+      "shared_actor_gradient_norm": 18.923999786376953,
+      "shared_weighted_critic_gradient_norm": 1.7733911275863647,
+      "critic_to_actor_norm_ratio": 0.09371121972799301,
+      "gradient_cosine": 0.03105083666741848,
+      "initial_ratio_max_deviation": 0.007802128791809082
+    },
+    {
+      "batch_size": 256,
+      "actor_loss": 4.092976450920105e-05,
+      "unweighted_value_loss": 0.12861521542072296,
+      "vf_coef": 0.5,
+      "shared_actor_gradient_norm": 13.841809272766113,
+      "shared_weighted_critic_gradient_norm": 1.8068138360977173,
+      "critic_to_actor_norm_ratio": 0.13053306937217712,
+      "gradient_cosine": 0.014068991877138615,
+      "initial_ratio_max_deviation": 0.0028502345085144043
+    },
+    {
+      "batch_size": 256,
+      "actor_loss": 4.066154360771179e-05,
+      "unweighted_value_loss": 0.14038117229938507,
+      "vf_coef": 0.5,
+      "shared_actor_gradient_norm": 12.456790924072266,
+      "shared_weighted_critic_gradient_norm": 2.2004692554473877,
+      "critic_to_actor_norm_ratio": 0.17664816975593567,
+      "gradient_cosine": 0.032501641660928726,
+      "initial_ratio_max_deviation": 0.0033080577850341797
+    },
+    {
+      "batch_size": 256,
+      "actor_loss": -6.7906454205513e-05,
+      "unweighted_value_loss": 0.09790720790624619,
+      "vf_coef": 0.5,
+      "shared_actor_gradient_norm": 14.088077545166016,
+      "shared_weighted_critic_gradient_norm": 1.5856215953826904,
+      "critic_to_actor_norm_ratio": 0.11255060136318207,
+      "gradient_cosine": 0.14329896867275238,
+      "initial_ratio_max_deviation": 0.006388425827026367
+    }
+  ]
+}

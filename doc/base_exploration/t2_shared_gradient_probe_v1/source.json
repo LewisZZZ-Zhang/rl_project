@@ -1,0 +1,5 @@
+{
+  "script": "scripts/probe_shared_ppo_gradients.py",
+  "sha256": "8a019a05bbda9c9e8b01d70055950888f215c783122bbe9b062c228984110dae",
+  "purpose": "engineering gradient measurement; no policy optimization or research success rate"
+}
