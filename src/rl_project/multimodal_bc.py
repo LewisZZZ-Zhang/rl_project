@@ -3,6 +3,10 @@
 import hashlib
 import json
 from pathlib import Path
+import copy
+import pickle
+import random
+import shutil
 
 import numpy as np
 import torch
@@ -30,6 +34,8 @@ def protected_hash(policy):
 
 def initialize_actor(model, norm, spec, output, task, seed, allow_probe=False):
     """Fit fixed-std Gaussian means with MSE; keep PPO state entirely fresh."""
+    if 'reuse' in spec:
+        return reuse_actor(model,norm,spec,output,task,seed)
     root, output = Path(spec['cache']), Path(output)
     manifest = json.loads((root/'dataset.json').read_text())
     if not manifest['complete'] or manifest['task'] != task or (manifest['engineering_only'] and not allow_probe):
@@ -122,5 +128,55 @@ def initialize_actor(model, norm, spec, output, task, seed, allow_probe=False):
                   critic_heads_and_log_std_unchanged=True, ppo_optimizer_empty=True, ppo_steps=0,
                   normalizer_fit_only_training_demos=True, dataset_manifest_sha256=file_sha(root/'dataset.json'),
                   dataset=manifest)
+    (output/'bc_initialization.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
+def reuse_actor(model,norm,spec,output,task,seed):
+    """Copy an audited pre-PPO BC checkpoint, with a fresh PPO optimizer/RNG."""
+    from stable_baselines3 import PPO
+    from stable_baselines3.common.vec_env import VecNormalize
+    from rl_project.multimodal_policy import parameter_counts
+
+    reuse=spec['reuse'];source=ROOT/reuse['run'];output=Path(output)
+    protocol=json.loads((source/'protocol.json').read_text())
+    audit=json.loads((source/'artifact_audit.json').read_text())
+    if (not audit['passed'] or audit.get('scope')!='all_registered_checkpoints_official50'
+            or protocol['task']!=task or protocol['seed']!=seed or protocol['initialization']!='bc'):
+        raise ValueError('BC reuse requires the audited matching task/seed source')
+    if model.num_timesteps or model._n_updates or model.policy.optimizer.state:
+        raise ValueError('BC reuse requires a fresh PPO learner')
+    model_path=source/'initial_model.zip';norm_path=source/'initial_normalization.pkl'
+    for path,key in [(model_path,'model_sha256'),(norm_path,'normalization_sha256')]:
+        if file_sha(path)!=reuse[key]:raise ValueError('Registered BC source checkpoint changed')
+    numpy_state,python_state=np.random.get_state(),random.getstate()
+    try:
+        with torch.random.fork_rng(devices=[model.device.index or 0] if model.device.type=='cuda' else []):
+            teacher=PPO.load(model_path,device='cpu')
+            if teacher.num_timesteps or teacher._n_updates or teacher.policy.optimizer.state:
+                raise ValueError('Source must be BC-only, before any PPO updates')
+            if parameter_counts(teacher.policy)!=parameter_counts(model.policy):
+                raise ValueError('Source and target architecture differ')
+            model.policy.load_state_dict(teacher.policy.state_dict(),strict=True)
+            for key,value in teacher.policy.state_dict().items():
+                if not torch.equal(value,model.policy.state_dict()[key].cpu()):
+                    raise AssertionError('BC weight transfer changed a tensor')
+            del teacher
+    finally:
+        np.random.set_state(numpy_state);random.setstate(python_state)
+    with norm_path.open('rb') as stream:restored=pickle.load(stream)
+    if not isinstance(restored,VecNormalize) or restored.norm_reward or restored.norm_obs_keys!=['state']:
+        raise ValueError('Expected robot-state-only observation normalization')
+    for key in ('clip_obs','epsilon','gamma','norm_obs'):
+        if getattr(restored,key)!=getattr(norm,key):raise ValueError('Normalization settings differ')
+    norm.obs_rms=copy.deepcopy(restored.obs_rms)
+    result=json.loads((source/'bc_initialization.json').read_text())
+    if result['epochs']!=spec['epochs'] or not result['ppo_optimizer_empty']:
+        raise ValueError('BC source protocol differs')
+    result.update(reused_from=str(source),reused_model_sha256=reuse['model_sha256'],
+                  reused_normalization_sha256=reuse['normalization_sha256'],
+                  performed_bc_updates_this_run=0,reused_bc_gradient_updates=result['updates'],
+                  all_policy_tensors_copied_exactly=True,fresh_ppo_optimizer_verified=not model.policy.optimizer.state)
+    shutil.copy2(source/'bc_metrics.jsonl',output/'bc_metrics.jsonl')
     (output/'bc_initialization.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

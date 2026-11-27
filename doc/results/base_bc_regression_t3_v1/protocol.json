@@ -1,0 +1,105 @@
+{
+  "task": "T3",
+  "source_run": "outputs/base_exploration_e06_t3_bc_ppo_200704_seed1101_145_v1",
+  "source_protocol_sha256": "5e695683bb4f429a3e1f59c70799cb10bada6bd2b2bcfa87d9eb7de2850a0545",
+  "references": [
+    {
+      "summary": "initial_evaluation/summary.json",
+      "successes": 43,
+      "episodes": 50,
+      "sha256": "58589d4117e53fb71547be200f46653978bbbab9deab0227d5cef6572a709b48"
+    },
+    {
+      "summary": "step50176/evaluation/summary.json",
+      "successes": 0,
+      "episodes": 50,
+      "sha256": "a768f3d66d3216bba5c2eaf0951394d5844422d36adaf10680d938387356caa7"
+    }
+  ],
+  "seed": 7000,
+  "horizon": 400,
+  "episodes_per_case": 50,
+  "initial_states": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "cases": [
+    [
+      "bc_std1_stochastic",
+      "initial_model.zip",
+      "initial_normalization.pkl",
+      null,
+      false
+    ],
+    [
+      "bc_std01_stochastic",
+      "initial_model.zip",
+      "initial_normalization.pkl",
+      0.1,
+      false
+    ],
+    [
+      "bc_weights_ppo_norm",
+      "initial_model.zip",
+      "step50176/normalization.pkl",
+      null,
+      true
+    ],
+    [
+      "ppo_weights_bc_norm",
+      "step50176/model.zip",
+      "initial_normalization.pkl",
+      null,
+      true
+    ]
+  ],
+  "scope": "fixed-policy causal diagnostics; no PPO training, no reward/model-architecture changes"
+}

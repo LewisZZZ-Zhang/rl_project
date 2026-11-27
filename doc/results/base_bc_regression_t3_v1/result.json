@@ -1,0 +1,111 @@
+{
+  "complete": true,
+  "cases": [
+    {
+      "case": "bc_std1_stochastic",
+      "model": "initial_model.zip",
+      "normalization": "initial_normalization.pkl",
+      "model_sha256": "4a576a40c6bdef68c180d72871f1983dfc7e9370b3146144a5b465dff4df9d00",
+      "normalization_sha256": "6c88cf49d616be1eb46e41e168f538b2d5b2a5aac0f18697fe0341ffd31b5ccf",
+      "original_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "std_override": null,
+      "deterministic": false,
+      "successes": 0,
+      "episodes": 50,
+      "summary": "bc_std1_stochastic/summary.json",
+      "source_files_unchanged": true,
+      "normalization_unchanged": true
+    },
+    {
+      "case": "bc_std01_stochastic",
+      "model": "initial_model.zip",
+      "normalization": "initial_normalization.pkl",
+      "model_sha256": "4a576a40c6bdef68c180d72871f1983dfc7e9370b3146144a5b465dff4df9d00",
+      "normalization_sha256": "6c88cf49d616be1eb46e41e168f538b2d5b2a5aac0f18697fe0341ffd31b5ccf",
+      "original_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "std_override": 0.1,
+      "deterministic": false,
+      "successes": 13,
+      "episodes": 50,
+      "summary": "bc_std01_stochastic/summary.json",
+      "source_files_unchanged": true,
+      "normalization_unchanged": true
+    },
+    {
+      "case": "bc_weights_ppo_norm",
+      "model": "initial_model.zip",
+      "normalization": "step50176/normalization.pkl",
+      "model_sha256": "4a576a40c6bdef68c180d72871f1983dfc7e9370b3146144a5b465dff4df9d00",
+      "normalization_sha256": "cb8768565a79c4178b2b47c690fe519c851739a13675e93889835b5d9501d484",
+      "original_std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "std_override": null,
+      "deterministic": true,
+      "successes": 0,
+      "episodes": 50,
+      "summary": "bc_weights_ppo_norm/summary.json",
+      "source_files_unchanged": true,
+      "normalization_unchanged": true
+    },
+    {
+      "case": "ppo_weights_bc_norm",
+      "model": "step50176/model.zip",
+      "normalization": "initial_normalization.pkl",
+      "model_sha256": "f547243a3f5e7a4bfd8d1fb0c5b9613ec732c01a0ede8b0606daf6435c6deffb",
+      "normalization_sha256": "6c88cf49d616be1eb46e41e168f538b2d5b2a5aac0f18697fe0341ffd31b5ccf",
+      "original_std": [
+        0.990580677986145,
+        0.9879064559936523,
+        0.9929391741752625,
+        0.9964079856872559,
+        0.9936367273330688,
+        1.001528263092041,
+        0.9911771416664124
+      ],
+      "std_override": null,
+      "deterministic": true,
+      "successes": 1,
+      "episodes": 50,
+      "summary": "ppo_weights_bc_norm/summary.json",
+      "source_files_unchanged": true,
+      "normalization_unchanged": true
+    }
+  ],
+  "references": [
+    {
+      "summary": "initial_evaluation/summary.json",
+      "successes": 43,
+      "episodes": 50,
+      "sha256": "58589d4117e53fb71547be200f46653978bbbab9deab0227d5cef6572a709b48"
+    },
+    {
+      "summary": "step50176/evaluation/summary.json",
+      "successes": 0,
+      "episodes": 50,
+      "sha256": "a768f3d66d3216bba5c2eaf0951394d5844422d36adaf10680d938387356caa7"
+    }
+  ]
+}

@@ -226,6 +226,13 @@ def train(config, output, device):
             write(output / "progress.json", dict(running=True, stage="bc_initialization", steps=0, pid=os.getpid()))
             bc_result = initialize_actor(model, norm, config["bc"], output, config["task"], config["seed"])
             encoder.assert_frozen()
+        if config.get('initial_action_std') is not None:
+            std=float(config['initial_action_std'])
+            if not np.isfinite(std) or std<=0:
+                raise ValueError('Initial action standard deviation must be positive and finite')
+            with torch.no_grad():model.policy.log_std.fill_(np.log(std))
+        norm.training=not config.get('freeze_state_normalization',False)
+        initial_rms=(norm.obs_rms['state'].count,norm.obs_rms['state'].mean.copy(),norm.obs_rms['state'].var.copy())
         protocol = dict(config, model_parameters=parameter_counts(model.policy),
                         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                         python=sys.executable, conda_prefix=os.environ.get("CONDA_PREFIX"),
@@ -254,6 +261,9 @@ def train(config, output, device):
         callback = ReportCallback(output, config, norm, encoder)
         model.learn(config["total_timesteps"], callback=callback)
         assert model.num_timesteps == config["total_timesteps"]
+        if config.get('freeze_state_normalization',False):
+            rms=norm.obs_rms['state']
+            assert rms.count==initial_rms[0] and np.array_equal(rms.mean,initial_rms[1]) and np.array_equal(rms.var,initial_rms[2])
         encoder.assert_frozen()
         model.save(output / "final_model.zip")
         norm.save(output / "final_normalization.pkl")
@@ -266,6 +276,7 @@ def train(config, output, device):
               official50=final, heldout50=heldout, elapsed_seconds=time.time() - started,
               final_model_sha256=sha(output / "final_model.zip"),
               final_norm_sha256=sha(output / "final_normalization.pkl"),
+              state_normalization_frozen=not norm.training,
               heldout_subset_success_rate=float(np.mean([r["success"] for r in final["episodes"] if r["initial_state_id"] >= 40]))))
         write(output / "progress.json", dict(running=False, stage="complete", complete=True, steps=model.num_timesteps))
     except BaseException as exc:

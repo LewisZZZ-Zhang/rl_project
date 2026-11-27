@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import pickle
 
 import imageio.v2 as imageio
 import numpy as np
@@ -50,6 +51,13 @@ def audit(run, final_only=False):
         path = run / entry['summary']
         evaluation = json.loads(path.read_text())
         require_official50(evaluation)
+        if protocol.get('freeze_state_normalization',False):
+            with (run/'initial_normalization.pkl').open('rb') as stream: initial_norm=pickle.load(stream)
+            with (run/entry['normalization']).open('rb') as stream: current_norm=pickle.load(stream)
+            first,last=initial_norm.obs_rms['state'],current_norm.obs_rms['state']
+            checks['frozen_state_statistics']=checks.get('frozen_state_statistics',True) and bool(
+                not initial_norm.training and not current_norm.training and first.count==last.count
+                and np.array_equal(first.mean,last.mean) and np.array_equal(first.var,last.var))
         for field in ('model', 'normalization'):
             if field+'_sha256' in entry:
                 checks['checkpoint_hashes'] &= hashlib.sha256((run/entry[field]).read_bytes()).hexdigest()==entry[field+'_sha256']

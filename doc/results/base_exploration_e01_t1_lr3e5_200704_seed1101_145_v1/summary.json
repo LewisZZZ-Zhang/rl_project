@@ -1,0 +1,44 @@
+{
+  "experiment_id": "E01",
+  "task": "T1",
+  "seed": 1101,
+  "phase": "development_not_course_five_seed",
+  "steps": 200704,
+  "official50_successes": 50,
+  "official50_success_rate": 1.0,
+  "heldout10_success_rate": 1.0,
+  "final_development10_success_rate": 1.0,
+  "checkpoints": [
+    {
+      "steps": 0,
+      "success_rate": 0.0,
+      "episodes": 50,
+      "path": "reevaluation_official50_v2/initial/summary.json"
+    },
+    {
+      "steps": 50176,
+      "success_rate": 1.0,
+      "episodes": 50,
+      "path": "reevaluation_official50_v2/step50176/summary.json"
+    },
+    {
+      "steps": 100352,
+      "success_rate": 1.0,
+      "episodes": 50,
+      "path": "reevaluation_official50_v2/step100352/summary.json"
+    },
+    {
+      "steps": 150528,
+      "success_rate": 1.0,
+      "episodes": 50,
+      "path": "reevaluation_official50_v2/step150528/summary.json"
+    }
+  ],
+  "failed_initial_states": [],
+  "elapsed_minutes": 430.9510145743688,
+  "verified_videos": 62,
+  "output_directory": "outputs/base_exploration_e01_t1_lr3e5_200704_seed1101_145_v1",
+  "source_commit": "9e5f0365b5f69f9015e7a91ba568be0a07e37edb",
+  "initialization": "random",
+  "scope": "One development seed; official50 includes training states; not F01/F02."
+}

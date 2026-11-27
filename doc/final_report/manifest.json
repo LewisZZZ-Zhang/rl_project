@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "E02/E03/E05/E06已完成 · E01/E04继续训练 · X01退化诊断运行中",
+  "status": "E01–E06完成并通过全50回合审计 · X01诊断完成 · E07–E10已登记",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -323,7 +323,7 @@
       "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
       "role": "接触并推回；保留历史简单起点",
       "scope": "当前四任务",
-      "status": "D01历史结果保留；E01已在145 GPU7并行启动，目标最终50/50"
+      "status": "E01/E04最终均50/50；单seed达标，独立seed待复验"
     },
     {
       "id": "T2",
@@ -341,7 +341,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "E03与E06最终均0/50；E06 BC后43/50，启动X01诊断退化"
+      "status": "E03/E06最终均0/50；X01定位噪声/归一化敏感性，E07–09训练干预待启动"
     },
     {
       "id": "T4",
@@ -406,11 +406,12 @@
     {
       "id": "E01",
       "task": "T1 · 关抽屉 · 低lr长预算",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 1.0,
+      "evaluation": "最终50/50；全部5检查点各50回合已核验；单seed",
+      "report": "doc/results/base_exploration_e01_t1_lr3e5_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e01_t1_lr3e5_200704_seed1101_145_v1"
     },
     {
       "id": "E02",
@@ -435,11 +436,12 @@
     {
       "id": "E04",
       "task": "T1 · BC初始化→纯PPO（对照E01）",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "初始/中途旧10回合成绩待完整50回合重评；最终官方50照常核验",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 1.0,
+      "evaluation": "最终50/50；全部5检查点各50回合已核验；单seed",
+      "report": "doc/results/base_exploration_e04_t1_bc_ppo_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e04_t1_bc_ppo_200704_seed1101_145_v1"
     },
     {
       "id": "E05",
@@ -464,10 +466,47 @@
     {
       "id": "X01",
       "task": "T3 · BC退化诊断",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 0,
       "success_rate": null,
-      "evaluation": "已在GPU7启动；4组各50回合，固定checkpoint，不更新权重",
+      "evaluation": "四组各50：噪声std1为0，std0.1为13；换PPO归一化0，换回BC归一化1",
+      "report": "doc/results/base_bc_regression_t3_v1/REPORT.md",
+      "archive": "base_bc_regression_t3_v1"
+    },
+    {
+      "id": "E07",
+      "task": "T3 · 同一BC→PPO，仅初始std0.1",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E08",
+      "task": "T3 · 同一BC→PPO，仅冻结state归一化",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E09",
+      "task": "T3 · 同一BC→PPO，std0.1＋冻结state归一化",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E10",
+      "task": "T2 · 纯PPO预算翻倍，从头训练",
+      "status": "已登记",
+      "steps": 401408,
+      "success_rate": null,
+      "evaluation": "每个检查点均50个官方初态各一次；尚未训练",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],

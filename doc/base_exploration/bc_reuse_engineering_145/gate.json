@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "experiment_success_rate": null,
+  "exact_bc_weights_and_normalizer_reused": true,
+  "fresh_ppo_optimizer_and_rng_verified": true,
+  "parameter_count": 2324623,
+  "variants": [
+    {
+      "frozen": false,
+      "initial_norm_count": 4274.0001,
+      "final_norm_count": 4291.0001,
+      "actual_ppo_steps": 16,
+      "ppo_updates": 2,
+      "shared_features_updated": true,
+      "already_trained_reuse_rejected": true
+    },
+    {
+      "frozen": true,
+      "initial_norm_count": 4274.0001,
+      "final_norm_count": 4274.0001,
+      "actual_ppo_steps": 16,
+      "ppo_updates": 2,
+      "shared_features_updated": true,
+      "already_trained_reuse_rejected": true
+    }
+  ]
+}

@@ -95,6 +95,8 @@ def summarize(run, output, experiment_id):
              "PPO两种损失更新融合器；标准PPO Critic/GAE，无辅助BC、VFE或手工塑形。",
              ("示范45/5划分独立于官方初态ID；40–49仅对RL训练留出，未证明对BC示范未见。"
               "额外示范成本见[BC记录](bc_initialization.json)。" if bc else ""),
+             (f"复用已审计BC checkpoint，本run不重复BC梯度更新：`{bc['reused_from']}`。" if bc and bc.get('reused_from') else ""),
+             f"PPO初始动作std：{protocol.get('initial_action_std',1.0)}；state normalizer冻结：{protocol.get('freeze_state_normalization',False)}。",
              "官方成功奖励1/0，首次成功即终止，400步超时；训练初态0–29，所有研究检查点评测官方0–49各一次。"
              "官方50包含训练初态，不能称为纯测试集。单任务恒定指令不证明语言理解。",
              f"执行设备：{protocol['gpu_name']}；正常Conda：`{protocol['conda_prefix']}`。",

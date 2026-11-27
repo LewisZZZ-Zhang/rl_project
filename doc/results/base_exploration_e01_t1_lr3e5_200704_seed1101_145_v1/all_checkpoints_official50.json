@@ -1,0 +1,49 @@
+{
+  "protocol": "official50_every_checkpoint_v2",
+  "complete": true,
+  "evaluations": [
+    {
+      "steps": 0,
+      "model": "initial_model.zip",
+      "normalization": "initial_normalization.pkl",
+      "summary": "reevaluation_official50_v2/initial/summary.json",
+      "model_sha256": "721fce144062a2bb539db9bcbd8a10997a7488af6fe9e96ed8976bf94d6588ea",
+      "normalization_sha256": "3c04d935433ab8d32913ad367a2850703876914bcd5fd3b5a30ee59db7d75a1d"
+    },
+    {
+      "steps": 50176,
+      "model": "step50176/model.zip",
+      "normalization": "step50176/normalization.pkl",
+      "summary": "reevaluation_official50_v2/step50176/summary.json",
+      "model_sha256": "972822984a1f9d64406d9b9e7c1715c791bebf3d8651d9bc31e93e81166ab515",
+      "normalization_sha256": "15ad7d8e808676ccbcdad6bcddbf90a6f892333a6b0eab85a24ca02afb5e2032"
+    },
+    {
+      "steps": 100352,
+      "model": "step100352/model.zip",
+      "normalization": "step100352/normalization.pkl",
+      "summary": "reevaluation_official50_v2/step100352/summary.json",
+      "model_sha256": "87e8265ca81ffa5794388ef8c48322496900bd1bda2a759be8e5d7f87982d067",
+      "normalization_sha256": "19e2858af038a35644946b8dbe9fc9aa1436d66e1b467c0fe0c55275758e0905"
+    },
+    {
+      "steps": 150528,
+      "model": "step150528/model.zip",
+      "normalization": "step150528/normalization.pkl",
+      "summary": "reevaluation_official50_v2/step150528/summary.json",
+      "model_sha256": "c724cab36b38a78e87d2189f9d42dbd45fdddcb143d2988c03dc30322eebf612",
+      "normalization_sha256": "d6e74a1e91e610f7f87b9a01835471f9d7c10215ae31fb9c8814452ef391046c"
+    },
+    {
+      "steps": 200704,
+      "model": "final_model.zip",
+      "normalization": "final_normalization.pkl",
+      "summary": "evaluation_official50/summary.json",
+      "model_sha256": "6d6e005d74877eacabd7ba285e9b5ff9d12350bdd76f05f9ddfd558a76018338",
+      "normalization_sha256": "738af6e861f3e5a2824f85eec9691b87916e7e44359dea931936b78670dbce75"
+    }
+  ],
+  "legacy_10_episode_results": "superseded; not research evidence",
+  "retraining_required": false,
+  "reason": "Evaluation-only sample-count correction; same saved model and normalizer"
+}

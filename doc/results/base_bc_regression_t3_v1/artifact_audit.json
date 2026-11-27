@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "fixed_checkpoint_diagnostics_only",
+  "verified_traces": 200,
+  "verified_videos": 12,
+  "reference_evaluations": 2,
+  "episodes_per_case": 50,
+  "source_hashes_verified": true,
+  "experiment_success_rate": null
+}
