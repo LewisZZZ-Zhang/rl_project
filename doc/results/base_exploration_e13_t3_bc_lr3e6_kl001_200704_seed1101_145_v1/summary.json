@@ -1,0 +1,46 @@
+{
+  "experiment_id": "E13",
+  "task": "T3",
+  "seed": 1101,
+  "phase": "development_not_course_five_seed",
+  "steps": 200704,
+  "official50_successes": 49,
+  "official50_success_rate": 0.98,
+  "heldout10_success_rate": 0.9,
+  "final_development10_success_rate": 1.0,
+  "checkpoints": [
+    {
+      "steps": 0,
+      "success_rate": 0.86,
+      "episodes": 50,
+      "path": "initial_evaluation/summary.json"
+    },
+    {
+      "steps": 50176,
+      "success_rate": 0.7,
+      "episodes": 50,
+      "path": "step50176/evaluation/summary.json"
+    },
+    {
+      "steps": 100352,
+      "success_rate": 0.82,
+      "episodes": 50,
+      "path": "step100352/evaluation/summary.json"
+    },
+    {
+      "steps": 150528,
+      "success_rate": 0.96,
+      "episodes": 50,
+      "path": "step150528/evaluation/summary.json"
+    }
+  ],
+  "failed_initial_states": [
+    43
+  ],
+  "elapsed_minutes": 162.74009059270222,
+  "verified_videos": 62,
+  "output_directory": "outputs/base_exploration_e13_t3_bc_lr3e6_kl001_200704_seed1101_145_v1",
+  "source_commit": "c9ba07a23c077d678b60c198f4ca62b5e1200c91",
+  "initialization": "bc",
+  "scope": "One development seed; official50 includes training states; not F01/F02. Demonstration overlap with official states is unverified."
+}
