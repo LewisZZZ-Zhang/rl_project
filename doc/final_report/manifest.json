@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "E01–E06与X01完成 · E07–E10在145 GPU7运行中",
+  "status": "E07–E09最终均0/50 · E10继续 · E11–E13稳定性对照已登记",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -476,29 +476,32 @@
     {
       "id": "E07",
       "task": "T3 · 同一BC→PPO，仅初始std0.1",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.0,
+      "evaluation": "最终0/50；初始43/50；全部5检查点各50回合通过审计",
+      "report": "doc/results/base_exploration_e07_t3_bc_std01_normadaptive_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e07_t3_bc_std01_normadaptive_200704_seed1101_145_v1"
     },
     {
       "id": "E08",
       "task": "T3 · 同一BC→PPO，仅冻结state归一化",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.0,
+      "evaluation": "最终0/50；初始43/50；全部5检查点各50回合通过审计",
+      "report": "doc/results/base_exploration_e08_t3_bc_std1_normfrozen_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e08_t3_bc_std1_normfrozen_200704_seed1101_145_v1"
     },
     {
       "id": "E09",
       "task": "T3 · 同一BC→PPO，std0.1＋冻结state归一化",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "初始43/50；PPO训练中，所有中途及最终评测各50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.0,
+      "evaluation": "最终0/50；初始43/50；全部5检查点各50回合通过审计",
+      "report": "doc/results/base_exploration_e09_t3_bc_std01_normfrozen_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e09_t3_bc_std01_normfrozen_200704_seed1101_145_v1"
     },
     {
       "id": "E10",
@@ -507,6 +510,33 @@
       "steps": 401408,
       "success_rate": null,
       "evaluation": "GPU7资源释放后已启动；从头训练401,408步，各检查点50回合",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E11",
+      "task": "T3 · E09基础上仅lr降至3e-6",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "同一BC起点；每个检查点50回合；尚未启动",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E12",
+      "task": "T3 · E09基础上仅target_kl=0.01",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "同一BC起点；每个检查点50回合；尚未启动",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E13",
+      "task": "T3 · E09基础上lr3e-6＋target_kl=0.01",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "同一BC起点；每个检查点50回合；尚未启动",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
