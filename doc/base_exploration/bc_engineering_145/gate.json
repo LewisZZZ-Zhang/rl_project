@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "bc_to_ppo": true,
+  "actual_bc_changes_shared_features": true,
+  "bc_protects_critic_and_log_std": true,
+  "fresh_ppo_optimizer_verified": true,
+  "save_reload_actions_match": true,
+  "actual_native_ppo_steps": 16,
+  "ppo_updates": 2,
+  "trainable_parameters": 2324623,
+  "no_auxiliary_bc": true,
+  "experiment_success_rate": null
+}

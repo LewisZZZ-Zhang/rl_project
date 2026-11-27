@@ -19,6 +19,16 @@ def audit(run):
                   sorted(e["initial_state_id"] for e in final["episodes"]) == list(range(50)),
                   trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
     assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
+    if protocol['initialization'] == 'bc':
+        bc = json.loads((run/'bc_initialization.json').read_text())
+        rows = [json.loads(line) for line in (run/'bc_metrics.jsonl').read_text().splitlines()]
+        checks['bc_initialization'] = bool(
+            bc == protocol['bc_initialization'] and bc['complete'] and bc['task'] == protocol['task']
+            and bc['epochs'] == protocol['bc']['epochs'] and rows == bc['metrics']
+            and len(rows) == bc['epochs'] + 1 and rows[-1]['epoch'] == bc['epochs']
+            and bc['critic_heads_and_log_std_unchanged'] and bc['ppo_optimizer_empty']
+            and bc['ppo_steps'] == 0 and not protocol['auxiliary_bc']
+            and not bc['dataset']['engineering_only'])
     if protocol["phase"] == "formal_five_seed":
         heldout = result["heldout50"]
         assert heldout == json.loads((run / "evaluation_heldout50/summary.json").read_text())

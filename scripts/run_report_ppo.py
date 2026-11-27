@@ -193,8 +193,10 @@ def train(config, output, device):
     """Run fixed-budget standard PPO with a registered development or formal scope."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    if config["initialization"] != "random" or config["auxiliary_bc"] or config["reward"] != "libero_native":
-        raise ValueError("This runner implements random-initialized native-reward PPO only")
+    if config["initialization"] not in ("random", "bc") or config["auxiliary_bc"] or config["reward"] != "libero_native":
+        raise ValueError("Require random/BC initialization, native rewards and no auxiliary BC")
+    if (config["initialization"] == "bc") != ("bc" in config):
+        raise ValueError("BC configuration must be explicit and exclusive to BC initialization")
     eval_settings = evaluation_settings(config)
     torch.set_num_threads(2)
     spec = task_spec(config["task"])
@@ -209,6 +211,12 @@ def train(config, output, device):
         model = PPO("MultiInputPolicy", env, policy_kwargs=policy_kwargs(), device=device,
                     seed=config["seed"], verbose=1, **config["ppo"])
         model.set_logger(configure(str(output / "logs"), ["stdout", "csv"]))
+        bc_result = None
+        if config["initialization"] == "bc":
+            from rl_project.multimodal_bc import initialize_actor
+            write(output / "progress.json", dict(running=True, stage="bc_initialization", steps=0, pid=os.getpid()))
+            bc_result = initialize_actor(model, norm, config["bc"], output, config["task"], config["seed"])
+            encoder.assert_frozen()
         protocol = dict(config, model_parameters=parameter_counts(model.policy),
                         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                         python=sys.executable, conda_prefix=os.environ.get("CONDA_PREFIX"),
@@ -222,10 +230,13 @@ def train(config, output, device):
                         gpu_name=torch.cuda.get_device_name(0) if device.startswith("cuda") else None,
                         success_definition="native LIBERO success, terminate immediately",
                         train_initial_states=list(range(30)), development_initial_states=list(range(30, 40)),
-                        final_official_initial_states=list(range(50)))
+                        final_official_initial_states=list(range(50)),
+                        bc_initialization=bc_result,
+                        heldout_scope="RL training initialization only; demonstration overlap unverified" if bc_result else
+                                      "held out from RL training initial states")
         write(output / "protocol.json", protocol)
-        # The initial evaluation uses initial RMS (zero mean/unit variance); no
-        # evaluation observations are allowed to fit training normalization.
+        # Random initialization uses unit RMS; BC carries training-demo RMS.
+        # Evaluation observations never fit normalization in either arm.
         model.save(output / "initial_model.zip")
         norm.save(output / "initial_normalization.pkl")
         write(output / "progress.json", dict(running=True, stage="initial_evaluation", steps=0, pid=os.getpid()))

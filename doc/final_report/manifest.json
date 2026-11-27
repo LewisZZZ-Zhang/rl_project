@@ -308,9 +308,10 @@
     "steps": [
       "停止后续F系列排程，保存已有结果；当前shhpc低学习率短预算实验只收尾。",
       "145 GPU7已并行启动E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步。短测试总吞吐85.9转移/秒，约为单路2.2倍。",
-      "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。"
+      "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。",
+      "新增E04–E06：对应E01–E03的BC初始化→纯PPO对照；架构/奖励/PPO预算不变，无辅助BC loss。"
     ],
-    "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。",
+    "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。 用户新增BC初始化消融E04–E06；此前“无BC”仅适用于E01–E03。",
     "title": "当前优先：固定架构，先掌握前三任务"
   },
   "tasks": [
@@ -426,6 +427,33 @@
       "steps": 200704,
       "success_rate": null,
       "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E04",
+      "task": "T1 · BC初始化→纯PPO（对照E01）",
+      "status": "准备中",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E05",
+      "task": "T2 · BC初始化→纯PPO（对照E02）",
+      "status": "准备中",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E06",
+      "task": "T3 · BC初始化→纯PPO（对照E03）",
+      "status": "准备中",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "下载官方示范并验证原生224数据管线；尚未训练",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],

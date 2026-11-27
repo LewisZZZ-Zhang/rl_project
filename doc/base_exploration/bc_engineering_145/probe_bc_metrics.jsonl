@@ -1,0 +1,3 @@
+{"epoch": 0, "updates": 0, "training_mse": 0.168712956564767, "validation_mse": null}
+{"epoch": 1, "updates": 2, "training_mse": 0.1500964675630842, "validation_mse": null}
+{"epoch": 2, "updates": 4, "training_mse": 0.1358755656651088, "validation_mse": null}

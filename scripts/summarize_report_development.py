@@ -16,6 +16,7 @@ def summarize(run, output, experiment_id):
     """Preserve raw evidence and plot one seed's learning and update diagnostics."""
     result = json.loads((run / "result.json").read_text())
     protocol = json.loads((run / "protocol.json").read_text())
+    bc = protocol.get('bc_initialization')
     audit = json.loads((run / "artifact_audit.json").read_text())
     assert result["complete"] and audit["passed"] and all(audit["checks"].values())
     assert result["steps"] == protocol["total_timesteps"]
@@ -39,10 +40,15 @@ def summarize(run, output, experiment_id):
                    failed_initial_states=[e["initial_state_id"] for e in final["episodes"] if not e["success"]],
                    elapsed_minutes=result["elapsed_seconds"] / 60, verified_videos=audit["verified_videos"],
                    output_directory=str(run), source_commit=protocol["git_commit"],
-                   scope="One development seed; official50 includes training states; not F01/F02.")
+                   initialization=protocol['initialization'],
+                   scope="One development seed; official50 includes training states; not F01/F02."
+                         + (" Demonstration overlap with official states is unverified." if bc else ""))
     output.mkdir(parents=True, exist_ok=True)
     for name in ("result.json", "protocol.json", "artifact_audit.json"):
         shutil.copy2(run / name, output / name)
+    if bc:
+        for name in ('bc_initialization.json', 'bc_metrics.jsonl'):
+            shutil.copy2(run/name, output/name)
     shutil.copy2(run / "logs/progress.csv", output / "training.csv")
     (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     with (output / "training.csv").open() as stream:
@@ -73,8 +79,11 @@ def summarize(run, output, experiment_id):
              f"单个开发seed {protocol['seed']}，{result['steps']:,}步，"
              f"总耗时{summary['elapsed_minutes']:.1f}分钟，不计入F01/F02五seed统计。", "",
              "## 配置与范围", "",
-             "随机初始化；冻结SigLIP视觉/语言＋state8，414×256融合，Actor/Critic各256×256。"
-             "两种损失更新融合器；标准PPO Critic/GAE，无BC、VFE或手工塑形。",
+             (f"先BC初始化（{bc['epochs']} epoch，{bc['training_samples']}训练帧），再纯PPO；" if bc else "随机初始化；")
+             + "冻结SigLIP视觉/语言＋state8，414×256融合，Actor/Critic各256×256。"
+             "PPO两种损失更新融合器；标准PPO Critic/GAE，无辅助BC、VFE或手工塑形。",
+             ("示范45/5划分独立于官方初态ID；40–49仅对RL训练留出，未证明对BC示范未见。"
+              "额外示范成本见[BC记录](bc_initialization.json)。" if bc else ""),
              "官方成功奖励1/0，首次成功即终止，400步超时；训练初态0–29，开发30–39。"
              "官方50包含训练初态，不能称为纯测试集。单任务恒定指令不证明语言理解。",
              f"执行设备：{protocol['gpu_name']}；正常Conda：`{protocol['conda_prefix']}`。",
