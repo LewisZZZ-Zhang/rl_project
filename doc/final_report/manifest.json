@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "基础模型探索优先 · 145 GPU7并行吞吐检查中 · 正式排程暂停",
+  "status": "基础模型探索优先 · E01–E03已在145 GPU7并行启动 · 正式排程暂停",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -307,7 +307,7 @@
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
       "停止后续F系列排程，保存已有结果；当前shhpc低学习率短预算实验只收尾。",
-      "145 GPU7计划并行E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步；先实测总吞吐。",
+      "145 GPU7已并行启动E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步。短测试总吞吐85.9转移/秒，约为单路2.2倍。",
       "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。"
     ],
     "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。",
@@ -321,7 +321,7 @@
       "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
       "role": "接触并推回；保留历史简单起点",
       "scope": "当前四任务",
-      "status": "D01为46/50；E01拟在145上探索至50/50"
+      "status": "D01历史结果保留；E01已在145 GPU7并行启动，目标最终50/50"
     },
     {
       "id": "T2",
@@ -330,7 +330,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "D02完成：2/50=4%（单个开发seed）"
+      "status": "D02历史结果保留；E02已在145 GPU7并行启动，目标最终50/50"
     },
     {
       "id": "T3",
@@ -339,7 +339,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "D03完成：0/50（单个开发seed）"
+      "status": "D03历史结果保留；E03已在145 GPU7并行启动，目标最终50/50"
     },
     {
       "id": "T4",
@@ -404,28 +404,28 @@
     {
       "id": "E01",
       "task": "T1 · 关抽屉 · 低lr长预算",
-      "status": "待启动",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "目标最终官方50/50，尚无结果",
+      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E02",
       "task": "T2 · 关微波炉 · 低lr长预算",
-      "status": "待启动",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "目标最终官方50/50，尚无结果",
+      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E03",
       "task": "T3 · 开抽屉 · 低lr长预算",
-      "status": "待启动",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "目标最终官方50/50，尚无结果",
+      "evaluation": "已启动；先做初始评估，最终官方50回合尚无结果",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
