@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": {
+    "complete": true,
+    "exact_budget": true,
+    "official50": true,
+    "trace_hashes": true,
+    "video_frames": true,
+    "native_returns": true,
+    "checkpoint_hashes": true,
+    "formal_heldout50": true
+  },
+  "verified_videos": 65,
+  "engineering_only": false
+}

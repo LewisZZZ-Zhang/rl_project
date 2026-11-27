@@ -1,10 +1,10 @@
 {
   "title": "最终报告",
-  "subtitle": "统一多模态PPO工作基准：前三项保留，第四项改为碗放盘子；围绕基准完成报告实验。",
+  "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-27",
-  "status": "四任务开发诊断完成 · F01/F02协议已登记，准备启动",
-  "question": "以同一视觉＋语言＋8维本体PPO为基准，研究任务难度、PPO超参数和模块贡献。",
-  "plan": "doc/final_report/PLAN.md",
+  "status": "基础模型探索优先 · 145 GPU7并行吞吐检查中 · 正式排程暂停",
+  "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
+  "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
     "doc/RL_Fall_2026_Final_Project_Instructions.md",
     "doc/FinalProject-20260103.md"
@@ -18,7 +18,7 @@
     {
       "title": "两组超参数 × 至少5次训练",
       "detail": "F01/F02，只改变学习率；合计10次正式训练",
-      "status": "协议已冻结，准备执行10次训练"
+      "status": "已暂停；基础模型掌握任务优先"
     },
     {
       "title": "六张图与mean±std",
@@ -69,9 +69,9 @@
       "change": "lr=3e-4",
       "control": "F02",
       "planned_runs": 5,
-      "note": "协议v1已冻结：随机初始化、51,200步、seed1101–1105、官方50＋留出50，其他设置相同",
-      "status": "未启动",
-      "completed_runs": 0,
+      "note": "用户已回退基础模型探索；保留seed1101结果，暂停其余正式seed",
+      "status": "已暂停",
+      "completed_runs": 1,
       "artifacts": [
         {
           "title": "冻结协议",
@@ -80,6 +80,10 @@
         {
           "title": "执行清单与配置哈希",
           "path": "configs/final_report/formal_grid.json"
+        },
+        {
+          "title": "正式结果阶段记录（1/10）",
+          "path": "doc/results/report_formal_v1/STATUS.md"
         }
       ]
     },
@@ -91,8 +95,8 @@
       "change": "仅lr=3e-5",
       "control": "F01",
       "planned_runs": 5,
-      "note": "协议v1已冻结：随机初始化、51,200步、seed1101–1105、官方50＋留出50，其他设置相同",
-      "status": "未启动",
+      "note": "仅当前seed1101低学习率子进程继续，随后停止；正式续跑作业已取消",
+      "status": "收尾中",
       "completed_runs": 0,
       "artifacts": [
         {
@@ -230,6 +234,14 @@
   ],
   "deliverables": [
     {
+      "title": "当前最高优先：固定架构基础模型探索计划",
+      "path": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "title": "正式结果阶段记录：已完成1/10",
+      "path": "doc/results/report_formal_v1/STATUS.md"
+    },
+    {
       "title": "正式对照协议：两学习率×五seed",
       "path": "doc/final_report/FORMAL_PROTOCOL.md"
     },
@@ -294,12 +306,12 @@
     "status": "工作基准已确定",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "四任务真实诊断已完成，保留随机初始化、原生奖励下的成功与失败。",
-      "按冻结协议执行F01/F02配对五seed，报告mean±std和六张课程规定图。",
-      "完成核心对照后开展容量、PPO组件及四任务共享权重等扩展。"
+      "停止后续F系列排程，保存已有结果；当前shhpc低学习率短预算实验只收尾。",
+      "145 GPU7计划并行E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步；先实测总吞吐。",
+      "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。"
     ],
-    "note": "四任务开发诊断（每项单seed1199、51,200步）：关抽屉46/50=92%，关微波炉2/50=4%，开抽屉0/50，碗放盘子0/50。均保存完整负结果与视频，不计入F系列。正式核心选择T1关抽屉：两组学习率3e-4/3e-5，各5个独立seed1101–1105，预算51,200步；原模型、原生奖励、随机初始化，其他设置固定。留出10初态×5次重置和官方50分别报告，不挑中间最好模型。",
-    "title": "当前阶段：围绕最终报告工作基准推进"
+    "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。",
+    "title": "当前优先：固定架构，先掌握前三任务"
   },
   "tasks": [
     {
@@ -309,7 +321,7 @@
       "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
       "role": "接触并推回；保留历史简单起点",
       "scope": "当前四任务",
-      "status": "D01完成：46/50=92%（单个开发seed）"
+      "status": "D01为46/50；E01拟在145上探索至50/50"
     },
     {
       "id": "T2",
@@ -388,6 +400,34 @@
       "evaluation": "0/50；训练留出子集0/10",
       "report": "doc/results/report_development_t4_shhpc_seed1199_v1/REPORT.md",
       "archive": "report_development_t4_shhpc_seed1199_v1"
+    },
+    {
+      "id": "E01",
+      "task": "T1 · 关抽屉 · 低lr长预算",
+      "status": "待启动",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "目标最终官方50/50，尚无结果",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E02",
+      "task": "T2 · 关微波炉 · 低lr长预算",
+      "status": "待启动",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "目标最终官方50/50，尚无结果",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E03",
+      "task": "T3 · 开抽屉 · 低lr长预算",
+      "status": "待启动",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "目标最终官方50/50，尚无结果",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
-  ]
+  ],
+  "formal_status": "正式排程暂停"
 }

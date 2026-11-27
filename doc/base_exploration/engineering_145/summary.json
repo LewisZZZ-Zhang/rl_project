@@ -1,0 +1,8 @@
+{
+  "single256_fps": 39.09951604945168,
+  "parallel3_total_fps": 85.89282035612814,
+  "parallel3_vs_single_ratio": 2.196774513717611,
+  "single512_fps": 38.96283514144642,
+  "decision": "Run T1/T2/T3 concurrently, each batch256 and four environments; no architecture change",
+  "scope": "Short engineering benchmark, 2048 transitions per worker; excludes initial construction and final evaluation; not research success"
+}

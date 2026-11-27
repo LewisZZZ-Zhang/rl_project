@@ -1,0 +1,32 @@
+{
+  "engineering_only": true,
+  "research_success_rate": null,
+  "task": "T1",
+  "n_envs": 4,
+  "steps": 2048,
+  "batch_size": 256,
+  "n_epochs": 10,
+  "seed": 1198,
+  "training_started": 1795744872.2153635,
+  "training_ended": 1795744943.1691747,
+  "elapsed_seconds": 70.95381116867065,
+  "transitions_per_second": 28.86384770976595,
+  "optimizer_steps": 80,
+  "peak_allocated_bytes": 4026569216,
+  "peak_reserved_bytes": 4993318912,
+  "parameters": {
+    "modules": {
+      "visual_projection": 196864,
+      "language_projection": 196864,
+      "state_projection": 34176,
+      "embeddings": 51456,
+      "transformer": 1579520,
+      "final_norm": 512,
+      "actor": 133390,
+      "critic": 131841
+    },
+    "trainable": 2324623,
+    "trainable_M": 2.324623
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

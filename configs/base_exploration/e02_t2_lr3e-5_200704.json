@@ -1,0 +1,31 @@
+{
+  "phase": "development_not_course_five_seed",
+  "task": "T2",
+  "seed": 1101,
+  "evaluation_seed": 7000,
+  "initialization": "random",
+  "auxiliary_bc": false,
+  "reward": "libero_native",
+  "n_envs": 4,
+  "horizon": 400,
+  "total_timesteps": 200704,
+  "development_eval_steps": [
+    50176,
+    100352,
+    150528
+  ],
+  "ppo": {
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "learning_rate": 3e-05,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": true,
+    "target_kl": null
+  }
+}
