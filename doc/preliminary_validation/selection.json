@@ -1,0 +1,38 @@
+{
+  "status": "preliminary selection; formal runs not started",
+  "scope": "n=1 per condition; IDs0..29 only; no heldout result",
+  "model": "frozen ResNet18 + state8 + separate actor/critic MLPs",
+  "initialization": "random policy, no BC",
+  "minibatch": 512,
+  "rollout_size": 4096,
+  "selected": [
+    {
+      "task": "close",
+      "experiment": "PV02",
+      "steps": 249856,
+      "time_cost": 0.001,
+      "alpha": 1,
+      "reach_beta": 0.0,
+      "successes": 30,
+      "episodes": 30
+    },
+    {
+      "task": "open",
+      "experiment": "PV05A",
+      "steps": 786432,
+      "time_cost": 0.001,
+      "alpha": 1,
+      "reach_beta": 0.25,
+      "reach_scale_m": 0.1,
+      "shaping_gamma": 0.99,
+      "successes": 30,
+      "episodes": 30
+    }
+  ],
+  "formal_pending": [
+    "five paired seeds",
+    "fixed evaluation checkpoint schedule",
+    "formal clip0.1/0.2 execution and 50-state evaluation support",
+    "20 new training runs; preliminary scores are not formal replicates"
+  ]
+}

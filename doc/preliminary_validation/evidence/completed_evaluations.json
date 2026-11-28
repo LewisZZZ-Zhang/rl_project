@@ -519,6 +519,72 @@
       "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv04a_seed1201_v1"
     },
     {
+      "id": "PV05A",
+      "task": "open",
+      "time_cost": 0.001,
+      "reach_beta": 0.25,
+      "wall_hours_since_first_launch": 4.8661930898825325,
+      "steps": 786432,
+      "successes": 30,
+      "success_rate": 1.0,
+      "mean_return": 0.8838467039937906,
+      "eval_seconds": 119.73994541168213,
+      "mean_success_steps": 23.133333333333333,
+      "max_progress": 1.0,
+      "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05a_seed1201_v1/step786432/evaluation/summary.json",
+      "evaluations": [
+        {
+          "wall_hours_since_first_launch": 4.8661930898825325,
+          "steps": 786432,
+          "successes": 30,
+          "success_rate": 1.0,
+          "mean_return": 0.8838467039937906,
+          "eval_seconds": 119.73994541168213,
+          "mean_success_steps": 23.133333333333333,
+          "max_progress": 1.0,
+          "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05a_seed1201_v1/step786432/evaluation/summary.json"
+        }
+      ],
+      "training_episodes_in_final_run": 5727,
+      "training_successes_in_final_run": 4277,
+      "positive_terminal_progress_episodes": 4490,
+      "max_terminal_progress": 1.0,
+      "training_initial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "training_statistics_scope": "full run",
+      "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05a_seed1201_v1"
+    },
+    {
       "id": "PV06A",
       "task": "open",
       "time_cost": 0.003,
@@ -585,8 +651,8 @@
       "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06a_seed1201_v2"
     }
   ],
-  "completed_conditions": 8,
-  "audited_evaluation_episodes": 390,
+  "completed_conditions": 9,
+  "audited_evaluation_episodes": 420,
   "all_rewards_and_native_final_joint_predicates_verified": true,
   "all_video_files_present": true
 }
