@@ -150,6 +150,7 @@
     }
   ],
   "notes": [
+    "前期clip_range固定0.2，不调整、不比较；正式A=0.1、B=0.2，其余设置匹配，分别重新训练。",
     "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练，目前均未运行。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
     "前期每模型评测30回合，正式50回合；n=1指训练次数，不是评测回合数。",
@@ -451,5 +452,13 @@
     "image_orientation": "camera observation rotated 180 degrees",
     "resize": "openpi resize_with_pad to 224",
     "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking"
+  },
+  "fixed_ppo": {
+    "clip_range": 0.2,
+    "clip_search": false,
+    "formal_comparison": {
+      "A": 0.1,
+      "B": 0.2
+    }
   }
 }
