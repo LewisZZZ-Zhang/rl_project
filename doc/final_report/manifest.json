@@ -684,5 +684,218 @@
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
-  "formal_status": "正式排程暂停"
+  "formal_status": "正式排程暂停",
+  "exploration_matrix": {
+    "title": "基础模型探索矩阵",
+    "task_ids": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "note": "E系列使用同一视觉＋语言＋state8架构；各任务独立训练，不是四任务共享权重。格内为固定最终checkpoint的官方50回合成绩，未尝试不记0%。同一行按初始化、预算和PPO参数组合归类，执行版本/BC来源见各报告。均为seed1101探索，未完成独立seed统计；E25/E27为同seed重复，不平均为多seed成绩。",
+    "rows": [
+      {
+        "label": "纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "E01"
+          ],
+          "T2": [
+            "E02"
+          ],
+          "T3": [
+            "E03"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "E04"
+          ],
+          "T2": [
+            "E05"
+          ],
+          "T3": [
+            "E06"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T3": [
+            "E07"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T3": [
+            "E08"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T3": [
+            "E09"
+          ]
+        }
+      },
+      {
+        "label": "纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "401,408步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T2": [
+            "E10"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T3": [
+            "E11"
+          ],
+          "T2": [
+            "E17"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T3": [
+            "E12"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T3": [
+            "E13"
+          ],
+          "T2": [
+            "E15"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "401,408步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T3": [
+            "E14"
+          ]
+        }
+      },
+      {
+        "label": "纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "200,704步；初始std 1；归一化在线更新；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E16"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-07 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E18"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 1",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E19"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-07 · λ 1",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E20"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 1",
+        "detail": "401,408步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E21"
+          ]
+        }
+      },
+      {
+        "label": "纯PPO · lr 3e-05 · λ 1",
+        "detail": "200,704步；初始std 1；归一化在线更新；target KL 0.01；默认计算",
+        "cells": {
+          "T2": [
+            "E22"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 1",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T2": [
+            "E23"
+          ]
+        }
+      },
+      {
+        "label": "纯PPO · lr 3e-05 · λ 1",
+        "detail": "200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T2": [
+            "E24"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 1",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；确定性计算",
+        "cells": {
+          "T2": [
+            "E25",
+            "E27"
+          ]
+        }
+      },
+      {
+        "label": "BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "200,704步；初始std 0.1；归一化冻结；target KL 0.01；确定性计算",
+        "cells": {
+          "T2": [
+            "E26"
+          ]
+        }
+      }
+    ],
+    "joint_note": "四任务共享一份权重：已规划，尚未启动。",
+    "joint_plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+  }
 }
