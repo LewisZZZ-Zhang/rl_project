@@ -158,7 +158,7 @@
   },
   "pending": [
     "奖励系数与进度目标边界",
-    "纯PPO前期验证筛选minibatch与训练预算；每配置n=1、每checkpoint官方50回合",
+    "纯PPO前期验证探索训练预算；batch仅作145 GPU7资源适配，可并行独立实验；每研究checkpoint官方50回合",
     "其他PPO超参数、预算、5个具体seed及排程"
   ],
   "documents": [

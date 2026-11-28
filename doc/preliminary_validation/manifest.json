@@ -1,6 +1,6 @@
 {
   "title": "前期验证",
-  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，筛选奖励、batch size与训练预算，每checkpoint评测50回合。",
+  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，验证奖励与训练预算。Batch仅作GPU7资源适配，每研究checkpoint评测50回合。",
   "plan": "doc/preliminary_validation/PLAN.md",
   "status": "验证框架已建立，实验未启动",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
@@ -41,14 +41,14 @@
       ]
     },
     {
-      "id": "batch",
-      "title": "PPO batch size",
+      "id": "resources",
+      "title": "145 GPU7资源适配",
       "status": "待验证",
-      "question": "多大的minibatch兼顾成功率与训练速度？",
+      "question": "怎样选合理batch并安排独立实验并行？",
       "criteria": [
-        "候选256 / 512 / 1024；先固定奖励再比较",
-        "建议固定每轮4096条采样与n_epochs，记录实际更新次数",
-        "比较成功率、交互速度、实际耗时与峰值显存"
+        "只做短时间吞吐、显存与PPO数值检查，不做batch完整训练对比",
+        "512为试跑起点，兼顾rollout、n_epochs与多个minibatch",
+        "按资源余量尝试并行独立实验，保留评测余量，不追求100%占用"
       ]
     },
     {
@@ -150,7 +150,7 @@
     }
   ],
   "notes": [
-    "上表六项只覆盖奖励筛选；batch阶段按需增加n=1训练，所有候选均未运行。",
+    "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练，目前均未运行。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
     "每模型仍评测50回合；n=1指训练次数，不是评测回合数。",
     "初态文件已核对：关/开各50个不同完整状态；按OpenPI依次取0–49，环境seed=7只设一次。",
@@ -256,22 +256,6 @@
     "resize": "openpi resize_with_pad to 224",
     "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking"
   },
-  "batch_search": {
-    "status": "候选，未运行",
-    "minibatches": [
-      256,
-      512,
-      1024
-    ],
-    "rollout_size_proposal": 4096,
-    "initial_minibatch_proposal": 512,
-    "notes": [
-      "先筛选奖励，再固定奖励比较batch；不展开全组合。",
-      "固定模型、学习率、clip、rollout大小和n_epochs；batch改变会改变梯度更新次数。",
-      "每任务每候选n=1；已有512运行仅在配置完全一致时复用。",
-      "同时记录官方成功率、交互步/秒、训练/评测耗时与峰值显存。"
-    ]
-  },
   "budget_search": {
     "status": "候选，未运行",
     "step_unit": "累计环境交互次数，所有训练环境相加，不包含评测",
@@ -284,9 +268,23 @@
     "notes": [
       "建议约10万、20万、40万、80万步；具体数值按4096条rollout对齐。",
       "复用同一次持续训练的checkpoint，每点评测50回合，不为不同预算重复从头训练。",
-      "每任务展示成功率—交互步数、成功率—累计实际耗时两张曲线，不同batch分线。",
+      "每任务展示成功率—交互步数、成功率—累计实际耗时两张曲线，按奖励候选分线，标注并发条件。",
       "高成功率平台可用于选预算；仍在上升可延长，零平台与后期退化需分析。",
       "正式A/B预先冻结相同batch和预算；前期不计入正式20次。"
+    ]
+  },
+  "resource_check": {
+    "status": "计划中，未试跑",
+    "device": "nyush145 · 物理GPU7",
+    "initial_minibatch_proposal": 512,
+    "rollout_size_proposal": 4096,
+    "full_batch_ablation": false,
+    "notes": [
+      "Batch只做短时间资源适配，不为不同batch分别完整训练或评测成功率。",
+      "以512起步，必要时短试256或1024；兼顾rollout整除、每epoch更新次数和数值正常。",
+      "观察端到端吞吐、采样/更新耗时、CPU/内存与GPU显存；不要求利用率达到100%。",
+      "按余量尝试两路独立实验并发，以总吞吐和完成时间判断是否增加；保留更新与评测峰值余量。",
+      "选定后固定batch进入奖励与步数验证；资源试跑权重不作为预训练初始化。"
     ]
   }
 }
