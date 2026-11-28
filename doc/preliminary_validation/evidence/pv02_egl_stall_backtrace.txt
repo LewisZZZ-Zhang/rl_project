@@ -1,0 +1,40 @@
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/numpy/core/../../numpy.libs/libgfortran-040039e1.so.5.0.0.
+The debuginfo package for this file is probably broken.
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/numpy/core/../../numpy.libs/libquadmath-96973f99.so.0.0.0.
+The debuginfo package for this file is probably broken.
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/torch/lib/libgomp.so.1.
+The debuginfo package for this file is probably broken.
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/PIL/../pillow.libs/libXau-154567c4.so.6.0.0.
+The debuginfo package for this file is probably broken.
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/cv2/../opencv_python.libs/libopenblas-r0-f650aae0.3.3.so.
+The debuginfo package for this file is probably broken.
+Missing separate debuginfo for /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/cv2/../opencv_python.libs/libgfortran-91cc3cb1.so.3.0.0.
+The debuginfo package for this file is probably broken.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007f9e34ea9e2a in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#0  0x00007f9e34ea9e2a in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#1  0x00007f9e35357817 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#2  0x00007f9e35357d9c in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#3  0x00007f9e3536d698 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#4  0x00007f9e3536f111 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#5  0x00007f9e351adca9 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#6  0x00007f9e3517aa53 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#7  0x00007f9e3517b057 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#8  0x00007f9e3530a090 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#9  0x00007f9e355cc44b in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#10 0x00007f9e3559cc15 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#11 0x00007f9e351352de in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#12 0x00007f9e351352fd in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#13 0x00007f9e352aecc9 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#14 0x00007f9e352b1e01 in ?? () from /lib64/libnvidia-eglcore.so.560.35.03
+#15 0x00007f9e378a093b in renderGeom () from /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/mujoco/libmujoco.so.2.3.7
+#16 0x00007f9e378a24a4 in mjr_render () from /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/mujoco/libmujoco.so.2.3.7
+#17 0x00007f9e36ff4958 in ?? () from /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/mujoco/_render.cpython-310-x86_64-linux-gnu.so
+#18 0x00007f9e36ff4824 in ?? () from /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/mujoco/_render.cpython-310-x86_64-linux-gnu.so
+#19 0x00007f9e36fda528 in ?? () from /home/tz2668/miniconda3/envs/rl-report/lib/python3.10/site-packages/mujoco/_render.cpython-310-x86_64-linux-gnu.so
+#20 0x000055fdcb4349b6 in cfunction_call (func=0x7f9e373125c0, args=<optimized out>, kwargs=<optimized out>) at /usr/local/src/conda/python-3.10.22/Objects/methodobject.c:543
+#21 0x000055fdcb42dc1b in _PyObject_MakeTpCall (tstate=0x55fdcbc858e0, callable=0x7f9e373125c0, args=0x7f9dc39183e8, nargs=<optimized out>, keywords=<optimized out>, keywords@entry=0x7f9e379b1a00) at /usr/local/src/conda/python-3.10.22/Objects/call.c:215
+#22 0x000055fdcb429d9e in _PyObject_VectorcallTstate (tstate=<optimized out>, callable=<optimized out>, args=<optimized out>, nargsf=<optimized out>, kwnames=0x7f9e379b1a00) at /usr/local/src/conda/python-3.10.22/Include/cpython/abstract.h:112
+#23 _PyObject_VectorcallTstate (tstate=<optimized out>, callable=<optimized out>, args=<optimized out>, nargsf=<optimized out>, kwnames=0x7f9e379b1a00) at /usr/local/src/conda/python-3.10.22/Include/cpython/abstract.h:99
+[Inferior 1 (process 3214680) detached]

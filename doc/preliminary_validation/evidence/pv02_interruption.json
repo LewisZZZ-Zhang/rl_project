@@ -1,0 +1,17 @@
+{
+  "status": "stopped_after_verified_egl_stall",
+  "pid": 3214359,
+  "time": 1795871072.2894573,
+  "last_progress": {
+    "stage": "training",
+    "pid": 3214359,
+    "steps": 266240,
+    "target": 786432,
+    "elapsed_seconds": 9674.986760616302,
+    "updated": 1795868640.9424324
+  },
+  "blocked_worker": 3214680,
+  "resume_checkpoint": "step196608",
+  "backtrace": ".runtime/pv02_egl_stall_backtrace.txt",
+  "note": "Native EGL stack; no progress >30min; exact trigger not established"
+}
