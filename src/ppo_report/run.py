@@ -1,0 +1,194 @@
+"""Train and evaluate the preliminary single-task PPO experiments."""
+import argparse
+from functools import partial
+import hashlib
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+import pickle
+import random
+import socket
+import subprocess
+import time
+import imageio.v2 as imageio
+import numpy as np
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.logger import configure
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
+from .assets import ROOT, LIBERO_COMMIT
+from .env import DrawerEnv
+from .vision import FrozenResNet, EncodedVecEnv, policy_kwargs
+
+
+def write(path, data):
+    """Publish a JSON record atomically so readers never see partial progress."""
+    path=Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(path.suffix+'.tmp')
+    tmp.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    tmp.replace(path)
+
+
+def policy_hash(model):
+    """Hash all learned weights and buffers to verify evaluation does not learn."""
+    h=hashlib.sha256()
+    for key,tensor in model.policy.state_dict().items():
+        h.update(key.encode());h.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def make_env(config, index, output):
+    """Construct one independently seeded worker with raw reward monitoring."""
+    return Monitor(DrawerEnv(config['task'],config['time_cost'],horizon=config['horizon']),
+                   filename=str(Path(output)/f'worker{index}'),info_keywords=('is_success','initial_state_id','progress'))
+
+
+def evaluate(model, norm, encoder, config, output):
+    """Evaluate IDs 0..29 once with frozen parameters/statistics and capture all videos."""
+    output=Path(output);output.mkdir(parents=True,exist_ok=False)
+    py_state=random.getstate();np_state=np.random.get_state();tr_state=torch.get_rng_state()
+    cuda_state=torch.cuda.get_rng_state_all()
+    initial_hash=policy_hash(model)
+    norm_hash=hashlib.sha256(pickle.dumps(norm.obs_rms)).hexdigest()
+    np.random.seed(7)
+    env=DrawerEnv(config['task'],config['time_cost'],horizon=config['horizon'])
+    env.control.seed(7)
+    model.policy.set_training_mode(False)
+    started=time.time();rows=[]
+    try:
+        for sid in range(30):
+            obs,_=env.reset(options={'initial_state_id':sid})
+            writer=imageio.get_writer(output/f'state{sid:02d}.mp4',fps=20,codec='libx264',quality=6)
+            actions=[];states=[obs['state'].copy()];rewards=[];qs=[];ps=[]
+            success=False;timeout=False
+            try:
+                writer.append_data(env.render())
+                for step in range(1,config['horizon']+1):
+                    normalized=norm.normalize_obs({k:v[None] for k,v in obs.items()})
+                    features=encoder.encode(normalized)
+                    action=model.predict(features,deterministic=True)[0][0]
+                    obs,reward,success,timeout,info=env.step(action)
+                    actions.append(action);states.append(obs['state'].copy());rewards.append(reward)
+                    qs.append(info['q']);ps.append(info['progress'])
+                    writer.append_data(env.render())
+                    if success or timeout:
+                        break
+            finally:
+                writer.close()
+            # Every episode starts at progress zero; this catches sign and time-cost errors.
+            assert abs(sum(rewards)-(ps[-1]-config['time_cost']*step))<1e-6
+            np.savez_compressed(output/f'state{sid:02d}.npz',actions=actions,state=states,reward=rewards,q=qs,progress=ps)
+            rows.append(dict(initial_state_id=sid,steps=step,success=bool(success),timeout=bool(timeout),
+                             return_value=sum(rewards),final_progress=ps[-1],video=f'state{sid:02d}.mp4',trace=f'state{sid:02d}.npz'))
+            result=dict(complete=len(rows)==30,episodes=rows,planned_episodes=30,completed_episodes=len(rows),
+                successes=sum(x['success'] for x in rows),success_rate=sum(x['success'] for x in rows)/len(rows),
+                mean_return=float(np.mean([x['return_value'] for x in rows])),steps=int(model.num_timesteps),
+                elapsed_seconds=time.time()-started,scope='training initial-state pool 0..29, not heldout')
+            write(output/'summary.json',result)
+        assert policy_hash(model)==initial_hash,'Evaluation changed policy parameters'
+        assert hashlib.sha256(pickle.dumps(norm.obs_rms)).hexdigest()==norm_hash,'Evaluation changed observation statistics'
+        encoder.assert_frozen()
+        result['frozen_policy_verified']=True;result['frozen_normalization_verified']=True
+        result['policy_sha256']=initial_hash
+        write(output/'summary.json',result)
+        return result
+    finally:
+        env.close();random.setstate(py_state);np.random.set_state(np_state)
+        torch.set_rng_state(tr_state);torch.cuda.set_rng_state_all(cuda_state)
+
+
+class ProgressCallback(BaseCallback):
+    """Record episode outcomes and rollout progress without model-side polling."""
+    def __init__(self, output, config, started):
+        """Bind a single run's progress and append-only episode log."""
+        super().__init__();self.output=Path(output);self.config=config;self.started=started
+
+    def _on_step(self):
+        """Record monitored raw rewards and success counts before timeout bootstrapping."""
+        for info in self.locals['infos']:
+            if 'episode' in info:
+                with (self.output/'episodes.jsonl').open('a') as stream:
+                    stream.write(json.dumps({'steps':self.num_timesteps,**info['episode']})+'\n')
+        return True
+
+    def _on_rollout_end(self):
+        """Write one small heartbeat per rollout; assistant checks only every1800s."""
+        write(self.output/'progress.json',dict(stage='training',pid=os.getpid(),steps=self.num_timesteps,
+            target=self.config['total_timesteps'],elapsed_seconds=time.time()-self.started,updated=time.time()))
+
+
+def train(config, output, probe=False):
+    """Run complete PPO updates, evaluating only preregistered checkpoints."""
+    output=Path(output);output.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(1)
+    torch.backends.cudnn.benchmark=True
+    started=time.time()
+    manifest=dict(config=config,host=socket.gethostname(),pid=os.getpid(),start_time=started,
+        commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        libero_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT/'third_party/LIBERO',text=True).strip(),
+        python_prefix=os.sys.prefix,versions={name:version(name) for name in ['torch','torchvision','stable-baselines3','numpy','mujoco','robosuite']},
+        cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'),egl_device=os.environ.get('MUJOCO_EGL_DEVICE_ID'),probe=probe)
+    assert manifest['libero_commit']==LIBERO_COMMIT
+    write(output/'manifest.json',manifest)
+    encoder=FrozenResNet(batch_size=config.get('vision_batch_size',32))
+    raw=SubprocVecEnv([partial(make_env,config,i,output) for i in range(config['n_envs'])],start_method='spawn')
+    norm=VecNormalize(raw,norm_obs=True,norm_reward=False,norm_obs_keys=['state'],clip_obs=10.)
+    vec=EncodedVecEnv(norm,encoder)
+    try:
+        model=PPO('MultiInputPolicy',vec,seed=config['seed'],device='cuda',policy_kwargs=policy_kwargs(),verbose=1,**config['ppo'])
+        count=sum(p.numel() for p in model.policy.parameters())
+        assert count==793871,(count,'trainable architecture mismatch')
+        manifest['trainable_parameters']=count
+        manifest['frozen_backbone_parameters']=sum(p.numel() for p in encoder.network.parameters())
+        write(output/'manifest.json',manifest)
+        model.set_logger(configure(str(output),['stdout','csv']))
+        callback=ProgressCallback(output,config,started)
+        checkpoints=config['evaluation_steps'] if not probe else [config['total_timesteps']]
+        results=[]
+        for step in checkpoints:
+            model.learn(total_timesteps=step-model.num_timesteps,reset_num_timesteps=False,callback=callback,log_interval=1)
+            assert model.num_timesteps==step
+            encoder.assert_frozen()
+            folder=output/f'step{step}';folder.mkdir()
+            model.save(folder/'model.zip');norm.save(folder/'normalization.pkl')
+            if not probe:
+                write(output/'progress.json',dict(stage='evaluation',steps=step,pid=os.getpid(),updated=time.time()))
+                result=evaluate(model,norm,encoder,config,folder/'evaluation');results.append(result)
+                # Practical early-stop criterion; two checkpoints, not a single lucky score.
+                if config.get('baseline') and len(results)>=2 and all(x['successes']==30 for x in results[-2:]):
+                    break
+        elapsed=time.time()-started
+        write(output/'complete.json',dict(steps=int(model.num_timesteps),elapsed_seconds=elapsed,
+            steps_per_second=model.num_timesteps/elapsed,peak_cuda_allocated=torch.cuda.max_memory_allocated(),
+            peak_cuda_reserved=torch.cuda.max_memory_reserved(),evaluations=[{'steps':x['steps'],'successes':x['successes']} for x in results],
+            early_stop_reason='two consecutive 30/30 checkpoints' if model.num_timesteps<config['total_timesteps'] else None,
+            probe=probe,policy_sha256=policy_hash(model)))
+        write(output/'progress.json',dict(stage='complete',steps=int(model.num_timesteps),pid=os.getpid(),updated=time.time()))
+    finally:
+        vec.close()
+
+
+def main():
+    """Load one explicit configuration and preserve failures for diagnosis."""
+    parser=argparse.ArgumentParser();parser.add_argument('--config',required=True,type=Path)
+    parser.add_argument('--output',required=True,type=Path);parser.add_argument('--probe',action='store_true')
+    args=parser.parse_args();config=json.loads(args.config.read_text())
+    assert config['ppo']['clip_range']==.2
+    assert config['evaluation_ids']==list(range(30))
+    rollout=config['n_envs']*config['ppo']['n_steps']
+    assert rollout%config['ppo']['batch_size']==0
+    assert all(step%rollout==0 for step in config['evaluation_steps'])
+    try:
+        train(config,args.output,args.probe)
+    except Exception as exc:
+        if args.output.exists():
+            write(args.output/'failure.json',dict(type=type(exc).__name__,message=str(exc),time=time.time()))
+        raise
+
+
+if __name__=='__main__':
+    main()

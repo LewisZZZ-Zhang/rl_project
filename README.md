@@ -15,6 +15,7 @@
 
 课程英文文件及翻译从旧分支逐字节保留，来源和SHA256见[清单](doc/course_requirements/manifest.json)。原始PDF尚未找到，整理稿不冒充原始手写页的逐字转录。
 
+- [代码与文件结构](doc/FILE_STRUCTURE.md)：src、scripts、configs、third_party/LIBERO分开管理。
 - [执行与等待规则](doc/EXECUTION.md)：下载/传输sleep 600，训练/评测sleep 1800，用户提问可响应。
 
 Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户已授权使用145 GPU7完成前期验证；当前正在搭建与核验实现，随后依计划训练。
