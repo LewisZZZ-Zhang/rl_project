@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "PV02/PV04/PV05完成；关抽屉预算固定249,856步，接续PV01/PV03；PV06运行中",
+  "status": "4/6完成：关基准30/30，开三组均0/30；PV01/PV03运行中",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -86,7 +86,8 @@
         "source_commit": "0570e63",
         "output": "outputs/pv01_seed1201_v1",
         "active": true,
-        "snapshot": "2026-11-28约22:21启动"
+        "snapshot": "2026-11-28约23:24定时检查",
+        "steps": 180224
       }
     },
     {
@@ -131,13 +132,22 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "预算已定，待启动",
+      "status": "运行中；从随机策略训练249,856步",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "单因素对照：只改变c",
-      "evaluation_plan": "249,856步终点1次，30回合"
+      "evaluation_plan": "249,856步终点1次，30回合",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 7,
+        "pid": 317957,
+        "source_commit": "9129db2",
+        "output": "outputs/pv03_seed1201_v1",
+        "active": true,
+        "snapshot": "2026-11-28约23:24启动"
+      }
     },
     {
       "id": "PV04",
@@ -210,11 +220,17 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；从头重跑v2，仅终点评测",
+      "status": "已完成；终点0/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 786432,
+        "successes": 0,
+        "episodes": 30,
+        "success_rate": 0.0,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "单因素对照：只改变c",
       "evaluation_plan": "共同预算终点1次，30回合",
       "runtime": {
@@ -224,8 +240,9 @@
         "source_commit": "66d7682",
         "output": "outputs/pv06_seed1201_v2",
         "previous_output": "outputs/pv06_seed1201_v1",
-        "snapshot": "2026-11-28约21:44启动核验",
-        "active": true
+        "snapshot": "2026-11-28约23:24完成核验",
+        "active": false,
+        "steps": 786432
       }
     }
   ],
