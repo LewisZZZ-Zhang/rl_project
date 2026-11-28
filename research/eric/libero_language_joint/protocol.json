@@ -1,0 +1,62 @@
+{
+  "experiment": "shared language-conditioned LIBERO T1/T2/T3 plus push demonstration retention",
+  "initial_policy": "language-direct-v2/output/checkpoint-prefix0.pt",
+  "tasks": [
+    "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+    "KITCHEN_SCENE6_close_the_microwave",
+    "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet"
+  ],
+  "shared_weights": true,
+  "vision": "existing ResNet18 128px two cameras two frames",
+  "policy": "existing text256 + proprio128 + vision512, Actor/Critic896-512-512",
+  "text": "refit on mixed instructions during BC, freeze for PPO as prior recipe",
+  "bc_updates": 10000,
+  "bc_learning_rate": 0.0003,
+  "bc_batch": 256,
+  "PPO": {
+    "rollout_controls": 4096,
+    "updates_per_stage": 32,
+    "minibatch": 256,
+    "actor_lr": 3e-06,
+    "critic_lr": 0.0003,
+    "actor_epochs": 2,
+    "critic_epochs": 2,
+    "gamma": 0.99,
+    "GAE_lambda": 0.95,
+    "clip": 0.2,
+    "entropy_weight": 0.001,
+    "demo_loss_weight": 1.0,
+    "post_update_KL": 0.03,
+    "initial_std": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.05
+    ]
+  },
+  "curriculum": [
+    24,
+    16,
+    8,
+    0
+  ],
+  "success_gates": null,
+  "teacher": "fit a frozen demonstration diffusion teacher for these tasks, actual prefix from normal reset",
+  "task_adaptations": {
+    "reward": "native LIBERO success, no invented distance shaping",
+    "horizon": 400,
+    "action": "native OSC_POSE normalized 7D",
+    "state": "EEF position3 + axis-angle3 + scalar gripper opening; consistent dataset/runtime conversion"
+  },
+  "data_split": {
+    "BC_train_demos": "0-44",
+    "BC_validation_demos": "45-49",
+    "RL_initial_states": "0-29",
+    "evaluation": "official 0-49 per task, heldout40-49 separately"
+  },
+  "retention": "retain existing pushing demonstrations in shared BC and PPO auxiliary BC; evaluate push retention",
+  "stages": "assets first, then shared BC/teacher, then actual-prefix RL; completion events only"
+}
