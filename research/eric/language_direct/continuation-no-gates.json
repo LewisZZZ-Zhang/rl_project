@@ -1,0 +1,25 @@
+{
+  "progress_enabled": false,
+  "main_model_only": false,
+  "experiment_kind": "language_conditioned_direct_action",
+  "seed": 42,
+  "initial_max_prefix_controls": 0,
+  "curriculum": [
+    [
+      0,
+      0
+    ]
+  ],
+  "max_stages_per_job": 1,
+  "rollout_controls": 4096,
+  "minibatch_size": 256,
+  "updates_per_stage": 32,
+  "initialization": "resume language v1 prefix8 policy and actor/critic Adam; no new BC",
+  "comparison": "existingprogressmodelresults as historical reference; finalfixed trainingrecipe, one noVFE arm only",
+  "language_bc_updates": 0,
+  "final_stage_gate": null,
+  "policy_goal": "text only; no scalar distance",
+  "text_encoder": "byte Embedding128 + GRU256 + LayerNorm; supervised from scratch then frozen for PPO",
+  "legacy_SFT_teacher": "numeric-conditioned DP prefix only",
+  "curriculum_success_gate": null
+}

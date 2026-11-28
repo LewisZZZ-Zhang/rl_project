@@ -37,28 +37,30 @@ goals=[float(n.split('_d')[1].split('.h5')[0]) for n in cache['episodes']]
 assert len(raw)==len(goals)*200
 init=torch.load(ROOT/'assets/bc.pt',map_location='cpu',weights_only=False)['policy']
 policy=LanguageActionPolicy(sft,init).to(D);del init
-bcopt=torch.optim.Adam([p for n,p in policy.named_parameters() if p.requires_grad and not n.startswith('critic.')],lr=3e-4)
-for update in range(int(run_config.get('language_bc_updates',10000))):
- ids=torch.randint(len(raw),(256,),device=D)
- texts=[instruction(goals[i//200],int(v)) for i,v in zip(ids.cpu().tolist(),torch.randint(6,(256,)).tolist())]
- features=torch.cat([raw[ids,:534],policy.encode_text(texts)],-1)
- dist,_=policy.from_cache_signal(features)
- loss=(dist.mean.tanh()-bc_actions[ids]).square().sum(-1).mean()
- bcopt.zero_grad();loss.backward();nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad],1.);bcopt.step()
- if (update+1)%250==0:save('language-bc.json',dict(updates=update+1,loss=float(loss.detach())))
-torch.save(dict(policy=snapshot(policy),updates=update+1),O/'language-bc.pt')
+resume_path=ROOT/'assets/resume-policy.pt'
+resume=torch.load(resume_path,map_location='cpu',weights_only=False) if resume_path.exists() else None
+if resume is not None:
+ policy.load_state_dict(resume['policy'])
+ save('language-bc.json',dict(updates=0,reused_from_checkpoint=True))
+else:
+ bcopt=torch.optim.Adam([p for n,p in policy.named_parameters() if p.requires_grad and not n.startswith('critic.')],lr=3e-4)
+ for update in range(int(run_config.get('language_bc_updates',10000))):
+  ids=torch.randint(len(raw),(256,),device=D)
+  texts=[instruction(goals[i//200],int(v)) for i,v in zip(ids.cpu().tolist(),torch.randint(6,(256,)).tolist())]
+  features=torch.cat([raw[ids,:534],policy.encode_text(texts)],-1)
+  dist,_=policy.from_cache_signal(features)
+  loss=(dist.mean.tanh()-bc_actions[ids]).square().sum(-1).mean()
+  bcopt.zero_grad();loss.backward();nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad],1.);bcopt.step()
+  if (update+1)%250==0:save('language-bc.json',dict(updates=update+1,loss=float(loss.detach())))
+ torch.save(dict(policy=snapshot(policy),updates=update+1),O/'language-bc.pt')
+ del bcopt
 policy.freeze_text()
 # Cache all six phrasings per episode, without carrying numeric targets into policy.
 with torch.no_grad():
  vectors=torch.stack([policy.cached_text([instruction(g,v) for g in goals]).repeat_interleave(200,0) for v in range(6)])
 bc_features=raw[:,:534];bc_signals=torch.zeros((len(raw),3),device=D)
-del cache,raw,bcopt
+del cache,raw
 contexts={};progress_checkpoint=O/'unused-progress-model.pt'
-# A continuation retains the trained policy and Adam state. A fresh main run
-# initializes from BC, without any extra baseline rollout.
-resume_path=ROOT/'assets/resume-policy.pt'
-resume=torch.load(resume_path,map_location='cpu',weights_only=False) if resume_path.exists() else None
-if resume is not None:policy.load_state_dict(resume['policy'])
 # Precision-scale exploration changes the sampling distribution, while the
 # actor continues to emit unconstrained full seven-dimensional actions.
 initial_action_std=run_config.get('initial_action_std')
@@ -149,7 +151,7 @@ prior_controls=int(resume.get('total_RL_controls',resume['update']*512)) if resu
 prior_prefix=int(run_config.get('initial_max_prefix_controls',resume['prefix'] if resume is not None else 80))
 curriculum=[(int(cap),float(trigger)) for cap,trigger in run_config.get('curriculum',[(80,.8),(64,.65),(48,.5),(24,.3),(0,0.)])]
 start_stage=next(i for i,(cap,_) in enumerate(curriculum) if cap==prior_prefix)
-# At most two stages per finite allocation; the native advance gate is unchanged.
+# Run configured stages on their fixed budgets without success gates.
 planned_stages=curriculum[start_stage:start_stage+int(run_config.get('max_stages_per_job',2))]
 if resume is not None:
  if 'torch_rng_state' in resume:torch.set_rng_state(resume['torch_rng_state'])
@@ -227,6 +229,5 @@ for prefix,handoff_threshold in planned_stages:
  stage_checkpoint.unlink(missing_ok=True);os.link(O/'main-checkpoint.pt',stage_checkpoint)
  result['checkpoint']=stage_checkpoint.name
  stages.append(result);save('curriculum.json',stages)
- if prefix>0 and result['successes']<10:break
-save('result.json',dict(status='completed',method='jointdemonstration-actionloss anddirectactionPPO; ' + ('sharedlearnedSFTprefixhandoff' if progress_enabled else 'text-conditioned fullaction PPO; actual legacySFT prefix; fixedcontrolcaps'),main_model_only=run_config.get('main_model_only',True),progress_enabled=progress_enabled,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress' if progress_enabled else 'ablated: no progress model or progress inputs; zero layout placeholders only',VFE_calls=vfe_calls,scope=('Sharedstageprogress enableshandoff, ' if progress_enabled else 'Progress entirelydisabled; SFTcontrolcap handoff, ')+ 'no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; advanceonlyafternative10/12. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. Configuredrollout/updatebudget perstage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. Criticfitsrollouts withindependentAdam/LR/gradientclipping; actorPPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
+save('result.json',dict(status='completed',method='jointdemonstration-actionloss anddirectactionPPO; ' + ('sharedlearnedSFTprefixhandoff' if progress_enabled else 'text-conditioned fullaction PPO; actual legacySFT prefix; fixedcontrolcaps'),main_model_only=run_config.get('main_model_only',True),progress_enabled=progress_enabled,seed=42,stages=stages,run_config=run_config,continued_from_checkpoint=resume_path.exists(),prior_RL_controls=prior_controls,additional_RL_controls=completed_additional_controls,total_RL_controls=prior_controls+completed_additional_controls,progress_definition='sharedreferenceandinstructionconditionedstageprogress' if progress_enabled else 'ablated: no progress model or progress inputs; zero layout placeholders only',VFE_calls=vfe_calls,scope=('Sharedstageprogress enableshandoff, ' if progress_enabled else 'Progress entirelydisabled; SFTcontrolcap handoff, ')+ 'no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; all stages run without success gates. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. Configuredrollout/updatebudget perstage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. Criticfitsrollouts withindependentAdam/LR/gradientclipping; actorPPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization.'))
 env.close()

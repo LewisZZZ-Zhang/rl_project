@@ -5,9 +5,9 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=24G
-#SBATCH --time=06:00:00
+#SBATCH --time=02:00:00
 set -eu
-B=/gpfsnyu/home/yl11949/physical-rl/language-direct-v1
+B=/gpfsnyu/home/yl11949/physical-rl/language-direct-v2
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$B/source:$B/upstream/src"
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
