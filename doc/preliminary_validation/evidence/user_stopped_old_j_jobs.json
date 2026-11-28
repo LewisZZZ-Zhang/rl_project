@@ -1,0 +1,25 @@
+{
+  "reason": "User explicitly requested stopping GPU7 J experiments",
+  "time": 1795885573.18439,
+  "jobs": [
+    {
+      "pid": 2127385,
+      "pgid": 2127385,
+      "args": "python -u scripts/run_joint_ppo.py --config configs/joint_exploration/j01.json --output outputs/joint_j01_seed1101_145_v1 ",
+      "cwd": "/data1/tz2668/projects/RL/rl_project",
+      "status": "SIGTERM sent",
+      "remaining_live_group_members": [],
+      "stopped": true
+    },
+    {
+      "pid": 2366310,
+      "pgid": 2366310,
+      "args": "python -u scripts/run_joint_ppo.py --config configs/joint_exploration/j02.json --output outputs/joint_j02_seed1101_145_v1 ",
+      "cwd": "/data1/tz2668/projects/RL/rl_project",
+      "status": "SIGTERM sent",
+      "remaining_live_group_members": [],
+      "stopped": true
+    }
+  ],
+  "verified_time": 1795885598.0490036
+}

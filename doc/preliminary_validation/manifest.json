@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "首轮5/6完成，PV03运行中；新增PV04A/PV05A/PV06A接近把手奖励对照待实现核验",
+  "status": "原六组5/6完成，PV03在GPU7收尾；三组接近把手奖励A版在GPU6运行",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "原六组保持不变；新增A组三组使用同一把手距离势函数，beta=0.25、距离尺度0.10m，系数为首轮假设",
@@ -152,7 +152,8 @@
         "source_commit": "9129db2",
         "output": "outputs/pv03_seed1201_v1",
         "active": true,
-        "snapshot": "2026-11-28约23:24启动"
+        "snapshot": "2026-11-29约01:04用户请求检查",
+        "steps": 233472
       }
     },
     {
@@ -259,8 +260,8 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "已登记；待奖励实现与核验",
-      "launch_allowed": false,
+      "status": "GPU6运行中；从随机策略训练",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
@@ -270,7 +271,16 @@
       "reach_beta": 0.25,
       "reach_scale_m": 0.1,
       "shaping_gamma": 0.99,
-      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 6,
+        "pid": 989573,
+        "source_commit": "0423080",
+        "output": "outputs/pv04a_seed1201_v1",
+        "active": true,
+        "snapshot": "2026-11-29约01:03启动"
+      }
     },
     {
       "id": "PV05A",
@@ -280,8 +290,8 @@
       "time_cost": 0.001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "已登记；待奖励实现与核验",
-      "launch_allowed": false,
+      "status": "GPU6运行中；从随机策略训练",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
@@ -291,7 +301,16 @@
       "reach_beta": 0.25,
       "reach_scale_m": 0.1,
       "shaping_gamma": 0.99,
-      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 6,
+        "pid": 989574,
+        "source_commit": "0423080",
+        "output": "outputs/pv05a_seed1201_v1",
+        "active": true,
+        "snapshot": "2026-11-29约01:03启动"
+      }
     },
     {
       "id": "PV06A",
@@ -301,8 +320,8 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "已登记；待奖励实现与核验",
-      "launch_allowed": false,
+      "status": "GPU6运行中；从随机策略训练",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
@@ -312,7 +331,16 @@
       "reach_beta": 0.25,
       "reach_scale_m": 0.1,
       "shaping_gamma": 0.99,
-      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 6,
+        "pid": 1001710,
+        "source_commit": "0423080",
+        "output": "outputs/pv06a_seed1201_v1",
+        "active": true,
+        "snapshot": "2026-11-29约01:05启动"
+      }
     }
   ],
   "notes": [
@@ -451,8 +479,8 @@
     }
   },
   "resource_check": {
-    "status": "batch512固定；最多两组新实验并行，保留渲染峰值余量",
-    "device": "nyush145 · 物理GPU7",
+    "status": "新增A组使用GPU6，GPU7已有实验保留；batch512固定",
+    "device": "nyush145 · 用户授权物理GPU6与GPU7",
     "initial_minibatch_proposal": 512,
     "rollout_size_proposal": 4096,
     "full_batch_ablation": false,
