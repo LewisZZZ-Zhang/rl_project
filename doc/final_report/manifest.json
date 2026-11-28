@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "所有当前模型、调参和消融统一四任务联合训练：每个方案、每个seed一份共享权重。",
   "updated": "2026-11-28",
-  "status": "J01四任务共享PPO已启动 · J02准备第四任务BC缓存",
+  "status": "J01联合纯PPO运行中 · J02联合BC→PPO已启动",
   "question": "同一份视觉＋语言＋state8策略，如何同时学会四个操作任务？",
   "plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md",
   "sources": [
@@ -393,7 +393,7 @@
     {
       "id": "J02",
       "task": "T1–T4 · 同一份共享权重",
-      "status": "准备中",
+      "status": "运行中",
       "steps": 802816,
       "success_rate": null,
       "task_success_rates": {
@@ -402,7 +402,7 @@
         "T3": null,
         "T4": null
       },
-      "evaluation": "联合BC实现与采样测试完成；正在准备T4原生224缓存，尚未开始BC训练",
+      "evaluation": "GPU7已启动联合BC30epoch，随后802,816步联合PPO；每checkpoint四任务各50",
       "report": "configs/joint_exploration/j02.json"
     },
     {
