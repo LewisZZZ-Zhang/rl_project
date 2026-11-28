@@ -16,6 +16,9 @@ RUNS = {
  'PV04':['pv04_seed1201_v1'],
  'PV05':['pv05_seed1201_v1'],
  'PV06':['pv06_seed1201_v2'],
+ 'PV04A':['pv04a_seed1201_v1'],
+ 'PV05A':['pv05a_seed1201_v1'],
+ 'PV06A':['pv06a_seed1201_v1'],
 }
 
 def main():
@@ -42,7 +45,16 @@ def main():
      assert len(z['reward'])==e['steps'] and 1<=e['steps']<=config['horizon']
      assert bool(e['success']) != bool(e['timeout'])
      assert e['success'] or e['steps']==config['horizon']
-     assert np.allclose(z['reward'],np.diff(np.r_[0.,z['progress']])-c,atol=1e-8)
+     base=np.diff(np.r_[0.,z['progress']])*config.get('alpha',1.)-c
+     if config.get('reach_beta',0.):
+      beta=config['reach_beta'];gamma=config['ppo']['gamma'];phis=z['shaping_potential']
+      assert len(phis)==e['steps']+1
+      assert np.allclose(z['base_reward'],base,atol=1e-8)
+      assert np.allclose(z['reach_reward'],beta*(gamma*phis[1:]-phis[:-1]))
+      assert np.allclose(z['reward'],base+z['reach_reward'])
+      assert np.isclose(np.dot(gamma**np.arange(e['steps']),z['reach_reward']),beta*(-phis[0]+gamma**e['steps']*phis[-1]))
+      assert (phis[-1]==0) if e['success'] else (phis[-1]>0)
+     else:assert np.allclose(z['reward'],base,atol=1e-8)
      assert abs(z['reward'].sum()-e['return_value'])<1e-6
      # Env verified native done==check_success during rollout; also audit final joint predicate.
      assert bool(z['q'][-1]>0 if config['task']=='close' else z['q'][-1]<-.14)==e['success']
@@ -63,13 +75,13 @@ def main():
   evaluations.sort(key=lambda x:x['steps']);latest=evaluations[-1]
   eps=[json.loads(x) for x in (final/'episodes.jsonl').read_text().splitlines()]
   # PV02 original includes discarded post-checkpoint work: never merge these as effective training.
-  rows.append(dict(id=name,task=config['task'],time_cost=c,**latest,evaluations=evaluations,training_episodes_in_final_run=len(eps),training_successes_in_final_run=sum(e['is_success'] for e in eps),positive_terminal_progress_episodes=sum(e['progress']>0 for e in eps),max_terminal_progress=max(e['progress'] for e in eps),training_initial_ids=sorted(set(e['initial_state_id'] for e in eps)),training_statistics_scope='recovery segment only' if name=='PV02' else 'full run',raw_output=str(final)))
+  rows.append(dict(id=name,task=config['task'],time_cost=c,reach_beta=config.get('reach_beta',0.),**latest,evaluations=evaluations,training_episodes_in_final_run=len(eps),training_successes_in_final_run=sum(e['is_success'] for e in eps),positive_terminal_progress_episodes=sum(e['progress']>0 for e in eps),max_terminal_progress=max(e['progress'] for e in eps),training_initial_ids=sorted(set(e['initial_state_id'] for e in eps)),training_statistics_scope='recovery segment only' if name=='PV02' else 'full run',raw_output=str(final)))
   assert rows[-1]['training_initial_ids']==list(range(30))
  payload=dict(scope='preliminary n=1; evaluation IDs0..29 only; heldout30..49 untouched',rows=rows,completed_conditions=len(rows),audited_evaluation_episodes=total,all_rewards_and_native_final_joint_predicates_verified=True,all_video_files_present=True)
  (out/'summary.json').write_text(json.dumps(payload,indent=2)+'\n')
  with (out/'endpoints.csv').open('w') as f:
-  keys=['id','task','time_cost','steps','successes','success_rate','mean_return','mean_success_steps'];w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(rows)
- fig,axes=plt.subplots(1,2,figsize=(10,4),layout='constrained')
+  keys=['id','task','time_cost','reach_beta','steps','successes','success_rate','mean_return','mean_success_steps'];w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(rows)
+ fig,axes=plt.subplots(1,2,figsize=(13,4),layout='constrained')
  for task,ax in zip(['close','open'],axes):
   subset=[r for r in rows if r['task']==task]
   ax.bar([r['id']+'\nc='+str(r['time_cost']) for r in subset],[100*r['success_rate'] for r in subset],color='#3975a3')

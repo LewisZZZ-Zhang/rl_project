@@ -1,5 +1,6 @@
 """Two camera/state8 LIBERO environments with progress-difference rewards."""
 import math
+import os
 import gymnasium as gym
 import numpy as np
 from PIL import Image
@@ -66,7 +67,7 @@ class DrawerEnv(gym.Env):
         from libero.libero.envs import OffScreenRenderEnv
         self.control = OffScreenRenderEnv(bddl_file_name=str(benchmark/'bddl_files/libero_90'/f'{TASKS[task]}.bddl'),
             camera_heights=256, camera_widths=256, robots=['Panda'], controller='OSC_POSE',
-            control_freq=20, reward_shaping=False, reward_scale=1., render_gpu_device_id=7)
+            control_freq=20, reward_shaping=False, reward_scale=1., render_gpu_device_id=int(os.environ.get('RL_PHYSICAL_GPU','7')))
         self.native = self.control.env
         self.states = torch.load(benchmark/'init_files/libero_90'/f'{TASKS[task]}.pruned_init',weights_only=False)
         if len(self.states) != 50:

@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "scope": "engineering only; manipulated joint for terminal test; no research success score",
+  "handle_geom": "wooden_cabinet_1_g18",
+  "grip_site": "gripper0_grip_site",
+  "handle_world": [
+    -0.002952292928401677,
+    -0.19934752076364634,
+    1.08893
+  ],
+  "grip_world": [
+    -0.21181596684918547,
+    0.013610460449309032,
+    1.1766164464864093
+  ],
+  "initial_distance": 0.31090842533356805,
+  "handle_motion_for_minus_002_joint": [
+    2.6020852139652106e-18,
+    0.020000000000000018,
+    0.0
+  ],
+  "timeout_preserves_potential": true,
+  "success_zeroes_potential": true,
+  "observation_state_dim": 8,
+  "timeout_steps": [
+    {
+      "reward": -0.0016064511331606293,
+      "is_success": false,
+      "initial_state_id": 0,
+      "q": 0.0,
+      "progress": 0.0,
+      "delta_progress": 0.0,
+      "time_penalty": 0.001,
+      "native_reward": 0.0,
+      "policy_step": 1,
+      "base_reward": -0.001,
+      "reach_reward": -0.0006064511331606293,
+      "reach_distance": 0.31089507547988166,
+      "min_reach_distance": 0.31089507547988166,
+      "reach_potential": 0.2433711328450716,
+      "shaping_next_potential": 0.2433711328450716
+    },
+    {
+      "reward": -0.0016056280402105402,
+      "is_success": false,
+      "initial_state_id": 0,
+      "q": 0.0,
+      "progress": 0.0,
+      "delta_progress": 0.0,
+      "time_penalty": 0.001,
+      "native_reward": 0.0,
+      "policy_step": 2,
+      "base_reward": -0.001,
+      "reach_reward": -0.0006056280402105402,
+      "reach_distance": 0.31087597728871225,
+      "min_reach_distance": 0.31087597728871225,
+      "reach_potential": 0.2433824451355853,
+      "shaping_next_potential": 0.2433824451355853
+    }
+  ],
+  "success_boundary": {
+    "is_success": true,
+    "initial_state_id": 0,
+    "q": -0.15,
+    "progress": 1.0,
+    "delta_progress": 1.0,
+    "time_penalty": 0.001,
+    "native_reward": 1.0,
+    "policy_step": 1,
+    "base_reward": 0.999,
+    "reach_reward": -0.060840806512315854,
+    "reach_distance": 0.23510362546836322,
+    "min_reach_distance": 0.23510362546836322,
+    "reach_potential": 0.2984151539997018,
+    "shaping_next_potential": 0.0
+  }
+}

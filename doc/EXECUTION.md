@@ -1,6 +1,6 @@
 # AutoResearch执行与等待规则
 
-用户已授权：使用nyush145物理GPU7完成前期验证。遵循[前期计划](preliminary_validation/PLAN.md)，正常Conda环境；不影响旧项目已有任务。本文继承旧分支doc/PROJECT_PLAN.md第52–65行的训练等待规则，并明确下载/传输规则。用户新指令优先。
+用户已授权：使用nyush145物理GPU7完成前期验证；2026-11-29追加授权GPU6。GPU7已有运行不迁移或重启，新增A组可使用GPU6。使用RL_PHYSICAL_GPU=6/7统一设置CUDA UUID、EGL设备及环境渲染卡；不触碰其他卡或已有任务。遵循[前期计划](preliminary_validation/PLAN.md)，正常Conda环境；不影响旧项目已有任务。本文继承旧分支doc/PROJECT_PLAN.md第52–65行的训练等待规则，并明确下载/传输规则。用户新指令优先。
 
 ## 固定检查间隔
 
