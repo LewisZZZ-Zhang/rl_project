@@ -1,0 +1,381 @@
+{
+  "experiment_id": "J02",
+  "status": "planned_not_executable",
+  "training_scope": "joint_four_task_shared_weights",
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "source_single_task_recipes": [
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "seed": 1101,
+  "initialization": "bc",
+  "reward": "libero_native",
+  "auxiliary_bc": false,
+  "n_envs": 16,
+  "envs_per_task": 4,
+  "horizon": 8,
+  "total_timesteps": 512,
+  "timesteps_per_task": 128,
+  "ppo": {
+    "n_steps": 16,
+    "batch_size": 256,
+    "n_epochs": 2,
+    "learning_rate": 3e-05,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": true,
+    "target_kl": null
+  },
+  "initial_action_std": 1.0,
+  "freeze_state_normalization": false,
+  "deterministic_computation": true,
+  "minibatch_task_counts": {
+    "T1": 64,
+    "T2": 64,
+    "T3": 64,
+    "T4": 64
+  },
+  "evaluation": {
+    "initial_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "repeat_count": 1,
+    "episodes_per_task": 50,
+    "episodes_per_checkpoint": 200,
+    "same_checkpoint_required": true
+  },
+  "engineering_gates": [
+    "balanced joint sampler and per-env GAE",
+    "four task language/observation alignment",
+    "joint BC and pooled normalization if applicable",
+    "checkpoint identity across four evaluations",
+    "GPU7 real resource check"
+  ],
+  "launch_allowed": false,
+  "evaluation_steps": [],
+  "bc": {
+    "epochs": 1,
+    "batch_size": 64,
+    "samples_per_task_per_batch": 16,
+    "train_demos": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "validation_demos": [
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "learning_rate": 0.0001,
+    "loss": "action_mean_mse",
+    "single_task_checkpoint_reuse": false,
+    "epoch_sampling": "equal per task; oversample shorter task frame sets to longest task; log sample exposure",
+    "normalization": "one shared task-balanced statistic fitted only on training demonstrations",
+    "auxiliary_loss_during_ppo": false,
+    "caches": {
+      "T1": "outputs/base_bc_cache_t1_native224_v1",
+      "T2": "outputs/base_bc_cache_t2_native224_v1",
+      "T3": "outputs/base_bc_cache_t3_native224_v1",
+      "T4": "outputs/base_bc_cache_t4_native224_v1"
+    }
+  },
+  "evaluation_seed": 7000,
+  "engineering_only": true,
+  "computation_policy": {
+    "requested": true,
+    "algorithms_enabled": true,
+    "cublas_workspace_config": ":4096:8",
+    "scope": "same software/hardware; long-run reproducibility requires paired verification"
+  },
+  "env_tasks": [
+    "T1",
+    "T1",
+    "T1",
+    "T1",
+    "T2",
+    "T2",
+    "T2",
+    "T2",
+    "T3",
+    "T3",
+    "T3",
+    "T3",
+    "T4",
+    "T4",
+    "T4",
+    "T4"
+  ],
+  "tasks_metadata": {
+    "T1": {
+      "instruction": "close the top drawer of the cabinet",
+      "bddl_sha256": "a0824cbe6b3146c00984f5a01307a3e39aac9ddc434ee4ff040b5536a0c48bbc",
+      "init_states_sha256": "a628eabfbb4919f510170af91b45e1c732ee8eb81ff205c4228b65f7659f2e39"
+    },
+    "T2": {
+      "instruction": "close the microwave",
+      "bddl_sha256": "97df87deffb264990bcb06b877deaace02d296c01de7cc5c312c7bfc30da3b00",
+      "init_states_sha256": "1f4c6dc3ea162a5fc2291ffe0e0299d48f90c76154d7320cfb9b68dd878f054c"
+    },
+    "T3": {
+      "instruction": "open the top drawer of the cabinet",
+      "bddl_sha256": "d4f8f86fec0d4fe418f8c063792d07d179a71f06fb799dc5132ca06896e16ac1",
+      "init_states_sha256": "cac960a90dc86d245ccc09e8b17cc09e923aaedf7028c0337e216410f2b0a74c"
+    },
+    "T4": {
+      "instruction": "put the bowl on the plate",
+      "bddl_sha256": "358b7781437e412c67d6a7648c1c28796b6b1bf117a25e61316cb8dfeb940e5b",
+      "init_states_sha256": "ef3466ffad734754dc40eba1f6f5712e37aa46b9692c595e0da34f16d3a0c668"
+    }
+  },
+  "bc_initialization": {
+    "complete": true,
+    "tasks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "epochs": 1,
+    "updates": 572,
+    "metrics": [
+      {
+        "epoch": 0,
+        "updates": 0,
+        "per_task_mse": {
+          "T1": {
+            "train": 0.20543992409667766,
+            "validation": 0.20484221008346432
+          },
+          "T2": {
+            "train": 0.2108311701522472,
+            "validation": 0.21421421148510322
+          },
+          "T3": {
+            "train": 0.21444989952925367,
+            "validation": 0.21261486213886965
+          },
+          "T4": {
+            "train": 0.22973383548841317,
+            "validation": 0.23548075634500254
+          }
+        },
+        "training_mse": 0.21511370731664792,
+        "validation_mse": 0.21678801001310993
+      },
+      {
+        "epoch": 1,
+        "updates": 572,
+        "per_task_mse": {
+          "T1": {
+            "train": 0.006027861590725837,
+            "validation": 0.006820313504318203
+          },
+          "T2": {
+            "train": 0.026661912943767067,
+            "validation": 0.03571116046988087
+          },
+          "T3": {
+            "train": 0.011945632309094097,
+            "validation": 0.009707687700244477
+          },
+          "T4": {
+            "train": 0.028639735893283433,
+            "validation": 0.04208297640640543
+          }
+        },
+        "training_mse": 0.01831878568421761,
+        "validation_mse": 0.023580534520212245
+      }
+    ],
+    "samples_per_task_per_epoch": 9152,
+    "task_training_frames": {
+      "T1": 3446,
+      "T2": 9137,
+      "T3": 4274,
+      "T4": 4209
+    },
+    "task_validation_frames": {
+      "T1": 382,
+      "T2": 1023,
+      "T3": 462,
+      "T4": 460
+    },
+    "dataset_hashes": {
+      "T1": "2afac36d673edf26e183d8c0a2a515189e4772b844c8c6c1fceb4aeb403ba8ed",
+      "T2": "8f7d36359f0fa9180378d239683c40b513cc7e33067ec02725c01e614f2bb033",
+      "T3": "a4c7611050391ddc836659bc2e25a3d7c6742c8dfdc36c8128c6cbe8b6566444",
+      "T4": "93aeefdd10e75cda61099070938a54971e39d1abd76baa77c995c2843aa41871"
+    },
+    "critic_heads_and_log_std_unchanged": true,
+    "ppo_optimizer_empty": true,
+    "normalizer_task_balanced": true,
+    "normalizer_fit_only_training_demos": true,
+    "normalizer_effective_sample_weight": 36608,
+    "no_auxiliary_bc": true
+  },
+  "model_parameters": {
+    "modules": {
+      "visual_projection": 196864,
+      "language_projection": 196864,
+      "state_projection": 34176,
+      "embeddings": 51456,
+      "transformer": 1579520,
+      "final_norm": 512,
+      "actor": 133390,
+      "critic": 131841
+    },
+    "trainable": 2324623,
+    "trainable_M": 2.324623
+  },
+  "siglip_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "source_sha256": {
+    "scripts/run_joint_ppo.py": "64fc371edc900ae235f1fd67dbd567d262ef06cbf0bd1f2d6eb37b0e28b9bea0",
+    "src/rl_project/joint_rollout.py": "ffb5219ad85d9c1fe9b63ceb04d0a11a4f51ddb8b753743a21cb23c13178aa86",
+    "src/rl_project/multimodal_encoder.py": "1c4c07663f723dbab602443756bb97a6e587e84e61c927fd28bf324dddf97a9f",
+    "src/rl_project/multimodal_policy.py": "80199dd12be8f6a6e35ce6371587f0ab74a544026e95554e92ec08f1e04d111d",
+    "src/rl_project/report_native_env.py": "b0262d66e92566e8c383ed31b94713c4c7bca819fd64fd653ee4f22ec7584679",
+    "scripts/run_report_ppo.py": "4e1a3e5a2a1ec83d2ca380adc66011a06af63b0e09b43201af31016b210d0f9d",
+    "src/rl_project/joint_bc.py": "478efc5dbab026a7dae626d9e304b70927e3a96a13e043b751257cee19ff764b",
+    "src/rl_project/multimodal_bc.py": "3d7f2ac93a04cdea609101bbc4b33aa995b79a50d5603456002ae0f1f8e263c7"
+  },
+  "git_commit": "914afdaeb2220d9cd890d7b0b9502bacfaab2ff6",
+  "conda_prefix": "/home/tz2668/miniconda3/envs/rl-report",
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "cuda_visible_devices": "7",
+  "train_initial_states": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}

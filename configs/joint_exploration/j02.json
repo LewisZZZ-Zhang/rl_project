@@ -1,6 +1,6 @@
 {
   "experiment_id": "J02",
-  "status": "planned_not_executable",
+  "status": "registered_ready",
   "training_scope": "joint_four_task_shared_weights",
   "tasks": [
     "T1",
@@ -110,7 +110,7 @@
     "checkpoint identity across four evaluations",
     "GPU7 real resource check"
   ],
-  "launch_allowed": false,
+  "launch_allowed": true,
   "evaluation_steps": [
     200704,
     401408,
@@ -187,5 +187,7 @@
       "T4": "outputs/base_bc_cache_t4_native224_v1"
     }
   },
-  "evaluation_seed": 7000
+  "evaluation_seed": 7000,
+  "verified_engineering_gate": "doc/joint_exploration/bc_engineering_145_v1/gate.json",
+  "engineering_gate_sha256": "71956ef89ffe901b2484c42b4408015ec046fc2371ef8cec9dafbfe2c4c32521"
 }

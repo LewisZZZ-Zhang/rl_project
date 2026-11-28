@@ -59,6 +59,8 @@ def validate(config, engineering=False):
         if (sha(gate_path)!=config['engineering_gate_sha256'] or not gate['passed']
                 or gate['n_envs']!=config['n_envs'] or gate['batch_size']!=config['ppo']['batch_size']):
             raise ValueError('Missing or mismatched real joint engineering gate')
+        if config['initialization']=='bc' and not gate.get('joint_bc_handoff_verified'):
+            raise ValueError('Joint BC requires its own real demonstration-to-PPO gate')
         for name,digest in gate['source_sha256'].items():
             if sha(ROOT/name)!=digest:raise ValueError('Joint implementation changed after engineering gate')
 
@@ -163,6 +165,8 @@ def train(config,output,engineering=False):
         norm.training=not config['freeze_state_normalization']
         source_names=['scripts/run_joint_ppo.py','src/rl_project/joint_rollout.py','src/rl_project/multimodal_encoder.py',
                       'src/rl_project/multimodal_policy.py','src/rl_project/report_native_env.py','scripts/run_report_ppo.py']
+        if bc is not None:
+            source_names.extend(['src/rl_project/joint_bc.py','src/rl_project/multimodal_bc.py'])
         sources={name:sha(ROOT/name) for name in source_names}
         protocol=dict(config,engineering_only=engineering,computation_policy=computation,env_tasks=env_tasks,
                       tasks_metadata={t:dict(instruction=s['instruction'],bddl_sha256=sha(s['bddl']),
@@ -197,6 +201,8 @@ def train(config,output,engineering=False):
                       actual_transitions=model.num_timesteps,ppo_updates=model._n_updates,
                       balanced_minibatch_counts=buf.last_batch_task_counts,language_alignment_verified=True,
                       reload_actions_match=True,shared_policy_updated=True,source_sha256=sources,
+                      joint_bc_handoff_verified=bool(bc and bc['complete'] and bc['ppo_optimizer_empty']
+                                                    and bc['critic_heads_and_log_std_unchanged']),
                       cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated(),experiment_success_rate=None)
             write(output/'gate.json',gate)
         else:
@@ -219,6 +225,8 @@ def main():
     if args.engineering:
         config.update(total_timesteps=512,timesteps_per_task=128,horizon=8,evaluation_steps=[])
         config['ppo'].update(n_steps=16,n_epochs=2)
+        if config['initialization']=='bc':
+            config['bc']['epochs']=1
     train(config,args.output,args.engineering)
 
 

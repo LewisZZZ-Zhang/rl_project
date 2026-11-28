@@ -1,0 +1,86 @@
+{
+  "complete": true,
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "epochs": 1,
+  "updates": 572,
+  "metrics": [
+    {
+      "epoch": 0,
+      "updates": 0,
+      "per_task_mse": {
+        "T1": {
+          "train": 0.20543992409667766,
+          "validation": 0.20484221008346432
+        },
+        "T2": {
+          "train": 0.2108311701522472,
+          "validation": 0.21421421148510322
+        },
+        "T3": {
+          "train": 0.21444989952925367,
+          "validation": 0.21261486213886965
+        },
+        "T4": {
+          "train": 0.22973383548841317,
+          "validation": 0.23548075634500254
+        }
+      },
+      "training_mse": 0.21511370731664792,
+      "validation_mse": 0.21678801001310993
+    },
+    {
+      "epoch": 1,
+      "updates": 572,
+      "per_task_mse": {
+        "T1": {
+          "train": 0.006027861590725837,
+          "validation": 0.006820313504318203
+        },
+        "T2": {
+          "train": 0.026661912943767067,
+          "validation": 0.03571116046988087
+        },
+        "T3": {
+          "train": 0.011945632309094097,
+          "validation": 0.009707687700244477
+        },
+        "T4": {
+          "train": 0.028639735893283433,
+          "validation": 0.04208297640640543
+        }
+      },
+      "training_mse": 0.01831878568421761,
+      "validation_mse": 0.023580534520212245
+    }
+  ],
+  "samples_per_task_per_epoch": 9152,
+  "task_training_frames": {
+    "T1": 3446,
+    "T2": 9137,
+    "T3": 4274,
+    "T4": 4209
+  },
+  "task_validation_frames": {
+    "T1": 382,
+    "T2": 1023,
+    "T3": 462,
+    "T4": 460
+  },
+  "dataset_hashes": {
+    "T1": "2afac36d673edf26e183d8c0a2a515189e4772b844c8c6c1fceb4aeb403ba8ed",
+    "T2": "8f7d36359f0fa9180378d239683c40b513cc7e33067ec02725c01e614f2bb033",
+    "T3": "a4c7611050391ddc836659bc2e25a3d7c6742c8dfdc36c8128c6cbe8b6566444",
+    "T4": "93aeefdd10e75cda61099070938a54971e39d1abd76baa77c995c2843aa41871"
+  },
+  "critic_heads_and_log_std_unchanged": true,
+  "ppo_optimizer_empty": true,
+  "normalizer_task_balanced": true,
+  "normalizer_fit_only_training_demos": true,
+  "normalizer_effective_sample_weight": 36608,
+  "no_auxiliary_bc": true
+}
