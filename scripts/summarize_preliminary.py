@@ -67,7 +67,8 @@ def main():
     assert sum(e['success'] for e in s['episodes'])==s['successes']
     assert s['success_rate']==s['successes']/30
     shutil.copy2(path,dest/'summary.json')
-    evaluations.append(dict(steps=s['steps'],successes=s['successes'],success_rate=s['success_rate'],mean_return=s['mean_return'],eval_seconds=s['elapsed_seconds'],mean_success_steps=float(np.mean([e['steps'] for e in s['episodes'] if e['success']])) if s['successes'] else None,max_progress=peak,original_path=str(path)))
+    first_started=json.loads((root/'outputs'/runs[0]/'manifest.json').read_text())['start_time']
+    evaluations.append(dict(wall_hours_since_first_launch=(path.stat().st_mtime-first_started)/3600,steps=s['steps'],successes=s['successes'],success_rate=s['success_rate'],mean_return=s['mean_return'],eval_seconds=s['elapsed_seconds'],mean_success_steps=float(np.mean([e['steps'] for e in s['episodes'] if e['success']])) if s['successes'] else None,max_progress=peak,original_path=str(path)))
     total+=30
    for file in ['manifest.json','complete.json','adaptive_confirmation.json','adaptive_confirmation_result.json','interruption.json']:
     if (folder/file).exists():
@@ -96,6 +97,23 @@ def main():
   axes[0,col].set_ylim(-.05,1.05)
  fig.suptitle('30 fixed training-pool initial states per point; PV02 recovered and final point moved earlier')
  fig.savefig(out/'baseline_curves.png',dpi=180);plt.close(fig)
+ fig,ax=plt.subplots(figsize=(8,4),layout='constrained')
+ costs=[.0001,.001,.003];x=np.arange(3);by_id={r['id']:r for r in rows}
+ ax.bar(x-.18,[100*by_id[n]['success_rate'] for n in ['PV04','PV05','PV06']],.36,label='Progress only',color='#8997a5')
+ for i,name in enumerate(['PV04A','PV05A','PV06A']):
+  if name in by_id:
+   r=by_id[name];ax.bar(i+.18,100*r['success_rate'],.36,color='#3975a3',label='Add handle shaping' if i==0 else None)
+   ax.text(i+.18,100*r['success_rate']+2,str(r['successes'])+'/30',ha='center')
+  else:ax.text(i+.18,3,'Pending',ha='center',rotation=45,color='#666666')
+  ax.text(i-.18,2,'0/30',ha='center')
+ ax.set(xticks=x,xticklabels=['c='+str(c) for c in costs],ylabel='Official success rate (%)',ylim=(0,115),title='Open drawer: matched 786,432 steps, n=1 per condition');ax.legend()
+ fig.savefig(out/'handle_ablation.png',dpi=180);plt.close(fig)
+ fig,axes=plt.subplots(1,2,figsize=(10,4),layout='constrained')
+ for ax,name in zip(axes,['PV02','PV05']):
+  row=by_id[name];ev=row['evaluations'];ax.plot([e['wall_hours_since_first_launch'] for e in ev],[e['success_rate'] for e in ev],marker='o')
+  ax.set(title=name+' '+row['task']+' drawer',xlabel='Wall hours since first launch',ylabel='Official success rate',ylim=(-.05,1.05));ax.grid(alpha=.2)
+ fig.suptitle('Includes evaluation, interruptions and recovery waits; not isolated training time')
+ fig.savefig(out/'baseline_walltime.png',dpi=180);plt.close(fig)
  print(json.dumps(dict(completed_conditions=len(rows),audited_episodes=total,output=str(out))))
 
 if __name__=='__main__':main()

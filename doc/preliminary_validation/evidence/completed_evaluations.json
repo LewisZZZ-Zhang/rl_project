@@ -6,6 +6,7 @@
       "task": "close",
       "time_cost": 0.0001,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 1.9571376890606351,
       "steps": 249856,
       "successes": 27,
       "success_rate": 0.9,
@@ -16,6 +17,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv01_seed1201_v1/step249856/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 1.9571376890606351,
           "steps": 249856,
           "successes": 27,
           "success_rate": 0.9,
@@ -70,6 +72,7 @@
       "task": "close",
       "time_cost": 0.001,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 4.5837851610448626,
       "steps": 249856,
       "successes": 30,
       "success_rate": 1.0,
@@ -80,6 +83,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv02_seed1201_recovery_v2/step249856/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 0.4318568178017934,
           "steps": 98304,
           "successes": 3,
           "success_rate": 0.1,
@@ -90,6 +94,7 @@
           "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv02_seed1201_v1/step98304/evaluation/summary.json"
         },
         {
+          "wall_hours_since_first_launch": 1.3586822742886013,
           "steps": 196608,
           "successes": 30,
           "success_rate": 1.0,
@@ -100,6 +105,7 @@
           "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv02_seed1201_v1/step196608/evaluation/summary.json"
         },
         {
+          "wall_hours_since_first_launch": 4.5837851610448626,
           "steps": 249856,
           "successes": 30,
           "success_rate": 1.0,
@@ -154,6 +160,7 @@
       "task": "close",
       "time_cost": 0.003,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 1.9660269753138224,
       "steps": 249856,
       "successes": 29,
       "success_rate": 0.9666666666666667,
@@ -164,6 +171,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv03_seed1201_v1/step249856/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 1.9660269753138224,
           "steps": 249856,
           "successes": 29,
           "success_rate": 0.9666666666666667,
@@ -218,6 +226,7 @@
       "task": "open",
       "time_cost": 0.0001,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 1.34464476260874,
       "steps": 786432,
       "successes": 0,
       "success_rate": 0.0,
@@ -228,6 +237,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv04_seed1201_v1/step786432/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 1.34464476260874,
           "steps": 786432,
           "successes": 0,
           "success_rate": 0.0,
@@ -282,6 +292,7 @@
       "task": "open",
       "time_cost": 0.001,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 1.8557838000191582,
       "steps": 786432,
       "successes": 0,
       "success_rate": 0.0,
@@ -292,6 +303,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05_seed1201_v1/step786432/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 0.2856433363755544,
           "steps": 98304,
           "successes": 0,
           "success_rate": 0.0,
@@ -302,6 +314,7 @@
           "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05_seed1201_v1/step98304/evaluation/summary.json"
         },
         {
+          "wall_hours_since_first_launch": 0.5818549423085319,
           "steps": 196608,
           "successes": 0,
           "success_rate": 0.0,
@@ -312,6 +325,7 @@
           "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05_seed1201_v1/step196608/evaluation/summary.json"
         },
         {
+          "wall_hours_since_first_launch": 1.0567271251148647,
           "steps": 393216,
           "successes": 0,
           "success_rate": 0.0,
@@ -322,6 +336,7 @@
           "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv05_seed1201_v1/step393216/evaluation/summary.json"
         },
         {
+          "wall_hours_since_first_launch": 1.8557838000191582,
           "steps": 786432,
           "successes": 0,
           "success_rate": 0.0,
@@ -376,6 +391,7 @@
       "task": "open",
       "time_cost": 0.003,
       "reach_beta": 0.0,
+      "wall_hours_since_first_launch": 1.4450551309188207,
       "steps": 786432,
       "successes": 0,
       "success_rate": 0.0,
@@ -386,6 +402,7 @@
       "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06_seed1201_v2/step786432/evaluation/summary.json",
       "evaluations": [
         {
+          "wall_hours_since_first_launch": 1.4450551309188207,
           "steps": 786432,
           "successes": 0,
           "success_rate": 0.0,
@@ -434,10 +451,142 @@
       ],
       "training_statistics_scope": "full run",
       "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06_seed1201_v2"
+    },
+    {
+      "id": "PV04A",
+      "task": "open",
+      "time_cost": 0.0001,
+      "reach_beta": 0.25,
+      "wall_hours_since_first_launch": 1.715488499601682,
+      "steps": 786432,
+      "successes": 13,
+      "success_rate": 0.43333333333333335,
+      "mean_return": 0.3514748145227531,
+      "eval_seconds": 297.58632159233093,
+      "mean_success_steps": 33.23076923076923,
+      "max_progress": 1.0,
+      "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv04a_seed1201_v1/step786432/evaluation/summary.json",
+      "evaluations": [
+        {
+          "wall_hours_since_first_launch": 1.715488499601682,
+          "steps": 786432,
+          "successes": 13,
+          "success_rate": 0.43333333333333335,
+          "mean_return": 0.3514748145227531,
+          "eval_seconds": 297.58632159233093,
+          "mean_success_steps": 33.23076923076923,
+          "max_progress": 1.0,
+          "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv04a_seed1201_v1/step786432/evaluation/summary.json"
+        }
+      ],
+      "training_episodes_in_final_run": 2042,
+      "training_successes_in_final_run": 87,
+      "positive_terminal_progress_episodes": 410,
+      "max_terminal_progress": 1.0,
+      "training_initial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "training_statistics_scope": "full run",
+      "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv04a_seed1201_v1"
+    },
+    {
+      "id": "PV06A",
+      "task": "open",
+      "time_cost": 0.003,
+      "reach_beta": 0.25,
+      "wall_hours_since_first_launch": 1.5550619175036748,
+      "steps": 786432,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_return": -1.199309471607278,
+      "eval_seconds": 429.41665267944336,
+      "mean_success_steps": null,
+      "max_progress": 0.84321483669525,
+      "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06a_seed1201_v2/step786432/evaluation/summary.json",
+      "evaluations": [
+        {
+          "wall_hours_since_first_launch": 1.5550619175036748,
+          "steps": 786432,
+          "successes": 0,
+          "success_rate": 0.0,
+          "mean_return": -1.199309471607278,
+          "eval_seconds": 429.41665267944336,
+          "mean_success_steps": null,
+          "max_progress": 0.84321483669525,
+          "original_path": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06a_seed1201_v2/step786432/evaluation/summary.json"
+        }
+      ],
+      "training_episodes_in_final_run": 1962,
+      "training_successes_in_final_run": 2,
+      "positive_terminal_progress_episodes": 326,
+      "max_terminal_progress": 1.0,
+      "training_initial_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "training_statistics_scope": "full run",
+      "raw_output": "/data1/tz2668/projects/RL/ppo-report-clean/outputs/pv06a_seed1201_v2"
     }
   ],
-  "completed_conditions": 6,
-  "audited_evaluation_episodes": 330,
+  "completed_conditions": 8,
+  "audited_evaluation_episodes": 390,
   "all_rewards_and_native_final_joint_predicates_verified": true,
   "all_video_files_present": true
 }

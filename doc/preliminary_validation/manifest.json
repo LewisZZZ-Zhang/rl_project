@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "原六组完成：关27/30、30/30、29/30；开三组0/30。新增三组接近奖励运行中",
+  "status": "8/9完成；PV04A提升到13/30，PV06A为0/30；PV05A继续训练",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "原六组保持不变；新增A组三组使用同一把手距离势函数，beta=0.25、距离尺度0.10m，系数为首轮假设",
@@ -272,11 +272,17 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "GPU6运行中；从随机策略训练",
+      "status": "已完成；终点13/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 786432,
+        "successes": 13,
+        "success_rate": 0.43333333333333335,
+        "episodes": 30,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "对照PV04：仅加接近把手塑形，beta=0.25",
       "evaluation_plan": "786,432步终点1次，30回合",
       "reward_variant": "handle_potential",
@@ -290,10 +296,11 @@
         "pid": 989573,
         "source_commit": "0423080",
         "output": "outputs/pv04a_seed1201_v1",
-        "active": true,
+        "active": false,
         "snapshot": "2026-11-29约01:03启动",
-        "steps": 360448
-      }
+        "steps": 786432
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV05A",
@@ -322,8 +329,8 @@
         "source_commit": "0423080",
         "output": "outputs/pv05a_seed1201_v1",
         "active": true,
-        "snapshot": "2026-11-29约01:03启动",
-        "steps": 356352
+        "snapshot": "2026-11-29约02:46定时检查",
+        "steps": 589824
       }
     },
     {
@@ -334,11 +341,17 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "GPU7运行中；从随机策略训练",
+      "status": "已完成；终点0/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 786432,
+        "successes": 0,
+        "success_rate": 0.0,
+        "episodes": 30,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "对照PV06：仅加接近把手塑形，beta=0.25",
       "evaluation_plan": "786,432步终点1次，30回合",
       "reward_variant": "handle_potential",
@@ -352,10 +365,11 @@
         "pid": 1024102,
         "source_commit": "9b8eac0",
         "output": "outputs/pv06a_seed1201_v2",
-        "active": true,
+        "active": false,
         "snapshot": "2026-11-29约01:09重新启动",
-        "steps": 344064
-      }
+        "steps": 786432
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     }
   ],
   "notes": [
@@ -715,12 +729,20 @@
   "report": "doc/preliminary_validation/RESULTS.md",
   "figures": [
     {
-      "title": "原六组终点成功率",
+      "title": "已完成配置的终点成功率",
       "path": "doc/preliminary_validation/figures/endpoints.png"
+    },
+    {
+      "title": "开抽屉接近奖励配对对照",
+      "path": "doc/preliminary_validation/figures/handle_ablation.png"
     },
     {
       "title": "两个基准的实际评测曲线",
       "path": "doc/preliminary_validation/figures/baseline_curves.png"
+    },
+    {
+      "title": "基准经过时间（含中断与评测）",
+      "path": "doc/preliminary_validation/figures/baseline_walltime.png"
     }
   ],
   "video_examples": [
@@ -751,6 +773,14 @@
     {
       "title": "原开抽屉PV06，初态0",
       "path": "outputs/preliminary_validation/demos/PV06_step786432_state00.mp4"
+    },
+    {
+      "title": "PV04A加接近奖励后成功，初态0",
+      "path": "outputs/preliminary_validation/demos/PV04A_step786432_state00.mp4"
+    },
+    {
+      "title": "PV06A部分拉开但未成功，初态0",
+      "path": "outputs/preliminary_validation/demos/PV06A_step786432_state00.mp4"
     }
   ]
 }
