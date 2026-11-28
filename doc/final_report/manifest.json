@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "T1/T3已有最终50/50 · T2最好48/50 · E21–E24运行中",
+  "status": "E22/E23最终30/8（各50回合） · E21/E24继续 · 工程复现检查中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -625,20 +625,22 @@
     {
       "id": "E22",
       "task": "T2 · 纯PPO相对E16仅GAE λ=1",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "GPU7已启动；固定最终预算，每检查点官方50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.6,
+      "evaluation": "最终30/50；五检查点各50回合均已审计",
+      "report": "doc/results/base_exploration_e22_t2_random_gae1_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e22_t2_random_gae1_200704_seed1101_145_v1"
     },
     {
       "id": "E23",
       "task": "T2 · 相对E19仅取消KL限制",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "GPU7已启动；固定最终预算，每检查点官方50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.16,
+      "evaluation": "最终8/50；五检查点各50回合均已审计",
+      "report": "doc/results/base_exploration_e23_t2_bc_gae1_nokl_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e23_t2_bc_gae1_nokl_200704_seed1101_145_v1"
     },
     {
       "id": "E24",
