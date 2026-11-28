@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "T1/T3已有最终50/50 · T2 E19最终48/50 · E21–E23运行中",
+  "status": "T1/T3已有最终50/50 · T2最好48/50 · E21–E24运行中",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -643,10 +643,10 @@
     {
       "id": "E24",
       "task": "T2 · 纯PPO，E22去掉KL限制",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；待GPU7资源核验",
+      "evaluation": "GPU7已启动；与E22仅差KL限制；各检查点50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
