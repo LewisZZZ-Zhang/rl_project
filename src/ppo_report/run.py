@@ -105,7 +105,7 @@ class ProgressCallback(BaseCallback):
     """Record episode outcomes and rollout progress without model-side polling."""
     def __init__(self, output, config, started):
         """Bind a single run's progress and append-only episode log."""
-        super().__init__();self.output=Path(output);self.config=config;self.started=started
+        super().__init__();self.output=Path(output);self.config=config;self.started=started;self.last_recovery_step=-1
 
     def _on_step(self):
         """Record monitored raw rewards and success counts before timeout bootstrapping."""
@@ -114,6 +114,20 @@ class ProgressCallback(BaseCallback):
                 with (self.output/'episodes.jsonl').open('a') as stream:
                     stream.write(json.dumps({'steps':self.num_timesteps,**info['episode']})+'\n')
         return True
+
+    def _on_rollout_start(self):
+        """Retain two alternating post-update recovery checkpoints with commit markers."""
+        step=int(self.model.num_timesteps)
+        if step<=0 or step==self.last_recovery_step:
+            return
+        rollout=self.config['n_envs']*self.config['ppo']['n_steps']
+        folder=self.output/'recovery'/f'slot{(step//rollout)%2}'
+        folder.mkdir(parents=True,exist_ok=True)
+        (folder/'ready.json').unlink(missing_ok=True)
+        self.model.save(folder/'model.zip')
+        self.training_env.venv.save(folder/'normalization.pkl')
+        write(folder/'ready.json',{'steps':step,'policy_sha256':policy_hash(self.model),'time':time.time()})
+        self.last_recovery_step=step
 
     def _on_rollout_end(self):
         """Write one small heartbeat per rollout; assistant checks only every1800s."""
@@ -136,10 +150,23 @@ def train(config, output, probe=False):
     write(output/'manifest.json',manifest)
     encoder=FrozenResNet(batch_size=config.get('vision_batch_size',32))
     raw=SubprocVecEnv([partial(make_env,config,i,output) for i in range(config['n_envs'])],start_method='spawn')
-    norm=VecNormalize(raw,norm_obs=True,norm_reward=False,norm_obs_keys=['state'],clip_obs=10.)
+    resume=ROOT/config['resume_from'] if config.get('resume_from') else None
+    norm=(VecNormalize.load(resume/'normalization.pkl',raw) if resume else
+          VecNormalize(raw,norm_obs=True,norm_reward=False,norm_obs_keys=['state'],clip_obs=10.))
+    norm.training=True
     vec=EncodedVecEnv(norm,encoder)
     try:
-        model=PPO('MultiInputPolicy',vec,seed=config['seed'],device='cuda',policy_kwargs=policy_kwargs(),verbose=1,**config['ppo'])
+        model=(PPO.load(resume/'model.zip',env=vec,device='cuda') if resume else
+               PPO('MultiInputPolicy',vec,seed=config['seed'],device='cuda',policy_kwargs=policy_kwargs(),verbose=1,**config['ppo']))
+        initial_steps=int(model.num_timesteps)
+        if resume:
+            marker=resume/'evaluation/summary.json' if (resume/'evaluation/summary.json').exists() else resume/'ready.json'
+            prior=json.loads(marker.read_text())
+            assert prior.get('complete',True) and prior['steps']==initial_steps and prior['policy_sha256']==policy_hash(model)
+            manifest['resumed_from']=str(resume)
+            manifest['resumed_steps']=initial_steps
+            manifest['recovery_note']='Optimizer and normalization restored; simulator/RNG restart is not bitwise continuation'
+            assert config['evaluation_steps'][0]>initial_steps
         count=sum(p.numel() for p in model.policy.parameters())
         assert count==793871,(count,'trainable architecture mismatch')
         manifest['trainable_parameters']=count
@@ -149,6 +176,13 @@ def train(config, output, probe=False):
         callback=ProgressCallback(output,config,started)
         checkpoints=config['evaluation_steps'] if not probe else [config['total_timesteps']]
         results=[]
+        if resume:
+            previous_run=resume.parent.parent if resume.parent.name=='recovery' else resume.parent
+            for prior_path in sorted(previous_run.glob('step*/evaluation/summary.json')):
+                prior=json.loads(prior_path.read_text())
+                if prior['complete'] and prior['steps']<=initial_steps:
+                    results.append(prior)
+            results.sort(key=lambda x:x['steps'])
         for step in checkpoints:
             model.learn(total_timesteps=step-model.num_timesteps,reset_num_timesteps=False,callback=callback,log_interval=1)
             assert model.num_timesteps==step
@@ -163,7 +197,7 @@ def train(config, output, probe=False):
                     break
         elapsed=time.time()-started
         write(output/'complete.json',dict(steps=int(model.num_timesteps),elapsed_seconds=elapsed,
-            steps_per_second=model.num_timesteps/elapsed,peak_cuda_allocated=torch.cuda.max_memory_allocated(),
+            steps_per_second=(model.num_timesteps-initial_steps)/elapsed,resumed_steps=initial_steps,peak_cuda_allocated=torch.cuda.max_memory_allocated(),
             peak_cuda_reserved=torch.cuda.max_memory_reserved(),evaluations=[{'steps':x['steps'],'successes':x['successes']} for x in results],
             early_stop_reason='two consecutive 30/30 checkpoints' if model.num_timesteps<config['total_timesteps'] else None,
             probe=probe,policy_sha256=policy_hash(model)))
