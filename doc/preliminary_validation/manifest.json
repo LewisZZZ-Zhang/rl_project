@@ -72,13 +72,22 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "预算已定，待启动",
+      "status": "运行中；从随机策略训练249,856步",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "单因素对照：只改变c",
-      "evaluation_plan": "249,856步终点1次，30回合"
+      "evaluation_plan": "249,856步终点1次，30回合",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 7,
+        "pid": 15519,
+        "source_commit": "0570e63",
+        "output": "outputs/pv01_seed1201_v1",
+        "active": true,
+        "snapshot": "2026-11-28约22:21启动"
+      }
     },
     {
       "id": "PV02",
