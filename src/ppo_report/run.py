@@ -62,7 +62,7 @@ def evaluate(model, norm, encoder, config, output):
     try:
         for sid in range(30):
             obs,_=env.reset(options={'initial_state_id':sid})
-            writer=imageio.get_writer(output/f'state{sid:02d}.mp4',fps=20,codec='libx264',quality=6)
+            writer=imageio.get_writer(output/f'state{sid:02d}.mp4',fps=20,codec='libx264',quality=6,ffmpeg_params=['-threads','1'])
             actions=[];states=[obs['state'].copy()];rewards=[];qs=[];ps=[]
             success=False;timeout=False
             try:

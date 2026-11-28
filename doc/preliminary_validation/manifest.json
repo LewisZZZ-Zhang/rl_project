@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "已授权执行：实现与环境核验中，训练未启动",
+  "status": "实现与真实环境检查通过，资源试跑中；研究训练尚未启动",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -193,6 +193,10 @@
     {
       "title": "奖励公式与边界",
       "path": "doc/final_report/REWARD.md"
+    },
+    {
+      "title": "模型实现与工程核验",
+      "path": "doc/preliminary_validation/BUILD.md"
     }
   ],
   "training_runs_per_candidate": 1,
