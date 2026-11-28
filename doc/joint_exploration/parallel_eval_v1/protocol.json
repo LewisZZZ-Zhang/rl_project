@@ -1,0 +1,21 @@
+{
+  "engineering_only": true,
+  "ids": [
+    30,
+    31,
+    32,
+    33
+  ],
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "source": "outputs/joint_j02_seed1101_145_v1",
+  "workers": 4,
+  "original_protocol_sha256": "b6aee025470a89ba7712fdb685c0e81b0adfb643b25d373a184bd358015296aa",
+  "source_sha256": "80953761220354cff096cd3113c4af80ea6f728653405f1040a15b79db193393",
+  "model_sha256": "e2cc8788b456671eefb6a743681a4bacb8afc7e7784897c51b33aa888a0a198d",
+  "normalization_sha256": "293698846eca7f9531cac5ebdf6fe2c09e765c5c03f7113335e3e4f86893e81e"
+}

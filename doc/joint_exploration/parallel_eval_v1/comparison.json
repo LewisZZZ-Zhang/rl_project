@@ -1,0 +1,175 @@
+{
+  "complete": true,
+  "engineering_only": true,
+  "all_trajectories_exact": false,
+  "all_success_flags_match": false,
+  "tasks": [
+    {
+      "task": "T1",
+      "episodes_compared": 4,
+      "serial_seconds": 37.93338418006897,
+      "parallel_seconds": 21.851447343826294,
+      "comparisons": [
+        {
+          "initial_state_id": 30,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 31,
+          "same_shapes": false,
+          "success_matches": true,
+          "all_arrays_exact": false,
+          "action_max_abs": null,
+          "state_max_abs": null
+        },
+        {
+          "initial_state_id": 32,
+          "same_shapes": false,
+          "success_matches": true,
+          "all_arrays_exact": false,
+          "action_max_abs": null,
+          "state_max_abs": null
+        },
+        {
+          "initial_state_id": 33,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": false,
+          "action_max_abs": 0.15406273305416107,
+          "state_max_abs": 0.05928739160299301
+        }
+      ],
+      "timing_scope": "fresh serial then parallel under concurrent training load"
+    },
+    {
+      "task": "T2",
+      "episodes_compared": 4,
+      "serial_seconds": 116.7645149230957,
+      "parallel_seconds": 42.40167260169983,
+      "comparisons": [
+        {
+          "initial_state_id": 30,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 31,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": false,
+          "action_max_abs": 2.0,
+          "state_max_abs": 2.6365084648132324
+        },
+        {
+          "initial_state_id": 32,
+          "same_shapes": false,
+          "success_matches": false,
+          "all_arrays_exact": false,
+          "action_max_abs": null,
+          "state_max_abs": null
+        },
+        {
+          "initial_state_id": 33,
+          "same_shapes": false,
+          "success_matches": true,
+          "all_arrays_exact": false,
+          "action_max_abs": null,
+          "state_max_abs": null
+        }
+      ],
+      "timing_scope": "fresh serial then parallel under concurrent training load"
+    },
+    {
+      "task": "T3",
+      "episodes_compared": 4,
+      "serial_seconds": 66.80077719688416,
+      "parallel_seconds": 57.1715874671936,
+      "comparisons": [
+        {
+          "initial_state_id": 30,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 31,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 32,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 33,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        }
+      ],
+      "timing_scope": "fresh serial then parallel under concurrent training load"
+    },
+    {
+      "task": "T4",
+      "episodes_compared": 4,
+      "serial_seconds": 37.68557620048523,
+      "parallel_seconds": 20.87822723388672,
+      "comparisons": [
+        {
+          "initial_state_id": 30,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 31,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 32,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        },
+        {
+          "initial_state_id": 33,
+          "same_shapes": true,
+          "success_matches": true,
+          "all_arrays_exact": true,
+          "action_max_abs": 0.0,
+          "state_max_abs": 0.0
+        }
+      ],
+      "timing_scope": "fresh serial then parallel under concurrent training load"
+    }
+  ],
+  "elapsed_seconds": 401.8155291080475,
+  "source_weights_unchanged": true,
+  "experiment_success_rate": null
+}

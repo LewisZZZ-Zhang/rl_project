@@ -1,0 +1,253 @@
+{
+  "engineering_only": true,
+  "rows": [
+    {
+      "task": "T1",
+      "reused_initializer_count": 3,
+      "fresh_initializer_count": 2,
+      "differences": {
+        "state": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "agentview": {
+          "exact": false,
+          "max_abs": 178.0,
+          "differing_values": 11942
+        },
+        "wrist": {
+          "exact": false,
+          "max_abs": 202.0,
+          "differing_values": 7515
+        },
+        "data_qpos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qvel": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_ctrl": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_pos": {
+          "exact": false,
+          "max_abs": 0.006288020836284736,
+          "differing_values": 2
+        },
+        "model_body_quat": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_rgba": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_light_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        }
+      }
+    },
+    {
+      "task": "T2",
+      "reused_initializer_count": 3,
+      "fresh_initializer_count": 2,
+      "differences": {
+        "state": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "agentview": {
+          "exact": false,
+          "max_abs": 197.0,
+          "differing_values": 7439
+        },
+        "wrist": {
+          "exact": false,
+          "max_abs": 199.0,
+          "differing_values": 16444
+        },
+        "data_qpos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qvel": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_ctrl": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_pos": {
+          "exact": false,
+          "max_abs": 0.0072051056918845,
+          "differing_values": 2
+        },
+        "model_body_quat": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_rgba": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_light_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        }
+      }
+    },
+    {
+      "task": "T3",
+      "reused_initializer_count": 0,
+      "fresh_initializer_count": 0,
+      "differences": {
+        "state": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "agentview": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "wrist": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qpos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qvel": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_ctrl": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_quat": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_rgba": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_light_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        }
+      }
+    },
+    {
+      "task": "T4",
+      "reused_initializer_count": 0,
+      "fresh_initializer_count": 0,
+      "differences": {
+        "state": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "agentview": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "wrist": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qpos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_qvel": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "data_ctrl": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_body_quat": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_geom_rgba": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        },
+        "model_light_pos": {
+          "exact": true,
+          "max_abs": 0.0,
+          "differing_values": 0
+        }
+      }
+    }
+  ]
+}
