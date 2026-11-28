@@ -586,11 +586,12 @@
     {
       "id": "E18",
       "task": "T2 · E15基础上仅lr降至3e-7",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "GPU7已启动；每检查点50回合；同一E05 BC初始化",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.32,
+      "evaluation": "最终16/50；五检查点各50回合均已审计",
+      "report": "doc/results/base_exploration_e18_t2_bc_lr3e7_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e18_t2_bc_lr3e7_200704_seed1101_145_v1"
     },
     {
       "id": "E19",
@@ -637,6 +638,15 @@
       "steps": 200704,
       "success_rate": null,
       "evaluation": "GPU7已启动；固定最终预算，每检查点官方50回合",
+      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+    },
+    {
+      "id": "E24",
+      "task": "T2 · 纯PPO，E22去掉KL限制",
+      "status": "已登记",
+      "steps": 200704,
+      "success_rate": null,
+      "evaluation": "每检查点50回合；待GPU7资源核验",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
