@@ -14,6 +14,9 @@ def stage(data):
     p.write_text(json.dumps(data, indent=2)); p.replace(B / 'output/stage.json')
 
 wp.init()
+if not wp.is_cuda_available():
+    raise RuntimeError('GPU experiment requires CUDA; CPU execution is not this experiment')
+wp.set_device('cuda:0')
 rows = []
 for task in range(3):
     n = 128
@@ -51,7 +54,7 @@ for task in range(3):
     rgb = np.stack([(packed[0] >> 16) & 255, (packed[0] >> 8) & 255, packed[0] & 255], -1).astype(np.uint8)
     for camera, frame in enumerate(rgb.reshape(-1,128,128,3)):
         Image.fromarray(frame).save(B / f'output/task{task}-camera{camera}.png')
-    rows.append(dict(task=task, worlds=n, physics_world_steps_per_second=n*25/seconds,
+    rows.append(dict(task=task, worlds=n, device=str(wp.get_device()), physics_world_steps_per_second=n*25/seconds,
                      render_batch_seconds=render_seconds, rgb_shape=list(packed.shape),
                      scope='physics and camera bootstrap; no OSC controller or policy rollout yet'))
     stage(dict(stage='task_complete', rows=rows))

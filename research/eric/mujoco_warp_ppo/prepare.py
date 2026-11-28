@@ -16,7 +16,11 @@ try:
     if not (B/'dependencies/mujoco_warp').exists():
         subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-deps',
                         '--target', str(B/'dependencies'),
-                        'mujoco-warp==4.0.1', 'warp-lang==1.19.0'], check=True)
+                        'mujoco-warp==4.0.1'], check=True)
+    if not list((B/'dependencies').glob('warp_lang-1.19.0+cu12.dist-info')):
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-deps', '--upgrade',
+                        '--target', str(B/'dependencies'),
+                        'https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl'], check=True)
     subprocess.run([sys.executable, str(B/'source/probe_warp.py')], check=True)
     terminal.update(status='completed', exit_code=0)
 except Exception:
