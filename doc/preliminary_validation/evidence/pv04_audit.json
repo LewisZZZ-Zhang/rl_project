@@ -1,0 +1,12 @@
+{
+  "training_episodes": 1960,
+  "training_successes": 0,
+  "training_max_terminal_progress": 0.5905859029455198,
+  "training_positive_terminal_progress_episodes": 68,
+  "final_successes": 0,
+  "eval_trace_max_progress": 0.0494173568422545,
+  "trace_reward_verified": true,
+  "frozen_policy_verified": true,
+  "frozen_normalization_verified": true,
+  "videos": 30
+}

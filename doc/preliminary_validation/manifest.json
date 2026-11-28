@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "PV02已恢复、PV04运行；PV05完成，PV06待PV04释放资源",
+  "status": "PV04/PV05完成；PV02恢复训练中，PV06按原配置从头重跑",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -109,8 +109,9 @@
         "output": "outputs/pv02_seed1201_recovery_v2",
         "previous_output": "outputs/pv02_seed1201_v1",
         "resumed_steps": 196608,
-        "snapshot": "2026-11-28约21:09恢复启动核验",
-        "active": true
+        "snapshot": "2026-11-28约21:40定时检查",
+        "active": true,
+        "steps": 225280
       }
     },
     {
@@ -137,11 +138,17 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；仅终点评测",
+      "status": "已完成；终点0/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 786432,
+        "successes": 0,
+        "episodes": 30,
+        "success_rate": 0.0,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "单因素对照：只改变c",
       "evaluation_plan": "共同预算终点1次，30回合",
       "runtime": {
@@ -149,9 +156,10 @@
         "physical_gpu": 7,
         "pid": 3675466,
         "source_commit": "e92d98a",
-        "steps": 729088,
+        "steps": 786432,
         "output": "outputs/pv04_seed1201_v1",
-        "snapshot": "2026-11-28约21:00定时检查"
+        "snapshot": "2026-11-28约21:00定时检查",
+        "active": false
       }
     },
     {
@@ -193,7 +201,7 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "资源余量不足已停止；待PV04结束后从头重跑",
+      "status": "运行中；从头重跑v2，仅终点评测",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
@@ -203,11 +211,12 @@
       "runtime": {
         "host": "nyush145",
         "physical_gpu": 7,
-        "pid": 3800188,
-        "source_commit": "81ac730",
-        "output": "outputs/pv06_seed1201_v1",
-        "snapshot": "2026-11-28约20:30资源保护停止，不计研究结果",
-        "active": false
+        "pid": 4067656,
+        "source_commit": "66d7682",
+        "output": "outputs/pv06_seed1201_v2",
+        "previous_output": "outputs/pv06_seed1201_v1",
+        "snapshot": "2026-11-28约21:44启动核验",
+        "active": true
       }
     }
   ],
