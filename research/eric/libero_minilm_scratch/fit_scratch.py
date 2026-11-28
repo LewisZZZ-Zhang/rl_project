@@ -48,12 +48,12 @@ params=[p for n,p in policy.named_parameters() if p.requires_grad and not n.star
 optimizer=torch.optim.Adam(params,lr=3e-4)
 for update in range(10000):
  start=time.monotonic();ids=np.array([rng.choice(pools[(i+update)%3]) for i in range(256)]);optimizer.zero_grad();total=0.
- # Eight microbatches retain global batch256 while training the visual backbone.
- for sub in np.array_split(ids,8):
+ # Two microbatches retain global batch256 while training the visual backbone.
+ for sub in np.array_split(ids,2):
   dist,_=policy.from_cache_signal(cache_batch(sub));target=torch.tensor(act[sub],device=D)
-  loss=(dist.mean.tanh()-target).square().sum(-1).mean();(loss/8).backward();total+=float(loss.detach())/8
+  loss=(dist.mean.tanh()-target).square().sum(-1).mean();(loss/2).backward();total+=float(loss.detach())/2
  nn.utils.clip_grad_norm_(params,1.);optimizer.step()
- if (update+1)%50==0:save('fit-stage.json',dict(stage='scratch_visual_language_BC',update=update+1,loss=total,seconds_per_update=time.monotonic()-start,global_batch=256,microbatch=32))
+ if (update+1)%50==0:save('fit-stage.json',dict(stage='scratch_visual_language_BC',update=update+1,loss=total,seconds_per_update=time.monotonic()-start,global_batch=256,microbatch=128))
  if (update+1)%1000==0:
   tmp=O/'joint-bc.tmp';torch.save(dict(policy=snapshot(policy),updates=update+1,initialization='random robotics; frozen pretrained MiniLM'),tmp);tmp.replace(O/'joint-bc.pt')
 # Complete visual training before constructing any reusable features.
