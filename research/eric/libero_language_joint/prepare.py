@@ -9,7 +9,8 @@ try:
  upstream=B/'upstream/LIBERO'
  if not (upstream/'.git').exists():
   subprocess.run(['git','clone','--depth','1','https://github.com/Lifelong-Robot-Learning/LIBERO.git',str(upstream)],check=True)
- subprocess.run([sys.executable,'-m','pip','install','robosuite==1.4.1','mujoco==2.3.7','bddl==1.0.1','numpy==1.26.4','easydict','gym','h5py','imageio','imageio-ffmpeg','diffusers==0.33.1','huggingface_hub','einops','numba','matplotlib'],check=True)
+ subprocess.run([sys.executable,'-m','pip','install','--upgrade','pip==25.3','setuptools==80.9.0','wheel==0.45.1'],check=True)
+ subprocess.run([sys.executable,'-m','pip','install','opencv-python==4.11.0.86','pynput==1.7.7','evdev==1.7.1','robosuite==1.4.1','mujoco==2.3.7','bddl==1.0.1','numpy==1.26.4','easydict','gym','h5py','imageio','imageio-ffmpeg','diffusers==0.33.1','huggingface_hub','einops','numba==0.60.0','matplotlib'],check=True)
  from huggingface_hub import hf_hub_download
  tasks=['KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet','KITCHEN_SCENE6_close_the_microwave','KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet']
  for task in tasks:
@@ -31,5 +32,5 @@ try:
  r.update(status='completed',stage='assets_ready',finished_at=time.time())
 except BaseException:
  import traceback
- r.update(status='failed',error=traceback.format_exc(),finished_at=time.time());save('prepare-terminal-v3.json',r);raise
-save('prepare-terminal-v3.json',r)
+ r.update(status='failed',error=traceback.format_exc(),finished_at=time.time());save('prepare-terminal-v4.json',r);raise
+save('prepare-terminal-v4.json',r)

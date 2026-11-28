@@ -12,7 +12,7 @@ B=/gpfsnyu/home/yl11949/physical-rl/libero-language-joint-v1
 exec "$B/runtime-py39/bin/python" -u "$B/source/prepare.py"
 '
 rc=$?
-if ! test -f "$B/output/prepare-terminal-v3.json"; then
- printf '{"status":"failed","stage":"login_py39_assets_preparation","exit_code":%s}\n' "$rc" > "$B/output/prepare-terminal-v3.json"
+if ! test -f "$B/output/prepare-terminal-v4.json"; then
+ printf '{"status":"failed","stage":"login_py39_assets_preparation","exit_code":%s}\n' "$rc" > "$B/output/prepare-terminal-v4.json"
 fi
 exit "$rc"
