@@ -2,10 +2,10 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "4/6完成：关基准30/30，开三组均0/30；PV01/PV03运行中",
+  "status": "首轮5/6完成，PV03运行中；新增PV04A/PV05A/PV06A接近把手奖励对照待实现核验",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
-  "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
+  "reward_status": "原六组保持不变；新增A组三组使用同一把手距离势函数，beta=0.25、距离尺度0.10m，系数为首轮假设",
   "stages": [
     {
       "id": "implementation",
@@ -72,11 +72,17 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；从随机策略训练249,856步",
+      "status": "已完成；终点27/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 249856,
+        "successes": 27,
+        "episodes": 30,
+        "success_rate": 0.9,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "单因素对照：只改变c",
       "evaluation_plan": "249,856步终点1次，30回合",
       "runtime": {
@@ -85,9 +91,9 @@
         "pid": 15519,
         "source_commit": "0570e63",
         "output": "outputs/pv01_seed1201_v1",
-        "active": true,
-        "snapshot": "2026-11-28约23:24定时检查",
-        "steps": 180224
+        "active": false,
+        "snapshot": "2026-11-29约00:27完成核验",
+        "steps": 249856
       }
     },
     {
@@ -244,6 +250,69 @@
         "active": false,
         "steps": 786432
       }
+    },
+    {
+      "id": "PV04A",
+      "task": "开抽屉",
+      "task_id": "open",
+      "alpha": 1,
+      "time_cost": 0.0001,
+      "clip_range": 0.2,
+      "initialization": "random_policy_no_bc",
+      "status": "已登记；待奖励实现与核验",
+      "launch_allowed": false,
+      "result": null,
+      "planned_runs": 1,
+      "completed_runs": 0,
+      "role": "对照PV04：仅加接近把手塑形，beta=0.25",
+      "evaluation_plan": "786,432步终点1次，30回合",
+      "reward_variant": "handle_potential",
+      "reach_beta": 0.25,
+      "reach_scale_m": 0.1,
+      "shaping_gamma": 0.99,
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
+    },
+    {
+      "id": "PV05A",
+      "task": "开抽屉",
+      "task_id": "open",
+      "alpha": 1,
+      "time_cost": 0.001,
+      "clip_range": 0.2,
+      "initialization": "random_policy_no_bc",
+      "status": "已登记；待奖励实现与核验",
+      "launch_allowed": false,
+      "result": null,
+      "planned_runs": 1,
+      "completed_runs": 0,
+      "role": "对照PV05：仅加接近把手塑形，beta=0.25",
+      "evaluation_plan": "786,432步终点1次，30回合",
+      "reward_variant": "handle_potential",
+      "reach_beta": 0.25,
+      "reach_scale_m": 0.1,
+      "shaping_gamma": 0.99,
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
+    },
+    {
+      "id": "PV06A",
+      "task": "开抽屉",
+      "task_id": "open",
+      "alpha": 1,
+      "time_cost": 0.003,
+      "clip_range": 0.2,
+      "initialization": "random_policy_no_bc",
+      "status": "已登记；待奖励实现与核验",
+      "launch_allowed": false,
+      "result": null,
+      "planned_runs": 1,
+      "completed_runs": 0,
+      "role": "对照PV06：仅加接近把手塑形，beta=0.25",
+      "evaluation_plan": "786,432步终点1次，30回合",
+      "reward_variant": "handle_potential",
+      "reach_beta": 0.25,
+      "reach_scale_m": 0.1,
+      "shaping_gamma": 0.99,
+      "protocol": "doc/preliminary_validation/HANDLE_REWARD.md"
     }
   ],
   "notes": [
@@ -256,9 +325,14 @@
     "仅基准展示成功率随交互步数与耗时的曲线，其他配置展示终点；不要求正式12张图或跨seed误差带。",
     "正式报告仍为4条件×5次训练、12张图，与前期结果分开。",
     "训练初态已固定0–29；30–49不参与梯度训练。前期只看/30，正式50回合才拆分/30与/20成功率。",
-    "测试冻结参数和归一化统计，奖励只记录；前期不运行或查看30–49，只依据0–29选型。"
+    "测试冻结参数和归一化统计，奖励只记录；前期不运行或查看30–49，只依据0–29选型。",
+    "2026-11-29用户授权新增PV04A/PV05A/PV06A，位于原六组下方；每组重新随机初始化，唯一新增因素为接近把手奖励。原首轮预计11次Eval，新三组各1次，共14次/420回合。"
   ],
   "documents": [
+    {
+      "title": "新增A组：接近把手奖励公式与对照计划",
+      "path": "doc/preliminary_validation/HANDLE_REWARD.md"
+    },
     {
       "title": "前期验证进度与结果",
       "path": "doc/preliminary_validation/PROGRESS.md"
