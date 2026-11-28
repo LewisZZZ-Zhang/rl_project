@@ -1,4 +1,4 @@
-"""BC-initialized SAC with same-episode future HER through existing text input."""
+"""BC-initialized SAC using only the three original task instructions."""
 import os,sys,json,time,copy,traceback,multiprocessing as mp
 from pathlib import Path
 from collections import deque
@@ -9,12 +9,6 @@ sys.path.insert(0,str(BASE/'source'))
 def write(name,data):
  p=OUT/(name+'.tmp');p.write_text(json.dumps(data,indent=2));p.replace(OUT/name)
 
-def achieved(env):
- native=env.env.env
- joints=(native.get_object('microwave_1').joints if env.task==1 else native.object_sites_dict['wooden_cabinet_1_top_region'].joints)
- assert len(joints)==1, joints
- return float(native.sim.data.qpos[native.sim.model.get_joint_qpos_addr(joints[0])])
-
 def worker(conn,rank):
  from joint_common import JointEnv,torch
  torch.set_num_threads(1);env=JointEnv(None,None);env.rng=np.random.default_rng(8400+rank)
@@ -23,36 +17,25 @@ def worker(conn,rank):
    cmd,a=conn.recv()
    if cmd=='close':break
    if cmd=='reset':
-    ob=env.reset(task=rank%3);conn.send((True,(ob,env.done,achieved(env))))
+    ob=env.reset(task=rank%3);conn.send((True,(ob,env.done)))
    else:
-    ob,r,done,info=env.step(a);conn.send((True,(ob,r,done,achieved(env))))
+    ob,r,done,info=env.step(a);conn.send((True,(ob,r,done)))
  except BaseException:conn.send((False,traceback.format_exc()))
  finally:env.close()
-
-def goal(task,q):
- unit=.01 if task==1 else .001
- value=round(float(q)/unit)*unit
- text=(f'Move the microwave door to a hinge angle of {value:.2f} radians.' if task==1 else f'Move the top drawer to a joint position of {value:.3f} meters.')
- return value,text,2*unit
 
 class Replay:
  def __init__(self):self.episodes=deque();self.size=0
  def add(self,rows,task):
-  f,a,n,r,d,q=zip(*rows)
-  ep=dict(f=np.stack(f),a=np.stack(a),n=np.stack(n),r=np.array(r),d=np.array(d),q=np.array(q),task=task)
+  f,a,n,r,d=zip(*rows)
+  ep=dict(f=np.stack(f),a=np.stack(a),n=np.stack(n),r=np.array(r),d=np.array(d),task=task)
   self.episodes.append(ep);self.size+=len(rows)
   while self.size>160000:self.size-=len(self.episodes.popleft()['r'])
  def sample(self,count,rng):
   eps=list(self.episodes);lengths=np.array([len(e['r']) for e in eps]);cum=lengths.cumsum();picks=rng.integers(cum[-1],size=count);ei=np.searchsorted(cum,picks,side='right');ts=picks-np.r_[0,cum[:-1]][ei]
-  fs=[];ns=[];aa=[];rr=[];dd=[];texts=[];herids=[]
-  for k,(eidx,t) in enumerate(zip(ei,ts)):
-   e=eps[eidx];f=e['f'][t].copy();n=e['n'][t].copy();r=float(e['r'][t]);d=bool(e['d'][t])
-   if rng.random()<.8:
-    future=int(rng.integers(t,len(e['r'])));g,text,tol=goal(e['task'],e['q'][future]);r=float(abs(e['q'][t]-g)<=tol)
-    # Original-goal success does not terminate a different HER goal.
-    d=bool(r or n[533]>=1.-1e-6);texts.append(text);herids.append(k)
-   fs.append(f);ns.append(n);aa.append(e['a'][t]);rr.append(r);dd.append(d)
-  return np.stack(fs),np.stack(ns),np.stack(aa),np.array(rr,np.float32),np.array(dd,np.float32),herids,texts
+  fs=[];ns=[];aa=[];rr=[];dd=[]
+  for eidx,t in zip(ei,ts):
+   e=eps[eidx];fs.append(e['f'][t]);ns.append(e['n'][t]);aa.append(e['a'][t]);rr.append(e['r'][t]);dd.append(e['d'][t])
+  return np.stack(fs),np.stack(ns),np.stack(aa),np.array(rr,np.float32),np.array(dd,np.float32)
 
 def main():
  from joint_common import torch,nn,D,load_models,JointEnv,JointVideo,TEXTS,snapshot
@@ -83,11 +66,11 @@ def main():
  def reset(ids):
   for i in ids:conns[i].send(('reset',None))
   for i in ids:
-   ob,done,q=recv(i)
-   while done:conns[i].send(('reset',None));ob,done,q=recv(i)
+   ob,done=recv(i)
+   while done:conns[i].send(('reset',None));ob,done=recv(i)
    obs[i]=ob
  reset(range(nenv))
- protocol=dict(algorithm='SAC+future HER+BC auxiliary loss',actor='unchanged 896-512-512-7; visual512/state128/text256',critic='independent twin Q; each 903-512-512-1 and state22-128-128',initialization='joint-bc.pt; same baseline as PPO',parallel_envs=nenv,controls=budget,batch=256,gradient_updates_per_12_controls=1,warmup_controls=4096,HER_fraction=.8,gamma=.99,tau=.005,actor_lr=3e-5,critic_lr=3e-4,initial_alpha=.01,target_entropy=-7,BC_weight=[1.,.1],HER_goal='same-episode future joint position expressed as text; replace current and next embeddings together',HER_tolerance={'drawer_m':.002,'microwave_rad':.02},original_reward='native LIBERO 0/1',evaluation='original fixed instructions; native scoring; 150 initial states; no HER at evaluation',scope='new numeric goal phrases learned during RL, not a pure algorithm-only comparison')
+ protocol=dict(algorithm='SAC+BC auxiliary loss; original fixed instructions only',actor='unchanged 896-512-512-7; visual512/state128/text256',critic='independent twin Q; each 903-512-512-1 and state22-128-128',initialization='joint-bc.pt; same baseline as PPO',parallel_envs=nenv,controls=budget,batch=256,gradient_updates_per_12_controls=1,warmup_controls=4096,HER_fraction=0.,gamma=.99,tau=.005,actor_lr=3e-5,critic_lr=3e-4,initial_alpha=.01,target_entropy=-7,BC_weight=[1.,.1],original_reward='native LIBERO 0/1',evaluation='original fixed instructions; native scoring; 150 initial states; no HER at evaluation',scope='fresh restart from original BC; native renderer; no invented text or goal relabeling; visual features frozen for replay reuse in this run only')
  write('protocol.json',protocol);start=time.monotonic();updates=0;success=[0]*3;episodes=[0]*3;collected=0;lastreport=0
  try:
   while collected<budget:
@@ -100,16 +83,13 @@ def main():
    with torch.no_grad():nf=policy.cache_features(*batch(nextobs)).cpu().numpy()
    fc=f.cpu().numpy();dones=[]
    for k,i in enumerate(ids):
-    ob,r,done,q=results[k];obs[i]=ob;pending[i].append((fc[k],actions[k],nf[k],r,done,q))
+    ob,r,done=results[k];obs[i]=ob;pending[i].append((fc[k],actions[k],nf[k],r,done))
     if done:
      replay.add(pending[i],i%3);pending[i]=[];episodes[i%3]+=1;success[i%3]+=int(r>0);dones.append(i)
    reset(dones);collected+=len(ids)
    if collected>=4096 and replay.size>=256:
-    ff,nnf,aa,rr,dd,hids,texts=replay.sample(256,rng)
+    ff,nnf,aa,rr,dd=replay.sample(256,rng)
     ff=torch.tensor(ff,device=D);nnf=torch.tensor(nnf,device=D);aa=torch.tensor(aa,device=D);rr=torch.tensor(rr,device=D);dd=torch.tensor(dd,device=D)
-    if hids:
-     with torch.no_grad():emb=policy.encode_text(texts)
-     ff[hids,534:]=emb;nnf[hids,534:]=emb
     with torch.no_grad():
      nd,_=policy.from_cache_signal(nnf);z=nd.rsample();na=z.tanh();lp=policy.log_prob(nd,z)
      target=rr+.99*(1-dd)*(torch.minimum(targets[0](nnf,na),targets[1](nnf,na))-logalpha.exp()*lp)
