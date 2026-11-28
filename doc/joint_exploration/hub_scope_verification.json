@@ -1,0 +1,10 @@
+{
+  "joint_rows": 20,
+  "same_recipe_cells": 80,
+  "historical_entries": 27,
+  "checked_links": 68,
+  "joint_scores_published": 0,
+  "formal_completed_runs": 0,
+  "existing_report_integrity_test": "passed",
+  "browser": "Chromium rendered DOM"
+}

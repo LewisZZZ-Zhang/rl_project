@@ -1,10 +1,10 @@
 {
   "title": "最终报告",
-  "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
+  "subtitle": "所有当前模型、调参和消融统一四任务联合训练：每个方案、每个seed一份共享权重。",
   "updated": "2026-11-28",
-  "status": "E24最终0/50已审计 · E25–E27确定性对照运行中 · E21继续",
-  "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
-  "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
+  "status": "四任务共享权重协议已切换 · 联合训练未启动 · AutoResearch暂停",
+  "question": "同一份视觉＋语言＋state8策略，如何同时学会四个操作任务？",
+  "plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md",
   "sources": [
     "doc/RL_Fall_2026_Final_Project_Instructions.md",
     "doc/FinalProject-20260103.md"
@@ -17,8 +17,8 @@
     },
     {
       "title": "两组超参数 × 至少5次训练",
-      "detail": "F01/F02，只改变学习率；合计10次正式训练",
-      "status": "已暂停；基础模型掌握任务优先"
+      "detail": "联合协议JF01/JF02，每组至少5份独立训练的四任务共享权重",
+      "status": "待联合开发及重新登记"
     },
     {
       "title": "六张图与mean±std",
@@ -51,151 +51,159 @@
       "name": "报告工作基准 · 多模态PPO",
       "actor": "256 → 256 → 256 → 7 + log_std",
       "critic": "256 → 256 → 256 → 1",
-      "role": "默认用于四任务和PPO超参数比较；冻结SigLIP，共享融合层接受两种梯度。"
+      "role": "四任务联合训练同一份权重；默认用于四任务和PPO超参数比较；冻结SigLIP，共享融合层接受两种梯度。"
     },
     {
       "name": "容量消融候选 · 小MLP",
       "actor": "256 → 64 → 64 → 7 + log_std",
       "critic": "256 → 64 → 64 → 1",
-      "role": "仅改变隐藏宽度，作为基准变体；未启动，不替换默认主模型。"
+      "role": "四任务联合训练同一份权重；仅改变隐藏宽度，作为基准变体；未启动，不替换默认主模型。"
     }
   ],
   "experiments": [
     {
-      "id": "F01",
+      "id": "JF01",
       "priority": "课程核心",
-      "task": "T1 · 关抽屉",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "lr=3e-4",
-      "control": "F02",
+      "control": "JF02",
       "planned_runs": 5,
-      "note": "用户已回退基础模型探索；保留seed1101结果，暂停其余正式seed",
-      "status": "已暂停",
-      "completed_runs": 1,
+      "note": "每seed一份四任务共享权重；联合开发后重新冻结初始化、预算和超参数，旧F结果不计入。",
+      "status": "未启动",
+      "completed_runs": 0,
       "artifacts": [
         {
-          "title": "冻结协议",
-          "path": "doc/final_report/FORMAL_PROTOCOL.md"
-        },
-        {
-          "title": "执行清单与配置哈希",
-          "path": "configs/final_report/formal_grid.json"
-        },
-        {
-          "title": "正式结果阶段记录（1/10）",
-          "path": "doc/results/report_formal_v1/STATUS.md"
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
         }
       ]
     },
     {
-      "id": "F02",
+      "id": "JF02",
       "priority": "课程核心",
-      "task": "T1 · 关抽屉",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅lr=3e-5",
-      "control": "F01",
+      "control": "JF01",
       "planned_runs": 5,
-      "note": "仅当前seed1101低学习率子进程继续，随后停止；正式续跑作业已取消",
-      "status": "收尾中",
+      "note": "每seed一份四任务共享权重；联合开发后重新冻结初始化、预算和超参数，旧F结果不计入。",
+      "status": "未启动",
       "completed_runs": 0,
       "artifacts": [
         {
-          "title": "冻结协议",
-          "path": "doc/final_report/FORMAL_PROTOCOL.md"
-        },
-        {
-          "title": "执行清单与配置哈希",
-          "path": "configs/final_report/formal_grid.json"
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
         }
       ]
     },
     {
-      "id": "F03",
+      "id": "JF03",
       "priority": "优先扩展",
-      "task": "待选定核心任务",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "工作基准的MLP容量变体",
       "change": "仅隐藏宽度256×256→64×64（候选）",
-      "control": "F01",
+      "control": "JF01",
       "planned_runs": 5,
-      "note": "其他设置与F01相同；两头同时缩小，不能分离各自贡献。",
+      "note": "每seed一份四任务共享权重；联合开发后重新冻结初始化、预算和超参数，旧F结果不计入。",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+        }
+      ]
     },
     {
-      "id": "F04",
+      "id": "JF04",
       "priority": "优先扩展",
-      "task": "待选定核心任务",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
       "change": "仅关闭优势归一化",
-      "control": "F01",
+      "control": "JF01",
       "planned_runs": 5,
-      "note": "围绕固定工作基准实施；PPO实现组件消融，保留clip目标",
+      "note": "每seed一份四任务共享权重；联合开发后重新冻结初始化、预算和超参数，旧F结果不计入。",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+        }
+      ]
     },
     {
-      "id": "F05",
+      "id": "JF05",
       "priority": "可选扩展",
-      "task": "T1–T4任务阶梯；T5后续扩展",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "报告多模态PPO基准（融合256＋MLP256×256）",
-      "change": "仅任务，分别重新训练",
-      "control": "F01",
-      "planned_runs": 15,
-      "note": "同架构分别训练；暂按核心任务合规复用F01、另三任务各5seed计15次。若不满足复用条件，启动前重新登记预算。",
+      "change": "联合训练预算消融（候选翻倍）",
+      "control": "JF01",
+      "planned_runs": 5,
+      "note": "每seed一份四任务共享权重；联合开发后重新冻结初始化、预算和超参数，旧F结果不计入。",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+        }
+      ]
     },
     {
-      "id": "F06",
+      "id": "JF06",
       "priority": "条件扩展",
-      "task": "匹配的多任务/指令集合",
+      "task": "T1–T4 · 同一份共享权重",
       "model": "8维 / 8维＋视觉 / 三模态",
       "change": "视觉与语言输入消融",
-      "control": "F05",
+      "control": "JF01",
       "planned_runs": 10,
-      "note": "围绕工作基准登记配对分组；每配置5seed，暂估新增两组，单任务恒定指令不能证明语言作用",
+      "note": "每个输入方案均四任务共同训练；两种消融各5seed，对照联合三模态模型，场景差异可能泄露任务身份。",
       "status": "未启动",
       "completed_runs": 0,
-      "artifacts": []
+      "artifacts": [
+        {
+          "title": "联合训练协议",
+          "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+        }
+      ]
     }
   ],
   "figures": [
     {
-      "id": "F01-return",
-      "title": "F01 · 训练 / 测试回报",
+      "id": "JF01-return",
+      "title": "JF01 · 训练 / 测试回报",
       "status": "待生成",
       "path": null
     },
     {
-      "id": "F01-task",
-      "title": "F01 · 任务成功 sanity check",
+      "id": "JF01-task",
+      "title": "JF01 · 任务成功 sanity check",
       "status": "待生成",
       "path": null
     },
     {
-      "id": "F01-update",
-      "title": "F01 · KL / clip fraction sanity check",
+      "id": "JF01-update",
+      "title": "JF01 · KL / clip fraction sanity check",
       "status": "待生成",
       "path": null
     },
     {
-      "id": "F02-return",
-      "title": "F02 · 训练 / 测试回报",
+      "id": "JF02-return",
+      "title": "JF02 · 训练 / 测试回报",
       "status": "待生成",
       "path": null
     },
     {
-      "id": "F02-task",
-      "title": "F02 · 任务成功 sanity check",
+      "id": "JF02-task",
+      "title": "JF02 · 任务成功 sanity check",
       "status": "待生成",
       "path": null
     },
     {
-      "id": "F02-update",
-      "title": "F02 · KL / clip fraction sanity check",
+      "id": "JF02-update",
+      "title": "JF02 · KL / clip fraction sanity check",
       "status": "待生成",
       "path": null
     }
@@ -227,6 +235,7 @@
     }
   ],
   "boundaries": [
+    "所有当前实验均四任务联合训练；旧单任务结果仅为历史，不计联合完成数。",
     "后续实验围绕已搭建的视觉＋语言＋8维本体PPO工作基准；架构变更必须明确标为消融。",
     "当前T1–T4：关抽屉、关微波炉、开抽屉、碗放盘子；抽屉放碗为后续T5扩展。",
     "使用LIBERO原生成功奖励、PPO Critic/GAE；不使用VFE、手工塑形或87维输入。",
@@ -262,7 +271,7 @@
       "path": "doc/results/report_development_t1_shhpc_seed1199_v1/REPORT.md"
     },
     {
-      "title": "附加计划：四任务共享一份权重",
+      "title": "当前主线：四任务共享权重共同协议",
       "path": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
     },
     {
@@ -310,14 +319,13 @@
     "status": "工作基准已确定",
     "input": "视觉＋任务instruction语言＋8维机器人自身状态",
     "steps": [
-      "停止后续F系列排程，保存已有结果；当前shhpc低学习率短预算实验只收尾。",
-      "145 GPU7已并行启动E01/T1、E02/T2、E03/T3：各自一份权重、4环境、batch256、lr3e-5、200,704步。短测试总吞吐85.9转移/秒，约为单路2.2倍。",
-      "按学习与失败证据调整预算、学习率及PPO优化/探索参数，逐项达到50/50后推进下一任务。",
-      "新增E04–E06：对应E01–E03的BC初始化→纯PPO对照；架构/奖励/PPO预算不变，无辅助BC loss。",
-      "所有训练前、BC后、中途及最终评测统一官方50初态各一次；E01–E04旧10回合成绩作废为研究证据，保存checkpoint补评。"
+      "T1–T4从训练开始同时采样，每任务环境数相等；共享融合器、Actor、Critic和优化器。",
+      "纯PPO、BC→PPO、容量和输入消融均使用同一四任务联合协议。",
+      "每个固定checkpoint分别评测四任务各50回合，共200回合；四列必须来自同一份权重。",
+      "旧D/E/M和单任务F结果为历史，不填入联合成绩；联合训练尚未启动。"
     ],
-    "note": "100%指官方50回合全部成功，不代表任意场景的保证；达标后换独立训练seed复验稳定性。固定冻结SigLIP视觉/语言、414×256融合、两个256×256 MLP及联合梯度，不加VFE、手工奖励或BC。预算可扩至401,408/1,003,520步；先优化学习率与更新稳定性，不再优先消耗资源补齐报告五seed。 用户新增BC初始化消融E04–E06；此前“无BC”仅适用于E01–E03。",
-    "title": "当前优先：固定架构，先掌握前三任务"
+    "note": "不再先逐任务达到100%后才做联合训练。目标是在同一模型上提高四任务表现，分别报告各任务、等权平均和最差任务；官方50不是泛化保证。原生奖励，无VFE、辅助BC loss或87维输入。",
+    "title": "当前主线：四任务联合训练，一份共享权重"
   },
   "tasks": [
     {
@@ -327,7 +335,7 @@
       "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
       "role": "接触并推回；保留历史简单起点",
       "scope": "当前四任务",
-      "status": "E01/E04最终均50/50；单seed达标，独立seed待复验"
+      "status": "四任务联合训练待启动；当前没有共享模型成绩"
     },
     {
       "id": "T2",
@@ -336,7 +344,7 @@
       "task": "KITCHEN_SCENE6_close_the_microwave",
       "role": "绕铰链关门",
       "scope": "当前四任务",
-      "status": "E19固定最终48/50；GAE λ=1改善，E21将延长预算"
+      "status": "四任务联合训练待启动；当前没有共享模型成绩"
     },
     {
       "id": "T3",
@@ -345,7 +353,7 @@
       "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
       "role": "接近把手并拉开",
       "scope": "当前四任务",
-      "status": "E14固定最终50/50，9检查点均已审计；独立seed复验待做"
+      "status": "四任务联合训练待启动；当前没有共享模型成绩"
     },
     {
       "id": "T4",
@@ -354,7 +362,7 @@
       "task": "put_the_bowl_on_the_plate",
       "role": "新增入门Pick and Place：抓取、搬运、开放目标放置",
       "scope": "当前四任务",
-      "status": "D04完成：0/50（单个开发seed）"
+      "status": "四任务联合训练待启动；当前没有共享模型成绩"
     },
     {
       "id": "T5",
@@ -367,6 +375,684 @@
     }
   ],
   "development": [
+    {
+      "id": "J01",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j01.json"
+    },
+    {
+      "id": "J02",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j02.json"
+    },
+    {
+      "id": "J03",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j03.json"
+    },
+    {
+      "id": "J04",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j04.json"
+    },
+    {
+      "id": "J05",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j05.json"
+    },
+    {
+      "id": "J06",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 1605632,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总1,605,632步／每任务401,408步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j06.json"
+    },
+    {
+      "id": "J07",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j07.json"
+    },
+    {
+      "id": "J08",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j08.json"
+    },
+    {
+      "id": "J09",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j09.json"
+    },
+    {
+      "id": "J10",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 1605632,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总1,605,632步／每任务401,408步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j10.json"
+    },
+    {
+      "id": "J11",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j11.json"
+    },
+    {
+      "id": "J12",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j12.json"
+    },
+    {
+      "id": "J13",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j13.json"
+    },
+    {
+      "id": "J14",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j14.json"
+    },
+    {
+      "id": "J15",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 1605632,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总1,605,632步／每任务401,408步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j15.json"
+    },
+    {
+      "id": "J16",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j16.json"
+    },
+    {
+      "id": "J17",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j17.json"
+    },
+    {
+      "id": "J18",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j18.json"
+    },
+    {
+      "id": "J19",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j19.json"
+    },
+    {
+      "id": "J20",
+      "task": "T1–T4 · 同一份共享权重",
+      "status": "未启动",
+      "steps": 802816,
+      "success_rate": null,
+      "task_success_rates": {
+        "T1": null,
+        "T2": null,
+        "T3": null,
+        "T4": null
+      },
+      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "report": "configs/joint_exploration/j20.json"
+    }
+  ],
+  "formal_status": "联合正式协议待登记；旧单任务结果不计入",
+  "exploration_matrix": {
+    "title": "四任务共享权重探索矩阵",
+    "mode": "joint_four_task",
+    "task_ids": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "note": "每行、每个seed训练同一模型，四任务同时采样。四列评测同一个固定checkpoint，各50回合；不从四个单任务模型拼成绩。所有联合方案未启动，空缺不记0。J系列继承历史配置的调参方向，不继承旧成绩；同配置重复仍不计独立seed。",
+    "rows": [
+      {
+        "label": "J01 · 纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J01"
+          ],
+          "T2": [
+            "J01"
+          ],
+          "T3": [
+            "J01"
+          ],
+          "T4": [
+            "J01"
+          ]
+        }
+      },
+      {
+        "label": "J02 · BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J02"
+          ],
+          "T2": [
+            "J02"
+          ],
+          "T3": [
+            "J02"
+          ],
+          "T4": [
+            "J02"
+          ]
+        }
+      },
+      {
+        "label": "J03 · BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J03"
+          ],
+          "T2": [
+            "J03"
+          ],
+          "T3": [
+            "J03"
+          ],
+          "T4": [
+            "J03"
+          ]
+        }
+      },
+      {
+        "label": "J04 · BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J04"
+          ],
+          "T2": [
+            "J04"
+          ],
+          "T3": [
+            "J04"
+          ],
+          "T4": [
+            "J04"
+          ]
+        }
+      },
+      {
+        "label": "J05 · BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J05"
+          ],
+          "T2": [
+            "J05"
+          ],
+          "T3": [
+            "J05"
+          ],
+          "T4": [
+            "J05"
+          ]
+        }
+      },
+      {
+        "label": "J06 · 纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总1,605,632步／每任务401,408步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J06"
+          ],
+          "T2": [
+            "J06"
+          ],
+          "T3": [
+            "J06"
+          ],
+          "T4": [
+            "J06"
+          ]
+        }
+      },
+      {
+        "label": "J07 · BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J07"
+          ],
+          "T2": [
+            "J07"
+          ],
+          "T3": [
+            "J07"
+          ],
+          "T4": [
+            "J07"
+          ]
+        }
+      },
+      {
+        "label": "J08 · BC → PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J08"
+          ],
+          "T2": [
+            "J08"
+          ],
+          "T3": [
+            "J08"
+          ],
+          "T4": [
+            "J08"
+          ]
+        }
+      },
+      {
+        "label": "J09 · BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J09"
+          ],
+          "T2": [
+            "J09"
+          ],
+          "T3": [
+            "J09"
+          ],
+          "T4": [
+            "J09"
+          ]
+        }
+      },
+      {
+        "label": "J10 · BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "联合总1,605,632步／每任务401,408步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J10"
+          ],
+          "T2": [
+            "J10"
+          ],
+          "T3": [
+            "J10"
+          ],
+          "T4": [
+            "J10"
+          ]
+        }
+      },
+      {
+        "label": "J11 · 纯PPO · lr 3e-05 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J11"
+          ],
+          "T2": [
+            "J11"
+          ],
+          "T3": [
+            "J11"
+          ],
+          "T4": [
+            "J11"
+          ]
+        }
+      },
+      {
+        "label": "J12 · BC → PPO · lr 3e-07 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J12"
+          ],
+          "T2": [
+            "J12"
+          ],
+          "T3": [
+            "J12"
+          ],
+          "T4": [
+            "J12"
+          ]
+        }
+      },
+      {
+        "label": "J13 · BC → PPO · lr 3e-06 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J13"
+          ],
+          "T2": [
+            "J13"
+          ],
+          "T3": [
+            "J13"
+          ],
+          "T4": [
+            "J13"
+          ]
+        }
+      },
+      {
+        "label": "J14 · BC → PPO · lr 3e-07 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J14"
+          ],
+          "T2": [
+            "J14"
+          ],
+          "T3": [
+            "J14"
+          ],
+          "T4": [
+            "J14"
+          ]
+        }
+      },
+      {
+        "label": "J15 · BC → PPO · lr 3e-06 · λ 1",
+        "detail": "联合总1,605,632步／每任务401,408步；初始std 0.1；归一化冻结；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J15"
+          ],
+          "T2": [
+            "J15"
+          ],
+          "T3": [
+            "J15"
+          ],
+          "T4": [
+            "J15"
+          ]
+        }
+      },
+      {
+        "label": "J16 · 纯PPO · lr 3e-05 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 0.01；默认计算",
+        "cells": {
+          "T1": [
+            "J16"
+          ],
+          "T2": [
+            "J16"
+          ],
+          "T3": [
+            "J16"
+          ],
+          "T4": [
+            "J16"
+          ]
+        }
+      },
+      {
+        "label": "J17 · BC → PPO · lr 3e-06 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J17"
+          ],
+          "T2": [
+            "J17"
+          ],
+          "T3": [
+            "J17"
+          ],
+          "T4": [
+            "J17"
+          ]
+        }
+      },
+      {
+        "label": "J18 · 纯PPO · lr 3e-05 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "cells": {
+          "T1": [
+            "J18"
+          ],
+          "T2": [
+            "J18"
+          ],
+          "T3": [
+            "J18"
+          ],
+          "T4": [
+            "J18"
+          ]
+        }
+      },
+      {
+        "label": "J19 · BC → PPO · lr 3e-06 · λ 1",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；确定性计算",
+        "cells": {
+          "T1": [
+            "J19"
+          ],
+          "T2": [
+            "J19"
+          ],
+          "T3": [
+            "J19"
+          ],
+          "T4": [
+            "J19"
+          ]
+        }
+      },
+      {
+        "label": "J20 · BC → PPO · lr 3e-06 · λ 0.95",
+        "detail": "联合总802,816步／每任务200,704步；初始std 0.1；归一化冻结；target KL 0.01；确定性计算",
+        "cells": {
+          "T1": [
+            "J20"
+          ],
+          "T2": [
+            "J20"
+          ],
+          "T3": [
+            "J20"
+          ],
+          "T4": [
+            "J20"
+          ]
+        }
+      }
+    ],
+    "joint_note": "四任务联合训练共同协议与启动门槛",
+    "joint_plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
+  },
+  "historical_development": [
     {
       "id": "D01",
       "task": "T1 · 关抽屉",
@@ -620,10 +1306,10 @@
     {
       "id": "E21",
       "task": "T2 · E19有效配置预算翻倍",
-      "status": "运行中",
+      "status": "已中止",
       "steps": 401408,
       "success_rate": null,
-      "evaluation": "GPU7已启动；固定最终预算，每检查点官方50回合",
+      "evaluation": "用户改为四任务共享权重，已停止单任务运行；中途结果不作为最终成绩",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
@@ -659,34 +1345,33 @@
     {
       "id": "E25",
       "task": "T2 · E19配置启用确定性计算",
-      "status": "运行中",
+      "status": "已中止",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；已核验确定性算法生效；五检查点各50回合",
+      "evaluation": "用户改为四任务共享权重，已停止单任务运行；中途结果不作为最终成绩",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E26",
       "task": "T2 · 确定性GAE λ=.95对照E25",
-      "status": "运行中",
+      "status": "已中止",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；已核验确定性算法生效；五检查点各50回合",
+      "evaluation": "用户改为四任务共享权重，已停止单任务运行；中途结果不作为最终成绩",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E27",
       "task": "T2 · E25同seed长程复现（非独立统计seed）",
-      "status": "运行中",
+      "status": "已中止",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "GPU7已启动；与E25同seed同配置，验证长程复现",
+      "evaluation": "用户改为四任务共享权重，已停止单任务运行；中途结果不作为最终成绩",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
-  "formal_status": "正式排程暂停",
-  "exploration_matrix": {
-    "title": "基础模型探索矩阵",
+  "historical_exploration_matrix": {
+    "title": "历史单任务探索矩阵（E系列）",
     "task_ids": [
       "T1",
       "T2",
@@ -895,7 +1580,109 @@
         }
       }
     ],
-    "joint_note": "四任务共享一份权重：已规划，尚未启动。",
+    "joint_note": "当前主线已改为四任务联合训练；此处仅保留单任务历史。",
     "joint_plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md"
-  }
+  },
+  "historical_formal_experiments": [
+    {
+      "id": "F01",
+      "priority": "课程核心",
+      "task": "T1 · 关抽屉",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
+      "change": "lr=3e-4",
+      "control": "F02",
+      "planned_runs": 5,
+      "note": "用户已回退基础模型探索；保留seed1101结果，暂停其余正式seed",
+      "status": "已暂停",
+      "completed_runs": 1,
+      "artifacts": [
+        {
+          "title": "冻结协议",
+          "path": "doc/final_report/FORMAL_PROTOCOL.md"
+        },
+        {
+          "title": "执行清单与配置哈希",
+          "path": "configs/final_report/formal_grid.json"
+        },
+        {
+          "title": "正式结果阶段记录（1/10）",
+          "path": "doc/results/report_formal_v1/STATUS.md"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "课程核心",
+      "task": "T1 · 关抽屉",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
+      "change": "仅lr=3e-5",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "仅当前seed1101低学习率子进程继续，随后停止；正式续跑作业已取消",
+      "status": "收尾中",
+      "completed_runs": 0,
+      "artifacts": [
+        {
+          "title": "冻结协议",
+          "path": "doc/final_report/FORMAL_PROTOCOL.md"
+        },
+        {
+          "title": "执行清单与配置哈希",
+          "path": "configs/final_report/formal_grid.json"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "优先扩展",
+      "task": "待选定核心任务",
+      "model": "工作基准的MLP容量变体",
+      "change": "仅隐藏宽度256×256→64×64（候选）",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "其他设置与F01相同；两头同时缩小，不能分离各自贡献。",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F04",
+      "priority": "优先扩展",
+      "task": "待选定核心任务",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
+      "change": "仅关闭优势归一化",
+      "control": "F01",
+      "planned_runs": 5,
+      "note": "围绕固定工作基准实施；PPO实现组件消融，保留clip目标",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F05",
+      "priority": "可选扩展",
+      "task": "T1–T4任务阶梯；T5后续扩展",
+      "model": "报告多模态PPO基准（融合256＋MLP256×256）",
+      "change": "仅任务，分别重新训练",
+      "control": "F01",
+      "planned_runs": 15,
+      "note": "同架构分别训练；暂按核心任务合规复用F01、另三任务各5seed计15次。若不满足复用条件，启动前重新登记预算。",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    },
+    {
+      "id": "F06",
+      "priority": "条件扩展",
+      "task": "匹配的多任务/指令集合",
+      "model": "8维 / 8维＋视觉 / 三模态",
+      "change": "视觉与语言输入消融",
+      "control": "F05",
+      "planned_runs": 10,
+      "note": "围绕工作基准登记配对分组；每配置5seed，暂估新增两组，单任务恒定指令不能证明语言作用",
+      "status": "未启动",
+      "completed_runs": 0,
+      "artifacts": []
+    }
+  ]
 }

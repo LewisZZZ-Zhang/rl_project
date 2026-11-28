@@ -1,0 +1,30 @@
+[
+  {
+    "run": "outputs/base_exploration_e21_t2_bc_gae1_401408_seed1101_145_v1",
+    "pid": 4162963,
+    "signal": "SIGTERM",
+    "verified_stopped": true,
+    "last_reported_steps": 329728
+  },
+  {
+    "run": "outputs/base_exploration_e25_t2_bc_gae1_deterministic_200704_seed1101_145_v1",
+    "pid": 1740957,
+    "signal": "SIGTERM",
+    "verified_stopped": true,
+    "last_reported_steps": 50176
+  },
+  {
+    "run": "outputs/base_exploration_e26_t2_bc_gae095_deterministic_200704_seed1101_145_v1",
+    "pid": 1740961,
+    "signal": "SIGTERM",
+    "verified_stopped": true,
+    "last_reported_steps": 50176
+  },
+  {
+    "run": "outputs/base_exploration_e27_t2_bc_gae1_deterministic_repeat_200704_seed1101_145_v1",
+    "pid": 1971207,
+    "signal": "SIGTERM",
+    "verified_stopped": true,
+    "last_reported_steps": 17408
+  }
+]
