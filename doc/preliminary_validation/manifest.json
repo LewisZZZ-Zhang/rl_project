@@ -88,13 +88,13 @@
       "time_cost": 0.001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；最近完整Eval：98,304步",
+      "status": "运行中；196,608步Eval为30/30，等待后续确认",
       "launch_allowed": true,
       "result": {
-        "steps": 98304,
-        "successes": 3,
+        "steps": 196608,
+        "successes": 30,
         "episodes": 30,
-        "success_rate": 0.1,
+        "success_rate": 1.0,
         "intermediate": true
       },
       "planned_runs": 1,
@@ -106,9 +106,9 @@
         "physical_gpu": 7,
         "pid": 3214359,
         "source_commit": "4b3b061",
-        "steps": 176128,
+        "steps": 208896,
         "output": "outputs/pv02_seed1201_v1",
-        "snapshot": "2026-11-28约18:46定时检查"
+        "snapshot": "2026-11-28约19:18定时检查"
       }
     },
     {
@@ -169,9 +169,9 @@
         "physical_gpu": 7,
         "pid": 3214360,
         "source_commit": "4b3b061",
-        "steps": 401408,
+        "steps": 704512,
         "output": "outputs/pv05_seed1201_v1",
-        "snapshot": "2026-11-28约18:46定时检查"
+        "snapshot": "2026-11-28约19:18定时检查"
       }
     },
     {
