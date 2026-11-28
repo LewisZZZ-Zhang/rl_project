@@ -1,6 +1,6 @@
 {
   "experiment_id": "J01",
-  "status": "planned_not_executable",
+  "status": "registered_ready",
   "training_scope": "joint_four_task_shared_weights",
   "tasks": [
     "T1",
@@ -38,7 +38,7 @@
   },
   "initial_action_std": 1.0,
   "freeze_state_normalization": false,
-  "deterministic_computation": false,
+  "deterministic_computation": true,
   "minibatch_task_counts": {
     "T1": 64,
     "T2": 64,
@@ -110,10 +110,13 @@
     "checkpoint identity across four evaluations",
     "GPU7 real resource check"
   ],
-  "launch_allowed": false,
+  "launch_allowed": true,
   "evaluation_steps": [
     200704,
     401408,
     602112
-  ]
+  ],
+  "evaluation_seed": 7000,
+  "verified_engineering_gate": "doc/joint_exploration/engineering_145_v1/gate.json",
+  "engineering_gate_sha256": "f752574515b5245d3d7cddfea61d725c0797d3172bba33d1503a01a6c9589fdf"
 }

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "n_envs": 16,
+  "batch_size": 256,
+  "actual_transitions": 512,
+  "ppo_updates": 4,
+  "balanced_minibatch_counts": {
+    "T1": 64,
+    "T2": 64,
+    "T3": 64,
+    "T4": 64
+  },
+  "language_alignment_verified": true,
+  "reload_actions_match": true,
+  "shared_policy_updated": true,
+  "source_sha256": {
+    "scripts/run_joint_ppo.py": "3afd7752a79c2cdef55c22326bd64bb594f472ed2df2cafde87baaaa981c1a90",
+    "src/rl_project/joint_rollout.py": "ffb5219ad85d9c1fe9b63ceb04d0a11a4f51ddb8b753743a21cb23c13178aa86",
+    "src/rl_project/multimodal_encoder.py": "1c4c07663f723dbab602443756bb97a6e587e84e61c927fd28bf324dddf97a9f",
+    "src/rl_project/multimodal_policy.py": "80199dd12be8f6a6e35ce6371587f0ab74a544026e95554e92ec08f1e04d111d",
+    "src/rl_project/report_native_env.py": "b0262d66e92566e8c383ed31b94713c4c7bca819fd64fd653ee4f22ec7584679",
+    "scripts/run_report_ppo.py": "4e1a3e5a2a1ec83d2ca380adc66011a06af63b0e09b43201af31016b210d0f9d"
+  },
+  "cuda_peak_allocated_bytes": 4091160064,
+  "experiment_success_rate": null
+}

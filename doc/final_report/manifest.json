@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "所有当前模型、调参和消融统一四任务联合训练：每个方案、每个seed一份共享权重。",
   "updated": "2026-11-28",
-  "status": "四任务共享权重协议已切换 · 联合训练未启动 · AutoResearch暂停",
+  "status": "联合AutoResearch已恢复 · 实现与真实环境工程验证中 · 尚未启动研究训练",
   "question": "同一份视觉＋语言＋state8策略，如何同时学会四个操作任务？",
   "plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md",
   "sources": [
@@ -690,7 +690,7 @@
     "rows": [
       {
         "label": "J01 · 纯PPO · lr 3e-05 · λ 0.95",
-        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；确定性计算",
         "cells": {
           "T1": [
             "J01"
@@ -708,7 +708,7 @@
       },
       {
         "label": "J02 · BC → PPO · lr 3e-05 · λ 0.95",
-        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；默认计算",
+        "detail": "联合总802,816步／每任务200,704步；初始std 1；归一化在线更新；target KL 无；确定性计算",
         "cells": {
           "T1": [
             "J02"

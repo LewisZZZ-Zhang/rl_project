@@ -38,7 +38,7 @@
   },
   "initial_action_std": 1.0,
   "freeze_state_normalization": false,
-  "deterministic_computation": false,
+  "deterministic_computation": true,
   "minibatch_task_counts": {
     "T1": 64,
     "T2": 64,
@@ -179,6 +179,13 @@
     "single_task_checkpoint_reuse": false,
     "epoch_sampling": "equal per task; oversample shorter task frame sets to longest task; log sample exposure",
     "normalization": "one shared task-balanced statistic fitted only on training demonstrations",
-    "auxiliary_loss_during_ppo": false
-  }
+    "auxiliary_loss_during_ppo": false,
+    "caches": {
+      "T1": "outputs/base_bc_cache_t1_native224_v1",
+      "T2": "outputs/base_bc_cache_t2_native224_v1",
+      "T3": "outputs/base_bc_cache_t3_native224_v1",
+      "T4": "outputs/base_bc_cache_t4_native224_v1"
+    }
+  },
+  "evaluation_seed": 7000
 }

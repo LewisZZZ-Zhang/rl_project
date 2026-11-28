@@ -126,7 +126,7 @@ def prepare(task, source, output, probe=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--task', choices=['T1', 'T2', 'T3'], required=True)
+    parser.add_argument('--task', choices=['T1', 'T2', 'T3', 'T4'], required=True)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--probe', action='store_true')
