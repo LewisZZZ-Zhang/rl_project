@@ -11,7 +11,7 @@ try:
   native=env.env.env
   info=dict(qpos_index=list(c.qpos_index),qvel_index=list(c.qvel_index),eef_name=c.eef_name,
             kp=c.kp.tolist(),kd=c.kd.tolist(),scale_max=c.output_max.tolist(),scale_min=c.output_min.tolist(),
-            arm_actuators=list(robot._ref_joint_actuator_indexes),gripper_actuators=list(robot._ref_gripper_joint_actuator_indexes),
+            arm_actuators=list(robot._ref_joint_actuator_indexes),gripper_actuators=list(robot._ref_joint_gripper_actuator_indexes),
             initial_joint=c.initial_joint.tolist())
   (B/f'assets/controller{task}.json').write_text(json.dumps(info,indent=2,default=int))
   for camera in ['agentview','robot0_eye_in_hand']:
