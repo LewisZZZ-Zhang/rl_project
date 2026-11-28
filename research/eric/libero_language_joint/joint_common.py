@@ -26,8 +26,9 @@ def load_models():
  return sft,policy
 
 def make_env(task):
+ # Native horizon includes 10 reset settling controls plus 400 policy controls.
  from libero.libero.envs import OffScreenRenderEnv
- return OffScreenRenderEnv(bddl_file_name=str(B/'upstream/LIBERO/libero/libero/bddl_files/libero_90'/(TASKS[task]+'.bddl')),camera_heights=128,camera_widths=128,horizon=400,control_freq=20,controller='OSC_POSE',reward_shaping=False,reward_scale=1.)
+ return OffScreenRenderEnv(bddl_file_name=str(B/'upstream/LIBERO/libero/libero/bddl_files/libero_90'/(TASKS[task]+'.bddl')),camera_heights=128,camera_widths=128,horizon=410,control_freq=20,controller='OSC_POSE',reward_shaping=False,reward_scale=1.)
 
 def state7(obs):
  from robosuite.utils.transform_utils import quat2axisangle
