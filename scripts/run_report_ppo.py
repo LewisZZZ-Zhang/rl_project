@@ -198,6 +198,23 @@ class ReportCallback(BaseCallback):
         write(self.output / "progress.json", progress)
 
 
+def configure_computation(config):
+    """Opt in to reproducible CUDA updates before initializing any CUDA context."""
+    enabled = config.get('deterministic_computation',False)
+    if not isinstance(enabled,bool):
+        raise ValueError('deterministic_computation must be an explicit boolean')
+    if enabled:
+        if torch.cuda.is_initialized():
+            raise RuntimeError('Configure deterministic computation before CUDA initialization')
+        os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+    torch.use_deterministic_algorithms(enabled)
+    return dict(requested=enabled,algorithms_enabled=torch.are_deterministic_algorithms_enabled(),
+                cublas_workspace_config=os.environ.get('CUBLAS_WORKSPACE_CONFIG'),
+                scope='same software/hardware; long-run reproducibility requires paired verification')
+
+
 def train(config, output, device):
     """Run fixed-budget standard PPO with a registered development or formal scope."""
     output = Path(output)
@@ -207,6 +224,7 @@ def train(config, output, device):
     if (config["initialization"] == "bc") != ("bc" in config):
         raise ValueError("BC configuration must be explicit and exclusive to BC initialization")
     eval_settings = evaluation_settings(config)
+    computation = configure_computation(config)
     torch.set_num_threads(2)
     spec = task_spec(config["task"])
     encoder = make_encoder(device)
@@ -233,7 +251,7 @@ def train(config, output, device):
             with torch.no_grad():model.policy.log_std.fill_(np.log(std))
         norm.training=not config.get('freeze_state_normalization',False)
         initial_rms=(norm.obs_rms['state'].count,norm.obs_rms['state'].mean.copy(),norm.obs_rms['state'].var.copy())
-        protocol = dict(config, model_parameters=parameter_counts(model.policy),
+        protocol = dict(config, computation_policy=computation, model_parameters=parameter_counts(model.policy),
                         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                         python=sys.executable, conda_prefix=os.environ.get("CONDA_PREFIX"),
                         instruction=spec["instruction"], bddl_sha256=sha(spec["bddl"]),

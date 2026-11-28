@@ -23,6 +23,11 @@ def audit(run, final_only=False):
                   trace_hashes=True, video_frames=True, native_returns=True, checkpoint_hashes=True)
     assert final == json.loads((run / "evaluation_official50/summary.json").read_text())
     require_official50(final)
+    if protocol.get('deterministic_computation',False):
+        computation = protocol['computation_policy']
+        checks['deterministic_computation_registered'] = bool(
+            computation['requested'] and computation['algorithms_enabled']
+            and computation['cublas_workspace_config']==':4096:8')
     approved = ([dict(steps=protocol['total_timesteps'],model='final_model.zip',normalization='final_normalization.pkl',
                       summary='evaluation_official50/summary.json')] if final_only else approved_evaluations(run, protocol))
     if not final_only:
