@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "E25/E26确定性GAE对照运行中 · E27排队 · E21/E24继续",
+  "status": "E24最终0/50已审计 · E25–E27确定性对照运行中 · E21继续",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -649,11 +649,12 @@
     {
       "id": "E24",
       "task": "T2 · 纯PPO，E22去掉KL限制",
-      "status": "运行中",
+      "status": "已完成",
       "steps": 200704,
-      "success_rate": null,
-      "evaluation": "GPU7已启动；与E22仅差KL限制；各检查点50回合",
-      "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
+      "success_rate": 0.0,
+      "evaluation": "最终0/50；五检查点各50回合，250条trace/62段视频审计通过",
+      "report": "doc/results/base_exploration_e24_t2_random_gae1_nokl_200704_seed1101_145_v1/REPORT.md",
+      "archive": "base_exploration_e24_t2_random_gae1_nokl_200704_seed1101_145_v1"
     },
     {
       "id": "E25",
@@ -676,10 +677,10 @@
     {
       "id": "E27",
       "task": "T2 · E25同seed长程复现（非独立统计seed）",
-      "status": "排队",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "等待GPU7研究进程空位；E25同seed复现，不计独立seed",
+      "evaluation": "GPU7已启动；与E25同seed同配置，验证长程复现",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
