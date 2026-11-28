@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "原六组5/6完成；GPU7运行PV03与PV06A，GPU6运行PV04A/PV05A",
+  "status": "原六组完成：关27/30、30/30、29/30；开三组0/30。新增三组接近奖励运行中",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "原六组保持不变；新增A组三组使用同一把手距离势函数，beta=0.25、距离尺度0.10m，系数为首轮假设",
@@ -32,7 +32,7 @@
     {
       "id": "learning",
       "title": "纯PPO任务能力与奖励筛选",
-      "status": "关抽屉基准30/30；开抽屉尚未学会，继续对照",
+      "status": "关抽屉已学会；原奖励开抽屉未学会，A组继续验证",
       "question": "没有BC的情况下，两个MLP能否学会关、开抽屉？",
       "criteria": [
         "每个任务×奖励配置只训练1次，无BC",
@@ -94,7 +94,8 @@
         "active": false,
         "snapshot": "2026-11-29约00:27完成核验",
         "steps": 249856
-      }
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV02",
@@ -128,7 +129,8 @@
         "snapshot": "2026-11-28约22:20确认评测核验",
         "active": false,
         "steps": 249856
-      }
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV03",
@@ -138,11 +140,17 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；从随机策略训练249,856步",
+      "status": "已完成；终点29/30",
       "launch_allowed": true,
-      "result": null,
+      "result": {
+        "steps": 249856,
+        "successes": 29,
+        "episodes": 30,
+        "success_rate": 0.9666666666666667,
+        "intermediate": false
+      },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "单因素对照：只改变c",
       "evaluation_plan": "249,856步终点1次，30回合",
       "runtime": {
@@ -151,10 +159,11 @@
         "pid": 317957,
         "source_commit": "9129db2",
         "output": "outputs/pv03_seed1201_v1",
-        "active": true,
+        "active": false,
         "snapshot": "2026-11-29约01:04用户请求检查",
-        "steps": 233472
-      }
+        "steps": 249856
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV04",
@@ -186,7 +195,8 @@
         "output": "outputs/pv04_seed1201_v1",
         "snapshot": "2026-11-28约21:00定时检查",
         "active": false
-      }
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV05",
@@ -217,7 +227,8 @@
         "steps": 786432,
         "output": "outputs/pv05_seed1201_v1",
         "snapshot": "2026-11-28约19:50完成核验"
-      }
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV06",
@@ -250,7 +261,8 @@
         "snapshot": "2026-11-28约23:24完成核验",
         "active": false,
         "steps": 786432
-      }
+      },
+      "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
       "id": "PV04A",
@@ -279,7 +291,8 @@
         "source_commit": "0423080",
         "output": "outputs/pv04a_seed1201_v1",
         "active": true,
-        "snapshot": "2026-11-29约01:03启动"
+        "snapshot": "2026-11-29约01:03启动",
+        "steps": 360448
       }
     },
     {
@@ -309,7 +322,8 @@
         "source_commit": "0423080",
         "output": "outputs/pv05a_seed1201_v1",
         "active": true,
-        "snapshot": "2026-11-29约01:03启动"
+        "snapshot": "2026-11-29约01:03启动",
+        "steps": 356352
       }
     },
     {
@@ -339,7 +353,8 @@
         "source_commit": "9b8eac0",
         "output": "outputs/pv06a_seed1201_v2",
         "active": true,
-        "snapshot": "2026-11-29约01:09重新启动"
+        "snapshot": "2026-11-29约01:09重新启动",
+        "steps": 344064
       }
     }
   ],
@@ -357,6 +372,10 @@
     "2026-11-29用户授权新增PV04A/PV05A/PV06A，位于原六组下方；每组重新随机初始化，唯一新增因素为接近把手奖励。原首轮预计11次Eval，新三组各1次，共14次/420回合。"
   ],
   "documents": [
+    {
+      "title": "结果报告、曲线与视频",
+      "path": "doc/preliminary_validation/RESULTS.md"
+    },
     {
       "title": "新增A组：接近把手奖励公式与对照计划",
       "path": "doc/preliminary_validation/HANDLE_REWARD.md"
@@ -692,5 +711,46 @@
     "max_initial_evaluations": 12,
     "max_initial_episodes": 360,
     "baseline_budget_selection_precedes_variants": true
-  }
+  },
+  "report": "doc/preliminary_validation/RESULTS.md",
+  "figures": [
+    {
+      "title": "原六组终点成功率",
+      "path": "doc/preliminary_validation/figures/endpoints.png"
+    },
+    {
+      "title": "两个基准的实际评测曲线",
+      "path": "doc/preliminary_validation/figures/baseline_curves.png"
+    }
+  ],
+  "video_examples": [
+    {
+      "title": "关抽屉早期，PV02 98,304步",
+      "path": "outputs/preliminary_validation/demos/PV02_step98304_state00.mp4"
+    },
+    {
+      "title": "关抽屉学会，PV02 196,608步",
+      "path": "outputs/preliminary_validation/demos/PV02_step196608_state00.mp4"
+    },
+    {
+      "title": "关抽屉确认，PV02 249,856步",
+      "path": "outputs/preliminary_validation/demos/PV02_step249856_state00.mp4"
+    },
+    {
+      "title": "PV01未完全关上，初态8",
+      "path": "outputs/preliminary_validation/demos/PV01_step249856_state08.mp4"
+    },
+    {
+      "title": "原开抽屉PV04，初态0",
+      "path": "outputs/preliminary_validation/demos/PV04_step786432_state00.mp4"
+    },
+    {
+      "title": "原开抽屉PV05，初态0",
+      "path": "outputs/preliminary_validation/demos/PV05_step786432_state00.mp4"
+    },
+    {
+      "title": "原开抽屉PV06，初态0",
+      "path": "outputs/preliminary_validation/demos/PV06_step786432_state00.mp4"
+    }
+  ]
 }
