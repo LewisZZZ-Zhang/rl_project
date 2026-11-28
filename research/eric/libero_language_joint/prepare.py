@@ -7,7 +7,8 @@ def save(n,d):
 save('prepare-stage.json',r)
 try:
  upstream=B/'upstream/LIBERO'
- subprocess.run(['git','clone','--depth','1','https://github.com/Lifelong-Robot-Learning/LIBERO.git',str(upstream)],check=True)
+ if not (upstream/'.git').exists():
+  subprocess.run(['git','clone','--depth','1','https://github.com/Lifelong-Robot-Learning/LIBERO.git',str(upstream)],check=True)
  subprocess.run([sys.executable,'-m','pip','install','robosuite==1.4.1','mujoco==2.3.7','bddl','easydict','gym','h5py','imageio','imageio-ffmpeg','diffusers==0.33.1','huggingface_hub','einops','numba','matplotlib'],check=True)
  from huggingface_hub import hf_hub_download
  tasks=['KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet','KITCHEN_SCENE6_close_the_microwave','KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet']
@@ -30,5 +31,5 @@ try:
  r.update(status='completed',stage='assets_ready',finished_at=time.time())
 except BaseException:
  import traceback
- r.update(status='failed',error=traceback.format_exc(),finished_at=time.time());save('prepare-terminal.json',r);raise
-save('prepare-terminal.json',r)
+ r.update(status='failed',error=traceback.format_exc(),finished_at=time.time());save('prepare-terminal-v2.json',r);raise
+save('prepare-terminal-v2.json',r)
