@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "PV05已完成；PV02/PV04/PV06在GPU7并行运行；关抽屉两个对照待基准预算",
+  "status": "PV05已完成；PV02/PV04运行；PV06并行尝试因显存余量不足停止，待资源后从头运行",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -191,7 +191,7 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "运行中；仅终点评测",
+      "status": "资源余量不足已停止；待PV04结束后从头重跑",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
@@ -204,7 +204,8 @@
         "pid": 3800188,
         "source_commit": "81ac730",
         "output": "outputs/pv06_seed1201_v1",
-        "snapshot": "2026-11-28约20:28启动核验"
+        "snapshot": "2026-11-28约20:30资源保护停止，不计研究结果",
+        "active": false
       }
     }
   ],

@@ -1,0 +1,15 @@
+{
+  "status": "aborted_for_resource_headroom",
+  "reason": "only 213MiB GPU7 free with 3 new jobs; keep at most two until resource changes are proven",
+  "pid": 3800188,
+  "time": 1795868956.3626723,
+  "progress": {
+    "stage": "training",
+    "pid": 3800188,
+    "steps": 20480,
+    "target": 786432,
+    "elapsed_seconds": 147.47593307495117,
+    "updated": 1795868953.520527
+  },
+  "restart_policy": "fresh random initialization, same config and seed, new output directory after PV04 finishes"
+}
