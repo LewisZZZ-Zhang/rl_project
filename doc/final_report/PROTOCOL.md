@@ -8,6 +8,7 @@
 | 唯一A/B变量 | clip_range：A=0.1，B=0.2 |
 | 重复 | 每条件5个独立训练seed，共20次 |
 | 权重 | 单任务训练；每条件、每seed一份模型 |
+| 架构 | 冻结ResNet-18、双相机2×2池化、视觉投影＋state8；Actor/Critic各256×256，无语言/Transformer |
 | 初始化 | 待定；同一任务A/B配对一致 |
 | 奖励 | alpha*进度增量-c；结构已确认、alpha/c数值待冻结 |
 | PPO | 标准PPO-Clip、自身Critic、GAE；不使用VFE和辅助BC损失 |

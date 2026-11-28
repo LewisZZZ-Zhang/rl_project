@@ -167,6 +167,10 @@
       "path": "doc/final_report/PLAN.md"
     },
     {
+      "title": "已确认的模型架构与参数量",
+      "path": "doc/final_report/ARCHITECTURE.md"
+    },
+    {
       "title": "奖励定义",
       "path": "doc/final_report/REWARD.md"
     },
@@ -187,5 +191,25 @@
       "path": "doc/final_report/REPORT_OUTLINE.md"
     }
   ],
-  "note": "每条件5seed，共20次训练；每条件3张图，共12张。12张是两个任务的项目安排，教师课堂整理稿原文仍是两配置共6张。"
+  "note": "每条件5seed，共20次训练；每条件3张图，共12张。12张是两个任务的项目安排，教师课堂整理稿原文仍是两配置共6张。",
+  "model": {
+    "status": "architecture_confirmed_not_implemented",
+    "encoder": "frozen_resnet18_imagenet1k_v1",
+    "language": false,
+    "transformer": false,
+    "pooling": "2x2 per camera",
+    "projection": "2048->128 per camera",
+    "actor": "264->256->256->7 + log_std7",
+    "critic": "264->256->256->1",
+    "parameter_counts": {
+      "frozen_backbone": 11176512,
+      "shared_projection": 524544,
+      "actor_only": 135438,
+      "critic_only": 133889,
+      "trainable_total": 793871,
+      "overall_total": 11970383
+    },
+    "count_verification": "analytical; runtime instantiation pending",
+    "bc_initialization": "undecided"
+  }
 }
