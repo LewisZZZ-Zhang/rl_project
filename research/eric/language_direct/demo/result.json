@@ -1,0 +1,342 @@
+{
+  "status": "completed",
+  "method": "jointdemonstration-actionloss anddirectactionPPO; text-conditioned fullaction PPO; actual legacySFT prefix; fixedcontrolcaps",
+  "main_model_only": false,
+  "progress_enabled": false,
+  "seed": 42,
+  "stages": [
+    {
+      "max_prefix_controls": 0,
+      "progress_trigger": null,
+      "progress_enabled": false,
+      "actual_prefix_controls": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "successes": 12,
+      "episodes": 12,
+      "mean_error_cm": 0.5496909018547987,
+      "rows": [
+        {
+          "family": 0,
+          "goal": 5.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.006504067351098797,
+            "achieved_distance_m": 0.043495932648901205,
+            "lateral_error_m": 0.0006125615339943889
+          },
+          "handoff": {
+            "family": 0,
+            "goal": 5.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 0,
+          "goal": 10.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.005470500662088331,
+            "achieved_distance_m": 0.10547050066208835,
+            "lateral_error_m": 0.001844098638239272
+          },
+          "handoff": {
+            "family": 0,
+            "goal": 10.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 0,
+          "goal": 15.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.009089679968455677,
+            "achieved_distance_m": 0.1590896799684557,
+            "lateral_error_m": 0.010231562468375633
+          },
+          "handoff": {
+            "family": 0,
+            "goal": 15.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 0,
+          "goal": 20.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.008181069375862111,
+            "achieved_distance_m": 0.20818106937586212,
+            "lateral_error_m": 0.014560626573850238
+          },
+          "handoff": {
+            "family": 0,
+            "goal": 20.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 1,
+          "goal": 5.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.00787166613248636,
+            "achieved_distance_m": 0.04212833386751364,
+            "lateral_error_m": 0.0013310114027619314
+          },
+          "handoff": {
+            "family": 1,
+            "goal": 5.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 1,
+          "goal": 10.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.007132231593231313,
+            "achieved_distance_m": 0.10713223159323132,
+            "lateral_error_m": 0.006758304156921406
+          },
+          "handoff": {
+            "family": 1,
+            "goal": 10.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 1,
+          "goal": 15.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.005095753614765141,
+            "achieved_distance_m": 0.15509575361476513,
+            "lateral_error_m": 0.009617363925325303
+          },
+          "handoff": {
+            "family": 1,
+            "goal": 15.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 1,
+          "goal": 20.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.0014908838455237278,
+            "achieved_distance_m": 0.20149088384552372,
+            "lateral_error_m": 0.011533402521768451
+          },
+          "handoff": {
+            "family": 1,
+            "goal": 20.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 2,
+          "goal": 5.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.006468233646215162,
+            "achieved_distance_m": 0.04353176635378485,
+            "lateral_error_m": 0.0008979219489753618
+          },
+          "handoff": {
+            "family": 2,
+            "goal": 5.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 2,
+          "goal": 10.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.00577866323554313,
+            "achieved_distance_m": 0.10577866323554314,
+            "lateral_error_m": 0.006843035543161545
+          },
+          "handoff": {
+            "family": 2,
+            "goal": 10.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 2,
+          "goal": 15.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.0001528552632046724,
+            "achieved_distance_m": 0.15015285526320465,
+            "lateral_error_m": 0.010676129723696852
+          },
+          "handoff": {
+            "family": 2,
+            "goal": 15.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        },
+        {
+          "family": 2,
+          "goal": 20.0,
+          "metrics": {
+            "protocol": "distance_v1",
+            "complete": true,
+            "supported": true,
+            "success_1cm": true,
+            "success_2cm": true,
+            "mae_m": 0.002727303534101411,
+            "achieved_distance_m": 0.1972726964658986,
+            "lateral_error_m": 0.013258370553914649
+          },
+          "handoff": {
+            "family": 2,
+            "goal": 20.0,
+            "prefix_steps": 0,
+            "learned_handoff_progress": null,
+            "max_sft_controls": 0,
+            "object_shift_m": 0.0,
+            "eef_travel_m": 0.0
+          }
+        }
+      ],
+      "checkpoint": "checkpoint-prefix0.pt"
+    }
+  ],
+  "run_config": {
+    "progress_enabled": false,
+    "main_model_only": false,
+    "experiment_kind": "language_conditioned_direct_action",
+    "seed": 42,
+    "initial_max_prefix_controls": 0,
+    "curriculum": [
+      [
+        0,
+        0
+      ]
+    ],
+    "max_stages_per_job": 1,
+    "rollout_controls": 4096,
+    "minibatch_size": 256,
+    "updates_per_stage": 32,
+    "initialization": "resume language v1 prefix8 policy and actor/critic Adam; no new BC",
+    "comparison": "existingprogressmodelresults as historical reference; finalfixed trainingrecipe, one noVFE arm only",
+    "language_bc_updates": 0,
+    "final_stage_gate": null,
+    "policy_goal": "text only; no scalar distance",
+    "text_encoder": "byte Embedding128 + GRU256 + LayerNorm; supervised from scratch then frozen for PPO",
+    "legacy_SFT_teacher": "numeric-conditioned DP prefix only",
+    "curriculum_success_gate": null
+  },
+  "continued_from_checkpoint": true,
+  "prior_RL_controls": 393216,
+  "additional_RL_controls": 131072,
+  "total_RL_controls": 524288,
+  "progress_definition": "ablated: no progress model or progress inputs; zero layout placeholders only",
+  "VFE_calls": 0,
+  "scope": "Progress entirelydisabled; SFTcontrolcap handoff, no truth-basedreset/handoff. Configured learnedhandoff/cap and curriculum; all stages run without success gates. Initialhandoff correction is declaredin run_config; weakprogressisnotcalibratedphysicalfraction. Configuredrollout/updatebudget perstage; directactor initialized from BC or continued with full policy/Adam checkpoint; joint demonstration action loss; pretrained visualencoder frozen for exact cachedfeatures. Native200controlhorizon/scorer unchanged; reward adds persistent distance/lateral cost. Criticfitsrollouts withindependentAdam/LR/gradientclipping; actorPPO rejects KL-violating proposed updates; frozen-encoder rollout features reused for optimization."
+}
