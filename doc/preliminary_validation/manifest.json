@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "原六组5/6完成，PV03在GPU7收尾；三组接近把手奖励A版在GPU6运行",
+  "status": "原六组5/6完成；GPU7运行PV03与PV06A，GPU6运行PV04A/PV05A",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "原六组保持不变；新增A组三组使用同一把手距离势函数，beta=0.25、距离尺度0.10m，系数为首轮假设",
@@ -320,7 +320,7 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "GPU6运行中；从随机策略训练",
+      "status": "GPU7运行中；从随机策略训练",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
@@ -334,12 +334,12 @@
       "protocol": "doc/preliminary_validation/HANDLE_REWARD.md",
       "runtime": {
         "host": "nyush145",
-        "physical_gpu": 6,
-        "pid": 1001710,
-        "source_commit": "0423080",
-        "output": "outputs/pv06a_seed1201_v1",
+        "physical_gpu": 7,
+        "pid": 1024102,
+        "source_commit": "9b8eac0",
+        "output": "outputs/pv06a_seed1201_v2",
         "active": true,
-        "snapshot": "2026-11-29约01:05启动"
+        "snapshot": "2026-11-29约01:09重新启动"
       }
     }
   ],

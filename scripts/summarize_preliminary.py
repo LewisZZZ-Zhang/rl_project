@@ -18,7 +18,7 @@ RUNS = {
  'PV06':['pv06_seed1201_v2'],
  'PV04A':['pv04a_seed1201_v1'],
  'PV05A':['pv05a_seed1201_v1'],
- 'PV06A':['pv06a_seed1201_v1'],
+ 'PV06A':['pv06a_seed1201_v2'],
 }
 
 def main():
