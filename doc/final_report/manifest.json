@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "当前回到基础模型探索：固定现有架构调预算与学习率，前三任务优先达到官方50/50。",
   "updated": "2026-11-28",
-  "status": "更新数值分歧已定位 · E25–E27确定性配对已登记 · E21/E24继续",
+  "status": "E25/E26确定性GAE对照运行中 · E27排队 · E21/E24继续",
   "question": "保持现有多模态架构不变，先把关抽屉、关微波炉和开抽屉训练到官方50/50。",
   "plan": "doc/BASE_MODEL_EXPLORATION_PLAN.md",
   "sources": [
@@ -658,28 +658,28 @@
     {
       "id": "E25",
       "task": "T2 · E19配置启用确定性计算",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；按GPU7空位启动",
+      "evaluation": "GPU7已启动；已核验确定性算法生效；五检查点各50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E26",
       "task": "T2 · 确定性GAE λ=.95对照E25",
-      "status": "已登记",
+      "status": "运行中",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；按GPU7空位启动",
+      "evaluation": "GPU7已启动；已核验确定性算法生效；五检查点各50回合",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     },
     {
       "id": "E27",
       "task": "T2 · E25同seed长程复现（非独立统计seed）",
-      "status": "已登记",
+      "status": "排队",
       "steps": 200704,
       "success_rate": null,
-      "evaluation": "每检查点50回合；按GPU7空位启动",
+      "evaluation": "等待GPU7研究进程空位；E25同seed复现，不计独立seed",
       "report": "doc/BASE_MODEL_EXPLORATION_PLAN.md"
     }
   ],
