@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "PV05已完成0/30；PV02继续确认关抽屉表现，PV04已启动，其他对照待预算或资源",
+  "status": "PV05已完成；PV02/PV04/PV06在GPU7并行运行；关抽屉两个对照待基准预算",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -106,9 +106,9 @@
         "physical_gpu": 7,
         "pid": 3214359,
         "source_commit": "4b3b061",
-        "steps": 237568,
+        "steps": 266240,
         "output": "outputs/pv02_seed1201_v1",
-        "snapshot": "2026-11-28约19:50定时检查"
+        "snapshot": "2026-11-28约20:25定时检查"
       }
     },
     {
@@ -135,7 +135,7 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "已启动；终点评测待完成",
+      "status": "运行中；仅终点评测",
       "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
@@ -147,9 +147,9 @@
         "physical_gpu": 7,
         "pid": 3675466,
         "source_commit": "e92d98a",
-        "steps": 0,
+        "steps": 348160,
         "output": "outputs/pv04_seed1201_v1",
-        "snapshot": "启动登记，采样待首次核验"
+        "snapshot": "2026-11-28约20:25定时检查"
       }
     },
     {
@@ -191,13 +191,21 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "候选，未运行",
-      "launch_allowed": false,
+      "status": "运行中；仅终点评测",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "单因素对照：只改变c",
-      "evaluation_plan": "共同预算终点1次，30回合"
+      "evaluation_plan": "共同预算终点1次，30回合",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 7,
+        "pid": 3800188,
+        "source_commit": "81ac730",
+        "output": "outputs/pv06_seed1201_v1",
+        "snapshot": "2026-11-28约20:28启动核验"
+      }
     }
   ],
   "notes": [
