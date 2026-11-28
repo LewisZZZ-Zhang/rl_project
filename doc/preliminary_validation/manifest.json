@@ -1,6 +1,6 @@
 {
   "title": "前期验证",
-  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置只训练1次，主要看LIBERO官方成功率。",
+  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，筛选奖励、batch size与训练预算，每checkpoint评测50回合。",
   "plan": "doc/preliminary_validation/PLAN.md",
   "status": "验证框架已建立，实验未启动",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
@@ -38,6 +38,28 @@
         "每个任务×奖励配置只训练1次，无BC",
         "主要展示官方成功数/50和成功率，必要时查看rollout",
         "不做多seed复核或可复现性实验；不计入正式20次"
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "PPO batch size",
+      "status": "待验证",
+      "question": "多大的minibatch兼顾成功率与训练速度？",
+      "criteria": [
+        "候选256 / 512 / 1024；先固定奖励再比较",
+        "建议固定每轮4096条采样与n_epochs，记录实际更新次数",
+        "比较成功率、交互速度、实际耗时与峰值显存"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "训练步数与学习曲线",
+      "status": "待验证",
+      "question": "模型需要多少交互才能达到足够好的表现？",
+      "criteria": [
+        "同一次训练保存约10万 / 20万 / 40万 / 80万步checkpoint",
+        "每checkpoint仍评测50回合，绘制成功率随步数与耗时变化",
+        "持续上升可延长；零成功平台不能当作训练充分"
       ]
     }
   ],
@@ -128,11 +150,11 @@
     }
   ],
   "notes": [
-    "每候选n=1；六项全部执行共6次训练，不是30次，目前均未运行。",
+    "上表六项只覆盖奖励筛选；batch阶段按需增加n=1训练，所有候选均未运行。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
     "每模型仍评测50回合；n=1指训练次数，不是评测回合数。",
     "初态文件已核对：关/开各50个不同完整状态；按OpenPI依次取0–49，环境seed=7只设一次。",
-    "其他PPO设置和训练预算待共同登记；曲线仅在排查问题时使用，不要求前期12张图。",
+    "前期新增成功率随交互步数与耗时的曲线；不要求正式12张图或跨seed误差带。",
     "正式报告仍为4条件×5次训练、12张图，与前期结果分开。"
   ],
   "documents": [
@@ -233,5 +255,38 @@
     "image_orientation": "camera observation rotated 180 degrees",
     "resize": "openpi resize_with_pad to 224",
     "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking"
+  },
+  "batch_search": {
+    "status": "候选，未运行",
+    "minibatches": [
+      256,
+      512,
+      1024
+    ],
+    "rollout_size_proposal": 4096,
+    "initial_minibatch_proposal": 512,
+    "notes": [
+      "先筛选奖励，再固定奖励比较batch；不展开全组合。",
+      "固定模型、学习率、clip、rollout大小和n_epochs；batch改变会改变梯度更新次数。",
+      "每任务每候选n=1；已有512运行仅在配置完全一致时复用。",
+      "同时记录官方成功率、交互步/秒、训练/评测耗时与峰值显存。"
+    ]
+  },
+  "budget_search": {
+    "status": "候选，未运行",
+    "step_unit": "累计环境交互次数，所有训练环境相加，不包含评测",
+    "checkpoint_steps": [
+      98304,
+      196608,
+      393216,
+      786432
+    ],
+    "notes": [
+      "建议约10万、20万、40万、80万步；具体数值按4096条rollout对齐。",
+      "复用同一次持续训练的checkpoint，每点评测50回合，不为不同预算重复从头训练。",
+      "每任务展示成功率—交互步数、成功率—累计实际耗时两张曲线，不同batch分线。",
+      "高成功率平台可用于选预算；仍在上升可延长，零平台与后期退化需分析。",
+      "正式A/B预先冻结相同batch和预算；前期不计入正式20次。"
+    ]
   }
 }
