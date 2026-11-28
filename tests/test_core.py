@@ -4,7 +4,7 @@ import numpy as np
 import gymnasium as gym
 import torch
 from stable_baselines3.common.policies import MultiInputActorCriticPolicy
-from ppo_report.env import progress, image_input, axis_angle
+from ppo_report.env import progress, image_input, axis_angle, proximity, potential_reward
 from ppo_report.vision import policy_kwargs
 
 
@@ -20,6 +20,26 @@ class CoreTests(unittest.TestCase):
             self.assertAlmostEqual(sum(r),1.-.004)
             self.assertEqual(progress(goal+(goal-start),start,goal),1.)
             self.assertEqual(progress(start-(goal-start),start,goal),0.)
+
+    def test_handle_shaping_boundaries(self):
+        """Verify distance guidance, no stationary income and terminal accounting."""
+        gamma=.99;beta=.25
+        self.assertGreater(potential_reward(proximity(.2),proximity(.1),beta,gamma),0)
+        self.assertLess(potential_reward(proximity(.1),proximity(.2),beta,gamma),0)
+        self.assertLess(potential_reward(proximity(.1),proximity(.1),beta,gamma),0)
+        for distances in [[.3,.2,.1,.2,.3],[.3,.25,.2,.1,.05]]:
+            phis=np.array([proximity(d) for d in distances]);n=len(phis)-1
+            for terminated in [False,True]:
+                effective=phis.copy()
+                if terminated:effective[-1]=0.
+                rewards=[potential_reward(phis[i],phis[i+1],beta,gamma,terminated and i==n-1) for i in range(n)]
+                self.assertAlmostEqual(np.dot(gamma**np.arange(n),rewards),beta*(-phis[0]+gamma**n*effective[-1]))
+                # Timeout bootstrap cancels successor potential; true success has zero successor.
+                corrected=np.dot(gamma**np.arange(n),rewards)-beta*gamma**n*effective[-1]
+                self.assertAlmostEqual(corrected,-beta*phis[0])
+        self.assertEqual(potential_reward(.2,.8,0.,gamma,True),0.)
+        self.assertAlmostEqual(potential_reward(.5,.8,beta,gamma,True),-beta*.5)
+        self.assertNotEqual(potential_reward(.5,.8,beta,gamma,False),-beta*.5)
 
     def test_inputs(self):
         """The image path rotates both axes and returns fixed CHW uint8 pixels."""

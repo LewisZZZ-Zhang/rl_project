@@ -41,10 +41,18 @@ def policy_hash(model):
     return h.hexdigest()
 
 
+def environment_kwargs(config):
+    """Share reward parameters exactly between training and evaluation."""
+    return dict(task=config['task'],time_cost=config['time_cost'],alpha=config.get('alpha',1.),
+        horizon=config['horizon'],reach_beta=config.get('reach_beta',0.),
+        reach_scale=config.get('reach_scale_m',.10),shaping_gamma=config['ppo']['gamma'])
+
+
 def make_env(config, index, output):
     """Construct one independently seeded worker with raw reward monitoring."""
-    return Monitor(DrawerEnv(config['task'],config['time_cost'],horizon=config['horizon']),
-                   filename=str(Path(output)/f'worker{index}'),info_keywords=('is_success','initial_state_id','progress'))
+    return Monitor(DrawerEnv(**environment_kwargs(config)),
+                   filename=str(Path(output)/f'worker{index}'),info_keywords=('is_success','initial_state_id','progress')+
+                       (('reach_distance','min_reach_distance') if config.get('reach_beta',0.) else ()))
 
 
 def evaluate(model, norm, encoder, config, output):
@@ -55,15 +63,16 @@ def evaluate(model, norm, encoder, config, output):
     initial_hash=policy_hash(model)
     norm_hash=hashlib.sha256(pickle.dumps(norm.obs_rms)).hexdigest()
     np.random.seed(7)
-    env=DrawerEnv(config['task'],config['time_cost'],horizon=config['horizon'])
+    env=DrawerEnv(**environment_kwargs(config))
     env.control.seed(7)
     model.policy.set_training_mode(False)
     started=time.time();rows=[]
     try:
         for sid in range(30):
-            obs,_=env.reset(options={'initial_state_id':sid})
+            obs,reset_info=env.reset(options={'initial_state_id':sid})
             writer=imageio.get_writer(output/f'state{sid:02d}.mp4',fps=20,codec='libx264',quality=6,ffmpeg_params=['-threads','1'])
             actions=[];states=[obs['state'].copy()];rewards=[];qs=[];ps=[]
+            base_rewards=[];reach_rewards=[];distances=[];potentials=[reset_info.get('reach_potential',0.)]
             success=False;timeout=False
             try:
                 writer.append_data(env.render())
@@ -74,16 +83,25 @@ def evaluate(model, norm, encoder, config, output):
                     obs,reward,success,timeout,info=env.step(action)
                     actions.append(action);states.append(obs['state'].copy());rewards.append(reward)
                     qs.append(info['q']);ps.append(info['progress'])
+                    base_rewards.append(info['base_reward']);reach_rewards.append(info['reach_reward'])
+                    distances.append(info.get('reach_distance',np.nan));potentials.append(info.get('shaping_next_potential',0.))
                     writer.append_data(env.render())
                     if success or timeout:
                         break
             finally:
                 writer.close()
             # Every episode starts at progress zero; this catches sign and time-cost errors.
-            assert abs(sum(rewards)-(ps[-1]-config['time_cost']*step))<1e-6
-            np.savez_compressed(output/f'state{sid:02d}.npz',actions=actions,state=states,reward=rewards,q=qs,progress=ps)
+            assert abs(sum(base_rewards)-(config.get('alpha',1.)*ps[-1]-config['time_cost']*step))<1e-6
+            assert np.allclose(rewards,np.array(base_rewards)+reach_rewards)
+            extra={}
+            if config.get('reach_beta',0.):
+                gamma=config['ppo']['gamma'];beta=config['reach_beta']
+                assert np.allclose(reach_rewards,beta*(gamma*np.array(potentials[1:])-potentials[:-1]))
+                assert np.isclose(np.dot(gamma**np.arange(step),reach_rewards),beta*(-potentials[0]+gamma**step*potentials[-1]))
+                extra=dict(base_reward=base_rewards,reach_reward=reach_rewards,reach_distance=distances,shaping_potential=potentials)
+            np.savez_compressed(output/f'state{sid:02d}.npz',actions=actions,state=states,reward=rewards,q=qs,progress=ps,**extra)
             rows.append(dict(initial_state_id=sid,steps=step,success=bool(success),timeout=bool(timeout),
-                             return_value=sum(rewards),final_progress=ps[-1],video=f'state{sid:02d}.mp4',trace=f'state{sid:02d}.npz'))
+                             return_value=sum(rewards),final_progress=ps[-1],video=f'state{sid:02d}.mp4',trace=f'state{sid:02d}.npz',base_return=sum(base_rewards),reach_return=sum(reach_rewards)))
             result=dict(complete=len(rows)==30,episodes=rows,planned_episodes=30,completed_episodes=len(rows),
                 successes=sum(x['success'] for x in rows),success_rate=sum(x['success'] for x in rows)/len(rows),
                 mean_return=float(np.mean([x['return_value'] for x in rows])),steps=int(model.num_timesteps),
