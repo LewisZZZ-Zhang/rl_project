@@ -1,0 +1,30 @@
+{
+  "text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "frozen": true,
+  "pooling": "attention-mask mean pooling then L2 normalization",
+  "text_projection": "384 to 256 + LayerNorm, trained during BC then frozen for PPO",
+  "actor_input": "visual512 + state128 + text256 = 896",
+  "initialization": "reuse visual encoder and state normalization; fresh action/proprio/critic and text projection; no old GRU RL checkpoint",
+  "BC_updates": 10000,
+  "teacher_updates": 10000,
+  "parallel_environments": 12,
+  "workers_per_task": 4,
+  "PPO_rollout_controls": 4096,
+  "GAE_gamma": 0.99,
+  "GAE_lambda": 0.95,
+  "prefixes": [
+    24,
+    16,
+    8,
+    0
+  ],
+  "success_gates": false,
+  "VFE": false,
+  "tasks": [
+    "close top drawer",
+    "close microwave",
+    "open top drawer"
+  ],
+  "push_demonstration_replay": true,
+  "baseline": "evaluate new BC actor from normal initial states before interpreting RL gains"
+}
