@@ -57,9 +57,9 @@
       "status": "待验证",
       "question": "模型需要多少交互才能达到足够好的表现？",
       "criteria": [
-        "同一次训练保存约10万 / 20万 / 40万 / 80万步checkpoint",
-        "前期每checkpoint只评测0–29共30回合，绘制成功率随步数与耗时变化",
-        "持续上升可延长；零成功平台不能当作训练充分"
+        "仅PV02/PV05基准观察约10万 / 20万 / 40万 / 80万步，最多4次",
+        "每任务先确定共同预算，其余奖励候选只做1次终点评测",
+        "同预算比较；首轮最多12次Eval，后续只针对具体问题追加"
       ]
     }
   ],
@@ -76,7 +76,9 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "单因素对照：只改变c",
+      "evaluation_plan": "共同预算终点1次，30回合"
     },
     {
       "id": "PV02",
@@ -90,7 +92,9 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "基准：确定训练预算",
+      "evaluation_plan": "最多4次，每次30回合"
     },
     {
       "id": "PV03",
@@ -104,7 +108,9 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "单因素对照：只改变c",
+      "evaluation_plan": "共同预算终点1次，30回合"
     },
     {
       "id": "PV04",
@@ -118,7 +124,9 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "单因素对照：只改变c",
+      "evaluation_plan": "共同预算终点1次，30回合"
     },
     {
       "id": "PV05",
@@ -132,7 +140,9 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "基准：确定训练预算",
+      "evaluation_plan": "最多4次，每次30回合"
     },
     {
       "id": "PV06",
@@ -146,16 +156,19 @@
       "launch_allowed": false,
       "result": null,
       "planned_runs": 1,
-      "completed_runs": 0
+      "completed_runs": 0,
+      "role": "单因素对照：只改变c",
+      "evaluation_plan": "共同预算终点1次，30回合"
     }
   ],
   "notes": [
+    "首轮6次训练：2个基准各最多4次Eval，其他4组各1次，共最多12次Eval / 360回合。",
     "前期clip_range固定0.2，不调整、不比较；正式A=0.1、B=0.2，其余设置匹配，分别重新训练。",
     "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练，目前均未运行。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
     "前期每模型评测30回合，正式50回合；n=1指训练次数，不是评测回合数。",
     "初态文件已核对：关/开各50个不同完整状态；正式按OpenPI依次取0–49，环境seed=7只设一次。",
-    "前期新增成功率随交互步数与耗时的曲线；不要求正式12张图或跨seed误差带。",
+    "仅基准展示成功率随交互步数与耗时的曲线，其他配置展示终点；不要求正式12张图或跨seed误差带。",
     "正式报告仍为4条件×5次训练、12张图，与前期结果分开。",
     "训练初态已固定0–29；30–49不参与梯度训练。前期只看/30，正式50回合才拆分/30与/20成功率。",
     "测试冻结参数和归一化统计，奖励只记录；前期不运行或查看30–49，只依据0–29选型。"
@@ -250,11 +263,15 @@
       786432
     ],
     "notes": [
-      "建议约10万、20万、40万、80万步；具体数值按4096条rollout对齐。",
-      "复用同一次持续训练的checkpoint，前期每点只评测0–29共30回合，不为不同预算重复从头训练。",
-      "每任务展示成功率—交互步数、成功率—累计实际耗时两张曲线，按奖励候选分线，标注并发条件。",
-      "高成功率平台可用于选预算；仍在上升可延长，零平台与后期退化需分析。",
-      "正式A/B预先冻结相同batch和预算；前期不计入正式20次。"
+      "只对PV02/PV05（c=0.001）基准观察最多4个checkpoint，不对每组展开预算评测。",
+      "先用基准确定并登记每任务共同预算，再运行另外两种c，只在终点评测一次。",
+      "同预算复用基准已有成绩；对照从随机策略独立训练，不从基准权重续训。",
+      "首轮6次训练，最多12次Eval、360回合；异常或学习不足时才针对性追加并登记。",
+      "只有基准画学习曲线；其他候选列终点表，每次只评测0–29共30回合。"
+    ],
+    "baseline_ids": [
+      "PV02",
+      "PV05"
     ]
   },
   "resource_check": {
@@ -460,5 +477,16 @@
       "A": 0.1,
       "B": 0.2
     }
+  },
+  "evaluation_schedule": {
+    "baseline_ids": [
+      "PV02",
+      "PV05"
+    ],
+    "baseline_max_evaluations_each": 4,
+    "other_evaluations_each": 1,
+    "max_initial_evaluations": 12,
+    "max_initial_episodes": 360,
+    "baseline_budget_selection_precedes_variants": true
   }
 }
