@@ -2,8 +2,9 @@
 
 本分支为`report-clean-start`。当前仅包含课程要求、忠实中文翻译和新报告的计划框架；没有训练实现、环境、模型权重或实验成绩。旧项目与正在运行的实验保留在旧分支，不纳入本项目的正式结果。
 
+- [当前优先：前期验证](doc/preliminary_validation/PLAN.md)：固定ResNet＋MLP，纯PPO、无BC，每配置n=1，主要看官方成功率；前期不做复现研究。
 - [项目计划](doc/final_report/PLAN.md)：关抽屉、开抽屉分别训练，比较PPO裁剪系数0.1与0.2。
-- [已确认的模型架构](doc/final_report/ARCHITECTURE.md)：冻结ResNet-18、无语言/Transformer、Actor/Critic MLP；BC初始化待定。
+- [已确认的模型架构](doc/final_report/ARCHITECTURE.md)：冻结ResNet-18、无语言/Transformer、Actor/Critic MLP；前期验证明确无BC。
 - [奖励定义](doc/final_report/REWARD.md)：已确认使用进度增量奖励＋每步时间惩罚；数值系数仍为建议。
 - [实验协议草案](doc/final_report/PROTOCOL.md)：4个条件、每条件5seed，共20次训练；待定项明确列出。
 - [12张图的定义](doc/final_report/FIGURES.md)：每条件一张奖励图、两张PPO诊断图。

@@ -158,10 +158,14 @@
   },
   "pending": [
     "奖励系数与进度目标边界",
-    "随机初始化还是BC初始化",
+    "纯PPO前期验证的共同预算；每条件n=1，主要看官方成功率",
     "其他PPO超参数、预算、5个具体seed及排程"
   ],
   "documents": [
+    {
+      "title": "当前优先：前期验证",
+      "path": "doc/preliminary_validation/PLAN.md"
+    },
     {
       "title": "完整计划",
       "path": "doc/final_report/PLAN.md"
@@ -210,6 +214,6 @@
       "overall_total": 11970383
     },
     "count_verification": "analytical; runtime instantiation pending",
-    "bc_initialization": "undecided"
+    "bc_initialization": "none_for_preliminary_validation"
   }
 }
