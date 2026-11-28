@@ -2,7 +2,7 @@
   "title": "最终报告",
   "subtitle": "所有当前模型、调参和消融统一四任务联合训练：每个方案、每个seed一份共享权重。",
   "updated": "2026-11-28",
-  "status": "联合AutoResearch已恢复 · 实现与真实环境工程验证中 · 尚未启动研究训练",
+  "status": "J01四任务共享PPO已启动 · J02准备第四任务BC缓存",
   "question": "同一份视觉＋语言＋state8策略，如何同时学会四个操作任务？",
   "plan": "doc/final_report/JOINT_FOUR_TASK_PLAN.md",
   "sources": [
@@ -378,7 +378,7 @@
     {
       "id": "J01",
       "task": "T1–T4 · 同一份共享权重",
-      "status": "未启动",
+      "status": "运行中",
       "steps": 802816,
       "success_rate": null,
       "task_success_rates": {
@@ -387,13 +387,13 @@
         "T3": null,
         "T4": null
       },
-      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "evaluation": "GPU7已启动；先进行4×50初始评测，再联合PPO；总802,816／每任务200,704步",
       "report": "configs/joint_exploration/j01.json"
     },
     {
       "id": "J02",
       "task": "T1–T4 · 同一份共享权重",
-      "status": "未启动",
+      "status": "准备中",
       "steps": 802816,
       "success_rate": null,
       "task_success_rates": {
@@ -402,7 +402,7 @@
         "T3": null,
         "T4": null
       },
-      "evaluation": "总802,816步／每任务200,704步；每检查点4×50回合",
+      "evaluation": "联合BC实现与采样测试完成；正在准备T4原生224缓存，尚未开始BC训练",
       "report": "configs/joint_exploration/j02.json"
     },
     {
@@ -686,7 +686,7 @@
       "T3",
       "T4"
     ],
-    "note": "每行、每个seed训练同一模型，四任务同时采样。四列评测同一个固定checkpoint，各50回合；不从四个单任务模型拼成绩。所有联合方案未启动，空缺不记0。J系列继承历史配置的调参方向，不继承旧成绩；同配置重复仍不计独立seed。",
+    "note": "每行、每个seed训练同一模型，四任务同时采样。四列评测同一个固定checkpoint，各50回合；不从四个单任务模型拼成绩。各格按实际运行状态更新，尚未完成最终评测不显示成功率。J系列继承历史配置的调参方向，不继承旧成绩；同配置重复仍不计独立seed。",
     "rows": [
       {
         "label": "J01 · 纯PPO · lr 3e-05 · λ 0.95",

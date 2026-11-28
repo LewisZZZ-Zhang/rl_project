@@ -1,0 +1,8 @@
+{
+  "repository": "yifengzhu-hf/LIBERO-datasets",
+  "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+  "path": "libero_goal/put_the_bowl_on_the_plate_demo.hdf5",
+  "size": 468246288,
+  "sha256": "e69528b0cf10dfc59b20698e12ec2affc03f3887309034d3eb74cac3ec929406",
+  "verified_against": "Hugging Face LFS object hash"
+}
