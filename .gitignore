@@ -1,0 +1,12 @@
+# Local environments, data and experiment artifacts
+.runtime/
+.venv/
+.env
+.env.*
+data/
+outputs/
+checkpoints/
+models/
+__pycache__/
+*.py[cod]
+.pytest_cache/

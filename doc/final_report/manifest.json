@@ -1,0 +1,191 @@
+{
+  "layout": "clean_plan_v1",
+  "title": "项目计划",
+  "subtitle": "两个抽屉任务分别训练，比较PPO裁剪范围；目前仅建立文档框架。",
+  "updated": "2026-11-28",
+  "status": "0/20次正式训练；未启动",
+  "plan": "doc/final_report/PLAN.md",
+  "launch_allowed": false,
+  "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
+  "experiments": [
+    {
+      "id": "A-close",
+      "group": "A",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.1,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "B-close",
+      "result": null
+    },
+    {
+      "id": "A-open",
+      "group": "A",
+      "task": "拉开顶部抽屉",
+      "clip_range": 0.1,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "B-open",
+      "result": null
+    },
+    {
+      "id": "B-close",
+      "group": "B",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.2,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "A-close",
+      "result": null
+    },
+    {
+      "id": "B-open",
+      "group": "B",
+      "task": "拉开顶部抽屉",
+      "clip_range": 0.2,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "A-open",
+      "result": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "A-close-return",
+      "title": "A-close · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "A-close-kl",
+      "title": "A-close · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "A-close-clip",
+      "title": "A-close · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "A-open-return",
+      "title": "A-open · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "A-open-kl",
+      "title": "A-open · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "A-open-clip",
+      "title": "A-open · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-close-return",
+      "title": "B-close · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-close-kl",
+      "title": "B-close · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-close-clip",
+      "title": "B-close · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-open-return",
+      "title": "B-open · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-open-kl",
+      "title": "B-open · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "B-open-clip",
+      "title": "B-open · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
+    }
+  ],
+  "reward": {
+    "formula": "r_t = alpha × (p_(t+1) − p_t) − c",
+    "structure_status": "已确认：进度增量奖励＋每步时间惩罚",
+    "coefficient_status": "建议 alpha=1、c=0.001；数值尚未冻结"
+  },
+  "pending": [
+    "奖励系数与进度目标边界",
+    "随机初始化还是BC初始化",
+    "其他PPO超参数、预算、5个具体seed及排程"
+  ],
+  "documents": [
+    {
+      "title": "完整计划",
+      "path": "doc/final_report/PLAN.md"
+    },
+    {
+      "title": "奖励定义",
+      "path": "doc/final_report/REWARD.md"
+    },
+    {
+      "title": "实验协议草案",
+      "path": "doc/final_report/PROTOCOL.md"
+    },
+    {
+      "title": "12张图的定义",
+      "path": "doc/final_report/FIGURES.md"
+    },
+    {
+      "title": "课程要求对照",
+      "path": "doc/final_report/REQUIREMENTS.md"
+    },
+    {
+      "title": "报告与展示框架",
+      "path": "doc/final_report/REPORT_OUTLINE.md"
+    }
+  ],
+  "note": "每条件5seed，共20次训练；每条件3张图，共12张。12张是两个任务的项目安排，教师课堂整理稿原文仍是两配置共6张。"
+}
