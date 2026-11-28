@@ -1,6 +1,6 @@
 {
   "title": "前期验证",
-  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，验证奖励与训练预算。Batch仅作GPU7资源适配，每研究checkpoint评测50回合。",
+  "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
   "status": "验证框架已建立，实验未启动",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
@@ -36,7 +36,7 @@
       "question": "没有BC的情况下，两个MLP能否学会关、开抽屉？",
       "criteria": [
         "每个任务×奖励配置只训练1次，无BC",
-        "主要展示官方成功数/50和成功率，必要时查看rollout",
+        "主要展示训练初态集合成功数/30和成功率，必要时查看rollout",
         "不做多seed复核或可复现性实验；不计入正式20次"
       ]
     },
@@ -58,7 +58,7 @@
       "question": "模型需要多少交互才能达到足够好的表现？",
       "criteria": [
         "同一次训练保存约10万 / 20万 / 40万 / 80万步checkpoint",
-        "每checkpoint仍评测50回合，绘制成功率随步数与耗时变化",
+        "前期每checkpoint只评测0–29共30回合，绘制成功率随步数与耗时变化",
         "持续上升可延长；零成功平台不能当作训练充分"
       ]
     }
@@ -152,12 +152,12 @@
   "notes": [
     "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练，目前均未运行。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
-    "每模型仍评测50回合；n=1指训练次数，不是评测回合数。",
-    "初态文件已核对：关/开各50个不同完整状态；按OpenPI依次取0–49，环境seed=7只设一次。",
+    "前期每模型评测30回合，正式50回合；n=1指训练次数，不是评测回合数。",
+    "初态文件已核对：关/开各50个不同完整状态；正式按OpenPI依次取0–49，环境seed=7只设一次。",
     "前期新增成功率随交互步数与耗时的曲线；不要求正式12张图或跨seed误差带。",
     "正式报告仍为4条件×5次训练、12张图，与前期结果分开。",
-    "训练初态已固定0–29；30–49不参与梯度训练。50回合同时拆分/30与/20成功率。",
-    "测试冻结参数和归一化统计，奖励只记录；留出成绩参与调参时称验证，不声称独立盲测。"
+    "训练初态已固定0–29；30–49不参与梯度训练。前期只看/30，正式50回合才拆分/30与/20成功率。",
+    "测试冻结参数和归一化统计，奖励只记录；前期不运行或查看30–49，只依据0–29选型。"
   ],
   "documents": [
     {
@@ -179,9 +179,9 @@
   ],
   "training_runs_per_candidate": 1,
   "reproducibility_study": false,
-  "evaluation_episodes": 50,
+  "evaluation_episodes": 30,
   "evaluation": {
-    "episodes_per_task": 50,
+    "episodes_per_task": 30,
     "initial_state_ids": [
       0,
       1,
@@ -212,27 +212,7 @@
       26,
       27,
       28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      46,
-      47,
-      48,
-      49
+      29
     ],
     "assignment": "initial_states[episode_idx], in order, without replacement",
     "numpy_seed_at_eval_start": 7,
@@ -251,12 +231,13 @@
     ],
     "policy_step_limit_libero90": 400,
     "success": "native LIBERO done/check_success; terminate immediately",
-    "denominator": 50,
+    "denominator": 30,
     "render_resolution": 256,
     "input_resolution": 224,
     "image_orientation": "camera observation rotated 180 degrees",
     "resize": "openpi resize_with_pad to 224",
-    "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking"
+    "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking",
+    "scope": "development on training initial-state pool only; not full OpenPI50"
   },
   "budget_search": {
     "status": "候选，未运行",
@@ -269,7 +250,7 @@
     ],
     "notes": [
       "建议约10万、20万、40万、80万步；具体数值按4096条rollout对齐。",
-      "复用同一次持续训练的checkpoint，每点评测50回合，不为不同预算重复从头训练。",
+      "复用同一次持续训练的checkpoint，前期每点只评测0–29共30回合，不为不同预算重复从头训练。",
       "每任务展示成功率—交互步数、成功率—累计实际耗时两张曲线，按奖励候选分线，标注并发条件。",
       "高成功率平台可用于选预算；仍在上升可延长，零平台与后期退化需分析。",
       "正式A/B预先冻结相同batch和预算；前期不计入正式20次。"
@@ -390,6 +371,85 @@
     "frozen_normalization_statistics": true,
     "evaluation_rollouts_used_for_training": false,
     "reward_used_for_updates": false,
-    "scope": "same-task initial-state generalization; validation if used for model selection"
+    "scope": "development uses training pool only; final held-out test measures same-task initial-state generalization",
+    "held_out_access": "only after configurations and checkpoint selection are locked"
+  },
+  "final_evaluation": {
+    "episodes_per_task": 50,
+    "initial_state_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "assignment": "initial_states[episode_idx], in order, without replacement",
+    "numpy_seed_at_eval_start": 7,
+    "environment_seed_once_per_task": 7,
+    "per_episode_reseed": false,
+    "reuse_one_environment_per_task": true,
+    "settling_steps": 10,
+    "settling_action": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "policy_step_limit_libero90": 400,
+    "success": "native LIBERO done/check_success; terminate immediately",
+    "denominator": 50,
+    "render_resolution": 256,
+    "input_resolution": 224,
+    "image_orientation": "camera observation rotated 180 degrees",
+    "resize": "openpi resize_with_pad to 224",
+    "policy_adaptation": "PPO predicts one action each step, no language and no pi0 action chunking"
   }
 }
