@@ -7,3 +7,5 @@ Current status: cloud demonstration/runtime preparation submitted, training not 
 Models, data and environments remain on Shanghai HPC. Originals of Force and IC-VFE are read-only. Await the one-shot preparation event and continue training; no background model polling.
 
 Network asset preparation now runs on the Shanghai login node with a one-hour bound; compute nodes failed GitHub DNS. GPU training still uses Slurm. Attempt v2 emits prepare-terminal-v2.json; no failed experiment artifacts are committed.
+
+Preparation v3 uses the existing cloud Python3.9/PyTorch2.7 CUDA12.6 installation through a private runtime-py39 virtual environment. This preserves MuJoCo2.3.7 with a supported binary wheel rather than building it against Python3.12. BDDL is pinned to LIBERO dependency1.0.1. Future offline training must use runtime-py39.
