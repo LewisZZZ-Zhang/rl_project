@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "PV04/PV05完成；PV02恢复训练中，PV06按原配置从头重跑",
+  "status": "PV02/PV04/PV05完成；关抽屉预算固定249,856步，接续PV01/PV03；PV06运行中",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -32,7 +32,7 @@
     {
       "id": "learning",
       "title": "纯PPO任务能力与奖励筛选",
-      "status": "两个基准运行中",
+      "status": "关抽屉基准30/30；开抽屉尚未学会，继续对照",
       "question": "没有BC的情况下，两个MLP能否学会关、开抽屉？",
       "criteria": [
         "每个任务×奖励配置只训练1次，无BC",
@@ -43,7 +43,7 @@
     {
       "id": "resources",
       "title": "145 GPU7资源适配",
-      "status": "batch512已选定，两基准并行",
+      "status": "batch512固定，最多两组新实验并行",
       "question": "怎样选合理batch并安排独立实验并行？",
       "criteria": [
         "只做短时间吞吐、显存与PPO数值检查，不做batch完整训练对比",
@@ -54,7 +54,7 @@
     {
       "id": "budget",
       "title": "训练步数与学习曲线",
-      "status": "两个基准运行中",
+      "status": "关249,856；开786,432（上限，未学会）",
       "question": "模型需要多少交互才能达到足够好的表现？",
       "criteria": [
         "仅PV02/PV05基准观察约10万 / 20万 / 40万 / 80万步，最多4次",
@@ -72,13 +72,13 @@
       "time_cost": 0.0001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "候选，未运行",
-      "launch_allowed": false,
+      "status": "预算已定，待启动",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "单因素对照：只改变c",
-      "evaluation_plan": "共同预算终点1次，30回合"
+      "evaluation_plan": "249,856步终点1次，30回合"
     },
     {
       "id": "PV02",
@@ -88,19 +88,19 @@
       "time_cost": 0.001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "已从196,608步恢复；继续确认关抽屉基准",
+      "status": "已完成；20万及约25万步均30/30",
       "launch_allowed": true,
       "result": {
-        "steps": 196608,
+        "steps": 249856,
         "successes": 30,
         "episodes": 30,
         "success_rate": 1.0,
-        "intermediate": true
+        "intermediate": false
       },
       "planned_runs": 1,
-      "completed_runs": 0,
+      "completed_runs": 1,
       "role": "基准：确定训练预算",
-      "evaluation_plan": "最多4次，每次30回合",
+      "evaluation_plan": "实际3次：98,304 / 196,608 / 249,856，各30回合",
       "runtime": {
         "host": "nyush145",
         "physical_gpu": 7,
@@ -109,9 +109,9 @@
         "output": "outputs/pv02_seed1201_recovery_v2",
         "previous_output": "outputs/pv02_seed1201_v1",
         "resumed_steps": 196608,
-        "snapshot": "2026-11-28约21:40定时检查",
-        "active": true,
-        "steps": 225280
+        "snapshot": "2026-11-28约22:20确认评测核验",
+        "active": false,
+        "steps": 249856
       }
     },
     {
@@ -122,13 +122,13 @@
       "time_cost": 0.003,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "候选，未运行",
-      "launch_allowed": false,
+      "status": "预算已定，待启动",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "单因素对照：只改变c",
-      "evaluation_plan": "共同预算终点1次，30回合"
+      "evaluation_plan": "249,856步终点1次，30回合"
     },
     {
       "id": "PV04",
@@ -223,7 +223,7 @@
   "notes": [
     "首轮6次训练：2个基准各最多4次Eval，其他4组各1次，共最多12次Eval / 360回合。",
     "前期clip_range固定0.2，不调整、不比较；正式A=0.1、B=0.2，其余设置匹配，分别重新训练。",
-    "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练，目前均未运行。",
+    "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练。",
     "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
     "前期每模型评测30回合，正式50回合；n=1指训练次数，不是评测回合数。",
     "初态文件已核对：关/开各50个不同完整状态；正式按OpenPI依次取0–49，环境seed=7只设一次。",
@@ -325,7 +325,7 @@
     "scope": "development on training initial-state pool only; not full OpenPI50"
   },
   "budget_search": {
-    "status": "候选，未运行",
+    "status": "共同预算已定：关249,856；开786,432",
     "step_unit": "累计环境交互次数，所有训练环境相加，不包含评测",
     "checkpoint_steps": [
       98304,
@@ -338,15 +338,20 @@
       "先用基准确定并登记每任务共同预算，再运行另外两种c，只在终点评测一次。",
       "同预算复用基准已有成绩；对照从随机策略独立训练，不从基准权重续训。",
       "首轮6次训练，最多12次Eval、360回合；异常或学习不足时才针对性追加并登记。",
-      "只有基准画学习曲线；其他候选列终点表，每次只评测0–29共30回合。"
+      "只有基准画学习曲线；其他候选列终点表，每次只评测0–29共30回合。",
+      "PV02第三次确认由393,216前移到最新完整249,856步，选择发生在评测前；与196,608均30/30，停止基准训练。实际关基准3次Eval，开基准4次；四个变体各1次，合计11次。开预算为上限，不能称为收敛。"
     ],
     "baseline_ids": [
       "PV02",
       "PV05"
-    ]
+    ],
+    "selected_steps": {
+      "close": 249856,
+      "open": 786432
+    }
   },
   "resource_check": {
-    "status": "短试通过，已固定batch512；两个基准并行",
+    "status": "batch512固定；最多两组新实验并行，保留渲染峰值余量",
     "device": "nyush145 · 物理GPU7",
     "initial_minibatch_proposal": 512,
     "rollout_size_proposal": 4096,

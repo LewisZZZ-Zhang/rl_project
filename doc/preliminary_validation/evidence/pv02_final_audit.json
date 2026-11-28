@@ -1,0 +1,15 @@
+{
+  "selected_close_budget": 249856,
+  "successes": 30,
+  "episodes": 30,
+  "mean_steps": 31.2,
+  "mean_return": 0.9687999999999999,
+  "trace_reward_verified": true,
+  "frozen_policy_verified": true,
+  "frozen_normalization_verified": true,
+  "videos": 30,
+  "policy_sha256": "c459b7540783aefa10a10c88df56a2734da970e5dc79aa5e01cc3d606953af5f",
+  "previous_confirmation_steps": 196608,
+  "previous_confirmation_successes": 30,
+  "adaptive_checkpoint": true
+}
