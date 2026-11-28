@@ -46,7 +46,12 @@ def input_batch(ids):
 def cache_batch(ids):return policy.cache_features(*input_batch(ids))
 params=[p for n,p in policy.named_parameters() if p.requires_grad and not n.startswith('critic.')]
 optimizer=torch.optim.Adam(params,lr=3e-4)
-for update in range(10000):
+start_update=0
+if (O/'joint-bc.pt').exists():
+ checkpoint=torch.load(O/'joint-bc.pt',map_location=D,weights_only=False)
+ if checkpoint['updates']!=10000:raise RuntimeError('Only finalized BC can bypass training')
+ policy.load_state_dict(checkpoint['policy']);start_update=10000
+for update in range(start_update,10000):
  start=time.monotonic();ids=np.array([rng.choice(pools[(i+update)%3]) for i in range(256)]);optimizer.zero_grad();total=0.
  # Two microbatches retain global batch256 while training the visual backbone.
  for sub in np.array_split(ids,2):
@@ -67,16 +72,4 @@ with torch.no_grad():
  save('bc-validation.json',dict(heldout_action_mse_sum7=float(torch.cat(errors).mean()),frames=len(valid),scope='heldout demonstrations; rollout evaluation follows'))
 torch.save(dict(features=feats,actions=torch.tensor(act),train=torch.tensor(train),tasks=torch.tensor(tasks)),O/'joint-bc-features.pt')
 del optimizer,params,rgb
-teacher=TextDiffusionTeacher(sft).to(D)
-with torch.no_grad():teacher.action_mean.copy_(torch.tensor(act[train].mean(0),device=D));teacher.action_std.copy_(torch.tensor(act[train].std(0).clip(.01),device=D))
-ema=copy.deepcopy(teacher).eval();optimizer=torch.optim.AdamW(teacher.parameters(),lr=1e-4,weight_decay=1e-6)
-feats=feats.to(D);condition=torch.cat([feats[:,:533],feats[:,534:]],1);chunks=torch.tensor(act[chunk_ids],device=D)
-for update in range(10000):
- ids=np.concatenate([rng.choice(p,16) for p in pools]);loss=teacher.loss(condition[ids],chunks[ids],masks[ids]);optimizer.zero_grad();loss.backward();nn.utils.clip_grad_norm_(teacher.parameters(),1.);optimizer.step()
- with torch.no_grad():
-  for t,s in zip(ema.parameters(),teacher.parameters()):t.lerp_(s,.001)
-  for t,s in zip(ema.buffers(),teacher.buffers()):t.copy_(s)
- if (update+1)%250==0:save('fit-stage.json',dict(stage='scratch_diffusion_teacher',update=update+1,loss=float(loss.detach())))
- if (update+1)%2000==0:
-  tmp=O/'teacher.tmp';torch.save(dict(model=snapshot(teacher),ema=snapshot(ema),updates=update+1),tmp);tmp.replace(O/'teacher.pt')
-save('fit-result.json',dict(status='completed',BC_updates=10000,teacher_updates=10000,tasks=TEXTS,robotics_initialization='random',text_encoder='frozen pretrained MiniLM',visual_training='raw before-action RGB',old_checkpoint_reuse=False,old_feature_reuse=False,push_replay=False,scope='three LIBERO tasks; fresh start, no prior pushing capability retained'))
+save('fit-result.json',dict(status='completed',BC_updates=10000,tasks=TEXTS,robotics_initialization='random',text_encoder='frozen pretrained MiniLM',visual_training='raw before-action RGB',teacher=False,old_checkpoint_reuse=False,old_feature_reuse=False,scope='BC Actor only; full-episode evaluation then direct PPO'))

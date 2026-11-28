@@ -6,8 +6,6 @@ def main():
  torch.set_num_threads(4);torch.manual_seed(42)
  sft,policy=load_models();policy.load_state_dict(torch.load(O/'joint-bc.pt',map_location=D,weights_only=False)['policy']);policy.freeze_text()
  with torch.no_grad():policy.logstd.copy_(torch.tensor([.03]*6+[.05],device=D).log())
- teacher=TextDiffusionTeacher(sft).to(D);teacher.load_state_dict(torch.load(O/'teacher.pt',map_location=D,weights_only=False)['ema']);teacher.eval()
- for p in teacher.parameters():p.requires_grad_(False)
  cache=torch.load(O/'joint-bc-features.pt',map_location='cpu',weights_only=False)
  for p in policy.encoder.parameters():p.requires_grad_(False)
  policy.encoder.eval()
@@ -17,7 +15,7 @@ def main():
  del cache,features,actions
  actor_params=[p for n,p in policy.named_parameters() if p.requires_grad and not n.startswith('critic.')];critic_params=list(policy.critic.parameters())
  opt=torch.optim.Adam(actor_params,lr=3e-6,eps=1e-5);critic_opt=torch.optim.Adam(critic_params,lr=3e-4,eps=1e-5)
- env=JointEnv(policy,teacher);vec=ParallelEnv(policy,teacher,12);zero=torch.zeros((1,3),device=D)
+ env=JointEnv(policy,None);vec=ParallelEnv(policy,None,12);zero=torch.zeros((1,3),device=D)
  rollout_controls=4096;updates_per_stage=32;minibatch_size=256;prefix_successes=0
  
  def batch(obs):return tuple(list(z) if i==3 else torch.as_tensor(np.stack(z),device=D) for i,z in enumerate(zip(*obs)))
@@ -46,7 +44,7 @@ def main():
     rows.append(row);save(f'eval-prefix{prefix}-task{task}-init{initial}.json',dict(**row,trace=env.trace))
   return dict(prefix=prefix,episodes=len(rows),successes=sum(r['success'] for r in rows),by_task={str(i):dict(successes=sum(r['success'] for r in rows if r['task']==i),episodes=50,heldout_successes=sum(r['success'] for r in rows if r['task']==i and r['initial_state']>=40),heldout_episodes=10) for i in range(3)},rows=rows)
  stages=[];completed_additional_controls=0;prior_controls=0
- for prefix in [24,16,8,0]:
+ for prefix in [0]:
   env.prefix=prefix;vec.prefix=prefix;vec.reset(list(range(12)))
   first_update=0
   for update in range(first_update,updates_per_stage):

@@ -6,7 +6,8 @@ B=Path(__file__).resolve().parent.parent;O=B/'output'
 sys.path.insert(0,str(B/'upstream/LIBERO'))
 os.environ.setdefault('LIBERO_CONFIG_PATH',str(B/'libero-config'))
 os.environ.setdefault('MUJOCO_GL','egl');os.environ.setdefault('PYOPENGL_PLATFORM','egl')
-from dp_model import VisualDiffusionPolicy
+from dp_model import groupnorm
+from torchvision.models import resnet18
 from language_policy import LanguageActionPolicy,instruction
 from diffusion_policy.model.diffusion.conditional_unet1d import ConditionalUnet1D
 from diffusers.schedulers.scheduling_ddpm import DDPMScheduler
@@ -19,7 +20,8 @@ def save(name,data):
 def snapshot(model):return {k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
 def load_models():
  # All robotics weights start randomly; MiniLM alone retains pretrained language weights.
- sft=VisualDiffusionPolicy().to(D)
+ sft=nn.Module();sft.encoder=groupnorm(resnet18(weights=None));sft.encoder.fc=nn.Linear(512,128)
+ sft.register_buffer("state_mean",torch.zeros(7));sft.register_buffer("state_std",torch.ones(7));sft.to(D)
  policy=LanguageActionPolicy(sft).to(D)
  return sft,policy
 
@@ -43,27 +45,9 @@ def encode_images(policy,images):
  mean=x.new_tensor([.485,.456,.406])[None,:,None,None];std=x.new_tensor([.229,.224,.225])[None,:,None,None]
  return policy.encoder((x-mean)/std).reshape(-1,256).cpu()
 
-class TextDiffusionTeacher(nn.Module):
- def __init__(self,sft):
-  super().__init__()
-  self.unet=ConditionalUnet1D(input_dim=7,global_cond_dim=789,diffusion_step_embed_dim=128,down_dims=[256,512,1024],kernel_size=5,n_groups=8,cond_predict_scale=True)
-  # Random UNet initialization: no prior teacher or policy weights.
-  self.register_buffer('action_mean',torch.zeros(7));self.register_buffer('action_std',torch.ones(7))
-  self.noise=DDPMScheduler(num_train_timesteps=100,beta_schedule='squaredcos_cap_v2',clip_sample=True,prediction_type='epsilon')
- def loss(self,condition,actions,mask):
-  x=(actions-self.action_mean)/self.action_std;eps=torch.randn_like(x);t=torch.randint(100,(len(x),),device=x.device)
-  pred=self.unet(self.noise.add_noise(x,eps,t),t,global_cond=condition)
-  return ((pred-eps).square()*mask[:,:,None]).sum()/(mask.sum()*7).clamp_min(1)
- @torch.no_grad()
- def act(self,condition,generator=None):
-  scheduler=DDIMScheduler.from_config(self.noise.config);scheduler.set_timesteps(16,device=condition.device)
-  x=torch.randn((len(condition),16,7),device=condition.device,generator=generator)
-  for t in scheduler.timesteps:x=scheduler.step(self.unet(x,t,global_cond=condition),t,x,eta=0.).prev_sample
-  return (x*self.action_std+self.action_mean).clamp(-1,1)
-
 class JointEnv:
  def __init__(self,policy,teacher):
-  self.policy=policy;self.teacher=teacher;self.rng=np.random.default_rng(42);self.envs={};self.prefix=24;self.video=None
+  self.policy=policy;self.teacher=teacher;self.rng=np.random.default_rng(42);self.envs={};self.prefix=0;self.video=None
   self.initial_states=[torch.load(B/'upstream/LIBERO/libero/libero/init_files/libero_90'/(n+'.pruned_init'),weights_only=False) for n in TASKS]
  def obs(self):return (np.stack([pixels(x) for x in self.history]),np.stack([state7(x) for x in self.history]),self.initial.copy(),TEXTS[self.task],np.float32(self.t/400))
  def batch(self,ob):return tuple([x] if i==3 else torch.as_tensor(np.asarray(x)[None],device=D) for i,x in enumerate(ob))
@@ -83,14 +67,7 @@ class JointEnv:
   for _ in range(10):self.ob,_,_,_=self.env.step(np.array([0.]*6+[-1.]))
   self.history=[self.ob,self.ob];self.initial=state7(self.ob);self.t=0;self.trace=[];self.success=bool(self.env.check_success());self.done=self.success;self.sft_calls=0
   if self.video:self.video.write(self.ob,0,'sft' if self.prefix else 'rl')
-  generator=torch.Generator(device=D).manual_seed(42000+self.task*100+self.initial_id)
-  while self.t<self.prefix and not self.done:
-   with torch.no_grad():
-    f=self.policy.cache_features(*self.batch(self.obs()));c=torch.cat([f[:,:533],f[:,534:]],-1);chunk=self.teacher.act(c,generator)[0,:4].cpu().numpy()
-   self.sft_calls+=1
-   for action in chunk:
-    if self.t>=self.prefix or self.done:break
-    self.execute(action,'sft')
+  if self.prefix!=0:raise ValueError('Teacher prefixes removed; full actor execution only')
   self.handoff=self.t
   return self.obs()
  def step(self,action):
