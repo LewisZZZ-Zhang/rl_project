@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "实现与真实环境检查通过，资源试跑中；研究训练尚未启动",
+  "status": "PV02关抽屉、PV05开抽屉已在145 GPU7并行训练；其余4组等待基准预算",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "结构已确认，系数未冻结；先固定alpha=1，比较时间惩罚c",
@@ -10,7 +10,7 @@
     {
       "id": "implementation",
       "title": "Actor / Critic与视觉管线",
-      "status": "待验证",
+      "status": "工程核验通过",
       "question": "模型能否正确接收观测、更新参数并产生动作？",
       "criteria": [
         "确认输入、7维动作、标量价值及可训练参数量",
@@ -21,7 +21,7 @@
     {
       "id": "reward",
       "title": "进度奖励与时间项",
-      "status": "待验证",
+      "status": "工程核验通过",
       "question": "奖励是否真实对应推进与更快完成？",
       "criteria": [
         "核验进度方向、静止/回退/终止及逐步奖励分解",
@@ -32,7 +32,7 @@
     {
       "id": "learning",
       "title": "纯PPO任务能力与奖励筛选",
-      "status": "待验证",
+      "status": "两个基准运行中",
       "question": "没有BC的情况下，两个MLP能否学会关、开抽屉？",
       "criteria": [
         "每个任务×奖励配置只训练1次，无BC",
@@ -43,7 +43,7 @@
     {
       "id": "resources",
       "title": "145 GPU7资源适配",
-      "status": "待验证",
+      "status": "batch512已选定，两基准并行",
       "question": "怎样选合理batch并安排独立实验并行？",
       "criteria": [
         "只做短时间吞吐、显存与PPO数值检查，不做batch完整训练对比",
@@ -54,7 +54,7 @@
     {
       "id": "budget",
       "title": "训练步数与学习曲线",
-      "status": "待验证",
+      "status": "两个基准运行中",
       "question": "模型需要多少交互才能达到足够好的表现？",
       "criteria": [
         "仅PV02/PV05基准观察约10万 / 20万 / 40万 / 80万步，最多4次",
@@ -88,13 +88,22 @@
       "time_cost": 0.001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "候选，未运行",
-      "launch_allowed": false,
+      "status": "运行中",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "基准：确定训练预算",
-      "evaluation_plan": "最多4次，每次30回合"
+      "evaluation_plan": "最多4次，每次30回合",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 7,
+        "pid": 3214359,
+        "source_commit": "4b3b061",
+        "steps": 8192,
+        "output": "outputs/pv02_seed1201_v1",
+        "snapshot": "启动后核验，不是实时读数"
+      }
     },
     {
       "id": "PV03",
@@ -136,13 +145,22 @@
       "time_cost": 0.001,
       "clip_range": 0.2,
       "initialization": "random_policy_no_bc",
-      "status": "候选，未运行",
-      "launch_allowed": false,
+      "status": "运行中",
+      "launch_allowed": true,
       "result": null,
       "planned_runs": 1,
       "completed_runs": 0,
       "role": "基准：确定训练预算",
-      "evaluation_plan": "最多4次，每次30回合"
+      "evaluation_plan": "最多4次，每次30回合",
+      "runtime": {
+        "host": "nyush145",
+        "physical_gpu": 7,
+        "pid": 3214360,
+        "source_commit": "4b3b061",
+        "steps": 12288,
+        "output": "outputs/pv05_seed1201_v1",
+        "snapshot": "启动后核验，不是实时读数"
+      }
     },
     {
       "id": "PV06",
@@ -283,7 +301,7 @@
     ]
   },
   "resource_check": {
-    "status": "计划中，未试跑",
+    "status": "短试通过，已固定batch512；两个基准并行",
     "device": "nyush145 · 物理GPU7",
     "initial_minibatch_proposal": 512,
     "rollout_size_proposal": 4096,
