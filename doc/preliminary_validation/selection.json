@@ -34,8 +34,8 @@
   "formal_pending": [
     "five paired seeds",
     "fixed evaluation checkpoint schedule",
-    "formal clip0.1/0.2 execution and 50-state evaluation support",
-    "20 new training runs; preliminary scores are not formal replicates"
+    "formal clip0.1/0.2/0.3 execution and 50-state evaluation support",
+    "30 new training runs; preliminary scores are not formal replicates"
   ],
   "selection_date": "2026-11-29",
   "selection_basis": "User selected PV01 for close and PV04A for open; reuse hyperparameters, not trained weights or preliminary scores.",
@@ -53,6 +53,7 @@
   },
   "clip_range_by_group": {
     "A": 0.1,
-    "B": 0.2
+    "B": 0.2,
+    "C": 0.3
   }
 }

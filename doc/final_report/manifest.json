@@ -1,9 +1,9 @@
 {
   "layout": "clean_plan_v1",
   "title": "项目计划",
-  "subtitle": "正式配置已选定：关PV01、开PV04A（均c=0.0001）；clip0.1/0.2各5seed，尚未启动。",
+  "subtitle": "正式配置：关PV01、开PV04A；A/B/C clip=0.1/0.2/0.3，每条件5seed。C为课程要求之外的扩展，尚未启动。",
   "updated": "2026-11-29",
-  "status": "0/20次正式训练；未启动",
+  "status": "0/30次正式训练；未启动",
   "plan": "doc/final_report/PLAN.md",
   "launch_allowed": false,
   "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
@@ -21,7 +21,11 @@
       "parameter_source": "PV01",
       "time_cost": 0.0001,
       "total_timesteps": 249856,
-      "reach_beta": 0.0
+      "reach_beta": 0.0,
+      "controls": [
+        "B-close",
+        "C-close"
+      ]
     },
     {
       "id": "A-open",
@@ -36,7 +40,11 @@
       "parameter_source": "PV04A",
       "time_cost": 0.0001,
       "total_timesteps": 786432,
-      "reach_beta": 0.25
+      "reach_beta": 0.25,
+      "controls": [
+        "B-open",
+        "C-open"
+      ]
     },
     {
       "id": "B-close",
@@ -51,7 +59,11 @@
       "parameter_source": "PV01",
       "time_cost": 0.0001,
       "total_timesteps": 249856,
-      "reach_beta": 0.0
+      "reach_beta": 0.0,
+      "controls": [
+        "A-close",
+        "C-close"
+      ]
     },
     {
       "id": "B-open",
@@ -66,7 +78,51 @@
       "parameter_source": "PV04A",
       "time_cost": 0.0001,
       "total_timesteps": 786432,
-      "reach_beta": 0.25
+      "reach_beta": 0.25,
+      "controls": [
+        "A-open",
+        "C-open"
+      ]
+    },
+    {
+      "id": "C-close",
+      "group": "C",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.3,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "B-close",
+      "result": null,
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "scope": "project_extension",
+      "controls": [
+        "A-close",
+        "B-close"
+      ]
+    },
+    {
+      "id": "C-open",
+      "group": "C",
+      "task": "拉开顶部抽屉",
+      "clip_range": 0.3,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "计划中，未运行",
+      "control": "B-open",
+      "result": null,
+      "parameter_source": "PV04A",
+      "time_cost": 0.0001,
+      "total_timesteps": 786432,
+      "reach_beta": 0.25,
+      "scope": "project_extension",
+      "controls": [
+        "A-open",
+        "B-open"
+      ]
     }
   ],
   "figures": [
@@ -165,6 +221,54 @@
       "y": "概率比超出裁剪区间的样本比例",
       "status": "待正式训练",
       "path": null
+    },
+    {
+      "id": "C-close-return",
+      "title": "C-close · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "C-close-kl",
+      "title": "C-close · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "C-close-clip",
+      "title": "C-close · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "C-open-return",
+      "title": "C-open · 训练与评测回报",
+      "x": "累计环境交互步数",
+      "y": "平均未折扣回合累计奖励",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "C-open-kl",
+      "title": "C-open · Approximate KL",
+      "x": "累计环境交互步数",
+      "y": "新旧策略的近似KL散度",
+      "status": "待正式训练",
+      "path": null
+    },
+    {
+      "id": "C-open-clip",
+      "title": "C-open · Clip fraction",
+      "x": "累计环境交互步数",
+      "y": "概率比超出裁剪区间的样本比例",
+      "status": "待正式训练",
+      "path": null
     }
   ],
   "reward": {
@@ -174,8 +278,8 @@
   },
   "pending": [
     "登记正式5个配对seed与固定评测checkpoint时点",
-    "完善正式clip0.1/0.2与50初态评测入口；前期选型不使用30–49",
-    "执行20次全新正式训练，生成12张正式图；当前0/20"
+    "完善正式clip0.1/0.2/0.3与50初态评测入口；前期选型不使用30–49",
+    "执行30次全新正式训练，生成18张正式图；当前0/30"
   ],
   "documents": [
     {
@@ -199,7 +303,7 @@
       "path": "doc/final_report/PROTOCOL.md"
     },
     {
-      "title": "12张图的定义",
+      "title": "18张图的定义",
       "path": "doc/final_report/FIGURES.md"
     },
     {
@@ -211,7 +315,7 @@
       "path": "doc/final_report/REPORT_OUTLINE.md"
     }
   ],
-  "note": "每条件5seed，共20次训练；每条件3张图，共12张。12张是两个任务的项目安排，教师课堂整理稿原文仍是两配置共6张。",
+  "note": "A/B对应课程两配置要求；C=0.3为项目扩展。两个任务×三配置×5seed，共30次训练；六条件各3张图，共18张。教师课堂整理稿原文仍是两配置共6张。",
   "model": {
     "status": "implemented_and_preliminary_validated",
     "encoder": "frozen_resnet18_imagenet1k_v1",

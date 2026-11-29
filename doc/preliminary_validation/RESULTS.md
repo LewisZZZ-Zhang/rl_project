@@ -47,4 +47,4 @@ PV04A最终13/30；PV06A虽然评测中最大进度84.32%，最终仍0/30。不�
 
 [当前六组机器可读汇总](evidence/current_evaluations.json) · [当前配置选择](selection.json) · [18张图与数据下载](../../outputs/preliminary_diagnostics_current.zip)
 
-原始模型、视频、日志保留在145对应outputs目录；当前页面仅使用上表六组。正式20次训练和12张报告图尚未执行，前期结果不充当正式训练seed。
+原始模型、视频、日志保留在145对应outputs目录；当前页面仅使用上表六组。正式30次训练和18张报告图尚未执行，前期结果不充当正式训练seed。
