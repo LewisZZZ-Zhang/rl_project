@@ -42,3 +42,9 @@
 ## 三组联合展示
 
 每个任务可将A/B/C的同一指标叠加展示，使用一致横轴和统计口径；另可绘制横轴clip=0.1/0.2/0.3、纵轴最终官方成功率的三点图，显示5seed均值±标准差。该图按任务分开，补充展示不计入18个基础面板；不把三点连线当连续函数或据此证明最优clip。
+
+## 已生成的正式曲线
+
+生成入口：`scripts/plot_formal.py`。仅当同一条件的5个seed全部完成且独立产物审计通过才绘图。PNG/PDF、逐seed CSV、聚合CSV和来源SHA256保存在`evidence/figures/<条件>/`；Hub提供图片、PDF和逐seed数据入口。后续条件集齐后使用同一脚本生成。
+
+正式优化日志使用`optimizer_updates.jsonl`，包含最后一次PPO更新；KL是最后一个epoch内、各minibatch更新前估计值的均值，clip fraction是全部epoch和minibatch的均值。未进行诊断曲线平滑。阴影完整显示mean±sample SD，可能超出指标的物理范围，不作截断，也不将其解释为置信区间。

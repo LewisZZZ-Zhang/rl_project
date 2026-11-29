@@ -4,6 +4,7 @@ import json
 import statistics
 from pathlib import Path
 from datetime import datetime,timezone
+from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -36,7 +37,7 @@ def main():
         ready={f['id']:f for f in figures['figures']}
         for figure in report['figures']:
             if figure['id'] in ready:figure.update(ready[figure['id']])
-    report['updated']=datetime.fromtimestamp(snapshot['updated'],timezone.utc).astimezone().date().isoformat()
+    report['updated']=datetime.fromtimestamp(snapshot['updated'],timezone.utc).astimezone(ZoneInfo('Asia/Shanghai')).date().isoformat()
     result_doc='doc/final_report/RESULTS.md'
     if not any(d['path']==result_doc for d in report['documents']):
         report['documents'].insert(0,dict(title='正式结果矩阵与逐seed证据（进行中）',path=result_doc))

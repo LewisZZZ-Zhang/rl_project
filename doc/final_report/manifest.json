@@ -2,8 +2,8 @@
   "layout": "clean_plan_v1",
   "title": "项目计划",
   "subtitle": "关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；145 GPU4/5/6/7执行中。",
-  "updated": "2026-11-29",
-  "status": "23/30完成；7次正在运行；队列running",
+  "updated": "2026-11-30",
+  "status": "25/30完成；5次正在运行；队列running",
   "plan": "doc/final_report/PLAN.md",
   "launch_allowed": true,
   "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
@@ -71,10 +71,16 @@
       "task": "拉开顶部抽屉",
       "clip_range": 0.2,
       "planned_runs": 5,
-      "completed_runs": 4,
-      "status": "1次运行中",
+      "completed_runs": 5,
+      "status": "已完成",
       "control": "A-open",
-      "result": null,
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.708,
+        "sample_std_success_rate": 0.42061859207600416,
+        "mean_return": 0.4899643836677952,
+        "sample_std_return": 0.5931573853849039
+      },
       "parameter_source": "PV04A",
       "time_cost": 0.0001,
       "total_timesteps": 786432,
@@ -110,10 +116,16 @@
       "task": "拉开顶部抽屉",
       "clip_range": 0.3,
       "planned_runs": 5,
-      "completed_runs": 4,
-      "status": "1次运行中",
+      "completed_runs": 5,
+      "status": "已完成",
       "control": "B-open",
-      "result": null,
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.708,
+        "sample_std_success_rate": 0.4043760625952036,
+        "mean_return": 0.5785824376486066,
+        "sample_std_return": 0.43098147793918207
+      },
       "parameter_source": "PV04A",
       "time_cost": 0.0001,
       "total_timesteps": 786432,
@@ -203,24 +215,33 @@
       "title": "B-open · 训练与评测回报",
       "x": "累计环境交互步数",
       "y": "平均未折扣回合累计奖励",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/B-open/return.png",
+      "pdf": "outputs/formal_figures/B-open/return.pdf",
+      "data": "outputs/formal_figures/B-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },
     {
       "id": "B-open-kl",
       "title": "B-open · Approximate KL",
       "x": "累计环境交互步数",
       "y": "新旧策略的近似KL散度",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/B-open/kl.png",
+      "pdf": "outputs/formal_figures/B-open/kl.pdf",
+      "data": "outputs/formal_figures/B-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },
     {
       "id": "B-open-clip",
       "title": "B-open · Clip fraction",
       "x": "累计环境交互步数",
       "y": "概率比超出裁剪区间的样本比例",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/B-open/clip.png",
+      "pdf": "outputs/formal_figures/B-open/clip.pdf",
+      "data": "outputs/formal_figures/B-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },
     {
       "id": "C-close-return",
@@ -251,24 +272,33 @@
       "title": "C-open · 训练与评测回报",
       "x": "累计环境交互步数",
       "y": "平均未折扣回合累计奖励",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/C-open/return.png",
+      "pdf": "outputs/formal_figures/C-open/return.pdf",
+      "data": "outputs/formal_figures/C-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },
     {
       "id": "C-open-kl",
       "title": "C-open · Approximate KL",
       "x": "累计环境交互步数",
       "y": "新旧策略的近似KL散度",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/C-open/kl.png",
+      "pdf": "outputs/formal_figures/C-open/kl.pdf",
+      "data": "outputs/formal_figures/C-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },
     {
       "id": "C-open-clip",
       "title": "C-open · Clip fraction",
       "x": "累计环境交互步数",
       "y": "概率比超出裁剪区间的样本比例",
-      "status": "待正式训练",
-      "path": null
+      "status": "已完成：5seed mean±sample std",
+      "path": "outputs/formal_figures/C-open/clip.png",
+      "pdf": "outputs/formal_figures/C-open/clip.pdf",
+      "data": "outputs/formal_figures/C-open/data.json",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     }
   ],
   "reward": {
@@ -379,7 +409,7 @@
     "planned_evaluations": 120,
     "planned_episodes": 6000,
     "resource_override": "configs/formal/resources.json",
-    "snapshot_time": "2026-11-29T16:43:32.722370+00:00",
+    "snapshot_time": "2026-11-29T17:17:13.199971+00:00",
     "scheduler_alive": true,
     "scheduler_pid": 1081483,
     "maximum_concurrent_runs": 12
@@ -1153,7 +1183,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 606208,
+      "steps": 630784,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -1326,27 +1356,53 @@
       "gpu": 5,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 237568,
+      "stage": "evaluation",
+      "steps": 249856,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
-      "commit": "2f0638e86607f75db8376a17adbab24329b830f8"
+      "commit": "2f0638e86607f75db8376a17adbab24329b830f8",
+      "evaluation_checkpoint": 122880
     },
     {
       "id": "B-open-seed2205",
       "condition": "B-open",
       "seed": 2205,
       "gpu": 4,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
       "commit": "2f0638e86607f75db8376a17adbab24329b830f8",
-      "evaluation_checkpoint": 786432
+      "final_result": {
+        "successes": 47,
+        "success_rate": 0.94,
+        "mean_return": 0.8217708052189281,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 28,
+            "success_rate": 0.9333333333333333,
+            "mean_return": 0.8262346745184687
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 19,
+            "success_rate": 0.95,
+            "mean_return": 0.8150750012696175
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 47,
+            "success_rate": 0.94,
+            "mean_return": 0.8217708052189281
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "C-close-seed2205",
@@ -1355,27 +1411,53 @@
       "gpu": 5,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 212992,
+      "stage": "evaluation",
+      "steps": 249856,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
-      "commit": "26bd803a16a97449c03e6126a652ded08505ef14"
+      "commit": "26bd803a16a97449c03e6126a652ded08505ef14",
+      "evaluation_checkpoint": 184320
     },
     {
       "id": "C-open-seed2205",
       "condition": "C-open",
       "seed": 2205,
       "gpu": 7,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
       "commit": "26bd803a16a97449c03e6126a652ded08505ef14",
-      "evaluation_checkpoint": 393216
+      "final_result": {
+        "successes": 44,
+        "success_rate": 0.88,
+        "mean_return": 0.7835628299607165,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 28,
+            "success_rate": 0.9333333333333333,
+            "mean_return": 0.8169437684584889
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 16,
+            "success_rate": 0.8,
+            "mean_return": 0.7334914222140577
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 44,
+            "success_rate": 0.88,
+            "mean_return": 0.7835628299607165
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "A-close-seed2205",
@@ -1384,12 +1466,13 @@
       "gpu": 4,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 225280,
+      "stage": "evaluation",
+      "steps": 249856,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
-      "commit": "be31e4107588ccdcd709565617b0abe790310b54"
+      "commit": "be31e4107588ccdcd709565617b0abe790310b54",
+      "evaluation_checkpoint": 61440
     },
     {
       "id": "A-open-seed2205",
@@ -1399,7 +1482,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 446464,
+      "steps": 479232,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
