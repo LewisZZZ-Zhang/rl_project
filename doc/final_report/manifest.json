@@ -454,7 +454,7 @@
     "planned_evaluations": 120,
     "planned_episodes": 6000,
     "resource_override": "configs/formal/resources.json",
-    "snapshot_time": "2026-11-29T22:15:06.702048+00:00",
+    "snapshot_time": "2026-11-29T22:48:51.038551+00:00",
     "scheduler_alive": true,
     "scheduler_pid": 1081483,
     "maximum_concurrent_runs": 12
@@ -1628,7 +1628,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 708608,
+      "steps": 733184,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
