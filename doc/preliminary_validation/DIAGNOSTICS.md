@@ -1,6 +1,6 @@
 # 前期验证：每组奖励图与两张PPO合理性检查图
 
-九组实验各3张，共27张。绘图只读取现有日志，没有重新训练或补做评测。每组n=1，不绘制跨seed均值±标准差，也不将回合差异冒充seed间不确定性。
+当前六组实验各3张，共18张。绘图只读取现有日志，没有重新训练或补做评测。每组n=1，不绘制跨seed均值±标准差，也不将回合差异冒充seed间不确定性。
 
 ## 坐标与统计口径
 
@@ -12,7 +12,7 @@
 
 训练动作包含随机探索，评测使用确定性动作，两条曲线的采样方式不同。A组奖励包含接近把手塑形；不同c或不同奖励结构不能直接按回报高低排名。
 
-KL使用相同纵轴范围，clip fraction统一0–100%；原始优化诊断不平滑。训练回报只有分箱聚合，不另做平滑或外推。空区间保留缺失；评测只显示实际点。PV02有3个评测点，PV05有4个，其余每组只有终点1个，无法从这些数据画出完整的中途评测曲线。
+KL使用相同纵轴范围，clip fraction统一0–100%；原始优化诊断不平滑。训练回报只有分箱聚合，不另做平滑或外推。空区间保留缺失；评测只显示实际点。PV02有3个评测点，其余每组只有终点1个，无法从这些数据画出完整的中途评测曲线。
 
 ## 日志对齐与PV02恢复
 
@@ -20,9 +20,10 @@ KL使用相同纵轴范围，clip fraction统一0–100%；原始优化诊断不
 
 PV02原运行只采用截至196,608步的保留分支，再拼接恢复运行大于196,608步的记录；原分支之后未保留的1,734条回合记录被排除。恢复边界用竖线标注，两个训练段分别绘制；模拟器/RNG重建这一限制仍然存在。
 
-源日志SHA256、每图样本数量与源码指纹见[绘图清单](evidence/diagnostics/manifest.json)。生成脚本：scripts/plot_preliminary_diagnostics.py。
+源日志SHA256、每图样本数量与源码指纹见[绘图清单](evidence/diagnostics/current_manifest.json)。生成脚本：scripts/plot_preliminary_diagnostics.py。
 
-[下载全部PNG、PDF与绘图数据](../../outputs/preliminary_diagnostics.zip)
+[下载全部PNG、PDF与绘图数据](../../outputs/preliminary_diagnostics_current.zip)
+
 
 ## 图表索引
 
@@ -31,9 +32,6 @@ PV02原运行只采用截至196,608步的保留分支，再拼接恢复运行大
 | PV01 | 16 | 1 | 60 |
 | PV02 | 16 | 3 | 60 |
 | PV03 | 16 | 1 | 60 |
-| PV04 | 48 | 1 | 191 |
-| PV05 | 48 | 4 | 191 |
-| PV06 | 48 | 1 | 191 |
 | PV04A | 48 | 1 | 191 |
 | PV05A | 48 | 1 | 191 |
 | PV06A | 48 | 1 | 191 |
@@ -109,78 +107,6 @@ PV02原运行只采用截至196,608步的保留分支，再拼接恢复运行大
 [矢量PDF](../../outputs/preliminary_diagnostics/PV03/clip_fraction.pdf) · [绘图CSV](evidence/diagnostics/PV03/optimizer_diagnostics.csv)
 
 [评测回报CSV](evidence/diagnostics/PV03/evaluation_return.csv)
-
-## PV04 · 开抽屉
-
-时间惩罚c=0.0001，实际评测点1个。
-
-### 训练与评测奖励
-
-![PV04 训练与评测奖励](figures/diagnostics/PV04/reward.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV04/reward.pdf) · [绘图CSV](evidence/diagnostics/PV04/training_return.csv)
-
-### Approximate KL
-
-![PV04 Approximate KL](figures/diagnostics/PV04/approx_kl.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV04/approx_kl.pdf) · [绘图CSV](evidence/diagnostics/PV04/optimizer_diagnostics.csv)
-
-### Clip fraction
-
-![PV04 Clip fraction](figures/diagnostics/PV04/clip_fraction.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV04/clip_fraction.pdf) · [绘图CSV](evidence/diagnostics/PV04/optimizer_diagnostics.csv)
-
-[评测回报CSV](evidence/diagnostics/PV04/evaluation_return.csv)
-
-## PV05 · 开抽屉
-
-时间惩罚c=0.001，实际评测点4个。
-
-### 训练与评测奖励
-
-![PV05 训练与评测奖励](figures/diagnostics/PV05/reward.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV05/reward.pdf) · [绘图CSV](evidence/diagnostics/PV05/training_return.csv)
-
-### Approximate KL
-
-![PV05 Approximate KL](figures/diagnostics/PV05/approx_kl.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV05/approx_kl.pdf) · [绘图CSV](evidence/diagnostics/PV05/optimizer_diagnostics.csv)
-
-### Clip fraction
-
-![PV05 Clip fraction](figures/diagnostics/PV05/clip_fraction.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV05/clip_fraction.pdf) · [绘图CSV](evidence/diagnostics/PV05/optimizer_diagnostics.csv)
-
-[评测回报CSV](evidence/diagnostics/PV05/evaluation_return.csv)
-
-## PV06 · 开抽屉
-
-时间惩罚c=0.003，实际评测点1个。
-
-### 训练与评测奖励
-
-![PV06 训练与评测奖励](figures/diagnostics/PV06/reward.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV06/reward.pdf) · [绘图CSV](evidence/diagnostics/PV06/training_return.csv)
-
-### Approximate KL
-
-![PV06 Approximate KL](figures/diagnostics/PV06/approx_kl.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV06/approx_kl.pdf) · [绘图CSV](evidence/diagnostics/PV06/optimizer_diagnostics.csv)
-
-### Clip fraction
-
-![PV06 Clip fraction](figures/diagnostics/PV06/clip_fraction.png)
-
-[矢量PDF](../../outputs/preliminary_diagnostics/PV06/clip_fraction.pdf) · [绘图CSV](evidence/diagnostics/PV06/optimizer_diagnostics.csv)
-
-[评测回报CSV](evidence/diagnostics/PV06/evaluation_return.csv)
 
 ## PV04A · 开抽屉
 

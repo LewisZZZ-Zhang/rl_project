@@ -2,7 +2,7 @@
   "title": "前期验证",
   "subtitle": "冻结ResNet＋两个MLP，纯PPO、无BC；每配置n=1，只用训练初态0–29的30回合成绩选型。30–49保留至正式测试。",
   "plan": "doc/preliminary_validation/PLAN.md",
-  "status": "9/9前期训练全部完成；关抽屉PV02与开抽屉PV05A均30/30；420回合与全部权重核验通过",
+  "status": "当前采用6组：关抽屉PV01/PV02/PV03，开抽屉PV04A/PV05A/PV06A；均已完成",
   "initialization": "纯PPO，Actor/Critic及投影随机初始化；无BC",
   "reward_formula": "r_t = alpha × (p_(t+1) − p_t) − c",
   "reward_status": "前期选型：关任务进度差−0.001；开任务在同一基础上加beta=0.25的把手势函数塑形。",
@@ -57,9 +57,9 @@
       "status": "已验证可用预算：关249,856 / 开786,432",
       "question": "模型需要多少交互才能达到足够好的表现？",
       "criteria": [
-        "仅PV02/PV05基准观察约10万 / 20万 / 40万 / 80万步，最多4次",
-        "每任务先确定共同预算，其余奖励候选只做1次终点评测",
-        "同预算比较；首轮最多12次Eval，后续只针对具体问题追加"
+        "PV02按实际三个检查点展示学习过程",
+        "其余五组只展示真实终点评测",
+        "同任务共同预算，前期不使用初态30–49"
       ]
     }
   ],
@@ -166,106 +166,6 @@
       "report": "doc/preliminary_validation/RESULTS.md"
     },
     {
-      "id": "PV04",
-      "task": "开抽屉",
-      "task_id": "open",
-      "alpha": 1,
-      "time_cost": 0.0001,
-      "clip_range": 0.2,
-      "initialization": "random_policy_no_bc",
-      "status": "已完成；终点0/30",
-      "launch_allowed": true,
-      "result": {
-        "steps": 786432,
-        "successes": 0,
-        "episodes": 30,
-        "success_rate": 0.0,
-        "intermediate": false
-      },
-      "planned_runs": 1,
-      "completed_runs": 1,
-      "role": "单因素对照：只改变c",
-      "evaluation_plan": "共同预算终点1次，30回合",
-      "runtime": {
-        "host": "nyush145",
-        "physical_gpu": 7,
-        "pid": 3675466,
-        "source_commit": "e92d98a",
-        "steps": 786432,
-        "output": "outputs/pv04_seed1201_v1",
-        "snapshot": "2026-11-28约21:00定时检查",
-        "active": false
-      },
-      "report": "doc/preliminary_validation/RESULTS.md"
-    },
-    {
-      "id": "PV05",
-      "task": "开抽屉",
-      "task_id": "open",
-      "alpha": 1,
-      "time_cost": 0.001,
-      "clip_range": 0.2,
-      "initialization": "random_policy_no_bc",
-      "status": "已完成；终点0/30",
-      "launch_allowed": true,
-      "result": {
-        "steps": 786432,
-        "successes": 0,
-        "episodes": 30,
-        "success_rate": 0.0,
-        "intermediate": false
-      },
-      "planned_runs": 1,
-      "completed_runs": 1,
-      "role": "基准：确定训练预算",
-      "evaluation_plan": "最多4次，每次30回合",
-      "runtime": {
-        "host": "nyush145",
-        "physical_gpu": 7,
-        "pid": 3214360,
-        "source_commit": "4b3b061",
-        "steps": 786432,
-        "output": "outputs/pv05_seed1201_v1",
-        "snapshot": "2026-11-28约19:50完成核验",
-        "active": false
-      },
-      "report": "doc/preliminary_validation/RESULTS.md"
-    },
-    {
-      "id": "PV06",
-      "task": "开抽屉",
-      "task_id": "open",
-      "alpha": 1,
-      "time_cost": 0.003,
-      "clip_range": 0.2,
-      "initialization": "random_policy_no_bc",
-      "status": "已完成；终点0/30",
-      "launch_allowed": true,
-      "result": {
-        "steps": 786432,
-        "successes": 0,
-        "episodes": 30,
-        "success_rate": 0.0,
-        "intermediate": false
-      },
-      "planned_runs": 1,
-      "completed_runs": 1,
-      "role": "单因素对照：只改变c",
-      "evaluation_plan": "共同预算终点1次，30回合",
-      "runtime": {
-        "host": "nyush145",
-        "physical_gpu": 7,
-        "pid": 4067656,
-        "source_commit": "66d7682",
-        "output": "outputs/pv06_seed1201_v2",
-        "previous_output": "outputs/pv06_seed1201_v1",
-        "snapshot": "2026-11-28约23:24完成核验",
-        "active": false,
-        "steps": 786432
-      },
-      "report": "doc/preliminary_validation/RESULTS.md"
-    },
-    {
       "id": "PV04A",
       "task": "开抽屉",
       "task_id": "open",
@@ -284,7 +184,7 @@
       },
       "planned_runs": 1,
       "completed_runs": 1,
-      "role": "对照PV04：仅加接近把手塑形，beta=0.25",
+      "role": "开抽屉：接近把手塑形，比较时间惩罚c",
       "evaluation_plan": "786,432步终点1次，30回合",
       "reward_variant": "handle_potential",
       "reach_beta": 0.25,
@@ -322,7 +222,7 @@
       },
       "planned_runs": 1,
       "completed_runs": 1,
-      "role": "对照PV05：仅加接近把手塑形，beta=0.25",
+      "role": "开抽屉：接近把手塑形，比较时间惩罚c",
       "evaluation_plan": "786,432步终点1次，30回合",
       "reward_variant": "handle_potential",
       "reach_beta": 0.25,
@@ -360,7 +260,7 @@
       },
       "planned_runs": 1,
       "completed_runs": 1,
-      "role": "对照PV06：仅加接近把手塑形，beta=0.25",
+      "role": "开抽屉：接近把手塑形，比较时间惩罚c",
       "evaluation_plan": "786,432步终点1次，30回合",
       "reward_variant": "handle_potential",
       "reach_beta": 0.25,
@@ -381,38 +281,21 @@
     }
   ],
   "notes": [
-    "首轮6次训练：2个基准各最多4次Eval，其他4组各1次，共最多12次Eval / 360回合。",
-    "前期clip_range固定0.2，不调整、不比较；正式A=0.1、B=0.2，其余设置匹配，分别重新训练。",
-    "六个奖励候选全部执行为6次n=1训练；batch不增加完整训练。",
-    "前期不做多seed复核或可复现性实验；主要结果为LIBERO官方成功率。",
-    "前期每模型评测30回合，正式50回合；n=1指训练次数，不是评测回合数。",
-    "初态文件已核对：关/开各50个不同完整状态；正式按OpenPI依次取0–49，环境seed=7只设一次。",
-    "仅基准展示成功率随交互步数与耗时的曲线，其他配置展示终点；不要求正式12张图或跨seed误差带。",
-    "正式报告仍为4条件×5次训练、12张图，与前期结果分开。",
-    "训练初态已固定0–29；30–49不参与梯度训练。前期只看/30，正式50回合才拆分/30与/20成功率。",
-    "测试冻结参数和归一化统计，奖励只记录；前期不运行或查看30–49，只依据0–29选型。",
-    "2026-11-29用户授权新增PV04A/PV05A/PV06A，位于原六组下方；每组重新随机初始化，唯一新增因素为接近把手奖励。原首轮预计11次Eval，新三组各1次，共14次/420回合。"
+    "当前展示6组，每组n=1；关任务使用进度差奖励，开任务统一加入接近把手塑形。",
+    "每组各展示奖励、Approximate KL和Clip fraction，共18张；只有PV02有3个真实评测点，其余各1个终点。",
+    "当前六组共8次评测、240回合；初态仅0–29。正式50回合与多seed实验未启动。",
+    "前期clip_range固定0.2；正式A=0.1、B=0.2需要重新独立训练，其他设置同任务匹配。",
+    "奖励系数不同不能直接用总回报排名；成功率仍按LIBERO官方判据。",
+    "关249,856步、开786,432步，minibatch512；无BC、无VFE、无87维输入。"
   ],
   "documents": [
     {
-      "title": "九组实验：奖励＋KL＋Clip fraction（27张图）",
+      "title": "六组实验：奖励＋KL＋Clip fraction（18张图）",
       "path": "doc/preliminary_validation/DIAGNOSTICS.md"
     },
     {
       "title": "结果报告、曲线与视频",
       "path": "doc/preliminary_validation/RESULTS.md"
-    },
-    {
-      "title": "完成审计与配置选择",
-      "path": "doc/preliminary_validation/COMPLETION.md"
-    },
-    {
-      "title": "新增A组：接近把手奖励公式与对照计划",
-      "path": "doc/preliminary_validation/HANDLE_REWARD.md"
-    },
-    {
-      "title": "前期验证进度与结果",
-      "path": "doc/preliminary_validation/PROGRESS.md"
     },
     {
       "title": "下载10分钟 / 训练30分钟等待规则",
@@ -433,10 +316,6 @@
     {
       "title": "奖励公式与边界",
       "path": "doc/final_report/REWARD.md"
-    },
-    {
-      "title": "模型实现与工程核验",
-      "path": "doc/preliminary_validation/BUILD.md"
     }
   ],
   "training_runs_per_candidate": 1,
@@ -502,25 +381,20 @@
     "scope": "development on training initial-state pool only; not full OpenPI50"
   },
   "budget_search": {
-    "status": "完成；两个任务在所选预算均30/30，不宣称最小充分预算",
+    "status": "关249,856 / 开786,432；均为已验证可用预算",
     "step_unit": "累计环境交互次数，所有训练环境相加，不包含评测",
     "checkpoint_steps": [
       98304,
       196608,
-      393216,
-      786432
+      249856
     ],
     "notes": [
-      "只对PV02/PV05（c=0.001）基准观察最多4个checkpoint，不对每组展开预算评测。",
-      "先用基准确定并登记每任务共同预算，再运行另外两种c，只在终点评测一次。",
-      "同预算复用基准已有成绩；对照从随机策略独立训练，不从基准权重续训。",
-      "首轮6次训练，最多12次Eval、360回合；异常或学习不足时才针对性追加并登记。",
-      "只有基准画学习曲线；其他候选列终点表，每次只评测0–29共30回合。",
-      "PV02第三次确认由393,216前移到最新完整249,856步，选择发生在评测前；与196,608均30/30，停止基准训练。实际关基准3次Eval，开基准4次；四个变体各1次，合计11次。开预算为上限，不能称为收敛。"
+      "PV02保留三个实际评测点；第三点为已披露的自适应确认点。",
+      "其余当前配置只有终点评测，不补造中途评测。",
+      "开任务已验证786,432步可用，不宣称该预算最小或每个seed必然成功。"
     ],
     "baseline_ids": [
-      "PV02",
-      "PV05"
+      "PV02"
     ],
     "selected_steps": {
       "close": 249856,
@@ -732,33 +606,26 @@
     }
   },
   "evaluation_schedule": {
-    "baseline_ids": [
+    "current_ids": [
+      "PV01",
       "PV02",
-      "PV05"
+      "PV03",
+      "PV04A",
+      "PV05A",
+      "PV06A"
     ],
-    "baseline_max_evaluations_each": 4,
-    "other_evaluations_each": 1,
-    "max_initial_evaluations": 12,
-    "max_initial_episodes": 360,
-    "baseline_budget_selection_precedes_variants": true
+    "baseline_ids": [
+      "PV02"
+    ],
+    "completed_evaluations": 8,
+    "completed_episodes": 240,
+    "other_evaluations_each": 1
   },
   "report": "doc/preliminary_validation/RESULTS.md",
   "figures": [
     {
-      "title": "已完成配置的终点成功率",
-      "path": "doc/preliminary_validation/figures/endpoints.png"
-    },
-    {
-      "title": "开抽屉接近奖励配对对照",
-      "path": "doc/preliminary_validation/figures/handle_ablation.png"
-    },
-    {
-      "title": "两个基准的实际评测曲线",
-      "path": "doc/preliminary_validation/figures/baseline_curves.png"
-    },
-    {
-      "title": "基准经过时间（含中断与评测）",
-      "path": "doc/preliminary_validation/figures/baseline_walltime.png"
+      "title": "当前六组的终点成功率",
+      "path": "doc/preliminary_validation/figures/current_endpoints.png"
     }
   ],
   "video_examples": [
@@ -779,18 +646,6 @@
       "path": "outputs/preliminary_validation/demos/PV01_step249856_state08.mp4"
     },
     {
-      "title": "原开抽屉PV04，初态0",
-      "path": "outputs/preliminary_validation/demos/PV04_step786432_state00.mp4"
-    },
-    {
-      "title": "原开抽屉PV05，初态0",
-      "path": "outputs/preliminary_validation/demos/PV05_step786432_state00.mp4"
-    },
-    {
-      "title": "原开抽屉PV06，初态0",
-      "path": "outputs/preliminary_validation/demos/PV06_step786432_state00.mp4"
-    },
-    {
       "title": "PV04A加接近奖励后成功，初态0",
       "path": "outputs/preliminary_validation/demos/PV04A_step786432_state00.mp4"
     },
@@ -799,14 +654,14 @@
       "path": "outputs/preliminary_validation/demos/PV06A_step786432_state00.mp4"
     },
     {
-      "title": "PV05A成功，初态0；对应PV05原版失败",
+      "title": "PV05A成功，初态0",
       "path": "outputs/preliminary_validation/demos/PV05A_step786432_state00.mp4"
     }
   ],
   "completed": true,
   "training_diagnostics": {
     "protocol": "doc/preliminary_validation/DIAGNOSTICS.md",
-    "figure_count": 27,
+    "figure_count": 18,
     "experiments": [
       {
         "id": "PV01",
@@ -883,84 +738,6 @@
             "png": "doc/preliminary_validation/figures/diagnostics/PV03/clip_fraction.png",
             "pdf": "outputs/preliminary_diagnostics/PV03/clip_fraction.pdf",
             "csv": "doc/preliminary_validation/evidence/diagnostics/PV03/optimizer_diagnostics.csv"
-          }
-        ]
-      },
-      {
-        "id": "PV04",
-        "task": "开抽屉",
-        "time_cost": 0.0001,
-        "evaluation_points": 1,
-        "figures": [
-          {
-            "title": "训练与评测奖励",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV04/reward.png",
-            "pdf": "outputs/preliminary_diagnostics/PV04/reward.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/training_return.csv"
-          },
-          {
-            "title": "Approximate KL",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV04/approx_kl.png",
-            "pdf": "outputs/preliminary_diagnostics/PV04/approx_kl.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/optimizer_diagnostics.csv"
-          },
-          {
-            "title": "Clip fraction",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV04/clip_fraction.png",
-            "pdf": "outputs/preliminary_diagnostics/PV04/clip_fraction.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/optimizer_diagnostics.csv"
-          }
-        ]
-      },
-      {
-        "id": "PV05",
-        "task": "开抽屉",
-        "time_cost": 0.001,
-        "evaluation_points": 4,
-        "figures": [
-          {
-            "title": "训练与评测奖励",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV05/reward.png",
-            "pdf": "outputs/preliminary_diagnostics/PV05/reward.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/training_return.csv"
-          },
-          {
-            "title": "Approximate KL",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV05/approx_kl.png",
-            "pdf": "outputs/preliminary_diagnostics/PV05/approx_kl.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/optimizer_diagnostics.csv"
-          },
-          {
-            "title": "Clip fraction",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV05/clip_fraction.png",
-            "pdf": "outputs/preliminary_diagnostics/PV05/clip_fraction.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/optimizer_diagnostics.csv"
-          }
-        ]
-      },
-      {
-        "id": "PV06",
-        "task": "开抽屉",
-        "time_cost": 0.003,
-        "evaluation_points": 1,
-        "figures": [
-          {
-            "title": "训练与评测奖励",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV06/reward.png",
-            "pdf": "outputs/preliminary_diagnostics/PV06/reward.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/training_return.csv"
-          },
-          {
-            "title": "Approximate KL",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV06/approx_kl.png",
-            "pdf": "outputs/preliminary_diagnostics/PV06/approx_kl.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/optimizer_diagnostics.csv"
-          },
-          {
-            "title": "Clip fraction",
-            "png": "doc/preliminary_validation/figures/diagnostics/PV06/clip_fraction.png",
-            "pdf": "outputs/preliminary_diagnostics/PV06/clip_fraction.pdf",
-            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/optimizer_diagnostics.csv"
           }
         ]
       },
@@ -1043,6 +820,14 @@
         ]
       }
     ],
-    "download": "outputs/preliminary_diagnostics.zip"
-  }
+    "download": "outputs/preliminary_diagnostics_current.zip"
+  },
+  "display_ids": [
+    "PV01",
+    "PV02",
+    "PV03",
+    "PV04A",
+    "PV05A",
+    "PV06A"
+  ]
 }

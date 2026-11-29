@@ -1,4 +1,4 @@
-"""Plot nine preliminary runs without inventing evaluation or optimizer samples."""
+"""Plot selected preliminary runs without inventing evaluation or optimizer samples."""
 import argparse
 import csv
 import hashlib
@@ -95,15 +95,17 @@ def main():
     assert 'for epoch in range(self.n_epochs):\n            approx_kl_divs = []' in train_source
     assert '"train/clip_fraction", np.mean(clip_fractions)' in train_source
     summary=json.loads((root/'outputs/preliminary_validation/summary.json').read_text());endpoints={r['id']:r['steps'] for r in summary['rows']}
+    selected=json.loads((root/'doc/preliminary_validation/manifest.json').read_text()).get('display_ids',[r['id'] for r in summary['rows']])
     runs=[]
     for row in summary['rows']:
+        if row['id'] not in selected:continue
         name=row['id'];final=Path(row['raw_output']);names=[final.name]
         final_config=json.loads((final/'manifest.json').read_text())['config']
         if final_config.get('resume_from'):
             assert name=='PV02'
             names.insert(0,Path(final_config['resume_from']).parent.name)
         runs.append(collect(root,name,names,endpoints[name]))
-    assert len(runs)==9
+    assert len(runs)==len(selected)
     kl_max=max(d['approx_kl'] for run in runs for d in run['diagnostics'])*1.08
     out=root/'outputs/preliminary_diagnostics';out.mkdir(parents=True,exist_ok=True);entries=[]
     for run in runs:
@@ -129,9 +131,9 @@ def main():
             metric='Mean minibatch KL in final executed epoch.' if key=='approx_kl' else 'Mean over all minibatches/epochs; not the fraction of zero gradients.'
             save(fig,folder,stem,f'n=1; clip=0.2; no smoothing or uncertainty band. {metric}\nDiagnostics aligned to update steps; last update was not flushed to the saved CSV.')
         entries.append(dict(id=run['id'],task=run['task'],time_cost=run['time_cost'],reach_beta=run['reach_beta'],endpoint=run['endpoint'],training_bins=len(run['training']),training_episodes=sum(p['episodes'] for p in run['training']),evaluation_points=len(run['evaluation']),diagnostic_points=len(run['diagnostics']),last_diagnostic_step=run['diagnostics'][-1]['steps'],excluded_episode_records=run['excluded_episode_records'],sources=run['sources']))
-    manifest=dict(experiments=entries,figure_count=27,formats=['png','pdf'],training_bin_steps=BIN,clip_range=.2,n_training_seeds=1,evaluation_initial_states=list(range(30)),sb3_source_sha256={'learn':hashlib.sha256(learn_source.encode()).hexdigest(),'train':hashlib.sha256(train_source.encode()).hexdigest()},diagnostic_alignment='train/n_updates / n_epochs * rollout_size == logged timestep - rollout_size',kl_statistic='mean minibatch estimate in last executed epoch, measured before each minibatch update',clip_statistic='mean abs(ratio-1)>0.2 fraction over all minibatches and epochs',missing_final_update='Not flushed by SB3; never reconstructed',pv02='original data <=196608 plus recovery data >196608; discarded original tail excluded')
+    manifest=dict(experiments=entries,figure_count=3*len(runs),formats=['png','pdf'],training_bin_steps=BIN,clip_range=.2,n_training_seeds=1,evaluation_initial_states=list(range(30)),sb3_source_sha256={'learn':hashlib.sha256(learn_source.encode()).hexdigest(),'train':hashlib.sha256(train_source.encode()).hexdigest()},diagnostic_alignment='train/n_updates / n_epochs * rollout_size == logged timestep - rollout_size',kl_statistic='mean minibatch estimate in last executed epoch, measured before each minibatch update',clip_statistic='mean abs(ratio-1)>0.2 fraction over all minibatches and epochs',missing_final_update='Not flushed by SB3; never reconstructed',pv02='original data <=196608 plus recovery data >196608; discarded original tail excluded')
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    assert len(list(out.glob('*/*.png')))==27 and len(list(out.glob('*/*.pdf')))==27
-    print(json.dumps(dict(figures=27,experiments=len(runs),output=str(out),maximum_recorded_kl=kl_max/1.08)))
+    assert all(len(list((out/run['id']).glob('*.png')))==3 and len(list((out/run['id']).glob('*.pdf')))==3 for run in runs)
+    print(json.dumps(dict(figures=3*len(runs),experiments=len(runs),output=str(out),maximum_recorded_kl=kl_max/1.08)))
 
 if __name__=='__main__':main()
