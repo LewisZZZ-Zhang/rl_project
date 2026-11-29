@@ -46,10 +46,18 @@ def verify_result(item):
 
 def main():
     """Start at most two runs per GPU; preserve failures and stop further launches."""
-    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);args=parser.parse_args()
     assert args.parallel_per_gpu in [1,2]
     runtime=ROOT/'.runtime/formal_v1';runtime.mkdir(parents=True,exist_ok=True)
     lock=(runtime/'scheduler.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if args.wait_for_check_pid:
+        process=Path(f'/proc/{args.wait_for_check_pid}/cmdline')
+        if process.exists():
+            assert b'scripts/check_formal.py' in process.read_bytes(),'Wrong engineering-check PID'
+        publish(runtime/'waiting_for_check.json',dict(scheduler_pid=os.getpid(),check_pid=args.wait_for_check_pid,started=time.time()))
+        while process.exists() and b'scripts/check_formal.py' in process.read_bytes():
+            time.sleep(30)
+        # A failed check never writes formal_check.json, so the assertion below stops launch.
     queue=read(ROOT/'configs/formal/queue.json');protocol=read(ROOT/'configs/formal/protocol.json')
     digest=hashlib.sha256((ROOT/'configs/formal/protocol.json').read_bytes()).hexdigest()
     assert queue['protocol_sha256']==digest
