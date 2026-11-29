@@ -356,6 +356,8 @@
       2205
     ],
     "gpus": [
+      4,
+      5,
       6,
       7
     ],
@@ -379,7 +381,8 @@
     "resource_override": "configs/formal/resources.json",
     "snapshot_time": "2026-11-29T09:21:14.118964+00:00",
     "scheduler_alive": true,
-    "scheduler_pid": 92254
+    "scheduler_pid": 92254,
+    "maximum_concurrent_runs": 12
   },
   "run_records": [
     {

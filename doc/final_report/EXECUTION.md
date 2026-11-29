@@ -1,6 +1,6 @@
 # 正式实验执行：formal_v1
 
-用户已授权按照最终报告计划在nyush145物理GPU6和GPU7开始实验。本轮共30个独立训练：任务close/open × clip A0.1/B0.2/C0.3 × seed2201–2205。模型、奖励、预算来自PV01/PV04A；全部随机初始化策略，不使用前期权重或BC。冻结ResNet的ImageNet预训练保留。
+用户已授权按照最终报告计划在nyush145物理GPU4、5、6、7执行实验。本轮共30个独立训练：任务close/open × clip A0.1/B0.2/C0.3 × seed2201–2205。模型、奖励、预算来自PV01/PV04A；全部随机初始化策略，不使用前期权重或BC。冻结ResNet的ImageNet预训练保留。
 
 ## 冻结的机器可读协议
 
@@ -19,16 +19,16 @@
 
 ## 设备与排程
 
-正常Conda：`/home/tz2668/miniconda3/envs/rl-report`。以`scripts/on_145.sh`激活并设置CUDA UUID/EGL索引。每卡最多3个独立作业，最多6路、48个训练环境；每作业8环境、rollout4096、minibatch512、10epochs保持不变。只使用用户授权GPU6/7，不停止其他人的作业。
+正常Conda：`/home/tz2668/miniconda3/envs/rl-report`。以`scripts/on_145.sh`激活并设置CUDA UUID/EGL索引。每卡最多3个独立作业，最多12路、96个训练环境；每作业8环境、rollout4096、minibatch512、10epochs保持不变。只使用用户授权GPU4/5/6/7，不停止其他人的作业。
 
-启动新作业需要至少12GiB空闲显存和15GiB磁盘余量。实际资源不足时等待，不通过修改算法batch来改变实验。调度器仅处理进程生命周期和排队；模型端正常训练等待真实sleep1800，传输sleep600，规则见[执行与等待](../EXECUTION.md)。进程失败会保留failure和原始输出，暂停新作业启动，不静默重跑seed。
+启动新作业需要至少12GiB空闲显存、32GiB系统可用内存和15GiB磁盘余量。实际资源不足时等待，不通过修改算法batch来改变实验。调度器仅处理进程生命周期和排队；模型端正常训练等待真实sleep1800，传输sleep600，规则见[执行与等待](../EXECUTION.md)。进程失败会保留failure和原始输出，暂停新作业启动，不静默重跑seed。
 
 ## 工程检查与启动命令
 
 ```bash
 RL_PHYSICAL_GPU=6 bash scripts/on_145.sh python -m unittest discover -s tests -v
 RL_PHYSICAL_GPU=6 bash scripts/on_145.sh python scripts/check_formal.py
-nohup /home/tz2668/miniconda3/envs/rl-report/bin/python -u scripts/launch_formal.py --parallel-per-gpu 3 > .runtime/formal_scheduler.log 2>&1 < /dev/null &
+nohup /home/tz2668/miniconda3/envs/rl-report/bin/python -u scripts/launch_formal.py --parallel-per-gpu 3 --gpus 4 5 6 7 > .runtime/formal_scheduler.log 2>&1 < /dev/null &
 ```
 
 工程检查包含三个clip的实际PPO更新、优化日志、保存加载及配对初始化hash；50初态入口使用已有资源短试权重、每回合仅2步分别遍历两任务，验证ID覆盖、奖励分解、视频和冻结统计。这是工程fixture，不是研究评测，不进入正式统计或Hub成功率。
@@ -54,3 +54,9 @@ RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python -u scripts/train.py \
 ## 已完成启动核验
 
 7项单元检查通过；两任务各50初态的短时工程fixture通过，结果见evidence/engineering_check.json（不作为研究成绩）。正式队列已启动并调整3+3；首批为seed2201的A/B/C六条件，全部已有完整rollout。原4项训练PID与启动时刻保持不变，新增C两项的初始策略hash与A/B一致。所有运行参数及其协议hash保持冻结；真实进度见evidence/latest_status.json。
+
+## 用户追加GPU4/5
+
+2026-11-29用户追加授权物理GPU4、5。四卡均为RTX6000 Ada48GB；保持每卡最多3项，最多12项独立实验。仅替换监督器并接管原有六个训练PID，原作业不中断；优先把新排队实验放到GPU4/5。系统内存余量不足32GiB时暂停新增启动，不杀其他作业、不改算法参数。资源变更仍单独登记，不改冻结协议hash。
+
+新监督器接管命令：`python scripts/launch_formal.py --parallel-per-gpu 3 --gpus 4 5 6 7 --resume-supervisor`。与此前接管相同，先核对并只停止旧监督进程，保留训练PID与启动时刻。

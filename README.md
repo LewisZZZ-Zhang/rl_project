@@ -18,4 +18,4 @@
 - [代码与文件结构](doc/FILE_STRUCTURE.md)：src、scripts、configs、third_party/LIBERO分开管理。
 - [执行与等待规则](doc/EXECUTION.md)：下载/传输sleep 600，训练/评测sleep 1800，用户提问可响应。
 
-Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户授权的GPU7及后续GPU6前期验证已完成；[完成审计](doc/preliminary_validation/COMPLETION.md)。正式30次训练队列已启动，145 GPU6/7各3项并行；逐seed进度见Hub最终报告页。
+Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户授权的GPU7及后续GPU6前期验证已完成；[完成审计](doc/preliminary_validation/COMPLETION.md)。正式30次训练队列已启动，145 GPU4/5/6/7每卡最多3项并行；逐seed进度见Hub最终报告页。

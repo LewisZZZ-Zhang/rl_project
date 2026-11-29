@@ -16,7 +16,7 @@ def main():
     report['execution']['scheduler_alive']=snapshot['scheduler_alive'];report['execution']['scheduler_pid']=snapshot['scheduler_pid']
     completed=sum(r['status']=='complete' for r in snapshot['runs']);active=sum(r['alive'] for r in snapshot['runs'])
     report['status']=f'{completed}/30完成；{active}次正在运行；队列{snapshot["status"]}'
-    report['subtitle']='关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；145 GPU6/7执行中。'
+    report['subtitle']='关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；145 GPU4/5/6/7执行中。'
     for condition in report['experiments']:
         rows=[r for r in snapshot['runs'] if r['condition']==condition['id']]
         condition['completed_runs']=sum(r['status']=='complete' for r in rows)
@@ -28,7 +28,7 @@ def main():
             rates=[r['final_result']['success_rate'] for r in done]
             returns=[r['final_result']['mean_return'] for r in done]
             condition['result']=dict(n=5,mean_success_rate=statistics.mean(rates),sample_std_success_rate=statistics.stdev(rates),mean_return=statistics.mean(returns),sample_std_return=statistics.stdev(returns))
-    report['pending']=['按冻结队列执行30次独立训练，使用正常Conda与GPU6/7','每次训练完成后评测4份固定checkpoint，各50回合；保存全部视频/trace','逐seed审计后汇总18张正式图；正常训练期间模型端sleep1800']
+    report['pending']=['按冻结队列执行30次独立训练，使用正常Conda与GPU4/5/6/7','每次训练完成后评测4份固定checkpoint，各50回合；保存全部视频/trace','逐seed审计后汇总18张正式图；正常训练期间模型端sleep1800']
     result_doc='doc/final_report/RESULTS.md'
     if not any(d['path']==result_doc for d in report['documents']):
         report['documents'].insert(0,dict(title='正式结果矩阵与逐seed证据（进行中）',path=result_doc))
