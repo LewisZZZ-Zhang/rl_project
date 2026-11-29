@@ -1,0 +1,5 @@
+steps,mean_return,episodes,successes,source
+98304,-0.4000000000000003,30,0,outputs/pv05_seed1201_v1/step98304/evaluation/summary.json
+196608,-0.4000000000000003,30,0,outputs/pv05_seed1201_v1/step196608/evaluation/summary.json
+393216,-0.4000000000000003,30,0,outputs/pv05_seed1201_v1/step393216/evaluation/summary.json
+786432,-0.4000000000000003,30,0,outputs/pv05_seed1201_v1/step786432/evaluation/summary.json

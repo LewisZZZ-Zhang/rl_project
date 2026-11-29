@@ -395,6 +395,10 @@
   ],
   "documents": [
     {
+      "title": "九组实验：奖励＋KL＋Clip fraction（27张图）",
+      "path": "doc/preliminary_validation/DIAGNOSTICS.md"
+    },
+    {
       "title": "结果报告、曲线与视频",
       "path": "doc/preliminary_validation/RESULTS.md"
     },
@@ -799,5 +803,246 @@
       "path": "outputs/preliminary_validation/demos/PV05A_step786432_state00.mp4"
     }
   ],
-  "completed": true
+  "completed": true,
+  "training_diagnostics": {
+    "protocol": "doc/preliminary_validation/DIAGNOSTICS.md",
+    "figure_count": 27,
+    "experiments": [
+      {
+        "id": "PV01",
+        "task": "关抽屉",
+        "time_cost": 0.0001,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV01/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV01/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV01/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV01/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV01/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV01/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV01/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV01/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV01/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV02",
+        "task": "关抽屉",
+        "time_cost": 0.001,
+        "evaluation_points": 3,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV02/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV02/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV02/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV02/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV02/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV02/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV02/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV02/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV02/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV03",
+        "task": "关抽屉",
+        "time_cost": 0.003,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV03/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV03/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV03/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV03/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV03/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV03/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV03/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV03/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV03/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV04",
+        "task": "开抽屉",
+        "time_cost": 0.0001,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV05",
+        "task": "开抽屉",
+        "time_cost": 0.001,
+        "evaluation_points": 4,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV06",
+        "task": "开抽屉",
+        "time_cost": 0.003,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV04A",
+        "task": "开抽屉",
+        "time_cost": 0.0001,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04A/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04A/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04A/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04A/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04A/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04A/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV04A/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV04A/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV04A/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV05A",
+        "task": "开抽屉",
+        "time_cost": 0.001,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05A/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05A/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05A/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05A/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05A/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05A/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV05A/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV05A/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV05A/optimizer_diagnostics.csv"
+          }
+        ]
+      },
+      {
+        "id": "PV06A",
+        "task": "开抽屉",
+        "time_cost": 0.003,
+        "evaluation_points": 1,
+        "figures": [
+          {
+            "title": "训练与评测奖励",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06A/reward.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06A/reward.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06A/training_return.csv"
+          },
+          {
+            "title": "Approximate KL",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06A/approx_kl.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06A/approx_kl.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06A/optimizer_diagnostics.csv"
+          },
+          {
+            "title": "Clip fraction",
+            "png": "doc/preliminary_validation/figures/diagnostics/PV06A/clip_fraction.png",
+            "pdf": "outputs/preliminary_diagnostics/PV06A/clip_fraction.pdf",
+            "csv": "doc/preliminary_validation/evidence/diagnostics/PV06A/optimizer_diagnostics.csv"
+          }
+        ]
+      }
+    ],
+    "download": "outputs/preliminary_diagnostics.zip"
+  }
 }
