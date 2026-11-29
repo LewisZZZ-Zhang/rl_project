@@ -44,10 +44,32 @@ def verify_result(item):
     return dict(final_successes=read(folder/f"step{config['total_timesteps']}/evaluation/summary.json")['successes'],elapsed_seconds=done['elapsed_seconds'])
 
 
+class AdoptedProcess:
+    """Observe an existing training process without stopping or restarting it."""
+    def __init__(self, item):
+        """Pin the existing PID to its exact configuration/output and start time."""
+        self.pid=item['pid'];self.item=item
+        proc=Path(f'/proc/{self.pid}')
+        if (proc/'cmdline').exists() and (proc/'cmdline').read_bytes():
+            args=(proc/'cmdline').read_bytes().split(b'\0')
+            assert item['config'].encode() in args and item['output'].encode() in args,'PID identity mismatch'
+            self.start=(proc/'stat').read_text().rsplit(')',1)[1].split()[19]
+        else:self.start=None
+
+    def poll(self):
+        """Return live status or defer successful completion to the artifact audit."""
+        proc=Path(f'/proc/{self.pid}')
+        try:
+            fields=(proc/'stat').read_text().rsplit(')',1)[1].split()
+            if self.start and fields[19]==self.start and fields[0]!='Z':return None
+        except (FileNotFoundError,ProcessLookupError):pass
+        return 0 if (ROOT/self.item['output']/'complete.json').exists() else 1
+
+
 def main():
-    """Start at most two runs per GPU; preserve failures and stop further launches."""
-    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);args=parser.parse_args()
-    assert args.parallel_per_gpu in [1,2]
+    """Start up to the authorized concurrency per GPU; preserve failures and stop further launches."""
+    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);parser.add_argument('--resume-supervisor',action='store_true');args=parser.parse_args()
+    assert args.parallel_per_gpu in [1,2,3]
     runtime=ROOT/'.runtime/formal_v1';runtime.mkdir(parents=True,exist_ok=True)
     lock=(runtime/'scheduler.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if args.wait_for_check_pid:
@@ -64,12 +86,27 @@ def main():
     assert read(ROOT/'.runtime/formal_check.json')['passed']
     assert read(ROOT/'.runtime/formal_check.json')['protocol_sha256']==digest
     statefile=runtime/'queue_state.json'
-    if statefile.exists():raise FileExistsError('Existing queue state; inspect before explicitly recovering')
-    for item in queue['runs']:
-        assert not (ROOT/item['output']).exists(),item['output']
-        assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
-    state=dict(pid=os.getpid(),started=time.time(),protocol_sha256=digest,status='running',runs=[dict(**item,status='queued') for item in queue['runs']])
     active={};failed=False
+    if args.resume_supervisor:
+        state=read(statefile)
+        assert state['protocol_sha256']==digest
+        assert [{k:item[k] for k in ['id','config','output','config_sha256']} for item in state['runs']]==queue['runs']
+        state.setdefault('supervisor_history',[]).append(dict(pid=state['pid'],replaced=time.time()))
+        state['pid']=os.getpid()
+        for item in state['runs']:
+            assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
+            if item['status']=='running':
+                process=AdoptedProcess(item);stream=(ROOT/item['log']).open('a')
+                active[process.pid]=(process,item,stream)
+            elif item['status']=='queued':assert not (ROOT/item['output']).exists()
+            elif item['status']=='failed':failed=True
+    else:
+        if statefile.exists():raise FileExistsError('Existing queue state; inspect before explicitly recovering')
+        for item in queue['runs']:
+            assert not (ROOT/item['output']).exists(),item['output']
+            assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
+        state=dict(pid=os.getpid(),started=time.time(),protocol_sha256=digest,status='running',runs=[dict(**item,status='queued') for item in queue['runs']])
+    state['parallel_per_gpu']=args.parallel_per_gpu
     publish(statefile,state)
     while True:
         for pid,(process,item,stream) in list(active.items()):

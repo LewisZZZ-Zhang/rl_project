@@ -19,7 +19,7 @@
 
 ## 设备与排程
 
-正常Conda：`/home/tz2668/miniconda3/envs/rl-report`。以`scripts/on_145.sh`激活并设置CUDA UUID/EGL索引。每卡最多2个独立作业，最多4路、32个训练环境；每作业8环境、rollout4096、minibatch512、10epochs保持不变。只使用用户授权GPU6/7，不停止其他人的作业。
+正常Conda：`/home/tz2668/miniconda3/envs/rl-report`。以`scripts/on_145.sh`激活并设置CUDA UUID/EGL索引。每卡最多3个独立作业，最多6路、48个训练环境；每作业8环境、rollout4096、minibatch512、10epochs保持不变。只使用用户授权GPU6/7，不停止其他人的作业。
 
 启动新作业需要至少12GiB空闲显存和15GiB磁盘余量。实际资源不足时等待，不通过修改算法batch来改变实验。调度器仅处理进程生命周期和排队；模型端正常训练等待真实sleep1800，传输sleep600，规则见[执行与等待](../EXECUTION.md)。进程失败会保留failure和原始输出，暂停新作业启动，不静默重跑seed。
 
@@ -28,7 +28,7 @@
 ```bash
 RL_PHYSICAL_GPU=6 bash scripts/on_145.sh python -m unittest discover -s tests -v
 RL_PHYSICAL_GPU=6 bash scripts/on_145.sh python scripts/check_formal.py
-nohup /home/tz2668/miniconda3/envs/rl-report/bin/python -u scripts/launch_formal.py --parallel-per-gpu 2 > .runtime/formal_scheduler.log 2>&1 < /dev/null &
+nohup /home/tz2668/miniconda3/envs/rl-report/bin/python -u scripts/launch_formal.py --parallel-per-gpu 3 > .runtime/formal_scheduler.log 2>&1 < /dev/null &
 ```
 
 工程检查包含三个clip的实际PPO更新、优化日志、保存加载及配对初始化hash；50初态入口使用已有资源短试权重、每回合仅2步分别遍历两任务，验证ID覆盖、奖励分解、视频和冻结统计。这是工程fixture，不是研究评测，不进入正式统计或Hub成功率。
@@ -44,3 +44,9 @@ RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python -u scripts/train.py \
 队列状态：`.runtime/formal_v1/queue_state.json`。训练记录：`outputs/formal_v1/<group>_<task>_seed<seed>/`。运行manifest记录正常Conda前缀、Git提交、固定LIBERO版本、任务BDDL与50初态文件hash、协议hash和随机初始化策略hash。同任务同seed的A/B/C初始化hash必须一致。
 
 完整运行的判定：全部预算已训练，四份checkpoint各完成50回合，视频/轨迹齐全、冻结检查通过、训练初态无30–49、优化日志覆盖全部更新。剩余异常、丢失文件或失败不能计为完成。所有seed（包括差结果）均保留。
+
+## 用户追加并行度：3+3
+
+首批4项训练正常运行后，用户授权GPU6/7各3项。资源覆盖记录于configs/formal/resources.json；不改动已冻结的算法协议hash、30份配置、batch或训练预算。只重启调度监督进程并接管原4个训练PID，训练本身不停止、不重新初始化、不从checkpoint恢复。新增槽位启动C-close/C-open；以后以整体吞吐评估并发，不因某个clip成绩调整资源。
+
+调度器重启接管入口：`python scripts/launch_formal.py --parallel-per-gpu 3 --resume-supervisor`，必须先核对并仅停止旧监督进程，保持训练进程运行；双监督进程锁阻止重复调度。

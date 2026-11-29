@@ -1,0 +1,9 @@
+{
+  "authorized_physical_gpus": [6, 7],
+  "parallel_per_gpu": 3,
+  "maximum_concurrent_runs": 6,
+  "change_reason": "User requested 3+3 after four runs started; GPU memory, host memory and CPU load support trying six concurrent runs.",
+  "preserve_running_training_processes": true,
+  "algorithm_config_changes": false,
+  "note": "Resource override only. The frozen protocol records the original 2+2 launch; its hash and all30 experiment configurations remain unchanged."
+}
