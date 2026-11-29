@@ -1,5 +1,5 @@
 {
-  "updated": 1795994475.870175,
+  "updated": 1795996435.9933162,
   "host": "hw3242-gpu1",
   "scheduler_pid": 1081483,
   "scheduler_alive": true,
@@ -1174,7 +1174,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 757760,
+      "steps": 782336,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
