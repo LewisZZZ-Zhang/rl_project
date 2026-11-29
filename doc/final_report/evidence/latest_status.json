@@ -1,5 +1,5 @@
 {
-  "updated": 1795948460.7693615,
+  "updated": 1795950481.705905,
   "host": "hw3242-gpu1",
   "scheduler_pid": 1081483,
   "scheduler_alive": true,
@@ -131,15 +131,40 @@
       "condition": "B-open",
       "seed": 2201,
       "gpu": 7,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2201",
       "initial_policy_sha256": "d9a4d615dd43b5a09eb7c450d47d2b85d9ba6e74e9c632c7f9771fb50745eaf0",
       "commit": "c126ee81794dc28ed49be513017cf7a05ac2dfeb",
-      "evaluation_checkpoint": 196608
+      "final_result": {
+        "successes": 49,
+        "success_rate": 0.98,
+        "mean_return": 0.8300183833282877,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 29,
+            "success_rate": 0.9666666666666667,
+            "mean_return": 0.8203904858135193
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.8444602296004398
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 49,
+            "success_rate": 0.98,
+            "mean_return": 0.8300183833282874
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "C-close-seed2201",
@@ -274,7 +299,7 @@
       "output": "outputs/formal_v1/b_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
       "commit": "b7d56ae7d524b76f59d6a702522db0a6696d337f",
-      "evaluation_checkpoint": 196608
+      "evaluation_checkpoint": 589824
     },
     {
       "id": "C-close-seed2202",
@@ -284,7 +309,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 196608,
+      "steps": 229376,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
@@ -298,7 +323,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 512000,
+      "steps": 557056,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
@@ -312,7 +337,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 167936,
+      "steps": 192512,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
@@ -326,7 +351,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 319488,
+      "steps": 524288,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
@@ -340,7 +365,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 98304,
+      "steps": 172032,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -354,7 +379,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 278528,
+      "steps": 430080,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -368,7 +393,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 126976,
+      "steps": 192512,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -382,7 +407,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 307200,
+      "steps": 536576,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -396,7 +421,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 98304,
+      "steps": 131072,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -410,7 +435,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 81920,
+      "steps": 344064,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -420,15 +445,15 @@
       "id": "A-close-seed2204",
       "condition": "A-close",
       "seed": 2204,
-      "gpu": null,
-      "status": "queued",
-      "alive": false,
-      "stage": "queued",
-      "steps": 0,
+      "gpu": 7,
+      "status": "running",
+      "alive": true,
+      "stage": "training",
+      "steps": 36864,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2204",
-      "initial_policy_sha256": null,
-      "commit": null
+      "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
+      "commit": "2e85a25cca40fc8285d148983e0dc528ef5fcd63"
     },
     {
       "id": "A-open-seed2204",
