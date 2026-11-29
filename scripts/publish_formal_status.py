@@ -1,6 +1,7 @@
 """Apply a verified remote snapshot to the project-owned formal report manifest."""
 import argparse
 import json
+import statistics
 from pathlib import Path
 from datetime import datetime,timezone
 
@@ -21,7 +22,36 @@ def main():
         condition['completed_runs']=sum(r['status']=='complete' for r in rows)
         n=sum(r['alive'] for r in rows);failed=any(r['status'] in ['failed','process_exit_pending_review'] for r in rows)
         condition['status']='需检查异常' if failed else '已完成' if condition['completed_runs']==5 else f'{n}次运行中' if n else '排队中'
+        done=[r for r in rows if r['status']=='complete']
+        condition['result']=None
+        if len(done)==5:
+            rates=[r['final_result']['success_rate'] for r in done]
+            returns=[r['final_result']['mean_return'] for r in done]
+            condition['result']=dict(n=5,mean_success_rate=statistics.mean(rates),sample_std_success_rate=statistics.stdev(rates),mean_return=statistics.mean(returns),sample_std_return=statistics.stdev(returns))
     report['pending']=['按冻结队列执行30次独立训练，使用正常Conda与GPU6/7','每次训练完成后评测4份固定checkpoint，各50回合；保存全部视频/trace','逐seed审计后汇总18张正式图；正常训练期间模型端sleep1800']
+    result_doc='doc/final_report/RESULTS.md'
+    if not any(d['path']==result_doc for d in report['documents']):
+        report['documents'].insert(0,dict(title='正式结果矩阵与逐seed证据（进行中）',path=result_doc))
+    lines=['# 正式结果：进行中','',f"快照：{report['execution']['snapshot_time']}。{completed}/30次完整训练与评测已完成，{active}次运行中。",'',
+        '每格是固定最终checkpoint在官方50初态上的成功数。每条件必须完成5个独立seed后才汇总mean±std；未完成不是0%。此前前期验证不计入此表。','',
+        '| 条件 | clip | seed2201 | seed2202 | seed2203 | seed2204 | seed2205 | 5seed成功率 mean±std |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for condition in report['experiments']:
+        rows={r['seed']:r for r in snapshot['runs'] if r['condition']==condition['id']}
+        cells=[str(rows[seed]['final_result']['successes'])+'/50' if rows[seed]['status']=='complete' else '—' for seed in range(2201,2206)]
+        result=condition['result'];aggregate=f"{result['mean_success_rate']*100:.1f}% ± {result['sample_std_success_rate']*100:.1f}pp" if result else '待5seed齐全'
+        lines.append('| '+' | '.join([condition['id'],str(condition['clip_range']),*cells,aggregate])+' |')
+    lines+=['','## 已完成seed的训练/留出初态拆分','', '| 运行 | 全部 | 训练初态 | 留出初态 | 独立产物审计 |','|---|---:|---:|---:|---|']
+    for row in snapshot['runs']:
+        if row['status']!='complete':continue
+        result=row['final_result'];groups=result['groups'];name=Path(row['output']).name
+        audit=ROOT/f'doc/final_report/evidence/audits/{name}.json'
+        evidence=f'[通过](evidence/audits/{name}.json)' if audit.exists() else '待离线产物审计'
+        lines.append(f"| {row['id']} | {result['successes']}/50 | {groups['train']['successes']}/30 | {groups['heldout']['successes']}/20 | {evidence} |")
+    lines+=['','同任务A/B/C仅改变clip，采用同一套配对seed和预算。最终结果只取预定终点；其余3个checkpoint用于测试回报学习曲线。较差结果保留，不换seed、不因测试成绩延长训练。',
+        '', '标准差采用独立训练seed之间的样本标准差（ddof=1），不是50回合间的标准差，也不是置信区间。单seed差异不作为最终组间结论。',
+        '', '[冻结协议与执行说明](EXECUTION.md) · [18张图定义](FIGURES.md)']
+    (ROOT/result_doc).write_text('\n'.join(lines)+'\n')
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     evidence=ROOT/'doc/final_report/evidence';evidence.mkdir(exist_ok=True)
     (evidence/'latest_status.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n')
