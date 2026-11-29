@@ -1,17 +1,17 @@
 # 正式结果：进行中
 
-快照：2026-11-29T12:48:19.666029+00:00。12/30次完整训练与评测已完成，12次运行中。
+快照：2026-11-29T13:21:43.160124+00:00。14/30次完整训练与评测已完成，12次运行中。
 
 每格是固定最终checkpoint在官方50初态上的成功数。每条件必须完成5个独立seed后才汇总mean±std；未完成不是0%。此前前期验证不计入此表。
 
 | 条件 | clip | seed2201 | seed2202 | seed2203 | seed2204 | seed2205 | 5seed成功率 mean±std |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A-close | 0.1 | 50/50 | 48/50 | 44/50 | — | — | 待5seed齐全 |
-| A-open | 0.1 | 47/50 | — | — | — | — | 待5seed齐全 |
+| A-open | 0.1 | 47/50 | — | 33/50 | — | — | 待5seed齐全 |
 | B-close | 0.2 | 48/50 | 50/50 | — | — | — | 待5seed齐全 |
 | B-open | 0.2 | 49/50 | 32/50 | — | — | — | 待5seed齐全 |
 | C-close | 0.3 | 48/50 | 44/50 | 49/50 | — | — | 待5seed齐全 |
-| C-open | 0.3 | 2/50 | — | — | — | — | 待5seed齐全 |
+| C-open | 0.3 | 2/50 | — | 31/50 | — | — | 待5seed齐全 |
 
 ## 已完成seed的训练/留出初态拆分
 
@@ -28,7 +28,9 @@
 | C-close-seed2202 | 44/50 | 25/30 | 19/20 | [通过](evidence/audits/c_close_seed2202.json) |
 | A-close-seed2202 | 48/50 | 29/30 | 19/20 | [通过](evidence/audits/a_close_seed2202.json) |
 | C-close-seed2203 | 49/50 | 30/30 | 19/20 | [通过](evidence/audits/c_close_seed2203.json) |
+| C-open-seed2203 | 31/50 | 17/30 | 14/20 | [通过](evidence/audits/c_open_seed2203.json) |
 | A-close-seed2203 | 44/50 | 25/30 | 19/20 | [通过](evidence/audits/a_close_seed2203.json) |
+| A-open-seed2203 | 33/50 | 20/30 | 13/20 | [通过](evidence/audits/a_open_seed2203.json) |
 
 同任务A/B/C仅改变clip，采用同一套配对seed和预算。最终结果只取预定终点；其余3个checkpoint用于测试回报学习曲线。较差结果保留，不换seed、不因测试成绩延长训练。
 
