@@ -50,3 +50,7 @@ RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python -u scripts/train.py \
 首批4项训练正常运行后，用户授权GPU6/7各3项。资源覆盖记录于configs/formal/resources.json；不改动已冻结的算法协议hash、30份配置、batch或训练预算。只重启调度监督进程并接管原4个训练PID，训练本身不停止、不重新初始化、不从checkpoint恢复。新增槽位启动C-close/C-open；以后以整体吞吐评估并发，不因某个clip成绩调整资源。
 
 调度器重启接管入口：`python scripts/launch_formal.py --parallel-per-gpu 3 --resume-supervisor`，必须先核对并仅停止旧监督进程，保持训练进程运行；双监督进程锁阻止重复调度。
+
+## 已完成启动核验
+
+7项单元检查通过；两任务各50初态的短时工程fixture通过，结果见evidence/engineering_check.json（不作为研究成绩）。正式队列已启动并调整3+3；首批为seed2201的A/B/C六条件，全部已有完整rollout。原4项训练PID与启动时刻保持不变，新增C两项的初始策略hash与A/B一致。所有运行参数及其协议hash保持冻结；真实进度见evidence/latest_status.json。
