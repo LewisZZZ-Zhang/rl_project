@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "id": "B-close-seed2204",
+  "protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+  "training_steps": 249856,
+  "optimizer_updates": 61,
+  "evaluation_episodes": 200,
+  "video_count": 200,
+  "checkpoint_count": 4,
+  "normal_conda_verified": true,
+  "training_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "evaluations": [
+    {
+      "steps": 61440,
+      "successes": 15,
+      "episodes": 50,
+      "mean_return": 0.7028390583293058,
+      "groups": {
+        "train": {
+          "episodes": 30,
+          "successes": 11,
+          "success_rate": 0.36666666666666664,
+          "mean_return": 0.7375130330932936
+        },
+        "heldout": {
+          "episodes": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "mean_return": 0.6508280961833244
+        },
+        "all": {
+          "episodes": 50,
+          "successes": 15,
+          "success_rate": 0.3,
+          "mean_return": 0.7028390583293062
+        }
+      },
+      "policy_sha256": "d5612d418dfba3505e9ea7cb6522f25d6fc529a24d41db6514b91d055a8aabf3",
+      "video_frames_verified": true
+    },
+    {
+      "steps": 122880,
+      "successes": 45,
+      "episodes": 50,
+      "mean_return": 0.976081895552354,
+      "groups": {
+        "train": {
+          "episodes": 30,
+          "successes": 26,
+          "success_rate": 0.8666666666666667,
+          "mean_return": 0.9654778684400747
+        },
+        "heldout": {
+          "episodes": 20,
+          "successes": 19,
+          "success_rate": 0.95,
+          "mean_return": 0.9919879362207729
+        },
+        "all": {
+          "episodes": 50,
+          "successes": 45,
+          "success_rate": 0.9,
+          "mean_return": 0.9760818955523538
+        }
+      },
+      "policy_sha256": "22f40062f8c84a4830e1fce0b31ca5f180b2ce784172907883b7810d87b66d35",
+      "video_frames_verified": true
+    },
+    {
+      "steps": 184320,
+      "successes": 50,
+      "episodes": 50,
+      "mean_return": 0.9974900000000001,
+      "groups": {
+        "train": {
+          "episodes": 30,
+          "successes": 30,
+          "success_rate": 1.0,
+          "mean_return": 0.9973766666666667
+        },
+        "heldout": {
+          "episodes": 20,
+          "successes": 20,
+          "success_rate": 1.0,
+          "mean_return": 0.9976600000000001
+        },
+        "all": {
+          "episodes": 50,
+          "successes": 50,
+          "success_rate": 1.0,
+          "mean_return": 0.9974900000000001
+        }
+      },
+      "policy_sha256": "b4185641923774f438cf41af4b8f2c43ee0a06b56a9fff97eb6f6ffd010b39f3",
+      "video_frames_verified": true
+    },
+    {
+      "steps": 249856,
+      "successes": 41,
+      "episodes": 50,
+      "mean_return": 0.9839184589615739,
+      "groups": {
+        "train": {
+          "episodes": 30,
+          "successes": 25,
+          "success_rate": 0.8333333333333334,
+          "mean_return": 0.9833673846867534
+        },
+        "heldout": {
+          "episodes": 20,
+          "successes": 16,
+          "success_rate": 0.8,
+          "mean_return": 0.9847450703738044
+        },
+        "all": {
+          "episodes": 50,
+          "successes": 41,
+          "success_rate": 0.82,
+          "mean_return": 0.9839184589615736
+        }
+      },
+      "policy_sha256": "a1687667933666e34722490db2fc42b45f2574cc2bfa84ed9ab48269deba4a8f",
+      "video_frames_verified": true
+    }
+  ]
+}
