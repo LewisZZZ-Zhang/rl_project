@@ -29,6 +29,14 @@ def main():
             returns=[r['final_result']['mean_return'] for r in done]
             condition['result']=dict(n=5,mean_success_rate=statistics.mean(rates),sample_std_success_rate=statistics.stdev(rates),mean_return=statistics.mean(returns),sample_std_return=statistics.stdev(returns))
     report['pending']=['按冻结队列执行30次独立训练，使用正常Conda与GPU4/5/6/7','每次训练完成后评测4份固定checkpoint，各50回合；保存全部视频/trace','逐seed审计后汇总18张正式图；正常训练期间模型端sleep1800']
+    plotted=ROOT/'outputs/formal_figures/manifest.json'
+    if plotted.is_file():
+        figures=json.loads(plotted.read_text())
+        assert figures['protocol_sha256']==snapshot['protocol_sha256']
+        ready={f['id']:f for f in figures['figures']}
+        for figure in report['figures']:
+            if figure['id'] in ready:figure.update(ready[figure['id']])
+    report['updated']=datetime.fromtimestamp(snapshot['updated'],timezone.utc).astimezone().date().isoformat()
     result_doc='doc/final_report/RESULTS.md'
     if not any(d['path']==result_doc for d in report['documents']):
         report['documents'].insert(0,dict(title='正式结果矩阵与逐seed证据（进行中）',path=result_doc))
