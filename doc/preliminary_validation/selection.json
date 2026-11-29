@@ -32,10 +32,8 @@
     }
   ],
   "formal_pending": [
-    "five paired seeds",
-    "fixed evaluation checkpoint schedule",
-    "formal clip0.1/0.2/0.3 execution and 50-state evaluation support",
-    "30 new training runs; preliminary scores are not formal replicates"
+    "engineering checks, then launch frozen30-run queue on145 GPU6/7",
+    "complete120 registered evaluations of50 episodes; audit and aggregate30 independent runs"
   ],
   "selection_date": "2026-11-29",
   "selection_basis": "User selected PV01 for close and PV04A for open; reuse hyperparameters, not trained weights or preliminary scores.",
@@ -55,5 +53,6 @@
     "A": 0.1,
     "B": 0.2,
     "C": 0.3
-  }
+  },
+  "formal_protocol": "configs/formal/protocol.json"
 }

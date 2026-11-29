@@ -56,13 +56,14 @@ class DrawerEnv(gym.Env):
     """Keep privileged joint position in reward/info only, never in observations."""
     metadata = {'render_modes':['rgb_array'], 'render_fps':20}
 
-    def __init__(self, task, time_cost=.001, alpha=1., horizon=400, reach_beta=0., reach_scale=.10, shaping_gamma=.99):
-        """Build the official Panda OSC_POSE task; restrict this phase to IDs 0..29."""
+    def __init__(self, task, time_cost=.001, alpha=1., horizon=400, reach_beta=0., reach_scale=.10, shaping_gamma=.99, evaluation=False):
+        """Build the official task; random training resets always remain within IDs 0..29."""
         if task not in TASKS or time_cost <= 0 or alpha <= 0:
             raise ValueError('Invalid task/reward settings')
         if reach_beta < 0 or reach_scale <= 0 or not 0 < shaping_gamma <= 1:
             raise ValueError('Invalid reach shaping settings')
         self.reach_beta, self.reach_scale, self.shaping_gamma = reach_beta, reach_scale, shaping_gamma
+        self.evaluation = evaluation
         benchmark = configure_libero()
         from libero.libero.envs import OffScreenRenderEnv
         self.control = OffScreenRenderEnv(bddl_file_name=str(benchmark/'bddl_files/libero_90'/f'{TASKS[task]}.bddl'),
@@ -117,8 +118,8 @@ class DrawerEnv(gym.Env):
             self.control.seed(seed)
         sid=(options or {}).get('initial_state_id')
         self.sid=int(self.np_random.integers(30) if sid is None else sid)
-        if self.sid not in range(30):
-            raise ValueError('Held-out IDs 30..49 are locked during preliminary validation')
+        if self.sid not in range(50 if self.evaluation else 30):
+            raise ValueError('IDs 30..49 require an explicitly enabled evaluation environment')
         self.control.reset()
         obs=self.control.set_init_state(self.states[self.sid])
         for _ in range(10):

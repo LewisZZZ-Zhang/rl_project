@@ -3,9 +3,9 @@
   "title": "项目计划",
   "subtitle": "正式配置：关PV01、开PV04A；A/B/C clip=0.1/0.2/0.3，每条件5seed。C为课程要求之外的扩展，尚未启动。",
   "updated": "2026-11-29",
-  "status": "0/30次正式训练；未启动",
+  "status": "0/30次完成；正式入口工程核验中",
   "plan": "doc/final_report/PLAN.md",
-  "launch_allowed": false,
+  "launch_allowed": true,
   "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
   "experiments": [
     {
@@ -277,14 +277,18 @@
     "coefficient_status": "用户选定PV01/PV04A：alpha1、c0.0001；开beta0.25、sigma0.10m、gamma0.99"
   },
   "pending": [
-    "登记正式5个配对seed与固定评测checkpoint时点",
-    "完善正式clip0.1/0.2/0.3与50初态评测入口；前期选型不使用30–49",
-    "执行30次全新正式训练，生成18张正式图；当前0/30"
+    "完成正式入口工程检查后，在145 GPU6/7按冻结队列启动30次训练",
+    "固定seed2201–2205；每次4个checkpoint，训练结束后每份50回合，共120次评测",
+    "按30分钟等待规则跟踪，逐seed审计；完成后绘制18张正式图"
   ],
   "documents": [
     {
       "title": "前期验证结果与配置选择",
       "path": "doc/preliminary_validation/RESULTS.md"
+    },
+    {
+      "title": "正式执行协议、排程与复现命令",
+      "path": "doc/final_report/EXECUTION.md"
     },
     {
       "title": "完整计划",
@@ -336,5 +340,37 @@
     "count_verification": "runtime instance and nine saved checkpoints verified",
     "bc_initialization": "none; random policy initialization for preliminary and formal runs"
   },
-  "parameter_selection": "doc/preliminary_validation/selection.json"
+  "parameter_selection": "doc/preliminary_validation/selection.json",
+  "execution": {
+    "protocol": "configs/formal/protocol.json",
+    "queue": "configs/formal/queue.json",
+    "seeds": [
+      2201,
+      2202,
+      2203,
+      2204,
+      2205
+    ],
+    "gpus": [
+      6,
+      7
+    ],
+    "parallel_per_gpu": 2,
+    "evaluation_steps": {
+      "close": [
+        61440,
+        122880,
+        184320,
+        249856
+      ],
+      "open": [
+        196608,
+        393216,
+        589824,
+        786432
+      ]
+    },
+    "planned_evaluations": 120,
+    "planned_episodes": 6000
+  }
 }

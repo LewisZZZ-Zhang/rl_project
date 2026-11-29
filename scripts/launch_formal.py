@@ -1,0 +1,117 @@
+"""Run the frozen formal queue on user-authorized GPUs without automatic retries."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    """Read an existing JSON artifact, never infer success from a missing file."""
+    return json.loads(Path(path).read_text())
+
+
+def publish(path, value):
+    """Atomically expose queue state to the assistant and Hub exporter."""
+    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
+
+
+def verify_result(item):
+    """Require every registered checkpoint and all 50 frozen evaluation episodes."""
+    folder=ROOT/item['output'];config=read(ROOT/item['config']);done=read(folder/'complete.json')
+    assert done['steps']==config['total_timesteps'] and not done['probe'] and not done['early_stop_reason']
+    for step in config['evaluation_steps']:
+        checkpoint=folder/f'step{step}';ev=read(checkpoint/'evaluation/summary.json')
+        assert ev['complete'] and ev['completed_episodes']==50 and ev['steps']==step
+        assert [e['initial_state_id'] for e in ev['episodes']]==list(range(50))
+        assert ev['frozen_policy_verified'] and ev['frozen_normalization_verified']
+        assert ev['groups']['train']['episodes']==30 and ev['groups']['heldout']['episodes']==20
+        for sid in range(50):
+            for suffix in ['mp4','npz']:
+                assert (checkpoint/f'evaluation/state{sid:02d}.{suffix}').stat().st_size>0
+        assert (checkpoint/'model.zip').is_file() and (checkpoint/'normalization.pkl').is_file()
+    metrics=[json.loads(line) for line in (folder/'optimizer_updates.jsonl').read_text().splitlines()]
+    rollout=config['n_envs']*config['ppo']['n_steps']
+    assert [m['steps'] for m in metrics]==list(range(rollout,config['total_timesteps']+1,rollout))
+    episodes=[json.loads(line) for line in (folder/'episodes.jsonl').read_text().splitlines()]
+    assert episodes and all(e['initial_state_id'] in range(30) for e in episodes)
+    return dict(final_successes=read(folder/f"step{config['total_timesteps']}/evaluation/summary.json")['successes'],elapsed_seconds=done['elapsed_seconds'])
+
+
+def main():
+    """Start at most two runs per GPU; preserve failures and stop further launches."""
+    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);args=parser.parse_args()
+    assert args.parallel_per_gpu in [1,2]
+    runtime=ROOT/'.runtime/formal_v1';runtime.mkdir(parents=True,exist_ok=True)
+    lock=(runtime/'scheduler.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    queue=read(ROOT/'configs/formal/queue.json');protocol=read(ROOT/'configs/formal/protocol.json')
+    digest=hashlib.sha256((ROOT/'configs/formal/protocol.json').read_bytes()).hexdigest()
+    assert queue['protocol_sha256']==digest
+    assert read(ROOT/'.runtime/formal_check.json')['passed']
+    assert read(ROOT/'.runtime/formal_check.json')['protocol_sha256']==digest
+    statefile=runtime/'queue_state.json'
+    if statefile.exists():raise FileExistsError('Existing queue state; inspect before explicitly recovering')
+    for item in queue['runs']:
+        assert not (ROOT/item['output']).exists(),item['output']
+        assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
+    state=dict(pid=os.getpid(),started=time.time(),protocol_sha256=digest,status='running',runs=[dict(**item,status='queued') for item in queue['runs']])
+    active={};failed=False
+    publish(statefile,state)
+    while True:
+        for pid,(process,item,stream) in list(active.items()):
+            code=process.poll()
+            if code is None:continue
+            stream.close();item['exit_code']=code;item['finished']=time.time()
+            try:
+                assert code==0,f'Run process exited {code}'
+                item['result']=verify_result(item);item['status']='complete'
+            except Exception as exc:
+                item['status']='failed';item['error']=str(exc);failed=True
+            del active[pid]
+        # Check identical random initial policies for matched task/seed across clip groups.
+        initial={}
+        for item in state['runs']:
+            manifest=ROOT/item['output']/'manifest.json'
+            if not manifest.exists():continue
+            record=read(manifest)
+            if 'initial_policy_sha256' not in record:continue
+            cfg=record['config'];key=(cfg['task'],cfg['seed']);value=record['initial_policy_sha256']
+            if key in initial and initial[key]!=value:
+                failed=True;state['error']='Paired initial policy hashes differ'
+            initial[key]=value
+        if not failed:
+            for gpu in [6,7]:
+                while sum(i['gpu']==gpu for _,i,_ in active.values())<args.parallel_per_gpu:
+                    pending=next((i for i in state['runs'] if i['status']=='queued'),None)
+                    if pending is None:break
+                    if shutil.disk_usage(ROOT).free<protocol['execution']['minimum_free_disk_gib']*1024**3:
+                        state['resource_wait']='Disk reserve below 15GiB';break
+                    free=int(subprocess.check_output(['nvidia-smi','-i',str(gpu),'--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())
+                    if free<12000:
+                        state['resource_wait']=f'GPU{gpu} free memory below12GiB';break
+                    command=['bash','scripts/on_145.sh','python','-u','scripts/train.py','--config',pending['config'],'--output',pending['output']]
+                    env=dict(os.environ,RL_PHYSICAL_GPU=str(gpu));logpath=runtime/(pending['id']+'.log');stream=logpath.open('w')
+                    process=subprocess.Popen(command,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+                    pending.update(status='running',gpu=gpu,pid=process.pid,started=time.time(),log=str(logpath.relative_to(ROOT)))
+                    active[process.pid]=(process,pending,stream)
+                    # Leave a startup gap for EGL allocation before placing another process.
+                    publish(statefile,state);time.sleep(15)
+        state['updated']=time.time();state['active_runs']=len(active)
+        state['completed_runs']=sum(i['status']=='complete' for i in state['runs'])
+        state['failed_runs']=sum(i['status']=='failed' for i in state['runs'])
+        state['status']='failure_requires_review' if failed else 'running'
+        if not active and (failed or state['completed_runs']==len(state['runs'])):
+            state['status']='failed' if failed else 'complete';publish(statefile,state);break
+        publish(statefile,state)
+        # This local dispatcher only schedules subprocesses; assistant polling stays1800s.
+        time.sleep(30)
+    if failed:raise RuntimeError('Formal queue stopped launching after a verified failure')
+
+
+if __name__=='__main__':main()
