@@ -3,7 +3,7 @@
   "title": "项目计划",
   "subtitle": "关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；145 GPU4/5/6/7执行中。",
   "updated": "2026-11-29",
-  "status": "19/30完成；11次正在运行；队列running",
+  "status": "21/30完成；9次正在运行；队列running",
   "plan": "doc/final_report/PLAN.md",
   "launch_allowed": true,
   "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
@@ -90,8 +90,8 @@
       "task": "推关顶部抽屉",
       "clip_range": 0.3,
       "planned_runs": 5,
-      "completed_runs": 3,
-      "status": "2次运行中",
+      "completed_runs": 4,
+      "status": "1次运行中",
       "control": "B-close",
       "result": null,
       "parameter_source": "PV01",
@@ -110,8 +110,8 @@
       "task": "拉开顶部抽屉",
       "clip_range": 0.3,
       "planned_runs": 5,
-      "completed_runs": 2,
-      "status": "3次运行中",
+      "completed_runs": 3,
+      "status": "2次运行中",
       "control": "B-open",
       "result": null,
       "parameter_source": "PV04A",
@@ -379,7 +379,7 @@
     "planned_evaluations": 120,
     "planned_episodes": 6000,
     "resource_override": "configs/formal/resources.json",
-    "snapshot_time": "2026-11-29T15:36:15.701400+00:00",
+    "snapshot_time": "2026-11-29T16:09:55.289420+00:00",
     "scheduler_alive": true,
     "scheduler_pid": 1081483,
     "maximum_concurrent_runs": 12
@@ -750,15 +750,40 @@
       "condition": "C-open",
       "seed": 2202,
       "gpu": 7,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
       "commit": "291363a46b40e63b5c31189cd11b8bbc4b66d3b6",
-      "evaluation_checkpoint": 196608
+      "final_result": {
+        "successes": 50,
+        "success_rate": 1.0,
+        "mean_return": 0.901957998360794,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 30,
+            "success_rate": 1.0,
+            "mean_return": 0.9022023972568891
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.901591400016651
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 50,
+            "success_rate": 1.0,
+            "mean_return": 0.9019579983607939
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "A-close-seed2202",
@@ -1047,12 +1072,13 @@
       "gpu": 7,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 770048,
+      "stage": "evaluation",
+      "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
-      "commit": "9e7780b7107608c384e2409acfe33ae45707a045"
+      "commit": "9e7780b7107608c384e2409acfe33ae45707a045",
+      "evaluation_checkpoint": 393216
     },
     {
       "id": "A-close-seed2204",
@@ -1102,7 +1128,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 557056,
+      "steps": 585728,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -1193,15 +1219,40 @@
       "condition": "C-close",
       "seed": 2204,
       "gpu": 5,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 249856,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
       "commit": "2bf44b763973a60944f10f8521d93c89ec66ad83",
-      "evaluation_checkpoint": 249856
+      "final_result": {
+        "successes": 50,
+        "success_rate": 1.0,
+        "mean_return": 0.99774,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 30,
+            "success_rate": 1.0,
+            "mean_return": 0.9977233333333336
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.9977649999999999
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 50,
+            "success_rate": 1.0,
+            "mean_return": 0.9977400000000003
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "C-open-seed2204",
@@ -1210,12 +1261,13 @@
       "gpu": 6,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 778240,
+      "stage": "evaluation",
+      "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
-      "commit": "2bf44b763973a60944f10f8521d93c89ec66ad83"
+      "commit": "2bf44b763973a60944f10f8521d93c89ec66ad83",
+      "evaluation_checkpoint": 589824
     },
     {
       "id": "B-close-seed2205",
@@ -1225,7 +1277,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 196608,
+      "steps": 217088,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -1238,12 +1290,13 @@
       "gpu": 4,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 729088,
+      "stage": "evaluation",
+      "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
-      "commit": "2f0638e86607f75db8376a17adbab24329b830f8"
+      "commit": "2f0638e86607f75db8376a17adbab24329b830f8",
+      "evaluation_checkpoint": 196608
     },
     {
       "id": "C-close-seed2205",
@@ -1253,7 +1306,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 147456,
+      "steps": 172032,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -1267,7 +1320,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 647168,
+      "steps": 741376,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -1281,7 +1334,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 167936,
+      "steps": 200704,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -1295,7 +1348,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 344064,
+      "steps": 405504,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
