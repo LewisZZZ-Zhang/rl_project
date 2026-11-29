@@ -1,13 +1,13 @@
 # 正式结果：进行中
 
-快照：2026-11-29T21:42:43.363293+00:00。28/30次完整训练与评测已完成，2次运行中。
+快照：2026-11-29T22:15:06.702048+00:00。29/30次完整训练与评测已完成，1次运行中。
 
 每格是固定最终checkpoint在官方50初态上的成功数。每条件必须完成5个独立seed后才汇总mean±std；未完成不是0%。此前前期验证不计入此表。
 
 | 条件 | clip | seed2201 | seed2202 | seed2203 | seed2204 | seed2205 | 5seed成功率 mean±std |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A-close | 0.1 | 50/50 | 48/50 | 44/50 | 47/50 | 46/50 | 94.0% ± 4.5pp |
-| A-open | 0.1 | 47/50 | 49/50 | 33/50 | — | — | 待5seed齐全 |
+| A-open | 0.1 | 47/50 | 49/50 | 33/50 | 50/50 | — | 待5seed齐全 |
 | B-close | 0.2 | 48/50 | 50/50 | 50/50 | 41/50 | 50/50 | 95.6% ± 7.8pp |
 | B-open | 0.2 | 49/50 | 32/50 | 49/50 | 0/50 | 47/50 | 70.8% ± 42.1pp |
 | C-close | 0.3 | 48/50 | 44/50 | 49/50 | 50/50 | 44/50 | 94.0% ± 5.7pp |
@@ -36,6 +36,7 @@
 | B-close-seed2203 | 50/50 | 30/30 | 20/20 | [通过](evidence/audits/b_close_seed2203.json) |
 | B-open-seed2203 | 49/50 | 29/30 | 20/20 | [通过](evidence/audits/b_open_seed2203.json) |
 | A-close-seed2204 | 47/50 | 28/30 | 19/20 | [通过](evidence/audits/a_close_seed2204.json) |
+| A-open-seed2204 | 50/50 | 30/30 | 20/20 | [通过](evidence/audits/a_open_seed2204.json) |
 | B-close-seed2204 | 41/50 | 25/30 | 16/20 | [通过](evidence/audits/b_close_seed2204.json) |
 | B-open-seed2204 | 0/50 | 0/30 | 0/20 | [通过](evidence/audits/b_open_seed2204.json) |
 | C-close-seed2204 | 50/50 | 30/30 | 20/20 | [通过](evidence/audits/c_close_seed2204.json) |

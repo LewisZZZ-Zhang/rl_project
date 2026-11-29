@@ -1,5 +1,5 @@
 {
-  "updated": 1795988563.3632927,
+  "updated": 1795990506.7020483,
   "host": "hw3242-gpu1",
   "scheduler_pid": 1081483,
   "scheduler_alive": true,
@@ -771,14 +771,40 @@
       "condition": "A-open",
       "seed": 2204,
       "gpu": 6,
-      "status": "running",
-      "alive": true,
-      "stage": "training",
-      "steps": 782336,
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
+      "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
-      "commit": "1125394a0062d055aa1b008bba85b8cc3a5e97bd"
+      "commit": "1125394a0062d055aa1b008bba85b8cc3a5e97bd",
+      "final_result": {
+        "successes": 50,
+        "success_rate": 1.0,
+        "mean_return": 0.9101610850001743,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 30,
+            "success_rate": 1.0,
+            "mean_return": 0.9102204502755479
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.9100720370871143
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 50,
+            "success_rate": 1.0,
+            "mean_return": 0.9101610850001743
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "B-close-seed2204",
@@ -1148,7 +1174,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 688128,
+      "steps": 708608,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
