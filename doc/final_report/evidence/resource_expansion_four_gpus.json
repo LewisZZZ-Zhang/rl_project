@@ -1,0 +1,26 @@
+{
+  "old_supervisor": 92254,
+  "new_supervisor": 1081483,
+  "preserved_training_pids": {
+    "62822": "1760637642",
+    "554744": "1761437126",
+    "662552": "1761600783",
+    "690134": "1761641324",
+    "774492": "1761768956",
+    "900352": "1761947636"
+  },
+  "started": 1795946162.8196127,
+  "command": [
+    "/home/tz2668/miniconda3/envs/rl-report/bin/python",
+    "-u",
+    "scripts/launch_formal.py",
+    "--parallel-per-gpu",
+    "3",
+    "--gpus",
+    "4",
+    "5",
+    "6",
+    "7",
+    "--resume-supervisor"
+  ]
+}
