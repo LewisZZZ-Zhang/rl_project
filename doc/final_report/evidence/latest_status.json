@@ -1,5 +1,5 @@
 {
-  "updated": 1795960512.6345336,
+  "updated": 1795962540.4540408,
   "host": "hw3242-gpu1",
   "scheduler_pid": 1081483,
   "scheduler_alive": true,
@@ -374,7 +374,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 712704,
+      "steps": 737280,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
@@ -425,15 +425,40 @@
       "condition": "A-open",
       "seed": 2202,
       "gpu": 4,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2202",
       "initial_policy_sha256": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
       "commit": "d71afbd7d5a06b671a36c3532c1680d1fabc6461",
-      "evaluation_checkpoint": 589824
+      "final_result": {
+        "successes": 49,
+        "success_rate": 0.98,
+        "mean_return": 0.8736171376929751,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 30,
+            "success_rate": 1.0,
+            "mean_return": 0.8742190048822068
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 19,
+            "success_rate": 0.95,
+            "mean_return": 0.8727143369091273
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 49,
+            "success_rate": 0.98,
+            "mean_return": 0.8736171376929752
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "C-close-seed2203",
@@ -643,7 +668,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 679936,
+      "steps": 712704,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
@@ -697,7 +722,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 471040,
+      "steps": 499712,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -711,7 +736,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 188416,
+      "steps": 221184,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -730,7 +755,7 @@
       "output": "outputs/formal_v1/b_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
       "commit": "2bf44b763973a60944f10f8521d93c89ec66ad83",
-      "evaluation_checkpoint": 196608
+      "evaluation_checkpoint": 786432
     },
     {
       "id": "C-close-seed2204",
@@ -740,7 +765,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 192512,
+      "steps": 221184,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -754,7 +779,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 479232,
+      "steps": 614400,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -768,7 +793,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 114688,
+      "steps": 147456,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -782,7 +807,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 348160,
+      "steps": 536576,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -796,7 +821,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 57344,
+      "steps": 90112,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -810,7 +835,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 143360,
+      "steps": 376832,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -820,15 +845,15 @@
       "id": "A-close-seed2205",
       "condition": "A-close",
       "seed": 2205,
-      "gpu": null,
-      "status": "queued",
-      "alive": false,
-      "stage": "queued",
-      "steps": 0,
+      "gpu": 4,
+      "status": "running",
+      "alive": true,
+      "stage": "training",
+      "steps": 69632,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2205",
-      "initial_policy_sha256": null,
-      "commit": null
+      "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
+      "commit": "be31e4107588ccdcd709565617b0abe790310b54"
     },
     {
       "id": "A-open-seed2205",
