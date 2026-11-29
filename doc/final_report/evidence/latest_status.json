@@ -1,5 +1,5 @@
 {
-  "updated": 1795968595.28942,
+  "updated": 1795970612.7223701,
   "host": "hw3242-gpu1",
   "scheduler_pid": 1081483,
   "scheduler_alive": true,
@@ -691,15 +691,40 @@
       "condition": "B-open",
       "seed": 2203,
       "gpu": 7,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/b_open_seed2203",
       "initial_policy_sha256": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
       "commit": "9e7780b7107608c384e2409acfe33ae45707a045",
-      "evaluation_checkpoint": 393216
+      "final_result": {
+        "successes": 49,
+        "success_rate": 0.98,
+        "mean_return": 0.8612082826506469,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 29,
+            "success_rate": 0.9666666666666667,
+            "mean_return": 0.8391178655231238
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.894343908341931
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 49,
+            "success_rate": 0.98,
+            "mean_return": 0.8612082826506469
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "A-close-seed2204",
@@ -749,7 +774,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 585728,
+      "steps": 606208,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
@@ -880,15 +905,40 @@
       "condition": "C-open",
       "seed": 2204,
       "gpu": 6,
-      "status": "running",
-      "alive": true,
-      "stage": "evaluation",
+      "status": "complete",
+      "alive": false,
+      "stage": "complete",
       "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2204",
       "initial_policy_sha256": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
       "commit": "2bf44b763973a60944f10f8521d93c89ec66ad83",
-      "evaluation_checkpoint": 589824
+      "final_result": {
+        "successes": 50,
+        "success_rate": 1.0,
+        "mean_return": 0.9004975627108217,
+        "groups": {
+          "train": {
+            "episodes": 30,
+            "successes": 30,
+            "success_rate": 1.0,
+            "mean_return": 0.8994185696742866
+          },
+          "heldout": {
+            "episodes": 20,
+            "successes": 20,
+            "success_rate": 1.0,
+            "mean_return": 0.9021160522656245
+          },
+          "all": {
+            "episodes": 50,
+            "successes": 50,
+            "success_rate": 1.0,
+            "mean_return": 0.9004975627108216
+          }
+        },
+        "completed_episodes": 50
+      }
     },
     {
       "id": "B-close-seed2205",
@@ -898,7 +948,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 217088,
+      "steps": 237568,
       "target": 249856,
       "output": "outputs/formal_v1/b_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -917,7 +967,7 @@
       "output": "outputs/formal_v1/b_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
       "commit": "2f0638e86607f75db8376a17adbab24329b830f8",
-      "evaluation_checkpoint": 196608
+      "evaluation_checkpoint": 786432
     },
     {
       "id": "C-close-seed2205",
@@ -927,7 +977,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 172032,
+      "steps": 212992,
       "target": 249856,
       "output": "outputs/formal_v1/c_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -940,12 +990,13 @@
       "gpu": 7,
       "status": "running",
       "alive": true,
-      "stage": "training",
-      "steps": 741376,
+      "stage": "evaluation",
+      "steps": 786432,
       "target": 786432,
       "output": "outputs/formal_v1/c_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
-      "commit": "26bd803a16a97449c03e6126a652ded08505ef14"
+      "commit": "26bd803a16a97449c03e6126a652ded08505ef14",
+      "evaluation_checkpoint": 393216
     },
     {
       "id": "A-close-seed2205",
@@ -955,7 +1006,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 200704,
+      "steps": 225280,
       "target": 249856,
       "output": "outputs/formal_v1/a_close_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
@@ -969,7 +1020,7 @@
       "status": "running",
       "alive": true,
       "stage": "training",
-      "steps": 405504,
+      "steps": 446464,
       "target": 786432,
       "output": "outputs/formal_v1/a_open_seed2205",
       "initial_policy_sha256": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153",
