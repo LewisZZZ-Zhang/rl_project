@@ -1,11 +1,11 @@
 # PPO课程项目：重新开始
 
-本分支为`report-clean-start`。当前已加入本次前期验证的最小训练实现、LIBERO子模块、配置和必要检查；当前采用六组前期验证，均已完成：关抽屉PV02和开抽屉PV05A均30/30。旧项目记录保留在旧分支，不纳入本项目的正式结果。
+本分支为`report-clean-start`。当前已加入本次前期验证的最小训练实现、LIBERO子模块、配置和必要检查；当前采用六组前期验证，均已完成：正式实验采用关PV01（27/30）和开PV04A（13/30）的参数，从随机策略重新训练。旧项目记录保留在旧分支，不纳入本项目的正式结果。
 
 - [前期验证结果、图表与视频](doc/preliminary_validation/RESULTS.md)：固定ResNet＋MLP，纯PPO、无BC，每配置n=1，筛选奖励和训练预算；batch仅作145 GPU6/7资源适配，可并行独立实验，前期checkpoint只评测训练集合30回合，正式评测50回合；前期不做复现研究。
 - [项目计划](doc/final_report/PLAN.md)：关抽屉、开抽屉分别训练，比较PPO裁剪系数0.1与0.2。
 - [已确认的模型架构](doc/final_report/ARCHITECTURE.md)：冻结ResNet-18、无语言/Transformer、Actor/Critic MLP；前期验证明确无BC。
-- [奖励定义](doc/final_report/REWARD.md)：已确认使用进度增量奖励＋每步时间惩罚；前期已选c=0.001，开任务加入接近把手势函数。
+- [奖励定义](doc/final_report/REWARD.md)：已确认使用进度增量奖励＋每步时间惩罚；正式已选PV01/PV04A参数，c=0.0001，开任务加入接近把手势函数。
 - [实验协议草案](doc/final_report/PROTOCOL.md)：4个条件、每条件5seed，共20次训练；待定项明确列出。
 - [12张图的定义](doc/final_report/FIGURES.md)：每条件一张奖励图、两张PPO诊断图。
 - [课程要求对照](doc/final_report/REQUIREMENTS.md)：区分老师要求与我们自己的实验安排。

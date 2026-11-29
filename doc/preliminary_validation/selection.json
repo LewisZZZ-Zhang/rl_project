@@ -1,32 +1,34 @@
 {
-  "status": "preliminary selection; formal runs not started",
+  "status": "user-selected formal parameter sources; formal runs not started",
   "scope": "n=1 per condition; IDs0..29 only; no heldout result",
   "model": "frozen ResNet18 + state8 + separate actor/critic MLPs",
-  "initialization": "random policy, no BC",
+  "initialization": "random policy for every formal run; frozen ImageNet ResNet18; no BC, no preliminary checkpoint",
   "minibatch": 512,
   "rollout_size": 4096,
   "selected": [
     {
       "task": "close",
-      "experiment": "PV02",
+      "experiment": "PV01",
       "steps": 249856,
-      "time_cost": 0.001,
+      "time_cost": 0.0001,
       "alpha": 1,
       "reach_beta": 0.0,
-      "successes": 30,
-      "episodes": 30
+      "successes": 27,
+      "episodes": 30,
+      "source_config": "configs/preliminary/pv01.json"
     },
     {
       "task": "open",
-      "experiment": "PV05A",
+      "experiment": "PV04A",
       "steps": 786432,
-      "time_cost": 0.001,
+      "time_cost": 0.0001,
       "alpha": 1,
       "reach_beta": 0.25,
       "reach_scale_m": 0.1,
       "shaping_gamma": 0.99,
-      "successes": 30,
-      "episodes": 30
+      "successes": 13,
+      "episodes": 30,
+      "source_config": "configs/preliminary/pv04a.json"
     }
   ],
   "formal_pending": [
@@ -34,5 +36,23 @@
     "fixed evaluation checkpoint schedule",
     "formal clip0.1/0.2 execution and 50-state evaluation support",
     "20 new training runs; preliminary scores are not formal replicates"
-  ]
+  ],
+  "selection_date": "2026-11-29",
+  "selection_basis": "User selected PV01 for close and PV04A for open; reuse hyperparameters, not trained weights or preliminary scores.",
+  "ppo_common": {
+    "learning_rate": 0.0003,
+    "n_steps": 512,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null
+  },
+  "clip_range_by_group": {
+    "A": 0.1,
+    "B": 0.2
+  }
 }

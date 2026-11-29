@@ -1,7 +1,7 @@
 {
   "layout": "clean_plan_v1",
   "title": "项目计划",
-  "subtitle": "前期验证已完成；关PV02、开PV05A各30/30。正式clip比较尚未启动。",
+  "subtitle": "正式配置已选定：关PV01、开PV04A（均c=0.0001）；clip0.1/0.2各5seed，尚未启动。",
   "updated": "2026-11-29",
   "status": "0/20次正式训练；未启动",
   "plan": "doc/final_report/PLAN.md",
@@ -17,7 +17,11 @@
       "completed_runs": 0,
       "status": "计划中，未运行",
       "control": "B-close",
-      "result": null
+      "result": null,
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0
     },
     {
       "id": "A-open",
@@ -28,7 +32,11 @@
       "completed_runs": 0,
       "status": "计划中，未运行",
       "control": "B-open",
-      "result": null
+      "result": null,
+      "parameter_source": "PV04A",
+      "time_cost": 0.0001,
+      "total_timesteps": 786432,
+      "reach_beta": 0.25
     },
     {
       "id": "B-close",
@@ -39,7 +47,11 @@
       "completed_runs": 0,
       "status": "计划中，未运行",
       "control": "A-close",
-      "result": null
+      "result": null,
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0
     },
     {
       "id": "B-open",
@@ -50,7 +62,11 @@
       "completed_runs": 0,
       "status": "计划中，未运行",
       "control": "A-open",
-      "result": null
+      "result": null,
+      "parameter_source": "PV04A",
+      "time_cost": 0.0001,
+      "total_timesteps": 786432,
+      "reach_beta": 0.25
     }
   ],
   "figures": [
@@ -154,7 +170,7 @@
   "reward": {
     "formula": "r_t = alpha × (p_(t+1) − p_t) − c",
     "structure_status": "关使用进度差；开增加已验证的接近把手势函数",
-    "coefficient_status": "前期选择alpha1、c0.001；开beta0.25、sigma0.10m、gamma0.99"
+    "coefficient_status": "用户选定PV01/PV04A：alpha1、c0.0001；开beta0.25、sigma0.10m、gamma0.99"
   },
   "pending": [
     "登记正式5个配对seed与固定评测checkpoint时点",
@@ -214,6 +230,7 @@
       "overall_total": 11970383
     },
     "count_verification": "runtime instance and nine saved checkpoints verified",
-    "bc_initialization": "none_for_preliminary_validation"
-  }
+    "bc_initialization": "none; random policy initialization for preliminary and formal runs"
+  },
+  "parameter_selection": "doc/preliminary_validation/selection.json"
 }
