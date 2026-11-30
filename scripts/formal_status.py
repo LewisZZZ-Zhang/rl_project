@@ -1,4 +1,5 @@
 """Export a compact, read-only formal queue snapshot for the local Experiment Hub."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,8 @@ def load(path, default=None):
 
 def main():
     """Check actual process identity and collect only recorded progress/results."""
-    queue=load(ROOT/'.runtime/formal_v1/queue_state.json')
+    parser=argparse.ArgumentParser();parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1'],default='formal_v1');args=parser.parse_args()
+    queue=load(ROOT/'.runtime'/args.campaign/'queue_state.json')
     assert queue is not None,'Queue not launched'
     rows=[]
     for entry in queue['runs']:
@@ -37,7 +39,7 @@ def main():
     supervisor_alive=cmd.exists() and b'scripts/launch_formal.py' in cmd.read_bytes()
     snapshot=dict(updated=time.time(),host=os.uname().nodename,scheduler_pid=pid,scheduler_alive=supervisor_alive,
         status=queue['status'],protocol_sha256=queue['protocol_sha256'],runs=rows)
-    target=ROOT/'outputs/formal_status/summary.json';target.parent.mkdir(exist_ok=True)
+    target=ROOT/'outputs'/('formal_extreme_status' if args.campaign=='formal_extreme_v1' else 'formal_status')/'summary.json';target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(snapshot,indent=2)+'\n')
     print(json.dumps(snapshot))
 
