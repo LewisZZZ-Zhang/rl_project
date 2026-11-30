@@ -13,4 +13,5 @@ esac
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONNOUSERSITE=1
+export TORCH_HOME="$PWD/.runtime/torch"
 exec "$@"
