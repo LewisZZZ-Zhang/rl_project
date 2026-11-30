@@ -1,4 +1,5 @@
 """Plot only complete, audited five-seed conditions from the frozen protocol."""
+import argparse
 import csv
 import hashlib
 import json
@@ -39,7 +40,7 @@ def csvfile(path, rows):
         writer.writerows(rows)
 
 
-def collect(condition, protocol):
+def collect(condition, protocol, config_dir="formal", output_dir="formal_v1"):
     group, task = condition.split("-")
     spec = protocol["tasks"][task]
     endpoint = spec["total_timesteps"]
@@ -47,9 +48,9 @@ def collect(condition, protocol):
     edges = list(range(width, endpoint, width)) + [endpoint]
     training, updates, evaluation, sources = [], [], [], []
     for seed in protocol["seeds"]:
-        folder = ROOT / "outputs/formal_v1" / f"{group.lower()}_{task}_seed{seed}"
+        folder = ROOT / "outputs" / output_dir / f"{group.lower()}_{task}_seed{seed}"
         audit = load(folder / "artifact_audit.json")
-        assert audit["passed"] and audit["protocol_sha256"] == digest(ROOT / "configs/formal/protocol.json")
+        assert audit["passed"] and audit["protocol_sha256"] == digest(ROOT / "configs" / config_dir / "protocol.json")
         assert audit["training_steps"] == endpoint and audit["evaluation_episodes"] == 200
         files = [folder / x for x in ["manifest.json", "artifact_audit.json", "episodes.jsonl", "optimizer_updates.jsonl"]]
         episodes = [json.loads(line) for line in files[2].read_text().splitlines()]
@@ -97,15 +98,17 @@ def curve(ax, points, label, color, scale=1, evaluation=False):
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--combined',action='store_true');args=parser.parse_args()
     protocol = load(ROOT / "configs/formal/protocol.json")
-    out = ROOT / "outputs/formal_figures"
+    if args.combined:protocol['groups']={'Z':.01,**protocol['groups'],'D':1.0}
+    out = ROOT / ('outputs/formal_combined_figures' if args.combined else 'outputs/formal_figures')
     out.mkdir(exist_ok=True)
     ready = []
-    for group in protocol["groups"]:
-        for task in protocol["tasks"]:
-            folders = [ROOT / "outputs/formal_v1" / f"{group.lower()}_{task}_seed{seed}" for seed in protocol["seeds"]]
-            if all((p / "artifact_audit.json").is_file() and (p / "complete.json").is_file() for p in folders):
-                ready.append(collect(f"{group}-{task}", protocol))
+    for group in protocol['groups']:
+        source='formal_extreme' if group in ['Z','D'] else 'formal'
+        actual=load(ROOT / 'configs' / source / 'protocol.json')
+        for task in protocol['tasks']:
+            ready.append(collect(f'{group}-{task}',actual,source,source+'_v1'))
     entries = []
     for run in ready:
         folder = out / run["id"]
@@ -143,7 +146,7 @@ def main():
             entries.append(dict(id=f"{run['id']}-{kind}", path=str((folder / f"{kind}.png").relative_to(ROOT)),
                                 pdf=str((folder / f"{kind}.pdf").relative_to(ROOT)), data=str((folder / "data.json").relative_to(ROOT)),
                                 status="已完成：5seed mean±sample std", caption="5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"))
-    manifest = dict(protocol_sha256=digest(ROOT / "configs/formal/protocol.json"), figure_count=len(entries),
+    manifest = dict(protocols_sha256={name:digest(ROOT / "configs" / name / "protocol.json") for name in (["formal","formal_extreme"] if args.combined else ["formal"])}, figure_count=len(entries),
                     conditions=[r["id"] for r in ready], n=5, std_ddof=1, training_bin_steps=16384, figures=entries)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(dict(conditions=manifest["conditions"], figures=len(entries))))
