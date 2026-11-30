@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "Z": {
+      "host": "nyush145",
+      "gpus": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "max_parallel_per_gpu": 3
+    },
+    "D": {
+      "host": "shhpc",
+      "node": "gpu197",
+      "slurm_job_id": 5463842,
+      "gpu": "RTX 4090 D",
+      "cpus": 8,
+      "memory_gib": 64,
+      "time_limit_hours": 24,
+      "initial_parallel_runs": 1
+    }
+  },
+  "algorithm_settings_changed": false,
+  "additional_hardware_control_requested": false,
+  "interrupted_145_D_artifacts": "Deleted at user request; not research results"
+}
