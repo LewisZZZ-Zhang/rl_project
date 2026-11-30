@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "protocol_sha256": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537",
+  "baseline_protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+  "unchanged_training_files": {
+    "src/ppo_report/run.py": "f24634206f2844ebabf61df3af4914a80742d94bea399d17efbe1122f1f1d98a",
+    "src/ppo_report/env.py": "a78497763670123803fe04ae81fc52c4114c91fcf9a5b855402d7d206b14e610",
+    "src/ppo_report/vision.py": "2915fe284918d2243a3574cc60760659cd690d80a02af60dedc8fe4937c62080",
+    "src/ppo_report/assets.py": "f20ac5958f2bbd0e9e2f7dd66aa1edd2eaa9c6fcc61b801dff87f4ec96817d19",
+    "scripts/on_145.sh": "60a569dec3797bc122030aee07fcd45356ccfc2362d5eefc061a8261e7477655"
+  },
+  "paired_initial_hashes": {
+    "2201": "d9a4d615dd43b5a09eb7c450d47d2b85d9ba6e74e9c632c7f9771fb50745eaf0",
+    "2202": "9b627274a4e23e6e03ef1f251d46ff0fa2e828cddcda2cb93ca38e9af49d4a3c",
+    "2203": "17ebd7edcbac81d687a6ace09749a01726fadec8ea357a5ebdcd1f017870fa68",
+    "2204": "6ce45467dc1f2a1f0ecfac660d0ac00c45a16e794566c82fba699d4be7e8e27a",
+    "2205": "053a8ad5bb448666b025242e6b3f6e86a72dcd823b0c0ab70b7a025731065153"
+  },
+  "optimizer_fixtures": [
+    {
+      "seed": 2201,
+      "clip": 0.01,
+      "steps": 16
+    },
+    {
+      "seed": 2201,
+      "clip": 0.1,
+      "steps": 16
+    },
+    {
+      "seed": 2201,
+      "clip": 1.0,
+      "steps": 16
+    },
+    {
+      "seed": 2202,
+      "clip": 0.01,
+      "steps": 16
+    },
+    {
+      "seed": 2202,
+      "clip": 0.1,
+      "steps": 16
+    },
+    {
+      "seed": 2202,
+      "clip": 1.0,
+      "steps": 16
+    },
+    {
+      "seed": 2203,
+      "clip": 0.01,
+      "steps": 16
+    },
+    {
+      "seed": 2203,
+      "clip": 0.1,
+      "steps": 16
+    },
+    {
+      "seed": 2203,
+      "clip": 1.0,
+      "steps": 16
+    },
+    {
+      "seed": 2204,
+      "clip": 0.01,
+      "steps": 16
+    },
+    {
+      "seed": 2204,
+      "clip": 0.1,
+      "steps": 16
+    },
+    {
+      "seed": 2204,
+      "clip": 1.0,
+      "steps": 16
+    },
+    {
+      "seed": 2205,
+      "clip": 0.01,
+      "steps": 16
+    },
+    {
+      "seed": 2205,
+      "clip": 0.1,
+      "steps": 16
+    },
+    {
+      "seed": 2205,
+      "clip": 1.0,
+      "steps": 16
+    }
+  ],
+  "scope": "Synthetic feature optimizer fixtures only, not manipulation scores; original audited formal50 robot evaluation code unchanged"
+}
