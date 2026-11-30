@@ -60,3 +60,9 @@ RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python -u scripts/train.py \
 2026-11-29用户追加授权物理GPU4、5。四卡均为RTX6000 Ada48GB；保持每卡最多3项，最多12项独立实验。仅替换监督器并接管原有六个训练PID，原作业不中断；优先把新排队实验放到GPU4/5。系统内存余量不足32GiB时暂停新增启动，不杀其他作业、不改算法参数。资源变更仍单独登记，不改冻结协议hash。
 
 新监督器接管命令：`python scripts/launch_formal.py --parallel-per-gpu 3 --gpus 4 5 6 7 --resume-supervisor`。与此前接管相同，先核对并只停止旧监督进程，保留训练PID与启动时刻。
+
+## 完成记录
+
+全部30项于2026-11-30 08:19（上海时间）完成训练和评测，从第一项启动约18小时49分钟；监督器正常退出。120份checkpoint评测、6000回合、6000个视频均已逐项审计，无失败进程、无换seed、无训练中途恢复。15,544,320个训练环境步完成，30项训练使用相同源码树，按任务配对初始化与任务资产hash一致。
+
+[整体审计](evidence/campaign_audit.json)、[最终结果](RESULTS.md)、[分析](ANALYSIS.md)、[视频](VIDEOS.md)。18张图的数据及来源hash已复核；完整大产物继续保存在145，不提交视频或模型到Git。

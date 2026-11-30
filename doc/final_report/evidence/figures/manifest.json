@@ -1,8 +1,9 @@
 {
   "protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
-  "figure_count": 15,
+  "figure_count": 18,
   "conditions": [
     "A-close",
+    "A-open",
     "B-close",
     "B-open",
     "C-close",
@@ -33,6 +34,30 @@
       "path": "outputs/formal_figures/A-close/clip.png",
       "pdf": "outputs/formal_figures/A-close/clip.pdf",
       "data": "outputs/formal_figures/A-close/data.json",
+      "status": "已完成：5seed mean±sample std",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
+    },
+    {
+      "id": "A-open-return",
+      "path": "outputs/formal_figures/A-open/return.png",
+      "pdf": "outputs/formal_figures/A-open/return.pdf",
+      "data": "outputs/formal_figures/A-open/data.json",
+      "status": "已完成：5seed mean±sample std",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
+    },
+    {
+      "id": "A-open-kl",
+      "path": "outputs/formal_figures/A-open/kl.png",
+      "pdf": "outputs/formal_figures/A-open/kl.pdf",
+      "data": "outputs/formal_figures/A-open/data.json",
+      "status": "已完成：5seed mean±sample std",
+      "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
+    },
+    {
+      "id": "A-open-clip",
+      "path": "outputs/formal_figures/A-open/clip.png",
+      "pdf": "outputs/formal_figures/A-open/clip.pdf",
+      "data": "outputs/formal_figures/A-open/data.json",
       "status": "已完成：5seed mean±sample std",
       "caption": "5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"
     },

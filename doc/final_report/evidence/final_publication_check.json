@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "rendered_completed_runs": 30,
+  "rendered_figures": 18,
+  "rendered_videos": 48,
+  "all_figure_urls_verified": true,
+  "video_byte_ranges_verified": true,
+  "all_source_hashes_verified": true,
+  "all_curve_statistics_independently_recomputed": true,
+  "all_document_targets_exist": true
+}

@@ -17,7 +17,8 @@ def main():
     report['execution']['scheduler_alive']=snapshot['scheduler_alive'];report['execution']['scheduler_pid']=snapshot['scheduler_pid']
     completed=sum(r['status']=='complete' for r in snapshot['runs']);active=sum(r['alive'] for r in snapshot['runs'])
     report['status']=f'{completed}/30完成；{active}次正在运行；队列{snapshot["status"]}'
-    report['subtitle']='关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；145 GPU4/5/6/7执行中。'
+    finished=completed==30 and snapshot['status']=='complete'
+    report['subtitle']='关PV01、开PV04A参数；A/B/C clip=0.1/0.2/0.3，每条件5seed；'+('全部训练和评测已完成。' if finished else '145 GPU4/5/6/7执行中。')
     for condition in report['experiments']:
         rows=[r for r in snapshot['runs'] if r['condition']==condition['id']]
         condition['completed_runs']=sum(r['status']=='complete' for r in rows)
@@ -38,10 +39,15 @@ def main():
         for figure in report['figures']:
             if figure['id'] in ready:figure.update(ready[figure['id']])
     report['updated']=datetime.fromtimestamp(snapshot['updated'],timezone.utc).astimezone(ZoneInfo('Asia/Shanghai')).date().isoformat()
+    if finished:
+        report['title']='最终报告实验'
+        report['pending']=['实验训练与评测已完成；30项独立产物审计及整体一致性核验通过','18张正式图与五seed统计已生成；视频保留在145，Hub提供固定编号对照','报告正文、讨论与slides可基于当前冻结结果撰写，不需要额外训练来补齐本轮矩阵']
     result_doc='doc/final_report/RESULTS.md'
     if not any(d['path']==result_doc for d in report['documents']):
         report['documents'].insert(0,dict(title='正式结果矩阵与逐seed证据（进行中）',path=result_doc))
-    lines=['# 正式结果：进行中','',f"快照：{report['execution']['snapshot_time']}。{completed}/30次完整训练与评测已完成，{active}次运行中。",'',
+    for document in report['documents']:
+        if document['path']==result_doc:document['title']='正式结果矩阵与逐seed证据'+('（已完成）' if finished else '（进行中）')
+    lines=['# 正式结果：'+('已完成' if finished else '进行中'),'',f"快照：{report['execution']['snapshot_time']}。{completed}/30次完整训练与评测已完成，{active}次运行中。",'',
         '每格是固定最终checkpoint在官方50初态上的成功数。每条件必须完成5个独立seed后才汇总mean±std；未完成不是0%。此前前期验证不计入此表。','',
         '| 条件 | clip | seed2201 | seed2202 | seed2203 | seed2204 | seed2205 | 5seed成功率 mean±std |',
         '|---|---:|---:|---:|---:|---:|---:|---:|']
