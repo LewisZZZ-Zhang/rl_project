@@ -1,150 +1,13 @@
 {
   "layout": "clean_plan_v1",
   "title": "最终报告实验",
-  "subtitle": "两任务分别训练；Z/A/B/C/D clip=0.01/0.1/0.2/0.3/1.0，各5seed；50次训练和200组评测全部完成。",
+  "subtitle": "新增E=0.5、F=0.05；原五组成绩保留，新增每任务5seed。",
   "updated": "2026-11-30",
-  "status": "50/50完成；0项运行；全部审计通过",
+  "status": "原50/50完成；追加E/F20次准备中",
   "plan": "doc/final_report/PLAN.md",
   "launch_allowed": true,
   "question": "PPO裁剪范围如何影响抽屉操作的学习速度、稳定性和最终表现？",
   "experiments": [
-    {
-      "id": "Z-close",
-      "group": "Z",
-      "task": "推关顶部抽屉",
-      "clip_range": 0.01,
-      "planned_runs": 5,
-      "completed_runs": 5,
-      "status": "已完成",
-      "control": "A-close",
-      "result": {
-        "n": 5,
-        "mean_success_rate": 0.664,
-        "sample_std_success_rate": 0.38194240403495394,
-        "mean_return": 0.8222731737204136,
-        "sample_std_return": 0.24038714217699853
-      },
-      "parameter_source": "PV01",
-      "time_cost": 0.0001,
-      "total_timesteps": 249856,
-      "reach_beta": 0.0,
-      "controls": [
-        "A-close",
-        "B-close",
-        "C-close",
-        "D-close"
-      ],
-      "scope": "teacher_requested_extension_after_ABC"
-    },
-    {
-      "id": "A-close",
-      "group": "A",
-      "task": "推关顶部抽屉",
-      "clip_range": 0.1,
-      "planned_runs": 5,
-      "completed_runs": 5,
-      "status": "已完成",
-      "control": "B-close",
-      "result": {
-        "n": 5,
-        "mean_success_rate": 0.94,
-        "sample_std_success_rate": 0.04472135954999579,
-        "mean_return": 0.9867098732738557,
-        "sample_std_return": 0.011460841304318847
-      },
-      "parameter_source": "PV01",
-      "time_cost": 0.0001,
-      "total_timesteps": 249856,
-      "reach_beta": 0.0,
-      "controls": [
-        "Z-close",
-        "B-close",
-        "C-close",
-        "D-close"
-      ]
-    },
-    {
-      "id": "B-close",
-      "group": "B",
-      "task": "推关顶部抽屉",
-      "clip_range": 0.2,
-      "planned_runs": 5,
-      "completed_runs": 5,
-      "status": "已完成",
-      "control": "A-close",
-      "result": {
-        "n": 5,
-        "mean_success_rate": 0.956,
-        "sample_std_success_rate": 0.07797435475847173,
-        "mean_return": 0.9927535847088991,
-        "sample_std_return": 0.005844404167700851
-      },
-      "parameter_source": "PV01",
-      "time_cost": 0.0001,
-      "total_timesteps": 249856,
-      "reach_beta": 0.0,
-      "controls": [
-        "Z-close",
-        "A-close",
-        "C-close",
-        "D-close"
-      ]
-    },
-    {
-      "id": "C-close",
-      "group": "C",
-      "task": "推关顶部抽屉",
-      "clip_range": 0.3,
-      "planned_runs": 5,
-      "completed_runs": 5,
-      "status": "已完成",
-      "control": "A-close",
-      "result": {
-        "n": 5,
-        "mean_success_rate": 0.94,
-        "sample_std_success_rate": 0.056568542494923796,
-        "mean_return": 0.9907676892929879,
-        "sample_std_return": 0.005710556388140569
-      },
-      "parameter_source": "PV01",
-      "time_cost": 0.0001,
-      "total_timesteps": 249856,
-      "reach_beta": 0.0,
-      "controls": [
-        "Z-close",
-        "A-close",
-        "B-close",
-        "D-close"
-      ]
-    },
-    {
-      "id": "D-close",
-      "group": "D",
-      "task": "推关顶部抽屉",
-      "clip_range": 1.0,
-      "planned_runs": 5,
-      "completed_runs": 5,
-      "status": "已完成",
-      "control": "A-close",
-      "result": {
-        "n": 5,
-        "mean_success_rate": 0.752,
-        "sample_std_success_rate": 0.34426733798023884,
-        "mean_return": 0.8557484541183509,
-        "sample_std_return": 0.20446147895523772
-      },
-      "parameter_source": "PV01",
-      "time_cost": 0.0001,
-      "total_timesteps": 249856,
-      "reach_beta": 0.0,
-      "controls": [
-        "Z-close",
-        "A-close",
-        "B-close",
-        "C-close"
-      ],
-      "scope": "teacher_requested_extension_after_ABC"
-    },
     {
       "id": "Z-open",
       "group": "Z",
@@ -172,6 +35,24 @@
         "D-open"
       ],
       "scope": "teacher_requested_extension_after_ABC"
+    },
+    {
+      "id": "F-open",
+      "group": "F",
+      "task": "拉开顶部抽屉",
+      "clip_range": 0.05,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "准备中",
+      "control": "A-open",
+      "parameter_source": "PV04A",
+      "time_cost": 0.0001,
+      "total_timesteps": 786432,
+      "reach_beta": 0.25,
+      "controls": [
+        "A-open"
+      ],
+      "scope": "user_requested_extension_after_ZABCD"
     },
     {
       "id": "A-open",
@@ -255,6 +136,24 @@
       ]
     },
     {
+      "id": "E-open",
+      "group": "E",
+      "task": "拉开顶部抽屉",
+      "clip_range": 0.5,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "准备中",
+      "control": "A-open",
+      "parameter_source": "PV04A",
+      "time_cost": 0.0001,
+      "total_timesteps": 786432,
+      "reach_beta": 0.25,
+      "controls": [
+        "A-open"
+      ],
+      "scope": "user_requested_extension_after_ZABCD"
+    },
+    {
       "id": "D-open",
       "group": "D",
       "task": "拉开顶部抽屉",
@@ -279,6 +178,179 @@
         "A-open",
         "B-open",
         "C-open"
+      ],
+      "scope": "teacher_requested_extension_after_ABC"
+    },
+    {
+      "id": "Z-close",
+      "group": "Z",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.01,
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "status": "已完成",
+      "control": "A-close",
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.664,
+        "sample_std_success_rate": 0.38194240403495394,
+        "mean_return": 0.8222731737204136,
+        "sample_std_return": 0.24038714217699853
+      },
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "A-close",
+        "B-close",
+        "C-close",
+        "D-close"
+      ],
+      "scope": "teacher_requested_extension_after_ABC"
+    },
+    {
+      "id": "F-close",
+      "group": "F",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.05,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "准备中",
+      "control": "A-close",
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "A-close"
+      ],
+      "scope": "user_requested_extension_after_ZABCD"
+    },
+    {
+      "id": "A-close",
+      "group": "A",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.1,
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "status": "已完成",
+      "control": "B-close",
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.94,
+        "sample_std_success_rate": 0.04472135954999579,
+        "mean_return": 0.9867098732738557,
+        "sample_std_return": 0.011460841304318847
+      },
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "Z-close",
+        "B-close",
+        "C-close",
+        "D-close"
+      ]
+    },
+    {
+      "id": "B-close",
+      "group": "B",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.2,
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "status": "已完成",
+      "control": "A-close",
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.956,
+        "sample_std_success_rate": 0.07797435475847173,
+        "mean_return": 0.9927535847088991,
+        "sample_std_return": 0.005844404167700851
+      },
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "Z-close",
+        "A-close",
+        "C-close",
+        "D-close"
+      ]
+    },
+    {
+      "id": "C-close",
+      "group": "C",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.3,
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "status": "已完成",
+      "control": "A-close",
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.94,
+        "sample_std_success_rate": 0.056568542494923796,
+        "mean_return": 0.9907676892929879,
+        "sample_std_return": 0.005710556388140569
+      },
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "Z-close",
+        "A-close",
+        "B-close",
+        "D-close"
+      ]
+    },
+    {
+      "id": "E-close",
+      "group": "E",
+      "task": "推关顶部抽屉",
+      "clip_range": 0.5,
+      "planned_runs": 5,
+      "completed_runs": 0,
+      "status": "准备中",
+      "control": "A-close",
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "A-close"
+      ],
+      "scope": "user_requested_extension_after_ZABCD"
+    },
+    {
+      "id": "D-close",
+      "group": "D",
+      "task": "推关顶部抽屉",
+      "clip_range": 1.0,
+      "planned_runs": 5,
+      "completed_runs": 5,
+      "status": "已完成",
+      "control": "A-close",
+      "result": {
+        "n": 5,
+        "mean_success_rate": 0.752,
+        "sample_std_success_rate": 0.34426733798023884,
+        "mean_return": 0.8557484541183509,
+        "sample_std_return": 0.20446147895523772
+      },
+      "parameter_source": "PV01",
+      "time_cost": 0.0001,
+      "total_timesteps": 249856,
+      "reach_beta": 0.0,
+      "controls": [
+        "Z-close",
+        "A-close",
+        "B-close",
+        "C-close"
       ],
       "scope": "teacher_requested_extension_after_ABC"
     }
@@ -621,10 +693,14 @@
     "coefficient_status": "用户选定PV01/PV04A：alpha1、c0.0001；开beta0.25、sigma0.10m、gamma0.99"
   },
   "pending": [
-    "50项独立产物审计与跨协议一致性审计通过",
-    "30张曲线已生成；10000段视频保留在145，80段固定编号对照供Hub播放"
+    "启动E/F追加20项，保持原五组结果和协议",
+    "完成后审计并合并70项结果、42张曲线"
   ],
   "documents": [
+    {
+      "title": "E/F：0.5与0.05追加计划",
+      "path": "doc/final_report/MIDCLIP_PLAN.md"
+    },
     {
       "title": "全部50项联合审计",
       "path": "doc/final_report/evidence/combined/campaign_audit.json"

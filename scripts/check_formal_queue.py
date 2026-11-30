@@ -13,8 +13,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     """Export fresh process evidence, audit completion artifacts and list sync files."""
-    parser=argparse.ArgumentParser();parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1'],default='formal_v1');args=parser.parse_args()
-    status_dir=ROOT/'outputs'/('formal_extreme_status' if args.campaign=='formal_extreme_v1' else 'formal_status')
+    parser=argparse.ArgumentParser();parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1','formal_midclip_v1'],default='formal_v1');args=parser.parse_args()
+    status_dir=ROOT/'outputs'/(args.campaign.removesuffix('_v1')+'_status')
     snapshot=json.loads(subprocess.check_output([sys.executable,'scripts/formal_status.py','--campaign',args.campaign],cwd=ROOT,text=True))
     files=[];new_results=[];active=[];issues=[]
     for row in snapshot['runs']:

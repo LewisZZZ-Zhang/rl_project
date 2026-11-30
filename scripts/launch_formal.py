@@ -68,11 +68,11 @@ class AdoptedProcess:
 
 def main():
     """Start up to the authorized concurrency per GPU; preserve failures and stop further launches."""
-    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);parser.add_argument('--resume-supervisor',action='store_true');parser.add_argument('--gpus',type=int,nargs='+',default=[6,7]);parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1'],default='formal_v1');parser.add_argument('--groups',nargs='+',choices=['A','B','C','Z','D']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);parser.add_argument('--resume-supervisor',action='store_true');parser.add_argument('--gpus',type=int,nargs='+',default=[6,7]);parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1','formal_midclip_v1'],default='formal_v1');parser.add_argument('--groups',nargs='+',choices=['A','B','C','Z','D','E','F']);args=parser.parse_args()
     assert args.parallel_per_gpu in [1,2,3]
     assert args.gpus and len(set(args.gpus))==len(args.gpus) and set(args.gpus)<=set([4,5,6,7])
-    config_dir=ROOT/('configs/formal_extreme' if args.campaign=='formal_extreme_v1' else 'configs/formal')
-    check_path=ROOT/('.runtime/formal_extreme_check.json' if args.campaign=='formal_extreme_v1' else '.runtime/formal_check.json')
+    config_dir=ROOT/'configs'/args.campaign.removesuffix('_v1')
+    check_path=ROOT/'.runtime'/(args.campaign.removesuffix('_v1')+'_check.json')
     runtime=ROOT/'.runtime'/args.campaign;runtime.mkdir(parents=True,exist_ok=True)
     lock=(runtime/'scheduler.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if args.wait_for_check_pid:

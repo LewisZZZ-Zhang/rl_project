@@ -1,0 +1,125 @@
+{
+  "protocol_sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
+  "runs": [
+    {
+      "id": "F-open-seed2201",
+      "config": "configs/formal_midclip/f_open_seed2201.json",
+      "output": "outputs/formal_midclip_v1/f_open_seed2201",
+      "config_sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff"
+    },
+    {
+      "id": "F-close-seed2201",
+      "config": "configs/formal_midclip/f_close_seed2201.json",
+      "output": "outputs/formal_midclip_v1/f_close_seed2201",
+      "config_sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895"
+    },
+    {
+      "id": "E-open-seed2201",
+      "config": "configs/formal_midclip/e_open_seed2201.json",
+      "output": "outputs/formal_midclip_v1/e_open_seed2201",
+      "config_sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98"
+    },
+    {
+      "id": "E-close-seed2201",
+      "config": "configs/formal_midclip/e_close_seed2201.json",
+      "output": "outputs/formal_midclip_v1/e_close_seed2201",
+      "config_sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e"
+    },
+    {
+      "id": "F-open-seed2202",
+      "config": "configs/formal_midclip/f_open_seed2202.json",
+      "output": "outputs/formal_midclip_v1/f_open_seed2202",
+      "config_sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef"
+    },
+    {
+      "id": "F-close-seed2202",
+      "config": "configs/formal_midclip/f_close_seed2202.json",
+      "output": "outputs/formal_midclip_v1/f_close_seed2202",
+      "config_sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4"
+    },
+    {
+      "id": "E-open-seed2202",
+      "config": "configs/formal_midclip/e_open_seed2202.json",
+      "output": "outputs/formal_midclip_v1/e_open_seed2202",
+      "config_sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278"
+    },
+    {
+      "id": "E-close-seed2202",
+      "config": "configs/formal_midclip/e_close_seed2202.json",
+      "output": "outputs/formal_midclip_v1/e_close_seed2202",
+      "config_sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee"
+    },
+    {
+      "id": "F-open-seed2203",
+      "config": "configs/formal_midclip/f_open_seed2203.json",
+      "output": "outputs/formal_midclip_v1/f_open_seed2203",
+      "config_sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070"
+    },
+    {
+      "id": "F-close-seed2203",
+      "config": "configs/formal_midclip/f_close_seed2203.json",
+      "output": "outputs/formal_midclip_v1/f_close_seed2203",
+      "config_sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8"
+    },
+    {
+      "id": "E-open-seed2203",
+      "config": "configs/formal_midclip/e_open_seed2203.json",
+      "output": "outputs/formal_midclip_v1/e_open_seed2203",
+      "config_sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550"
+    },
+    {
+      "id": "E-close-seed2203",
+      "config": "configs/formal_midclip/e_close_seed2203.json",
+      "output": "outputs/formal_midclip_v1/e_close_seed2203",
+      "config_sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299"
+    },
+    {
+      "id": "F-open-seed2204",
+      "config": "configs/formal_midclip/f_open_seed2204.json",
+      "output": "outputs/formal_midclip_v1/f_open_seed2204",
+      "config_sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18"
+    },
+    {
+      "id": "F-close-seed2204",
+      "config": "configs/formal_midclip/f_close_seed2204.json",
+      "output": "outputs/formal_midclip_v1/f_close_seed2204",
+      "config_sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19"
+    },
+    {
+      "id": "E-open-seed2204",
+      "config": "configs/formal_midclip/e_open_seed2204.json",
+      "output": "outputs/formal_midclip_v1/e_open_seed2204",
+      "config_sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c"
+    },
+    {
+      "id": "E-close-seed2204",
+      "config": "configs/formal_midclip/e_close_seed2204.json",
+      "output": "outputs/formal_midclip_v1/e_close_seed2204",
+      "config_sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099"
+    },
+    {
+      "id": "F-open-seed2205",
+      "config": "configs/formal_midclip/f_open_seed2205.json",
+      "output": "outputs/formal_midclip_v1/f_open_seed2205",
+      "config_sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043"
+    },
+    {
+      "id": "F-close-seed2205",
+      "config": "configs/formal_midclip/f_close_seed2205.json",
+      "output": "outputs/formal_midclip_v1/f_close_seed2205",
+      "config_sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9"
+    },
+    {
+      "id": "E-open-seed2205",
+      "config": "configs/formal_midclip/e_open_seed2205.json",
+      "output": "outputs/formal_midclip_v1/e_open_seed2205",
+      "config_sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5"
+    },
+    {
+      "id": "E-close-seed2205",
+      "config": "configs/formal_midclip/e_close_seed2205.json",
+      "output": "outputs/formal_midclip_v1/e_close_seed2205",
+      "config_sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504"
+    }
+  ]
+}

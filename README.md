@@ -1,5 +1,7 @@
 # PPO课程项目：重新开始
 
+最新追加：E=0.5、F=0.05，两个任务各5seed，新增20次。见[追加计划](doc/final_report/MIDCLIP_PLAN.md)。
+
 补充实验已于2026-11-30 22:05（上海时间）全部完成：Z/D 20/20通过审计；合并ABC后50/50、200组评测、10000回合。完整结果见[五组结果](doc/final_report/COMBINED_RESULTS.md)。
 
 
