@@ -19,7 +19,7 @@ def audit(folder):
     manifest=json.loads((folder/'manifest.json').read_text());config=manifest['config'];validate_config(config,ROOT)
     complete=json.loads((folder/'complete.json').read_text())
     assert complete['steps']==config['total_timesteps'] and not complete['probe'] and complete['early_stop_reason'] is None
-    assert manifest['python_prefix']=='/home/tz2668/miniconda3/envs/rl-report'
+    assert manifest['python_prefix'] in ['/home/tz2668/miniconda3/envs/rl-report','/scratch/tz2668/envs/rl-ppo-shhpc','/gpfsnyu/scratch/tz2668/envs/rl-ppo-shhpc'],'Unregistered normal Conda prefix'
     assert manifest.get('resumed_steps',0)==0 and not config.get('resume_from')
     rollout=config['n_envs']*config['ppo']['n_steps']
     diagnostics=[json.loads(x) for x in (folder/'optimizer_updates.jsonl').read_text().splitlines()]
