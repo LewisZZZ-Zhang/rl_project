@@ -18,4 +18,11 @@
 - [代码与文件结构](doc/FILE_STRUCTURE.md)：src、scripts、configs、third_party/LIBERO分开管理。
 - [执行与等待规则](doc/EXECUTION.md)：下载/传输sleep 600，训练/评测sleep 1800，用户提问可响应。
 
-Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户授权的GPU7及后续GPU6前期验证已完成；[完成审计](doc/preliminary_validation/COMPLETION.md)。正式30次训练队列已启动，145 GPU4/5/6/7每卡最多3项并行；逐seed进度见Hub最终报告页。
+Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户授权的GPU7及后续GPU6前期验证已完成；[完成审计](doc/preliminary_validation/COMPLETION.md)。正式30次训练和全部评测已完成；逐seed结果与18张图见Hub最终报告页。
+
+
+## 最终论文仓库
+
+论文独立维护在 [RL-Project-Paper](https://github.com/LewisZZZ-Zhang/RL-Project-Paper)，本机路径为 `/home/lewis/projects/RL/RL-Project-Paper`，与本仓库并列。保留其 Overleaf `main.tex` 入口；论文和实验代码分别提交，不使用 submodule。论文仓库的 `EXPERIMENT_SOURCE.json` 固定记录本轮正式结果提交 `4cb518f`，避免论文图表来源随分支更新而漂移。
+
+正式30次训练及全部评测已完成；[结果与讨论](doc/final_report/ANALYSIS.md)、[结果矩阵](doc/final_report/RESULTS.md)、[视频索引](doc/final_report/VIDEOS.md)。最终论文正文与展示材料在论文仓库继续整理。
