@@ -1,6 +1,6 @@
 # Z/D 补充实验执行：formal_extreme_v1
 
-状态：**Z组在145后台执行；D组统一转往shhpc 4090D，尚未正式启动；自动研究目标已恢复，正在完成D组启动准备**。本次仅完成用户要求的短运行删除与新节点登记。
+状态：**Z/D补充实验全部在145 GPU4/5/6/7执行，不使用4090D**。新监督器接管10个存活Z进程，D组10项从原定初始化重新排队。
 
 ## 冻结定义与对照
 
@@ -38,20 +38,11 @@ RL_PHYSICAL_GPU=4 bash scripts/on_145.sh python scripts/check_formal_queue.py --
 
 监督器PID `3675929`，训练提交 `f2fad3e`。首次核验于 2026-11-30T16:48:03.881098+08:00：监督器存活，5项已启动，首项Z-open-seed2201已完成4096步；无报告异常，磁盘余量80.7GiB。调度器继续按资源余量填充GPU4–7的最多12个槽位。此为启动快照，不代表当前进度；之后按sleep1800检查。见[启动记录](evidence/extreme/startup.json)。
 
-## 最新分工与清理（用户追加指令）
+## 当前分工与清理（2026-11-30 最新用户指令）
 
-- Z组全部留在145；新监督器PID3735848接管原6个Z训练PID，没有重启这些训练。后续监督器使用 `--groups Z --resume-supervisor`，D任务在145状态中标为external，不把它们当成本机完成项。
-- D组全部安排到shhpc RTX4090D。旧4核分配5463685/gpu196已由用户换成8核分配：**5463842/gpu197，8 CPU、64GiB内存、1张RTX4090D 24GB，截止2026-12-01 17:04:17上海时间**。D正式训练尚未启动。
-- 用户要求参数一致即可，不增加硬件敏感性对照实验；仍保留真实主机与版本元数据。
-- 用户要求完全删除145上中断的D短运行。已核验进程退出后，删除 `outputs/interrupted_145_D_before_shhpc/` 中D-close/D-open的seed2201、2202、2203六项及整个目录；删除对应6个 `.runtime/formal_extreme_v1/D-*.log` 和一个迁移前快照。共删除199,908,190字节实验产物。未删除Z或A/B/C结果。队列中的D配置定义仍保留，供后续从头正式运行。
-- 自动研究目标暂停期间不启动新的D训练；恢复后先检查新节点环境和分配剩余时间，沿用原seed/预算/50初态评测。
-
-## 4090D执行入口
-
-正常Conda继续使用 `/scratch/tz2668/envs/rl-ppo-shhpc`，显式锁定torch2.7.1+cu126/torchvision0.22.1+cu126，以免pip把已安装的cu128视为同主版本而跳过安装。独立checkout为 `/scratch/tz2668/projects/RL/ppo-report-clean`，LIBERO固定f78abd6。
-
-`on_shhpc.sh`只允许在Slurm分配内使用已分配的GPU0；不在登录节点训练。`check_shhpc.py`检查原始任务资产、EGL真实渲染、冻结编码器、初始策略hash及生产batch的GPU PPO更新。工程fixture不属于研究成绩。
-
-D队列入口为 `bash scripts/on_shhpc.sh python -u scripts/launch_shhpc_extreme.py`，先按一项同时运行。十项依次完整训练、四checkpoint各官方50回合评测、逐项审计。启动下一项前核对Slurm真实截止时间，首个open/close分别留6/3小时；有实测耗时后使用同任务最大耗时×1.35+30分钟余量。不足时以awaiting_allocation退出，新分配仅继续未启动项，不从中断权重拼接正式运行。
-
-单次状态检查在当前分配内执行 `bash scripts/on_shhpc.sh python scripts/check_shhpc_queue.py`。队列状态为 `.runtime/formal_extreme_shhpc/queue_state.json`，结果仍使用 `outputs/formal_extreme_v1/d_*`。两机器结果完成后按唯一run ID汇总，外部D任务不会被145监督器当作本机完成项。
+- 用户最终指令：完成补充实验，使用145 GPU4/5/6/7，不使用4090D。
+- shhpc部署进程组445709已终止；停止时仍在下载，没有创建D队列，也没有D训练输出。未取消用户的Slurm分配。
+- 145原Z监督器3735848已停止，仅替换监督器。新监督器3896253使用 `--groups Z D --resume-supervisor`，保留全部10个Z训练PID。10个D记录从external恢复queued，清除旧PID/日志等迁移元数据；从头运行完整预算，不继承中断权重。
+- 资源、算法和审计要求沿用上文；最多每卡3项、共12项并行。确认启动后实际sleep1800，30分钟检查一次。
+- 之前用户要求完全删除145上的D中断短运行。已核验进程退出后删除六项D-open/D-close seed2201–2203及整个 `outputs/interrupted_145_D_before_shhpc/`、对应6个运行日志和迁移前快照，共199,908,190字节；Z与A/B/C产物保留。
+- 版本库中的shhpc部署脚本属于已取消部署的历史工具，本轮不执行。算法协议与20份配置未修改。
