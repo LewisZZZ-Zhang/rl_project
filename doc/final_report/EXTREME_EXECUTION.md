@@ -45,3 +45,13 @@ RL_PHYSICAL_GPU=4 bash scripts/on_145.sh python scripts/check_formal_queue.py --
 - 用户要求参数一致即可，不增加硬件敏感性对照实验；仍保留真实主机与版本元数据。
 - 用户要求完全删除145上中断的D短运行。已核验进程退出后，删除 `outputs/interrupted_145_D_before_shhpc/` 中D-close/D-open的seed2201、2202、2203六项及整个目录；删除对应6个 `.runtime/formal_extreme_v1/D-*.log` 和一个迁移前快照。共删除199,908,190字节实验产物。未删除Z或A/B/C结果。队列中的D配置定义仍保留，供后续从头正式运行。
 - 自动研究目标暂停期间不启动新的D训练；恢复后先检查新节点环境和分配剩余时间，沿用原seed/预算/50初态评测。
+
+## 4090D执行入口
+
+正常Conda继续使用 `/scratch/tz2668/envs/rl-ppo-shhpc`，显式锁定torch2.7.1+cu126/torchvision0.22.1+cu126，以免pip把已安装的cu128视为同主版本而跳过安装。独立checkout为 `/scratch/tz2668/projects/RL/ppo-report-clean`，LIBERO固定f78abd6。
+
+`on_shhpc.sh`只允许在Slurm分配内使用已分配的GPU0；不在登录节点训练。`check_shhpc.py`检查原始任务资产、EGL真实渲染、冻结编码器、初始策略hash及生产batch的GPU PPO更新。工程fixture不属于研究成绩。
+
+D队列入口为 `bash scripts/on_shhpc.sh python -u scripts/launch_shhpc_extreme.py`，先按一项同时运行。十项依次完整训练、四checkpoint各官方50回合评测、逐项审计。启动下一项前核对Slurm真实截止时间，首个open/close分别留6/3小时；有实测耗时后使用同任务最大耗时×1.35+30分钟余量。不足时以awaiting_allocation退出，新分配仅继续未启动项，不从中断权重拼接正式运行。
+
+单次状态检查在当前分配内执行 `bash scripts/on_shhpc.sh python scripts/check_shhpc_queue.py`。队列状态为 `.runtime/formal_extreme_shhpc/queue_state.json`，结果仍使用 `outputs/formal_extreme_v1/d_*`。两机器结果完成后按唯一run ID汇总，外部D任务不会被145监督器当作本机完成项。
