@@ -32,7 +32,7 @@ def main():
             for name in ['manifest.json','complete.json','artifact_audit.json','episodes.jsonl','optimizer_updates.jsonl','progress.csv']:
                 files.append(str((folder/name).relative_to(ROOT)))
             files.extend(str(p.relative_to(ROOT)) for p in folder.glob('step*/evaluation/summary.json'))
-        elif row['status']!='queued':
+        elif row['status'] not in ['queued','external']:
             record={k:row[k] for k in ['id','gpu','status','alive','stage','steps','target']}
             evidence=folder/'progress.json'
             if row['stage']=='evaluation':
@@ -43,7 +43,7 @@ def main():
             if (folder/'failure.json').exists():issues.append(row['id']+': failure.json exists')
             active.append(record)
     target=status_dir/'files_to_sync.txt';target.write_text('\n'.join(files)+'\n')
-    report=dict(snapshot_time=snapshot['updated'],scheduler_alive=snapshot['scheduler_alive'],queue_status=snapshot['status'],completed=sum(r['status']=='complete' for r in snapshot['runs']),new_audited_results=new_results,active=active,issues=issues,free_disk_gib=round(shutil.disk_usage(ROOT).free/1024**3,1))
+    report=dict(snapshot_time=snapshot['updated'],scheduler_alive=snapshot['scheduler_alive'],queue_status=snapshot['status'],externally_assigned=[r['id'] for r in snapshot['runs'] if r['status']=='external'],completed=sum(r['status']=='complete' for r in snapshot['runs']),new_audited_results=new_results,active=active,issues=issues,free_disk_gib=round(shutil.disk_usage(ROOT).free/1024**3,1))
     (status_dir/'check.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 

@@ -68,7 +68,7 @@ class AdoptedProcess:
 
 def main():
     """Start up to the authorized concurrency per GPU; preserve failures and stop further launches."""
-    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);parser.add_argument('--resume-supervisor',action='store_true');parser.add_argument('--gpus',type=int,nargs='+',default=[6,7]);parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1'],default='formal_v1');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--parallel-per-gpu',type=int,default=2);parser.add_argument('--wait-for-check-pid',type=int);parser.add_argument('--resume-supervisor',action='store_true');parser.add_argument('--gpus',type=int,nargs='+',default=[6,7]);parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1'],default='formal_v1');parser.add_argument('--groups',nargs='+',choices=['A','B','C','Z','D']);args=parser.parse_args()
     assert args.parallel_per_gpu in [1,2,3]
     assert args.gpus and len(set(args.gpus))==len(args.gpus) and set(args.gpus)<=set([4,5,6,7])
     config_dir=ROOT/('configs/formal_extreme' if args.campaign=='formal_extreme_v1' else 'configs/formal')
@@ -85,6 +85,9 @@ def main():
         # A failed check never writes formal_check.json, so the assertion below stops launch.
     queue=read(config_dir/'queue.json');protocol=read(config_dir/'protocol.json')
     digest=hashlib.sha256((config_dir/'protocol.json').read_bytes()).hexdigest()
+    groups=args.groups or list(protocol['groups'])
+    assert groups and set(groups)<=set(protocol['groups'])
+    managed_ids={item['id'] for item in queue['runs'] if item['id'].split('-')[0] in groups}
     assert queue['protocol_sha256']==digest
     assert read(check_path)['passed']
     assert read(check_path)['protocol_sha256']==digest
@@ -110,6 +113,10 @@ def main():
             assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
         state=dict(pid=os.getpid(),started=time.time(),protocol_sha256=digest,status='running',runs=[dict(**item,status='queued') for item in queue['runs']])
     assert all(item['gpu'] in args.gpus for _,item,_ in active.values())
+    assert all(item['id'] in managed_ids for _,item,_ in active.values())
+    state['groups']=groups
+    state['scope']='Only assigned groups; external runs are not claimed complete'
+    state['managed_runs']=len(managed_ids)
     state['parallel_per_gpu']=args.parallel_per_gpu
     state['gpus']=args.gpus
     publish(statefile,state)
@@ -142,7 +149,7 @@ def main():
         if not failed:
             for gpu in args.gpus:
                 while sum(i['gpu']==gpu for _,i,_ in active.values())<args.parallel_per_gpu:
-                    pending=next((i for i in state['runs'] if i['status']=='queued'),None)
+                    pending=next((i for i in state['runs'] if i['status']=='queued' and i['id'] in managed_ids),None)
                     if pending is None:break
                     if shutil.disk_usage(ROOT).free<protocol['execution']['minimum_free_disk_gib']*1024**3:
                         state['resource_wait']='Disk reserve below 15GiB';break
@@ -164,7 +171,7 @@ def main():
         state['completed_runs']=sum(i['status']=='complete' for i in state['runs'])
         state['failed_runs']=sum(i['status']=='failed' for i in state['runs'])
         state['status']='failure_requires_review' if failed else 'running'
-        if not active and (failed or state['completed_runs']==len(state['runs'])):
+        if not active and (failed or state['completed_runs']==len(managed_ids)):
             state['status']='failed' if failed else 'complete';publish(statefile,state);break
         publish(statefile,state)
         # This local dispatcher only schedules subprocesses; assistant polling stays1800s.
