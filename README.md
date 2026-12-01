@@ -1,6 +1,6 @@
 # PPO课程项目：重新开始
 
-当前追加：[G=0.025冻结计划](doc/final_report/LOWMID_PLAN.md)，两任务各5seed，原70项结果保留。
+已完成追加：[G=0.025冻结计划](doc/final_report/LOWMID_PLAN.md)，两任务各5seed，现累计80项全部完成；原70项结果保留。
 
 E/F追加20项已于2026-12-01 09:26完成并通过审计。七组共70项、280组评测、14000回合，详见[完整结果](doc/final_report/EXPANDED_RESULTS.md)。以下执行安排保留为冻结计划。
 

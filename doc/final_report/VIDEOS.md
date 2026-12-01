@@ -1,8 +1,8 @@
 # 正式实验视频
 
-145保留全部14000个视频和轨迹：`/data1/tz2668/projects/RL/ppo-report-clean/outputs/formal_v1/`（ABC）与`outputs/formal_extreme_v1/`（ZD），以及`outputs/formal_midclip_v1/`（EF）。不提交视频到Git。
+145保留全部16000个视频和轨迹：`/data1/tz2668/projects/RL/ppo-report-clean/outputs/formal_v1/`（ABC）与`outputs/formal_extreme_v1/`（ZD），以及`outputs/formal_midclip_v1/`（EF）和`outputs/formal_lowmid_v1/`（G）。不提交视频到Git。
 
-Hub固定展示112段：全部14个条件、seed2201、初态0和30、四个checkpoint。沿用固定编号，不按成功筛选，不能代替完整五seed统计。
+Hub固定展示128段：全部16个条件、seed2201、初态0和30、四个checkpoint。沿用固定编号，不按成功筛选，不能代替完整五seed统计。
 
 |条件|checkpoint|初态|成功|视频|
 |---|---:|---:|---|---|
@@ -118,3 +118,19 @@ Hub固定展示112段：全部14个条件、seed2201、初态0和30、四个chec
 |E-close|184320|30|True|[播放](http://localhost:8765/media/ppo-report/outputs/formal_midclip_v1/e_close_seed2201/step184320/evaluation/state30.mp4)|
 |E-close|249856|0|True|[播放](http://localhost:8765/media/ppo-report/outputs/formal_midclip_v1/e_close_seed2201/step249856/evaluation/state00.mp4)|
 |E-close|249856|30|True|[播放](http://localhost:8765/media/ppo-report/outputs/formal_midclip_v1/e_close_seed2201/step249856/evaluation/state30.mp4)|
+|G-open|196608|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step196608/evaluation/state00.mp4)|
+|G-open|196608|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step196608/evaluation/state30.mp4)|
+|G-open|393216|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step393216/evaluation/state00.mp4)|
+|G-open|393216|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step393216/evaluation/state30.mp4)|
+|G-open|589824|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step589824/evaluation/state00.mp4)|
+|G-open|589824|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step589824/evaluation/state30.mp4)|
+|G-open|786432|0|True|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step786432/evaluation/state00.mp4)|
+|G-open|786432|30|True|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_open_seed2201/step786432/evaluation/state30.mp4)|
+|G-close|61440|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step61440/evaluation/state00.mp4)|
+|G-close|61440|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step61440/evaluation/state30.mp4)|
+|G-close|122880|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step122880/evaluation/state00.mp4)|
+|G-close|122880|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step122880/evaluation/state30.mp4)|
+|G-close|184320|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step184320/evaluation/state00.mp4)|
+|G-close|184320|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step184320/evaluation/state30.mp4)|
+|G-close|249856|0|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step249856/evaluation/state00.mp4)|
+|G-close|249856|30|False|[播放](http://localhost:8765/media/ppo-report/outputs/formal_lowmid_v1/g_close_seed2201/step249856/evaluation/state30.mp4)|
