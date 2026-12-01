@@ -15,7 +15,7 @@ def load(path, default=None):
 
 def main():
     """Check actual process identity and collect only recorded progress/results."""
-    parser=argparse.ArgumentParser();parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1','formal_midclip_v1'],default='formal_v1');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--campaign',choices=['formal_v1','formal_extreme_v1','formal_midclip_v1','formal_lowmid_v1'],default='formal_v1');args=parser.parse_args()
     queue=load(ROOT/'.runtime'/args.campaign/'queue_state.json')
     assert queue is not None,'Queue not launched'
     rows=[]

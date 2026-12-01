@@ -34,7 +34,7 @@ def validate_config(config, root, probe=False):
         return
     assert not probe,'Formal runs cannot be disposable probes'
     protocol_name=config.get('protocol_path','configs/formal/protocol.json')
-    assert protocol_name in ['configs/formal/protocol.json','configs/formal_extreme/protocol.json','configs/formal_midclip/protocol.json'],'Unregistered formal protocol'
+    assert protocol_name in ['configs/formal/protocol.json','configs/formal_extreme/protocol.json','configs/formal_midclip/protocol.json','configs/formal_lowmid/protocol.json'],'Unregistered formal protocol'
     protocol_path=Path(root)/protocol_name
     assert config['protocol_sha256']==file_sha256(protocol_path),'Formal protocol changed'
     protocol=json.loads(protocol_path.read_text())

@@ -1,0 +1,12 @@
+{
+  "host": "nyush145",
+  "gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "max_parallel_per_gpu": 3,
+  "use_4090D": false,
+  "algorithm_settings_changed": false
+}
