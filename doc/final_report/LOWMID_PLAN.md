@@ -15,3 +15,5 @@
 配置`configs/formal_lowmid/`，输出`outputs/formal_lowmid_v1/`，队列`.runtime/formal_lowmid_v1/`。启动前验证配置与原A仅clip不同、训练代码逐字节一致、初始化hash一致、有限优化及保存加载。合成fixture不作为机器人结果。
 
 启动命令：`python scripts/launch_formal.py --campaign formal_lowmid_v1 --parallel-per-gpu 3 --gpus 4 5 6 7`。完成后逐项及跨组审计、绘图、更新Hub和论文；保留全部视频，固定展示seed2201、初态0/30和四checkpoint，不按成功筛选。视频、权重不进入Git。
+
+启动记录：训练源提交`2a0dfac`，监督器PID3693752；首次核验已有6项进程启动，首项8192步，无异常。调度器继续填充其余槽位，非最终实时状态。工程13项测试通过，合成优化fixture、原A初始化及训练核心一致性通过。见[evidence/lowmid/startup.json](evidence/lowmid/startup.json)。
