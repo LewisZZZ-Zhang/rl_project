@@ -98,14 +98,15 @@ def curve(ax, points, label, color, scale=1, evaluation=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--combined',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--combined',action='store_true');parser.add_argument('--expanded',action='store_true');args=parser.parse_args()
     protocol = load(ROOT / "configs/formal/protocol.json")
     if args.combined:protocol['groups']={'Z':.01,**protocol['groups'],'D':1.0}
-    out = ROOT / ('outputs/formal_combined_figures' if args.combined else 'outputs/formal_figures')
+    if args.expanded:protocol['groups']={'Z':.01,'F':.05,'A':.1,'B':.2,'C':.3,'E':.5,'D':1.0}
+    out = ROOT / ('outputs/formal_expanded_figures' if args.expanded else 'outputs/formal_combined_figures' if args.combined else 'outputs/formal_figures')
     out.mkdir(exist_ok=True)
     ready = []
     for group in protocol['groups']:
-        source='formal_extreme' if group in ['Z','D'] else 'formal'
+        source='formal_midclip' if group in ['E','F'] else 'formal_extreme' if group in ['Z','D'] else 'formal'
         actual=load(ROOT / 'configs' / source / 'protocol.json')
         for task in protocol['tasks']:
             ready.append(collect(f'{group}-{task}',actual,source,source+'_v1'))
@@ -146,7 +147,7 @@ def main():
             entries.append(dict(id=f"{run['id']}-{kind}", path=str((folder / f"{kind}.png").relative_to(ROOT)),
                                 pdf=str((folder / f"{kind}.pdf").relative_to(ROOT)), data=str((folder / "data.json").relative_to(ROOT)),
                                 status="已完成：5seed mean±sample std", caption="5个独立训练seed；阴影为样本标准差（ddof=1），不是置信区间。"))
-    manifest = dict(protocols_sha256={name:digest(ROOT / "configs" / name / "protocol.json") for name in (["formal","formal_extreme"] if args.combined else ["formal"])}, figure_count=len(entries),
+    manifest = dict(protocols_sha256={name:digest(ROOT / "configs" / name / "protocol.json") for name in (["formal","formal_extreme","formal_midclip"] if args.expanded else ["formal","formal_extreme"] if args.combined else ["formal"])}, figure_count=len(entries),
                     conditions=[r["id"] for r in ready], n=5, std_ddof=1, training_bin_steps=16384, figures=entries)
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(dict(conditions=manifest["conditions"], figures=len(entries))))
