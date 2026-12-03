@@ -57,6 +57,8 @@ def main():
             close(.6*float(row['train_success_rate'])+.4*float(row['heldout_success_rate']),row['success_rate'])
         for metric in ['return','kl','clip']:
             assert (ROOT/prefix/'figures'/group['condition']/(metric+'.pdf')).stat().st_size>0
+    assert {p.stem for p in (ROOT/'figures').glob('config_*.pdf')} == {f'config_{g.lower()}' for g in manifest['groups']}
+    assert not (ROOT/'figures/open_ab.pdf').exists() and not (ROOT/'figures/close_ab.pdf').exists()
     definitions=0
     for folder in ['src','scripts','tests']:
         for path in (ROOT/folder).rglob('*.py'):

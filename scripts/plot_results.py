@@ -56,8 +56,7 @@ def panels(conditions, stem):
             ax.set_xlim(0, run['endpoint'] / 1000)
             ax.set_title(f"({chr(97 + row * 2 + col)}) {run['id']}, ε={run['clip']}" + (' — reward' if row == 0 else ''))
         axes[2, col].set_xlabel('Environment steps (thousands)')
-    # Comparable scales for the same task and metric. For C's cross-task panel,
-    # the step budgets remain visibly different and are not normalized away.
+    # Task budgets remain explicit; equalize scales only for any same-task inputs.
     if conditions[0].split('-')[1] == conditions[1].split('-')[1]:
         for row in range(3):
             limits = [ax.get_ylim() for ax in axes[row]]
@@ -71,14 +70,8 @@ def panels(conditions, stem):
 def main():
     """Generate all 48 required panels and the descriptive final-performance comparison."""
     (ROOT / 'outputs/submission_figures').mkdir(parents=True,exist_ok=True)
-    panels(['A-open', 'B-open'], 'open_ab')
-    panels(['A-close', 'B-close'], 'close_ab')
-    panels(['C-close', 'C-open'], 'extension_c')
-    panels(['Z-close', 'Z-open'], 'extension_z')
-    panels(['D-close', 'D-open'], 'extension_d')
-    panels(['G-close', 'G-open'], 'extension_g')
-    panels(['F-close', 'F-open'], 'extension_f')
-    panels(['E-close', 'E-open'], 'extension_e')
+    for group in ['Z','G','F','A','B','C','E','D']:
+        panels([f'{group}-close', f'{group}-open'], f'config_{group.lower()}')
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.1), sharey=True, layout='constrained')
     for ax, task in zip(axes, ['close', 'open']):
         for i, group in enumerate(['Z','G','F','A','B','C','E','D']):

@@ -65,7 +65,7 @@ Every condition includes a reward panel, an approximate-KL panel and a clipping-
 |E-open|[Reward](evidence/eightclip/figures/E-open/return.png)|[KL](evidence/eightclip/figures/E-open/kl.png)|[Clip fraction](evidence/eightclip/figures/E-open/clip.png)|
 |D-open|[Reward](evidence/eightclip/figures/D-open/return.png)|[KL](evidence/eightclip/figures/D-open/kl.png)|[Clip fraction](evidence/eightclip/figures/D-open/clip.png)|
 
-[Paper-style composites and final-success comparison](../../figures/) include all48 panels. All charts use real recorded data, not synthetic scores.
+[One-configuration-per-figure panels and final-success comparison](../../figures/README.md) include all48 panels. All charts use real recorded data, not synthetic scores.
 
 ## Protocol and provenance
 

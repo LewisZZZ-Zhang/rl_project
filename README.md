@@ -90,3 +90,7 @@ Resource setup is separate from algorithm settings. If hardware cannot accommoda
 This branch reorganizes the submitted tree; all `src/` files, all80 formal configs/protocols and the numerical eight-group evidence are byte-identical to the recorded experiment source. Only the figure-index status/caption text is translated to English; numerical data and plot images are unchanged. Original exploration, migration and orchestration histories remain on `report-clean-start` and in Git history; no server artifacts were deleted. The active local Hub continues to use that original branch. The two preliminary source configs preserve how budgets/rewards were selected; they are not counted among80 formal runs.
 
 PPO/GAE machinery is reused from Stable-Baselines3; simulator/assets from LIBERO, MuJoCo and robosuite; visual encoder from torchvision/ResNet. Codex assisted implementation, experiments, documentation and checking. Upstream submodule licensing is retained; no new license is asserted for third-party material. Team details and actual course presentation/submission remain the responsibility of the actual group.
+
+## Consistent figure layout
+
+[Eight configuration figures](figures/README.md) use the same format: one clip configuration per figure, closing left/opening right, and reward/KL/clip fraction in the top/middle/bottom rows. A and B are separate figures, just like the other six configurations. The final-success comparison remains a separate summary.
