@@ -1751,75 +1751,111 @@
   "presentation_files": [
     {
       "path": "figures/config_a.pdf",
-      "sha256": "df6c6a9c052f84eb4fcd72c48b05036dbaef2a8bfa35f33c87b1ca538520d9c5"
+      "sha256": "fe6cb88d16184ca49b43203bf837f60490b2c90ac02907d355e844a2b5a6c97f",
+      "source_sha256": "df6c6a9c052f84eb4fcd72c48b05036dbaef2a8bfa35f33c87b1ca538520d9c5",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_a.png",
-      "sha256": "24aa68eb90327a11b8feab4571a3a8311e23f2156c9329a7af2020e340d9c6ef"
+      "sha256": "0b0b1967b11cb302158fb4337b6eb62829825e0e4562fca6e227f4096c48bf55",
+      "source_sha256": "24aa68eb90327a11b8feab4571a3a8311e23f2156c9329a7af2020e340d9c6ef",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_b.pdf",
-      "sha256": "57c2e41d924eb2e1121b3c4c594656f3d1ceeeb3faacabbfc5571fb6903d5306"
+      "sha256": "9884912ca27436a5b3b549d9243c5f646937f16ab66f2676906a53b97df0bc72",
+      "source_sha256": "57c2e41d924eb2e1121b3c4c594656f3d1ceeeb3faacabbfc5571fb6903d5306",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_b.png",
-      "sha256": "fdf33a665a2deefbbf13fee95e843fbcc514d9f3ccb49251fda97a9249d8b09c"
+      "sha256": "84f0d55132146ee1c640cf1767910f761e3ce63b2a50e22c983917b4d9b96956",
+      "source_sha256": "fdf33a665a2deefbbf13fee95e843fbcc514d9f3ccb49251fda97a9249d8b09c",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_c.pdf",
-      "sha256": "71f99c37c6c30497143b63ac81cba5fa7b831bfafa777b0122419e2bd096b8ad"
+      "sha256": "4aef5895c89471381f9b733addc410623a8c12ab9dc28f054f693a5ee2ac1c91",
+      "source_sha256": "71f99c37c6c30497143b63ac81cba5fa7b831bfafa777b0122419e2bd096b8ad",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_c.png",
-      "sha256": "33ba655b5c05f59c280b42899d964e33328df41a7c635ffa0c05d03cff535a22"
+      "sha256": "ac1bd98d5fada46aa249ce9273c0245e86419ef7dd2cd5cb490bee53b1145801",
+      "source_sha256": "33ba655b5c05f59c280b42899d964e33328df41a7c635ffa0c05d03cff535a22",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_d.pdf",
-      "sha256": "8d97d056beced9614e4588624fb573dce0ddb88f63ddba58a69ec239e3a028f9"
+      "sha256": "de6769a4acd825044a78c5d1544c7ad22fbea573a95fd8148cbeefa80724a744",
+      "source_sha256": "8d97d056beced9614e4588624fb573dce0ddb88f63ddba58a69ec239e3a028f9",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_d.png",
-      "sha256": "16e49ec36d0acdd037eefc9ee7b433f0518af482a12edc304cf4e13a01f656ec"
+      "sha256": "91f7f4ebc5774a2b9a65cf0f718fecae139883c169feb15a0eb3c64c759b37fb",
+      "source_sha256": "16e49ec36d0acdd037eefc9ee7b433f0518af482a12edc304cf4e13a01f656ec",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_e.pdf",
-      "sha256": "016e15520aee5dbad4184a6c35d0e891fc0b9e13218a03c3812144c4e8e02b34"
+      "sha256": "50395095e34589375a9e44614ddeeac9e2367e00d78a3069d34b085ca57ca357",
+      "source_sha256": "016e15520aee5dbad4184a6c35d0e891fc0b9e13218a03c3812144c4e8e02b34",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_e.png",
-      "sha256": "75dc0f3ede36e80fbdc63eb79aef2f14a3206ab78430ac78fd726c06459770f5"
+      "sha256": "c86245c304cb105047bc9668c9711b9e06a5876dd401a5ea1c57d96688bb8761",
+      "source_sha256": "75dc0f3ede36e80fbdc63eb79aef2f14a3206ab78430ac78fd726c06459770f5",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_f.pdf",
-      "sha256": "fc950e15cea459623c37e0b3fef32fc206c57d587d47e293bff6a0056b7efd55"
+      "sha256": "a4c72f725d61f43b67e78e42d6764611fb56b536423dbe9f5afcc4e6b5c5b5bd",
+      "source_sha256": "fc950e15cea459623c37e0b3fef32fc206c57d587d47e293bff6a0056b7efd55",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_f.png",
-      "sha256": "29a12129d6557d14c4889dd073d57f4ced384f60595aa6d8aea1c6b73e27d5db"
+      "sha256": "79f105a007d6c0dc0d9a5d699c59b2d800d2ceb637a1edaad375bc7d5709a3c2",
+      "source_sha256": "29a12129d6557d14c4889dd073d57f4ced384f60595aa6d8aea1c6b73e27d5db",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_g.pdf",
-      "sha256": "915a1d872a20c0e6939525c9a53e1798e61e30b0b1a90688e9a21f6a90c7dfc7"
+      "sha256": "be825552f8c65ea1681dbe3dfa46e2d952d2d53b94ba7fba5afffaa4dcf28753",
+      "source_sha256": "915a1d872a20c0e6939525c9a53e1798e61e30b0b1a90688e9a21f6a90c7dfc7",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_g.png",
-      "sha256": "579f0d96ca7843897613597a33a283ce9deca3e1bcb1ffe3887b83efdef2edcd"
+      "sha256": "0687acf5341e7adfb084d13259a479b0ad64be5400c17fd900f0cffc6c73ef3f",
+      "source_sha256": "579f0d96ca7843897613597a33a283ce9deca3e1bcb1ffe3887b83efdef2edcd",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_z.pdf",
-      "sha256": "924bb0c5d59753d60777158d95d35ad1c0414e8fb77b4d8dc8ff25ef0e87f45e"
+      "sha256": "daf1c35f88e675c907407e5e3bdfe0de3350389fd3304a2feba3fcba0a94631f",
+      "source_sha256": "924bb0c5d59753d60777158d95d35ad1c0414e8fb77b4d8dc8ff25ef0e87f45e",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/config_z.png",
-      "sha256": "4ca590da7fc6e0abbcfe885cb9ca26c4eedc3fb95cee2d011abdaaadaa25687b"
+      "sha256": "c452e41efdde8cd363c6adde93ea799643791377fff1a9b6a56c253b7da38e5e",
+      "source_sha256": "4ca590da7fc6e0abbcfe885cb9ca26c4eedc3fb95cee2d011abdaaadaa25687b",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/final_success.pdf",
-      "sha256": "dac842fbbd337799fc705615396cc09b02e9cf7f6e094e4fc1a7101725eb8a21"
+      "sha256": "7da90bec70e0dded06de079b0b3ddbf64b47eea65dd0ed9a9856ba5c36d6b5ea",
+      "source_sha256": "dac842fbbd337799fc705615396cc09b02e9cf7f6e094e4fc1a7101725eb8a21",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     },
     {
       "path": "figures/final_success.png",
-      "sha256": "badf25bf24327c6ac67eb5674139430105291266421dec2d653e23327b282b9c"
+      "sha256": "7238e3f58d9e3c2e1e9a3173204ccf05ff7c09e3de8f9d415e199bd20532a5d2",
+      "source_sha256": "badf25bf24327c6ac67eb5674139430105291266421dec2d653e23327b282b9c",
+      "presentation_change": "Parameter-first display labels; original configuration IDs and numerical results unchanged."
     }
   ],
   "configuration_index": "configs/index.json"

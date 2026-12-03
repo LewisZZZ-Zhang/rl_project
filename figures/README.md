@@ -2,15 +2,15 @@
 
 One configuration per figure, ordered by increasing clipping range. All figures use closing on the left and opening on the right. Rows are reward, approximate KL, and clipping fraction; shaded bands are five-seed sample SD. Read axis scales when comparing different configurations.
 
-|Configuration|Clip|PDF|PNG|
-|---|---:|---|---|
-|Z|.01|[PDF](config_z.pdf)|[PNG](config_z.png)|
-|G|.025|[PDF](config_g.pdf)|[PNG](config_g.png)|
-|F|.05|[PDF](config_f.pdf)|[PNG](config_f.png)|
-|A|.1|[PDF](config_a.pdf)|[PNG](config_a.png)|
-|B|.2|[PDF](config_b.pdf)|[PNG](config_b.png)|
-|C|.3|[PDF](config_c.pdf)|[PNG](config_c.png)|
-|E|.5|[PDF](config_e.pdf)|[PNG](config_e.png)|
-|D|1.0|[PDF](config_d.pdf)|[PNG](config_d.png)|
+|Clip (group)|PDF|PNG|
+|---|---|---|
+|0.01 (Z)|[PDF](config_z.pdf)|[PNG](config_z.png)|
+|0.025 (G)|[PDF](config_g.pdf)|[PNG](config_g.png)|
+|0.05 (F)|[PDF](config_f.pdf)|[PNG](config_f.png)|
+|0.1 (A)|[PDF](config_a.pdf)|[PNG](config_a.png)|
+|0.2 (B)|[PDF](config_b.pdf)|[PNG](config_b.png)|
+|0.3 (C)|[PDF](config_c.pdf)|[PNG](config_c.png)|
+|0.5 (E)|[PDF](config_e.pdf)|[PNG](config_e.png)|
+|1.0 (D)|[PDF](config_d.pdf)|[PNG](config_d.png)|
 
-[Final success comparison](final_success.pdf) is a separate cross-configuration summary. The48 individual metric panels and raw curve data remain in [the evidence directory](../doc/final_report/evidence/eightclip/figures/).
+[Final success comparison](final_success.pdf) is a separate cross-configuration summary. The 48 individual metric panels and raw curve data remain in [the evidence directory](../doc/final_report/evidence/eightclip/figures/).

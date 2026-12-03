@@ -54,7 +54,7 @@ def panels(conditions, stem):
             ax.grid(alpha=.2)
             ax.spines[['top', 'right']].set_visible(False)
             ax.set_xlim(0, run['endpoint'] / 1000)
-            ax.set_title(f"({chr(97 + row * 2 + col)}) {run['id']}, ε={run['clip']}" + (' — reward' if row == 0 else ''))
+            ax.set_title(f"({chr(97 + row * 2 + col)}) clip = {run['clip']} ({run['id'].split('-')[0]}) — {run['id'].split('-')[1].capitalize()}" + (' — reward' if row == 0 else ''))
         axes[2, col].set_xlabel('Environment steps (thousands)')
     # Task budgets remain explicit; equalize scales only for any same-task inputs.
     if conditions[0].split('-')[1] == conditions[1].split('-')[1]:
@@ -79,7 +79,7 @@ def main():
             vals = np.array([r['success_rate'] * 100 for r in run['evaluation'] if r['steps'] == run['endpoint']])
             ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6)
             ax.errorbar(i, vals.mean(), yerr=vals.std(ddof=1), fmt='D', markersize=5, color='#b64d24', capsize=5, lw=1.4)
-        ax.set(xticks=list(range(8)), xticklabels=['Z\n0.01','G\n0.025','F\n0.05','A\n0.1','B\n0.2','C\n0.3','E\n0.5','D\n1.0'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
+        ax.set(xticks=list(range(8)), xticklabels=['0.01\n(Z)','0.025\n(G)','0.05\n(F)','0.1\n(A)','0.2\n(B)','0.3\n(C)','0.5\n(E)','1.0\n(D)'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
         ax.grid(axis='y', alpha=.2);ax.spines[['top', 'right']].set_visible(False)
     axes[0].set_ylabel('Official success rate (%)')
     for ext in ['pdf', 'png']:

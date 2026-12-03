@@ -2,16 +2,16 @@
 
 Clean course-submission branch: **`submission-eight-clips`**. Eight configurations, two independently trained tasks, five seeds each: **80 complete training runs**, 320 fixed-checkpoint evaluations and 16,000 episodes. All failed seeds are retained.
 
-|Group|Clip|Close success (%)|Open success (%)|
-|---|---:|---:|---:|
-|Z|0.01|66.4 ± 38.2|3.2 ± 3.0|
-|G|0.025|80.4 ± 21.2|77.6 ± 43.4|
-|F|0.05|89.2 ± 13.0|99.6 ± 0.9|
-|A|0.1|94.0 ± 4.5|91.6 ± 14.5|
-|B|0.2|95.6 ± 7.8|70.8 ± 42.1|
-|C|0.3|94.0 ± 5.7|70.8 ± 40.4|
-|E|0.5|97.6 ± 1.7|71.6 ± 43.5|
-|D|1.0|75.2 ± 34.4|0.4 ± 0.9|
+|Clip (group)|Close success (%)|Open success (%)|
+|---|---:|---:|
+|0.01 (Z)|66.4 ± 38.2|3.2 ± 3.0|
+|0.025 (G)|80.4 ± 21.2|77.6 ± 43.4|
+|0.05 (F)|89.2 ± 13.0|99.6 ± 0.9|
+|0.1 (A)|94.0 ± 4.5|91.6 ± 14.5|
+|0.2 (B)|95.6 ± 7.8|70.8 ± 42.1|
+|0.3 (C)|94.0 ± 5.7|70.8 ± 40.4|
+|0.5 (E)|97.6 ± 1.7|71.6 ± 43.5|
+|1.0 (D)|75.2 ± 34.4|0.4 ± 0.9|
 
 Mean ± sample SD over five independently trained policies; each final policy is evaluated on 50 official initial states. These descriptive results do not establish significance or a universal optimum. The eight values were added sequentially, not jointly preregistered.
 
