@@ -1,2 +1,0 @@
-steps,mean_return,episodes,successes,source
-786432,0.3514748145227531,30,13,outputs/pv04a_seed1201_v1/step786432/evaluation/summary.json

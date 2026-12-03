@@ -1,38 +1,92 @@
-# PPO课程项目：重新开始
+# Visual PPO: eight clipping ranges for drawer manipulation
 
-已完成追加：[G=0.025冻结计划](doc/final_report/LOWMID_PLAN.md)，两任务各5seed，现累计80项全部完成；原70项结果保留。
+Clean course-submission branch: **`submission-eight-clips`**. Eight configurations, two independently trained tasks, five seeds each: **80 complete training runs**, 320 fixed-checkpoint evaluations and16,000 episodes. All failed seeds are retained.
 
-E/F追加20项已于2026-12-01 09:26完成并通过审计。七组共70项、280组评测、14000回合，详见[完整结果](doc/final_report/EXPANDED_RESULTS.md)。以下执行安排保留为冻结计划。
+|Group|Clip|Close success (%)|Open success (%)|
+|---|---:|---:|---:|
+|Z|0.01|66.4 ±38.2|3.2 ±3.0|
+|G|0.025|80.4 ±21.2|77.6 ±43.4|
+|F|0.05|89.2 ±13.0|99.6 ±0.9|
+|A|0.1|94.0 ±4.5|91.6 ±14.5|
+|B|0.2|95.6 ±7.8|70.8 ±42.1|
+|C|0.3|94.0 ±5.7|70.8 ±40.4|
+|E|0.5|97.6 ±1.7|71.6 ±43.5|
+|D|1.0|75.2 ±34.4|0.4 ±0.9|
 
-最新追加：E=0.5、F=0.05，两个任务各5seed，新增20次。见[追加计划](doc/final_report/MIDCLIP_PLAN.md)。
+Mean ± sample SD over five independently trained policies; each final policy is evaluated on50 official initial states. These descriptive results do not establish significance or a universal optimum. The eight values were added sequentially, not jointly preregistered.
 
-补充实验已于2026-11-30 22:05（上海时间）全部完成：Z/D 20/20通过审计；合并ABC后50/50、200组评测、10000回合。完整结果见[五组结果](doc/final_report/COMBINED_RESULTS.md)。
+## Read the submission
 
+- [Results and interpretation](doc/final_report/EIGHTCLIP_RESULTS.md)
+- [Per-seed results](doc/final_report/evidence/eightclip/final_per_seed.csv) and [condition summaries](doc/final_report/evidence/eightclip/final_groups.csv)
+- [Paper-style figures, including final success](figures/)
+- [All48 reward/KL/clip panels and underlying data](doc/final_report/evidence/eightclip/figures/)
+- [Combined audit](doc/final_report/evidence/eightclip/campaign_audit.json) and [80 individual audits](doc/final_report/evidence/eightclip/audits/)
+- [Paper, slides and source](https://github.com/LewisZZZ-Zhang/RL-Project-Paper) (separate repository; paper evidence pinned to experiment commit `e84d1a44279f38d11151849c128e2501aa28daee`)
+- [Course instructions](doc/RL_Fall_2026_Final_Project_Instructions.md), [class notes](doc/FinalProject-20260103.md), [source notice](doc/course_requirements/README.md)
 
-本分支为`report-clean-start`。当前已加入本次前期验证的最小训练实现、LIBERO子模块、配置和必要检查；当前采用六组前期验证，均已完成：正式实验采用关PV01（27/30）和开PV04A（13/30）的参数，从随机策略重新训练。旧项目记录保留在旧分支，不纳入本项目的正式结果。
+## Structure
 
-- [前期验证结果、图表与视频](doc/preliminary_validation/RESULTS.md)：固定ResNet＋MLP，纯PPO、无BC，每配置n=1，筛选奖励和训练预算；batch仅作145 GPU6/7资源适配，可并行独立实验，前期checkpoint只评测训练集合30回合，正式评测50回合；前期不做复现研究。
-- [项目计划](doc/final_report/PLAN.md)：关抽屉、开抽屉分别训练；A/B/C=0.1/0.2/0.3 已完成。
-- [Z/D 极端 clip 补充计划](doc/final_report/EXTREME_CLIP_PLAN.md)：Z=0.01、D=1.0，新增20次训练、80组50回合评测；Z/D已在145 GPU4–7全部完成，不使用4090D，见[执行记录](doc/final_report/EXTREME_EXECUTION.md)。
-- [已确认的模型架构](doc/final_report/ARCHITECTURE.md)：冻结ResNet-18、无语言/Transformer、Actor/Critic MLP；前期验证明确无BC。
-- [奖励定义](doc/final_report/REWARD.md)：已确认使用进度增量奖励＋每步时间惩罚；正式已选PV01/PV04A参数，c=0.0001，开任务加入接近把手势函数。
-- [实验协议草案](doc/final_report/PROTOCOL.md)：6个条件、每条件5seed，共30次训练；待定项明确列出。
-- [18张图的定义](doc/final_report/FIGURES.md)：每条件一张奖励图、两张PPO诊断图。
-- [课程要求对照](doc/final_report/REQUIREMENTS.md)：区分老师要求与我们自己的实验安排。
-- [报告与展示框架](doc/final_report/REPORT_OUTLINE.md)。
-- [正式要求英文文本](doc/RL_Fall_2026_Final_Project_Instructions.md)／[中文直译](doc/course_requirements/FORMAL_INSTRUCTIONS.zh-CN.md)。
-- [课堂补充英文整理稿](doc/FinalProject-20260103.md)／[中文直译](doc/course_requirements/CLASS_NOTES.zh-CN.md)。
+```text
+src/ppo_report/       Environment, frozen vision, PPO training/evaluation
+configs/formal*/     Four immutable protocol batches containing all80 run configs
+configs/preliminary/ Only PV01/PV04A parameter-source snapshots (not formal results)
+third_party/LIBERO/   Pinned upstream submodule
+scripts/             Train, runtime check, historical audit, evidence check, plots
+tests/               Reward/model invariants and frozen-protocol guards
+environments/        Normal Conda setup and original pip dependency snapshot
+doc/                 Requirements, final results and complete eight-group evidence
+SUBMISSION_MANIFEST.json  Source commit and content hashes
+```
 
-课程英文文件及翻译从旧分支逐字节保留，来源和SHA256见[清单](doc/course_requirements/manifest.json)。原始PDF尚未找到，整理稿不冒充原始手写页的逐字转录。
+## Verify results without training
 
-- [代码与文件结构](doc/FILE_STRUCTURE.md)：src、scripts、configs、third_party/LIBERO分开管理。
-- [执行与等待规则](doc/EXECUTION.md)：下载/传输sleep 600，训练/评测sleep 1800，用户提问可响应。
+```bash
+python3 scripts/verify_submission.py
+```
 
-Experiment Hub新项目：http://127.0.0.1:8765/projects/ppo-report/index.html 。用户授权的GPU7及后续GPU6前期验证已完成；[完成审计](doc/preliminary_validation/COMPLETION.md)。正式30次训练和全部评测已完成；逐seed结果与18张图见Hub最终报告页。
+This uses only the Python standard library. It verifies preserved file hashes,80configs/audits,16mean/sample-SD summaries, initial-state splits and48panel files. Raw checkpoints/videos are intentionally not in Git; this check cannot re-audit their bytes. Those original artifacts remain on145, indexed by the audit and demo-selection records. The paper repository contains the publication plotting scripts and PDFs.
 
+To regenerate eight composite figures plus final-success comparison from submitted data:
 
-## 最终论文仓库
+```bash
+python scripts/plot_results.py
+```
 
-论文独立维护在 [RL-Project-Paper](https://github.com/LewisZZZ-Zhang/RL-Project-Paper)，本机路径为 `/home/lewis/projects/RL/RL-Project-Paper`，与本仓库并列。保留其 Overleaf `main.tex` 入口；论文和实验代码分别提交，不使用 submodule。论文仓库的 `EXPERIMENT_SOURCE.json` 固定记录本轮正式结果提交 `4cb518f`，避免论文图表来源随分支更新而漂移。
+Requires NumPy and matplotlib; writes `outputs/submission_figures/` and does not train or evaluate policies.
 
-正式30次训练及全部评测已完成；[结果与讨论](doc/final_report/ANALYSIS.md)、[结果矩阵](doc/final_report/RESULTS.md)、[视频索引](doc/final_report/VIDEOS.md)。最终论文正文与展示材料在论文仓库继续整理。
+## Run one frozen configuration
+
+Clone the submission branch, then follow [environment setup](environments/README.md).
+
+```bash
+git clone --branch submission-eight-clips --recurse-submodules https://github.com/LewisZZZ-Zhang/rl_project.git
+cd rl_project
+```
+
+Repository access is required if it is private.
+
+```bash
+conda activate rl-report-submission
+export PYTHONPATH="$PWD/src"
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONNOUSERSITE=1
+# Choose an available physical GPU; this example assumes GPU0 is authorized.
+export CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0
+python scripts/train.py --config configs/formal_lowmid/g_open_seed2201.json --output outputs/reproduction/g_open_seed2201
+```
+
+Use a fresh output path. This trains the full786,432-step opening budget, then evaluates four fixed checkpoints50times each, saving models, normalization, metrics, traces and videos. Closing uses249,856steps. Training initial IDs0–29; evaluation IDs0–49 with30–49 held out. Official success ends the episode; timeout400actions. No checkpoint selection, adaptive clip, BC, VFE, language or Transformer is used. Two frozen ResNet views +8robot features feed separate actor/critic MLPs. Historical protocol filenames preserve source hashes: ABC=`formal`, ZD=`formal_extreme`, EF=`formal_midclip`, G=`formal_lowmid`.
+
+```bash
+python -m unittest discover -s tests
+```
+
+Resource setup is separate from algorithm settings. If hardware cannot accommodate one frozen run, use a suitable machine rather than changing minibatch/rollout while claiming an identical rerun. Seeds do not ensure bitwise equality across hardware.
+
+## Provenance and scope
+
+This branch reorganizes the submitted tree; all `src/` files, all80 formal configs/protocols and the numerical eight-group evidence are byte-identical to the recorded experiment source. Only the figure-index status/caption text is translated to English; numerical data and plot images are unchanged. Original exploration, migration and orchestration histories remain on `report-clean-start` and in Git history; no server artifacts were deleted. The active local Hub continues to use that original branch. The two preliminary source configs preserve how budgets/rewards were selected; they are not counted among80 formal runs.
+
+PPO/GAE machinery is reused from Stable-Baselines3; simulator/assets from LIBERO, MuJoCo and robosuite; visual encoder from torchvision/ResNet. Codex assisted implementation, experiments, documentation and checking. Upstream submodule licensing is retained; no new license is asserted for third-party material. Team details and actual course presentation/submission remain the responsibility of the actual group.

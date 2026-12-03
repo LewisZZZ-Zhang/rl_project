@@ -1,48 +1,29 @@
-# 八组PPO clip完整结果
+# Results: eight fixed PPO clipping ranges
 
-完成时间：2026-12-01T15:36:14.395963+08:00。Z/D、E/F和G全部在145 GPU4–7运行，不使用4090D。原ABC证据保留。
+80 independent runs; two tasks; five seeds per configuration; 320 fixed-checkpoint evaluations and16,000 episodes. Final scores use50 official initial states per trained policy. No failed seed or unfavorable checkpoint endpoint is discarded.
 
-80次完整训练、320组固定checkpoint评测、16000回合；各条件5seed，每seed最终50个官方初态。均值±样本标准差以seed为单位，非置信区间。
-
-|组|clip|关抽屉成功率|开抽屉成功率|
+|Group|Clip|Close success (%)|Open success (%)|
 |---|---:|---:|---:|
-|Z|0.01|66.4% ± 38.2|3.2% ± 3.0|
-|G|0.025|80.4% ± 21.2|77.6% ± 43.4|
-|F|0.05|89.2% ± 13.0|99.6% ± 0.9|
-|A|0.1|94.0% ± 4.5|91.6% ± 14.5|
-|B|0.2|95.6% ± 7.8|70.8% ± 42.1|
-|C|0.3|94.0% ± 5.7|70.8% ± 40.4|
-|E|0.5|97.6% ± 1.7|71.6% ± 43.5|
-|D|1.0|75.2% ± 34.4|0.4% ± 0.9|
+|Z|0.01|66.4 ± 38.2|3.2 ± 3.0|
+|G|0.025|80.4 ± 21.2|77.6 ± 43.4|
+|F|0.05|89.2 ± 13.0|99.6 ± 0.9|
+|A|0.1|94.0 ± 4.5|91.6 ± 14.5|
+|B|0.2|95.6 ± 7.8|70.8 ± 42.1|
+|C|0.3|94.0 ± 5.7|70.8 ± 40.4|
+|E|0.5|97.6 ± 1.7|71.6 ± 43.5|
+|D|1.0|75.2 ± 34.4|0.4 ± 0.9|
 
-## 解释
+Mean ± sample SD across five training seeds, not confidence intervals.
 
-在本模型、奖励与固定预算下，两个极端clip都比A/B/C的关抽屉均值低，且seed差异更大。开抽屉中Z=0.01只有3.2%，D=1.0只有0.4%；不能把先前A/B/C的结果解释为clip越小越好。新增F=0.05开抽屉均值99.6%，高于A=0.1的91.6%，但关抽屉降至89.2%；E=0.5关抽屉97.6%，开抽屉71.6%。G=0.025关抽屉80.4%，开抽屉77.6%；开抽屉五seed为48/50/49/47/0，仍包含完全失败seed，因此不能把0.01至0.05之间描述为平滑改善或精确转折。在八个测试值中，不同任务的均值最佳clip不同；不声称显著差异或通用最优值。
+## Interpretation
 
-最终更新的诊断如下。Z的KL较低且超出狭窄区间的比例很高；D的KL较大而clip fraction较低，因为其区间宽。这些现象与更新过受限/过激的解释相容，但未证明失败因果。clip fraction不是零梯度比例，D=1的区间是[0,2]，仍有上界裁剪。
+Performance is not monotonic in clip. The highest observed closing mean is at0.5 (97.6%); the highest opening mean is at0.05 (99.6%). Neither dominates both tasks. Opening at0.025 has four strong seeds and one zero-success seed, so an improved mean can coexist with unreliable training. The extreme clips0.01 and1.0 almost fail on opening. These are descriptive observations, not significance tests, a universal optimum, or proof of a causal failure mechanism.
 
-|条件|最终approx KL（5seed均值）|最终clip fraction|
-|---|---:|---:|
-|Z-close|0.00212|81.32%|
-|G-close|0.00592|73.27%|
-|F-close|0.01459|67.23%|
-|A-close|0.03349|58.66%|
-|B-close|0.12663|56.90%|
-|C-close|0.21730|52.30%|
-|E-close|0.64311|53.16%|
-|D-close|6.08978|7.71%|
-|Z-open|0.00553|86.66%|
-|G-open|0.01248|77.75%|
-|F-open|0.02875|73.17%|
-|A-open|0.06923|66.03%|
-|B-open|0.16901|60.37%|
-|C-open|0.27681|55.91%|
-|E-open|0.78533|56.04%|
-|D-open|2.97607|8.54%|
+Reward includes task-specific shaping and is not success probability. Approximate KL and clipping fraction describe policy updates, but neither alone establishes learning quality. Closing/opening use different scenes, rewards and fixed budgets; do not interpret their comparison as isolating motion direction.
 
-## 逐seed最终成功次数（各50次）
+## All final seed counts (out of50)
 
-|条件|2201|2202|2203|2204|2205|
+|Condition|2201|2202|2203|2204|2205|
 |---|---:|---:|---:|---:|---:|
 |Z-close|47|10|50|44|15|
 |G-close|43|50|29|29|50|
@@ -61,10 +42,33 @@
 |E-open|50|50|0|49|30|
 |D-open|0|0|0|1|0|
 
-## 一致性与边界
+## Figures included in this branch
 
-训练算法、环境、视觉和资产加载核心文件逐字节一致；匹配task/seed的初始化hash一致，模型、奖励、预算、batch、epoch、评测与软件版本一致。最早四项ABC的启动脚本只开放GPU6/7，随后增加GPU4/5；联合审计单独记录这项已核实的资源差异。协议验证代码允许四个冻结协议，其配置仅clip与标识/协议元数据不同。
+Every condition includes a reward panel, an approximate-KL panel and a clipping-fraction panel. PNG and PDF files and the source CSV/JSON data are included. Training reward and50-state evaluation are in the individual reward panels; the paper-style composites additionally show the20 held-out initial states.
 
-Z/D是观察ABC后按教师建议追加，E/F是观察五组后用户追加，G是观察七组后补充0.01–0.05之间的值；各自数值在对应运行前冻结。没有按最终成绩改seed、预算、checkpoint或奖励；中断的六项D迁移短运行已删除，不参与统计。跨任务奖励与训练预算不同，因此不据此比较任务方向的样本效率。
+|Condition|Reward|Approximate KL|Clip fraction|
+|---|---|---|---|
+|Z-close|[Reward](evidence/eightclip/figures/Z-close/return.png)|[KL](evidence/eightclip/figures/Z-close/kl.png)|[Clip fraction](evidence/eightclip/figures/Z-close/clip.png)|
+|G-close|[Reward](evidence/eightclip/figures/G-close/return.png)|[KL](evidence/eightclip/figures/G-close/kl.png)|[Clip fraction](evidence/eightclip/figures/G-close/clip.png)|
+|F-close|[Reward](evidence/eightclip/figures/F-close/return.png)|[KL](evidence/eightclip/figures/F-close/kl.png)|[Clip fraction](evidence/eightclip/figures/F-close/clip.png)|
+|A-close|[Reward](evidence/eightclip/figures/A-close/return.png)|[KL](evidence/eightclip/figures/A-close/kl.png)|[Clip fraction](evidence/eightclip/figures/A-close/clip.png)|
+|B-close|[Reward](evidence/eightclip/figures/B-close/return.png)|[KL](evidence/eightclip/figures/B-close/kl.png)|[Clip fraction](evidence/eightclip/figures/B-close/clip.png)|
+|C-close|[Reward](evidence/eightclip/figures/C-close/return.png)|[KL](evidence/eightclip/figures/C-close/kl.png)|[Clip fraction](evidence/eightclip/figures/C-close/clip.png)|
+|E-close|[Reward](evidence/eightclip/figures/E-close/return.png)|[KL](evidence/eightclip/figures/E-close/kl.png)|[Clip fraction](evidence/eightclip/figures/E-close/clip.png)|
+|D-close|[Reward](evidence/eightclip/figures/D-close/return.png)|[KL](evidence/eightclip/figures/D-close/kl.png)|[Clip fraction](evidence/eightclip/figures/D-close/clip.png)|
+|Z-open|[Reward](evidence/eightclip/figures/Z-open/return.png)|[KL](evidence/eightclip/figures/Z-open/kl.png)|[Clip fraction](evidence/eightclip/figures/Z-open/clip.png)|
+|G-open|[Reward](evidence/eightclip/figures/G-open/return.png)|[KL](evidence/eightclip/figures/G-open/kl.png)|[Clip fraction](evidence/eightclip/figures/G-open/clip.png)|
+|F-open|[Reward](evidence/eightclip/figures/F-open/return.png)|[KL](evidence/eightclip/figures/F-open/kl.png)|[Clip fraction](evidence/eightclip/figures/F-open/clip.png)|
+|A-open|[Reward](evidence/eightclip/figures/A-open/return.png)|[KL](evidence/eightclip/figures/A-open/kl.png)|[Clip fraction](evidence/eightclip/figures/A-open/clip.png)|
+|B-open|[Reward](evidence/eightclip/figures/B-open/return.png)|[KL](evidence/eightclip/figures/B-open/kl.png)|[Clip fraction](evidence/eightclip/figures/B-open/clip.png)|
+|C-open|[Reward](evidence/eightclip/figures/C-open/return.png)|[KL](evidence/eightclip/figures/C-open/kl.png)|[Clip fraction](evidence/eightclip/figures/C-open/clip.png)|
+|E-open|[Reward](evidence/eightclip/figures/E-open/return.png)|[KL](evidence/eightclip/figures/E-open/kl.png)|[Clip fraction](evidence/eightclip/figures/E-open/clip.png)|
+|D-open|[Reward](evidence/eightclip/figures/D-open/return.png)|[KL](evidence/eightclip/figures/D-open/kl.png)|[Clip fraction](evidence/eightclip/figures/D-open/clip.png)|
 
-[80项审计](evidence/eightclip/campaign_audit.json) · [逐seed表](evidence/eightclip/final_per_seed.csv) · [曲线和来源](evidence/eightclip/figures/manifest.json)
+[Paper-style composites and final-success comparison](../../figures/) include all48 panels. All charts use real recorded data, not synthetic scores.
+
+## Protocol and provenance
+
+ABC were frozen first; ZD were added after ABC; EF after the five groups; G after seven groups. Each extension was frozen before its runs. The sweep was sequential, not jointly preregistered. Training uses IDs0–29; evaluations use0–49, with30–49 held out. All checkpoint choices and per-task budgets are fixed. The entire eight-group campaign passed paired-initialization, common-code, task-asset, software-version and individual-artifact audits.
+
+[Combined audit](evidence/eightclip/campaign_audit.json) · [Per-seed CSV](evidence/eightclip/final_per_seed.csv) · [Condition CSV](evidence/eightclip/final_groups.csv) · [Demo index](evidence/eightclip/demo_selection.csv)

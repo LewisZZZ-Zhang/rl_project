@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "source_commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+  "groups": 8,
+  "tasks": 2,
+  "seeds_per_condition": 5,
+  "runs": 80,
+  "checkpoint_evaluations": 320,
+  "evaluation_episodes": 16000,
+  "individual_panels": 48,
+  "individual_pdf_png_files": 96,
+  "paper_style_pdf_png_files": 18,
+  "documented_definitions": 72,
+  "all_unit_tests": 13,
+  "tests_passed": true,
+  "test_environment": "Original normal Conda rl-report on NYUSH145; CPU unit tests, no training",
+  "fresh_conda_install_tested": false,
+  "training_rerun": false,
+  "english_only_authored_text_checked": true,
+  "training_source_and_configs_byte_identical": true,
+  "raw_models_videos_in_git": false
+}
