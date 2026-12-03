@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from ppo_report.formal import validate_config,evaluation_groups
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'provenance'
 
 
 class FormalTests(unittest.TestCase):

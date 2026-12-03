@@ -13,10 +13,12 @@
   "documented_definitions": 72,
   "all_unit_tests": 13,
   "tests_passed": true,
-  "test_environment": "Original normal Conda rl-report on NYUSH145; CPU unit tests, no training",
+  "test_environment": "Original normal Conda rl-report on NYUSH145; all 13 CPU unit tests rerun after configuration reorganization, no training",
   "fresh_conda_install_tested": false,
   "training_rerun": false,
   "english_only_authored_text_checked": true,
-  "training_source_and_configs_byte_identical": true,
-  "raw_models_videos_in_git": false
+  "raw_models_videos_in_git": false,
+  "training_algorithm_and_config_contents_byte_identical": true,
+  "path_only_change": "formal.py protocol lookup supports provenance/configs; all frozen validation rules remain.",
+  "canonical_config_count": 80
 }

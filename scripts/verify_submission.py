@@ -34,12 +34,23 @@ def main():
     assert len(seeds)==80 and len(groups)==16
     ids=set()
     for batch in ['formal','formal_extreme','formal_midclip','formal_lowmid']:
-        queue=load(f'configs/{batch}/queue.json')
+        queue=load(f'provenance/configs/{batch}/queue.json')
         for item in queue['runs']:
-            config=load(item['config']);ids.add(config['id'])
-            assert hashlib.sha256((ROOT/item['config']).read_bytes()).hexdigest()==item['config_sha256']
+            config=load('provenance/'+item['config']);ids.add(config['id'])
+            assert hashlib.sha256((ROOT/'provenance'/item['config']).read_bytes()).hexdigest()==item['config_sha256']
             assert config['ppo']['clip_range']==manifest['groups'][config['group']]
     assert ids=={r['id'] for r in seeds}
+    index=load('configs/index.json')
+    assert len(index)==80 and {entry['id'] for entry in index}==ids
+    import sys
+    sys.path.insert(0,str(ROOT/'src'))
+    from ppo_report.formal import validate_config
+    for entry in index:
+        path=ROOT/entry['config']; original=ROOT/entry['original_config']
+        assert path.read_bytes()==original.read_bytes()
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256']
+        config=load(entry['config']);validate_config(config,ROOT)
+        assert (config['id'],config['group'],config['ppo']['clip_range'],config['task'],config['seed']) == (entry['id'],entry['group'],entry['clip'],entry['task'],entry['seed'])
     for row in seeds:
         run=load(prefix+'audits/'+row['id'].lower().replace('-','_')+'.json')
         assert run['passed'] and run['checkpoint_count']==4 and run['evaluation_episodes']==200

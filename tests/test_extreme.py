@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from ppo_report.formal import validate_config,file_sha256
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'provenance'
 
 
 class ExtremeTests(unittest.TestCase):

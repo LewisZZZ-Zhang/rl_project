@@ -14,380 +14,474 @@
   "conditions": 16,
   "files": [
     {
-      "path": "configs/formal/a_close_seed2201.json",
-      "sha256": "4fe83189966a112de1a6968dee17f94b76f91fd3df143f0ac8c1f8237c98444f"
+      "path": "provenance/configs/formal/a_close_seed2201.json",
+      "sha256": "4fe83189966a112de1a6968dee17f94b76f91fd3df143f0ac8c1f8237c98444f",
+      "source_path": "configs/formal/a_close_seed2201.json"
     },
     {
-      "path": "configs/formal/a_close_seed2202.json",
-      "sha256": "d677575201a3d639eedd82e1d6d1b3d0503ee8e52685ea647957288a53baa4b9"
+      "path": "provenance/configs/formal/a_close_seed2202.json",
+      "sha256": "d677575201a3d639eedd82e1d6d1b3d0503ee8e52685ea647957288a53baa4b9",
+      "source_path": "configs/formal/a_close_seed2202.json"
     },
     {
-      "path": "configs/formal/a_close_seed2203.json",
-      "sha256": "0cfdf5c6f2a26344bb0f99f216ce41b674e15b616d6112fda42cf7461a35396f"
+      "path": "provenance/configs/formal/a_close_seed2203.json",
+      "sha256": "0cfdf5c6f2a26344bb0f99f216ce41b674e15b616d6112fda42cf7461a35396f",
+      "source_path": "configs/formal/a_close_seed2203.json"
     },
     {
-      "path": "configs/formal/a_close_seed2204.json",
-      "sha256": "6ba33cf0b4729471ab49f8127df19bf25907bfe817a27c38e60cb586d663d5ef"
+      "path": "provenance/configs/formal/a_close_seed2204.json",
+      "sha256": "6ba33cf0b4729471ab49f8127df19bf25907bfe817a27c38e60cb586d663d5ef",
+      "source_path": "configs/formal/a_close_seed2204.json"
     },
     {
-      "path": "configs/formal/a_close_seed2205.json",
-      "sha256": "db2e0e8756eca5e0edc10fca8303cdbd5b53dc6beafb1f77419906f4ed2a8b58"
+      "path": "provenance/configs/formal/a_close_seed2205.json",
+      "sha256": "db2e0e8756eca5e0edc10fca8303cdbd5b53dc6beafb1f77419906f4ed2a8b58",
+      "source_path": "configs/formal/a_close_seed2205.json"
     },
     {
-      "path": "configs/formal/a_open_seed2201.json",
-      "sha256": "f6fbb0bdd2a702fb59bd6abb1a014c98a2b65dde41cbd00d93241864e14e39f6"
+      "path": "provenance/configs/formal/a_open_seed2201.json",
+      "sha256": "f6fbb0bdd2a702fb59bd6abb1a014c98a2b65dde41cbd00d93241864e14e39f6",
+      "source_path": "configs/formal/a_open_seed2201.json"
     },
     {
-      "path": "configs/formal/a_open_seed2202.json",
-      "sha256": "7898425347b800ef9763bb4c7891fcb953492b3de5955c64b97dddde5b320a7a"
+      "path": "provenance/configs/formal/a_open_seed2202.json",
+      "sha256": "7898425347b800ef9763bb4c7891fcb953492b3de5955c64b97dddde5b320a7a",
+      "source_path": "configs/formal/a_open_seed2202.json"
     },
     {
-      "path": "configs/formal/a_open_seed2203.json",
-      "sha256": "9d53fb66515d676bbe0ed397a02419a1077644b93e364a63416ce09ac3239746"
+      "path": "provenance/configs/formal/a_open_seed2203.json",
+      "sha256": "9d53fb66515d676bbe0ed397a02419a1077644b93e364a63416ce09ac3239746",
+      "source_path": "configs/formal/a_open_seed2203.json"
     },
     {
-      "path": "configs/formal/a_open_seed2204.json",
-      "sha256": "881722f4b5d7fcb6f2564044a914c85b7191469d805f66627054264dd18f61ec"
+      "path": "provenance/configs/formal/a_open_seed2204.json",
+      "sha256": "881722f4b5d7fcb6f2564044a914c85b7191469d805f66627054264dd18f61ec",
+      "source_path": "configs/formal/a_open_seed2204.json"
     },
     {
-      "path": "configs/formal/a_open_seed2205.json",
-      "sha256": "d1a63803cb6cc704708acd3c0a5264cbc62b6e947dfe8ef0bd7866c4e8072856"
+      "path": "provenance/configs/formal/a_open_seed2205.json",
+      "sha256": "d1a63803cb6cc704708acd3c0a5264cbc62b6e947dfe8ef0bd7866c4e8072856",
+      "source_path": "configs/formal/a_open_seed2205.json"
     },
     {
-      "path": "configs/formal/b_close_seed2201.json",
-      "sha256": "0903a8db15bbec84142ce921b57c2d8759a0c7efc83c5e877a45fa827e038900"
+      "path": "provenance/configs/formal/b_close_seed2201.json",
+      "sha256": "0903a8db15bbec84142ce921b57c2d8759a0c7efc83c5e877a45fa827e038900",
+      "source_path": "configs/formal/b_close_seed2201.json"
     },
     {
-      "path": "configs/formal/b_close_seed2202.json",
-      "sha256": "92c443e76863b0bbe37c0adc106cee935e091da6ac7c419a554e0d7110fe86e6"
+      "path": "provenance/configs/formal/b_close_seed2202.json",
+      "sha256": "92c443e76863b0bbe37c0adc106cee935e091da6ac7c419a554e0d7110fe86e6",
+      "source_path": "configs/formal/b_close_seed2202.json"
     },
     {
-      "path": "configs/formal/b_close_seed2203.json",
-      "sha256": "2e3874f4c24d90ef72aedff0f37cedd9885707f004cc6abacb9e1dc007ccd54b"
+      "path": "provenance/configs/formal/b_close_seed2203.json",
+      "sha256": "2e3874f4c24d90ef72aedff0f37cedd9885707f004cc6abacb9e1dc007ccd54b",
+      "source_path": "configs/formal/b_close_seed2203.json"
     },
     {
-      "path": "configs/formal/b_close_seed2204.json",
-      "sha256": "84fb037b988f8fc9e272e47556ea647e0a12ea64b1e53a6ac677575a6d4ed7c5"
+      "path": "provenance/configs/formal/b_close_seed2204.json",
+      "sha256": "84fb037b988f8fc9e272e47556ea647e0a12ea64b1e53a6ac677575a6d4ed7c5",
+      "source_path": "configs/formal/b_close_seed2204.json"
     },
     {
-      "path": "configs/formal/b_close_seed2205.json",
-      "sha256": "00d55d136fb6e57175ccb3a86f7cfff144cd573cf32f3cf63b4311297881e2f5"
+      "path": "provenance/configs/formal/b_close_seed2205.json",
+      "sha256": "00d55d136fb6e57175ccb3a86f7cfff144cd573cf32f3cf63b4311297881e2f5",
+      "source_path": "configs/formal/b_close_seed2205.json"
     },
     {
-      "path": "configs/formal/b_open_seed2201.json",
-      "sha256": "d6c464a9ff3b6eb653a7b526f348f5cf8aa14f2270e38e02fe46631661a4a77f"
+      "path": "provenance/configs/formal/b_open_seed2201.json",
+      "sha256": "d6c464a9ff3b6eb653a7b526f348f5cf8aa14f2270e38e02fe46631661a4a77f",
+      "source_path": "configs/formal/b_open_seed2201.json"
     },
     {
-      "path": "configs/formal/b_open_seed2202.json",
-      "sha256": "26c1123bcf52932691bbca119a5eeb2070966d17bb579ca5faca4458243e62b3"
+      "path": "provenance/configs/formal/b_open_seed2202.json",
+      "sha256": "26c1123bcf52932691bbca119a5eeb2070966d17bb579ca5faca4458243e62b3",
+      "source_path": "configs/formal/b_open_seed2202.json"
     },
     {
-      "path": "configs/formal/b_open_seed2203.json",
-      "sha256": "622b9f08c5dbf486bb3960f1916614db488216a9c3275aed5f4897ce56330764"
+      "path": "provenance/configs/formal/b_open_seed2203.json",
+      "sha256": "622b9f08c5dbf486bb3960f1916614db488216a9c3275aed5f4897ce56330764",
+      "source_path": "configs/formal/b_open_seed2203.json"
     },
     {
-      "path": "configs/formal/b_open_seed2204.json",
-      "sha256": "cdf66e608558396401300e6e611ea4c841be604f11b2c973c8b5f0b1d8d01294"
+      "path": "provenance/configs/formal/b_open_seed2204.json",
+      "sha256": "cdf66e608558396401300e6e611ea4c841be604f11b2c973c8b5f0b1d8d01294",
+      "source_path": "configs/formal/b_open_seed2204.json"
     },
     {
-      "path": "configs/formal/b_open_seed2205.json",
-      "sha256": "341b7076265dc8be33fe04ed641a30029cb0290ebb8e2801ba5beea84da86a8f"
+      "path": "provenance/configs/formal/b_open_seed2205.json",
+      "sha256": "341b7076265dc8be33fe04ed641a30029cb0290ebb8e2801ba5beea84da86a8f",
+      "source_path": "configs/formal/b_open_seed2205.json"
     },
     {
-      "path": "configs/formal/c_close_seed2201.json",
-      "sha256": "34eeb5a65896b38d07400d5390291291f012f25cec149475f701902062090bf3"
+      "path": "provenance/configs/formal/c_close_seed2201.json",
+      "sha256": "34eeb5a65896b38d07400d5390291291f012f25cec149475f701902062090bf3",
+      "source_path": "configs/formal/c_close_seed2201.json"
     },
     {
-      "path": "configs/formal/c_close_seed2202.json",
-      "sha256": "3fa695bf8cb696bdb1969b09c761fbc4b9559eeb9937fbe0e0a8d0d40b0f854f"
+      "path": "provenance/configs/formal/c_close_seed2202.json",
+      "sha256": "3fa695bf8cb696bdb1969b09c761fbc4b9559eeb9937fbe0e0a8d0d40b0f854f",
+      "source_path": "configs/formal/c_close_seed2202.json"
     },
     {
-      "path": "configs/formal/c_close_seed2203.json",
-      "sha256": "9368ef37e5775bc5fef56195ec2c1ba60ecb14e6b4e625fbc635a9b1d3959a44"
+      "path": "provenance/configs/formal/c_close_seed2203.json",
+      "sha256": "9368ef37e5775bc5fef56195ec2c1ba60ecb14e6b4e625fbc635a9b1d3959a44",
+      "source_path": "configs/formal/c_close_seed2203.json"
     },
     {
-      "path": "configs/formal/c_close_seed2204.json",
-      "sha256": "4c181e4c2074c2f10c585b8a7d39f34edb6536e036e3596f44a87b8a1cdfe73e"
+      "path": "provenance/configs/formal/c_close_seed2204.json",
+      "sha256": "4c181e4c2074c2f10c585b8a7d39f34edb6536e036e3596f44a87b8a1cdfe73e",
+      "source_path": "configs/formal/c_close_seed2204.json"
     },
     {
-      "path": "configs/formal/c_close_seed2205.json",
-      "sha256": "9a20cf557cd6fe9ca78aa49db97af897c0a0bc937144ae0a71ae12c8002ea2d7"
+      "path": "provenance/configs/formal/c_close_seed2205.json",
+      "sha256": "9a20cf557cd6fe9ca78aa49db97af897c0a0bc937144ae0a71ae12c8002ea2d7",
+      "source_path": "configs/formal/c_close_seed2205.json"
     },
     {
-      "path": "configs/formal/c_open_seed2201.json",
-      "sha256": "d0cd0df0afaf284f2cad7d87e426b043bf949a8426dbd30c2350bed3140f2148"
+      "path": "provenance/configs/formal/c_open_seed2201.json",
+      "sha256": "d0cd0df0afaf284f2cad7d87e426b043bf949a8426dbd30c2350bed3140f2148",
+      "source_path": "configs/formal/c_open_seed2201.json"
     },
     {
-      "path": "configs/formal/c_open_seed2202.json",
-      "sha256": "9ac0bbb2515591fb66bf2b003ca4dd40e35f982b0236e204e74547f3ffd2190e"
+      "path": "provenance/configs/formal/c_open_seed2202.json",
+      "sha256": "9ac0bbb2515591fb66bf2b003ca4dd40e35f982b0236e204e74547f3ffd2190e",
+      "source_path": "configs/formal/c_open_seed2202.json"
     },
     {
-      "path": "configs/formal/c_open_seed2203.json",
-      "sha256": "dbeede13d5239a777ad6b0905396e54edfc483c82b9300b97cb8fad217cb1175"
+      "path": "provenance/configs/formal/c_open_seed2203.json",
+      "sha256": "dbeede13d5239a777ad6b0905396e54edfc483c82b9300b97cb8fad217cb1175",
+      "source_path": "configs/formal/c_open_seed2203.json"
     },
     {
-      "path": "configs/formal/c_open_seed2204.json",
-      "sha256": "1bac2abb4dd9f9cefd8bf58e1a2212d6c08df56a18e5955df43539f714dae999"
+      "path": "provenance/configs/formal/c_open_seed2204.json",
+      "sha256": "1bac2abb4dd9f9cefd8bf58e1a2212d6c08df56a18e5955df43539f714dae999",
+      "source_path": "configs/formal/c_open_seed2204.json"
     },
     {
-      "path": "configs/formal/c_open_seed2205.json",
-      "sha256": "a114bfc94a9821c63e9b516fcf4bf4894c694691356bd87fcf5599e769c273cc"
+      "path": "provenance/configs/formal/c_open_seed2205.json",
+      "sha256": "a114bfc94a9821c63e9b516fcf4bf4894c694691356bd87fcf5599e769c273cc",
+      "source_path": "configs/formal/c_open_seed2205.json"
     },
     {
-      "path": "configs/formal/protocol.json",
-      "sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131"
+      "path": "provenance/configs/formal/protocol.json",
+      "sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+      "source_path": "configs/formal/protocol.json"
     },
     {
-      "path": "configs/formal/queue.json",
-      "sha256": "0186fdaba04aef2ee027f1815109ee324f41128dc7bcb17541cb05f82892b217"
+      "path": "provenance/configs/formal/queue.json",
+      "sha256": "0186fdaba04aef2ee027f1815109ee324f41128dc7bcb17541cb05f82892b217",
+      "source_path": "configs/formal/queue.json"
     },
     {
-      "path": "configs/formal/resources.json",
-      "sha256": "3dd13f517418d9ca6763509b0d49cac23147d1a52d8ce128a733dd9660f10023"
+      "path": "provenance/configs/formal/resources.json",
+      "sha256": "3dd13f517418d9ca6763509b0d49cac23147d1a52d8ce128a733dd9660f10023",
+      "source_path": "configs/formal/resources.json"
     },
     {
-      "path": "configs/formal_extreme/d_close_seed2201.json",
-      "sha256": "6b918611726ca24955e0615f2de61ea9a9ac8c98e12015cf30eede1cdfe784a5"
+      "path": "provenance/configs/formal_extreme/d_close_seed2201.json",
+      "sha256": "6b918611726ca24955e0615f2de61ea9a9ac8c98e12015cf30eede1cdfe784a5",
+      "source_path": "configs/formal_extreme/d_close_seed2201.json"
     },
     {
-      "path": "configs/formal_extreme/d_close_seed2202.json",
-      "sha256": "5ab20695cca10afdf2b603650ee446f2e54bf5cbc21b6a03ded97bf661ac0833"
+      "path": "provenance/configs/formal_extreme/d_close_seed2202.json",
+      "sha256": "5ab20695cca10afdf2b603650ee446f2e54bf5cbc21b6a03ded97bf661ac0833",
+      "source_path": "configs/formal_extreme/d_close_seed2202.json"
     },
     {
-      "path": "configs/formal_extreme/d_close_seed2203.json",
-      "sha256": "28be2bf487df44df885ce20e437b28fbcd6830bade96adaef17a8557afb8bb03"
+      "path": "provenance/configs/formal_extreme/d_close_seed2203.json",
+      "sha256": "28be2bf487df44df885ce20e437b28fbcd6830bade96adaef17a8557afb8bb03",
+      "source_path": "configs/formal_extreme/d_close_seed2203.json"
     },
     {
-      "path": "configs/formal_extreme/d_close_seed2204.json",
-      "sha256": "a5341155de0d1e1166f315618e3f9775b75be16f754ee3a23681376d9f766206"
+      "path": "provenance/configs/formal_extreme/d_close_seed2204.json",
+      "sha256": "a5341155de0d1e1166f315618e3f9775b75be16f754ee3a23681376d9f766206",
+      "source_path": "configs/formal_extreme/d_close_seed2204.json"
     },
     {
-      "path": "configs/formal_extreme/d_close_seed2205.json",
-      "sha256": "0960e583fa9147324cd8b4588c7701376b9b9eaec869f610edc00329cab69d55"
+      "path": "provenance/configs/formal_extreme/d_close_seed2205.json",
+      "sha256": "0960e583fa9147324cd8b4588c7701376b9b9eaec869f610edc00329cab69d55",
+      "source_path": "configs/formal_extreme/d_close_seed2205.json"
     },
     {
-      "path": "configs/formal_extreme/d_open_seed2201.json",
-      "sha256": "4cc61bc8e6cd108e33e9359895bb53bbe589ef54a69abb0c57d24e06a2966b75"
+      "path": "provenance/configs/formal_extreme/d_open_seed2201.json",
+      "sha256": "4cc61bc8e6cd108e33e9359895bb53bbe589ef54a69abb0c57d24e06a2966b75",
+      "source_path": "configs/formal_extreme/d_open_seed2201.json"
     },
     {
-      "path": "configs/formal_extreme/d_open_seed2202.json",
-      "sha256": "a907f6a6bc3e61382c7c42c90d2eb93839af2ba3169b3eba3a1979ccec496822"
+      "path": "provenance/configs/formal_extreme/d_open_seed2202.json",
+      "sha256": "a907f6a6bc3e61382c7c42c90d2eb93839af2ba3169b3eba3a1979ccec496822",
+      "source_path": "configs/formal_extreme/d_open_seed2202.json"
     },
     {
-      "path": "configs/formal_extreme/d_open_seed2203.json",
-      "sha256": "623cf8a6bc280ba74962e30356e76b5fab00b143ba3aad024d89b03be992cd3d"
+      "path": "provenance/configs/formal_extreme/d_open_seed2203.json",
+      "sha256": "623cf8a6bc280ba74962e30356e76b5fab00b143ba3aad024d89b03be992cd3d",
+      "source_path": "configs/formal_extreme/d_open_seed2203.json"
     },
     {
-      "path": "configs/formal_extreme/d_open_seed2204.json",
-      "sha256": "0da235cd2c1b1179da2a93e4ddba6288620f82ae664f8205ef6775a7c1efb3ae"
+      "path": "provenance/configs/formal_extreme/d_open_seed2204.json",
+      "sha256": "0da235cd2c1b1179da2a93e4ddba6288620f82ae664f8205ef6775a7c1efb3ae",
+      "source_path": "configs/formal_extreme/d_open_seed2204.json"
     },
     {
-      "path": "configs/formal_extreme/d_open_seed2205.json",
-      "sha256": "58ca564b863a0fbb205c484af766355675d6a3e503d640a83f1d0add6772efda"
+      "path": "provenance/configs/formal_extreme/d_open_seed2205.json",
+      "sha256": "58ca564b863a0fbb205c484af766355675d6a3e503d640a83f1d0add6772efda",
+      "source_path": "configs/formal_extreme/d_open_seed2205.json"
     },
     {
-      "path": "configs/formal_extreme/protocol.json",
-      "sha256": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537"
+      "path": "provenance/configs/formal_extreme/protocol.json",
+      "sha256": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537",
+      "source_path": "configs/formal_extreme/protocol.json"
     },
     {
-      "path": "configs/formal_extreme/queue.json",
-      "sha256": "6478012ebb2ddc3d1ea93fba8d42032d61ae01e6fd8fcd68e50f396fc2917890"
+      "path": "provenance/configs/formal_extreme/queue.json",
+      "sha256": "6478012ebb2ddc3d1ea93fba8d42032d61ae01e6fd8fcd68e50f396fc2917890",
+      "source_path": "configs/formal_extreme/queue.json"
     },
     {
-      "path": "configs/formal_extreme/resources.json",
-      "sha256": "1ef44f66f3f40b895a4f7715e8928f2710bf8e5c95a28f159a3bc59a64bda203"
+      "path": "provenance/configs/formal_extreme/resources.json",
+      "sha256": "1ef44f66f3f40b895a4f7715e8928f2710bf8e5c95a28f159a3bc59a64bda203",
+      "source_path": "configs/formal_extreme/resources.json"
     },
     {
-      "path": "configs/formal_extreme/z_close_seed2201.json",
-      "sha256": "fad416e5ef775d68a57134836562539e7e1227aafdd9bdeb02f0d209b97a6238"
+      "path": "provenance/configs/formal_extreme/z_close_seed2201.json",
+      "sha256": "fad416e5ef775d68a57134836562539e7e1227aafdd9bdeb02f0d209b97a6238",
+      "source_path": "configs/formal_extreme/z_close_seed2201.json"
     },
     {
-      "path": "configs/formal_extreme/z_close_seed2202.json",
-      "sha256": "1b9b1840767bb4081192805abebdf8d0c870a3b1e715a2c70961846f82188152"
+      "path": "provenance/configs/formal_extreme/z_close_seed2202.json",
+      "sha256": "1b9b1840767bb4081192805abebdf8d0c870a3b1e715a2c70961846f82188152",
+      "source_path": "configs/formal_extreme/z_close_seed2202.json"
     },
     {
-      "path": "configs/formal_extreme/z_close_seed2203.json",
-      "sha256": "c0316d251dfc333d09b9cf6a8f0ebd2d70b9b52cedf2c5c69fc23010d1899bed"
+      "path": "provenance/configs/formal_extreme/z_close_seed2203.json",
+      "sha256": "c0316d251dfc333d09b9cf6a8f0ebd2d70b9b52cedf2c5c69fc23010d1899bed",
+      "source_path": "configs/formal_extreme/z_close_seed2203.json"
     },
     {
-      "path": "configs/formal_extreme/z_close_seed2204.json",
-      "sha256": "a0a33aeb932d57080ab7bac5870c4d38aca55e6ec328347a3fc536fcce1471f1"
+      "path": "provenance/configs/formal_extreme/z_close_seed2204.json",
+      "sha256": "a0a33aeb932d57080ab7bac5870c4d38aca55e6ec328347a3fc536fcce1471f1",
+      "source_path": "configs/formal_extreme/z_close_seed2204.json"
     },
     {
-      "path": "configs/formal_extreme/z_close_seed2205.json",
-      "sha256": "d1b6ca4bfc0dd96f271d52e87aabdb9f406c7213b6cef3192a1199ddad250fd6"
+      "path": "provenance/configs/formal_extreme/z_close_seed2205.json",
+      "sha256": "d1b6ca4bfc0dd96f271d52e87aabdb9f406c7213b6cef3192a1199ddad250fd6",
+      "source_path": "configs/formal_extreme/z_close_seed2205.json"
     },
     {
-      "path": "configs/formal_extreme/z_open_seed2201.json",
-      "sha256": "582655295246e64f4be4679a36e5382eb6dc703af002fcb9eef33b37bf8f8914"
+      "path": "provenance/configs/formal_extreme/z_open_seed2201.json",
+      "sha256": "582655295246e64f4be4679a36e5382eb6dc703af002fcb9eef33b37bf8f8914",
+      "source_path": "configs/formal_extreme/z_open_seed2201.json"
     },
     {
-      "path": "configs/formal_extreme/z_open_seed2202.json",
-      "sha256": "066d87afbc87be44612d22bba4c751a764e36e635efdbb69f73ff6001ec602f5"
+      "path": "provenance/configs/formal_extreme/z_open_seed2202.json",
+      "sha256": "066d87afbc87be44612d22bba4c751a764e36e635efdbb69f73ff6001ec602f5",
+      "source_path": "configs/formal_extreme/z_open_seed2202.json"
     },
     {
-      "path": "configs/formal_extreme/z_open_seed2203.json",
-      "sha256": "f6d26da6a030cf29ef3fae22dc66fa784e717ae859e76b7b7bf3fbcc14f537a6"
+      "path": "provenance/configs/formal_extreme/z_open_seed2203.json",
+      "sha256": "f6d26da6a030cf29ef3fae22dc66fa784e717ae859e76b7b7bf3fbcc14f537a6",
+      "source_path": "configs/formal_extreme/z_open_seed2203.json"
     },
     {
-      "path": "configs/formal_extreme/z_open_seed2204.json",
-      "sha256": "5be38be5cc2a2463a4fa99c07df9887edfa1e92f01b9f9cd5a8011ba525d6539"
+      "path": "provenance/configs/formal_extreme/z_open_seed2204.json",
+      "sha256": "5be38be5cc2a2463a4fa99c07df9887edfa1e92f01b9f9cd5a8011ba525d6539",
+      "source_path": "configs/formal_extreme/z_open_seed2204.json"
     },
     {
-      "path": "configs/formal_extreme/z_open_seed2205.json",
-      "sha256": "a676ab548bbd6c659606542bf434f34a8f8300c133a32a964a3604ef03bfddc0"
+      "path": "provenance/configs/formal_extreme/z_open_seed2205.json",
+      "sha256": "a676ab548bbd6c659606542bf434f34a8f8300c133a32a964a3604ef03bfddc0",
+      "source_path": "configs/formal_extreme/z_open_seed2205.json"
     },
     {
-      "path": "configs/formal_lowmid/g_close_seed2201.json",
-      "sha256": "52e4a7b20d9787f79652d0e3e6c1be3f3d1fafe85595c7984d21ff300532c543"
+      "path": "provenance/configs/formal_lowmid/g_close_seed2201.json",
+      "sha256": "52e4a7b20d9787f79652d0e3e6c1be3f3d1fafe85595c7984d21ff300532c543",
+      "source_path": "configs/formal_lowmid/g_close_seed2201.json"
     },
     {
-      "path": "configs/formal_lowmid/g_close_seed2202.json",
-      "sha256": "ce2d6c49fca57dc96a6f79c8157d50a163e56bbd9a7d76b5885daed0dc53b3fb"
+      "path": "provenance/configs/formal_lowmid/g_close_seed2202.json",
+      "sha256": "ce2d6c49fca57dc96a6f79c8157d50a163e56bbd9a7d76b5885daed0dc53b3fb",
+      "source_path": "configs/formal_lowmid/g_close_seed2202.json"
     },
     {
-      "path": "configs/formal_lowmid/g_close_seed2203.json",
-      "sha256": "d0bd4b748c1c3f03640386d2c1262c75771bed20d7a2ac76f54962fdf39da0ce"
+      "path": "provenance/configs/formal_lowmid/g_close_seed2203.json",
+      "sha256": "d0bd4b748c1c3f03640386d2c1262c75771bed20d7a2ac76f54962fdf39da0ce",
+      "source_path": "configs/formal_lowmid/g_close_seed2203.json"
     },
     {
-      "path": "configs/formal_lowmid/g_close_seed2204.json",
-      "sha256": "e1397515c70de75dfdb9f0072d4bb3d03ea3fdfe2c78ea282545f8bdcbbe42f6"
+      "path": "provenance/configs/formal_lowmid/g_close_seed2204.json",
+      "sha256": "e1397515c70de75dfdb9f0072d4bb3d03ea3fdfe2c78ea282545f8bdcbbe42f6",
+      "source_path": "configs/formal_lowmid/g_close_seed2204.json"
     },
     {
-      "path": "configs/formal_lowmid/g_close_seed2205.json",
-      "sha256": "ec206fecdcdae18f61d76f0408f27db027089d1cabfd0e806c7bf11a1aa82a77"
+      "path": "provenance/configs/formal_lowmid/g_close_seed2205.json",
+      "sha256": "ec206fecdcdae18f61d76f0408f27db027089d1cabfd0e806c7bf11a1aa82a77",
+      "source_path": "configs/formal_lowmid/g_close_seed2205.json"
     },
     {
-      "path": "configs/formal_lowmid/g_open_seed2201.json",
-      "sha256": "9f1aaba936a0a0f18c53032badd259e5e3c19a0cd5a78843c3490a09ad776dc9"
+      "path": "provenance/configs/formal_lowmid/g_open_seed2201.json",
+      "sha256": "9f1aaba936a0a0f18c53032badd259e5e3c19a0cd5a78843c3490a09ad776dc9",
+      "source_path": "configs/formal_lowmid/g_open_seed2201.json"
     },
     {
-      "path": "configs/formal_lowmid/g_open_seed2202.json",
-      "sha256": "dffc60ece8ec7b7010687284046f1579fce4a67cc6f2dab046389015f0ac72cd"
+      "path": "provenance/configs/formal_lowmid/g_open_seed2202.json",
+      "sha256": "dffc60ece8ec7b7010687284046f1579fce4a67cc6f2dab046389015f0ac72cd",
+      "source_path": "configs/formal_lowmid/g_open_seed2202.json"
     },
     {
-      "path": "configs/formal_lowmid/g_open_seed2203.json",
-      "sha256": "fc54c249df8e26896b254b42b19b954e8b07014af70bc3b67aaeacf488549075"
+      "path": "provenance/configs/formal_lowmid/g_open_seed2203.json",
+      "sha256": "fc54c249df8e26896b254b42b19b954e8b07014af70bc3b67aaeacf488549075",
+      "source_path": "configs/formal_lowmid/g_open_seed2203.json"
     },
     {
-      "path": "configs/formal_lowmid/g_open_seed2204.json",
-      "sha256": "5b1ffed77d7e6423b19e9bf7b96c59610b04d19f2e0a073b26c654b85c88fce3"
+      "path": "provenance/configs/formal_lowmid/g_open_seed2204.json",
+      "sha256": "5b1ffed77d7e6423b19e9bf7b96c59610b04d19f2e0a073b26c654b85c88fce3",
+      "source_path": "configs/formal_lowmid/g_open_seed2204.json"
     },
     {
-      "path": "configs/formal_lowmid/g_open_seed2205.json",
-      "sha256": "64c51ddc938dd892467e74a87ae52ec44e0ca2c729802fa056ee468d074822ab"
+      "path": "provenance/configs/formal_lowmid/g_open_seed2205.json",
+      "sha256": "64c51ddc938dd892467e74a87ae52ec44e0ca2c729802fa056ee468d074822ab",
+      "source_path": "configs/formal_lowmid/g_open_seed2205.json"
     },
     {
-      "path": "configs/formal_lowmid/protocol.json",
-      "sha256": "a7ff560effee6e3fa6a637d5f9d27303f6ea320d2aac0ac61912ecd1c7f789b8"
+      "path": "provenance/configs/formal_lowmid/protocol.json",
+      "sha256": "a7ff560effee6e3fa6a637d5f9d27303f6ea320d2aac0ac61912ecd1c7f789b8",
+      "source_path": "configs/formal_lowmid/protocol.json"
     },
     {
-      "path": "configs/formal_lowmid/queue.json",
-      "sha256": "b9e7e43b27d201c62bc2b0435c3514b2821c571776d6a90b6c60bcbe090651f2"
+      "path": "provenance/configs/formal_lowmid/queue.json",
+      "sha256": "b9e7e43b27d201c62bc2b0435c3514b2821c571776d6a90b6c60bcbe090651f2",
+      "source_path": "configs/formal_lowmid/queue.json"
     },
     {
-      "path": "configs/formal_lowmid/resources.json",
-      "sha256": "c57f26d135067ccc2e88ccec06ce235beb2287f9bce93ad9366d1b32190a0f36"
+      "path": "provenance/configs/formal_lowmid/resources.json",
+      "sha256": "c57f26d135067ccc2e88ccec06ce235beb2287f9bce93ad9366d1b32190a0f36",
+      "source_path": "configs/formal_lowmid/resources.json"
     },
     {
-      "path": "configs/formal_midclip/e_close_seed2201.json",
-      "sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e"
+      "path": "provenance/configs/formal_midclip/e_close_seed2201.json",
+      "sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e",
+      "source_path": "configs/formal_midclip/e_close_seed2201.json"
     },
     {
-      "path": "configs/formal_midclip/e_close_seed2202.json",
-      "sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee"
+      "path": "provenance/configs/formal_midclip/e_close_seed2202.json",
+      "sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee",
+      "source_path": "configs/formal_midclip/e_close_seed2202.json"
     },
     {
-      "path": "configs/formal_midclip/e_close_seed2203.json",
-      "sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299"
+      "path": "provenance/configs/formal_midclip/e_close_seed2203.json",
+      "sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299",
+      "source_path": "configs/formal_midclip/e_close_seed2203.json"
     },
     {
-      "path": "configs/formal_midclip/e_close_seed2204.json",
-      "sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099"
+      "path": "provenance/configs/formal_midclip/e_close_seed2204.json",
+      "sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099",
+      "source_path": "configs/formal_midclip/e_close_seed2204.json"
     },
     {
-      "path": "configs/formal_midclip/e_close_seed2205.json",
-      "sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504"
+      "path": "provenance/configs/formal_midclip/e_close_seed2205.json",
+      "sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504",
+      "source_path": "configs/formal_midclip/e_close_seed2205.json"
     },
     {
-      "path": "configs/formal_midclip/e_open_seed2201.json",
-      "sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98"
+      "path": "provenance/configs/formal_midclip/e_open_seed2201.json",
+      "sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98",
+      "source_path": "configs/formal_midclip/e_open_seed2201.json"
     },
     {
-      "path": "configs/formal_midclip/e_open_seed2202.json",
-      "sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278"
+      "path": "provenance/configs/formal_midclip/e_open_seed2202.json",
+      "sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278",
+      "source_path": "configs/formal_midclip/e_open_seed2202.json"
     },
     {
-      "path": "configs/formal_midclip/e_open_seed2203.json",
-      "sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550"
+      "path": "provenance/configs/formal_midclip/e_open_seed2203.json",
+      "sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550",
+      "source_path": "configs/formal_midclip/e_open_seed2203.json"
     },
     {
-      "path": "configs/formal_midclip/e_open_seed2204.json",
-      "sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c"
+      "path": "provenance/configs/formal_midclip/e_open_seed2204.json",
+      "sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c",
+      "source_path": "configs/formal_midclip/e_open_seed2204.json"
     },
     {
-      "path": "configs/formal_midclip/e_open_seed2205.json",
-      "sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5"
+      "path": "provenance/configs/formal_midclip/e_open_seed2205.json",
+      "sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5",
+      "source_path": "configs/formal_midclip/e_open_seed2205.json"
     },
     {
-      "path": "configs/formal_midclip/f_close_seed2201.json",
-      "sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895"
+      "path": "provenance/configs/formal_midclip/f_close_seed2201.json",
+      "sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895",
+      "source_path": "configs/formal_midclip/f_close_seed2201.json"
     },
     {
-      "path": "configs/formal_midclip/f_close_seed2202.json",
-      "sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4"
+      "path": "provenance/configs/formal_midclip/f_close_seed2202.json",
+      "sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4",
+      "source_path": "configs/formal_midclip/f_close_seed2202.json"
     },
     {
-      "path": "configs/formal_midclip/f_close_seed2203.json",
-      "sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8"
+      "path": "provenance/configs/formal_midclip/f_close_seed2203.json",
+      "sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8",
+      "source_path": "configs/formal_midclip/f_close_seed2203.json"
     },
     {
-      "path": "configs/formal_midclip/f_close_seed2204.json",
-      "sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19"
+      "path": "provenance/configs/formal_midclip/f_close_seed2204.json",
+      "sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19",
+      "source_path": "configs/formal_midclip/f_close_seed2204.json"
     },
     {
-      "path": "configs/formal_midclip/f_close_seed2205.json",
-      "sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9"
+      "path": "provenance/configs/formal_midclip/f_close_seed2205.json",
+      "sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9",
+      "source_path": "configs/formal_midclip/f_close_seed2205.json"
     },
     {
-      "path": "configs/formal_midclip/f_open_seed2201.json",
-      "sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff"
+      "path": "provenance/configs/formal_midclip/f_open_seed2201.json",
+      "sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff",
+      "source_path": "configs/formal_midclip/f_open_seed2201.json"
     },
     {
-      "path": "configs/formal_midclip/f_open_seed2202.json",
-      "sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef"
+      "path": "provenance/configs/formal_midclip/f_open_seed2202.json",
+      "sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef",
+      "source_path": "configs/formal_midclip/f_open_seed2202.json"
     },
     {
-      "path": "configs/formal_midclip/f_open_seed2203.json",
-      "sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070"
+      "path": "provenance/configs/formal_midclip/f_open_seed2203.json",
+      "sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070",
+      "source_path": "configs/formal_midclip/f_open_seed2203.json"
     },
     {
-      "path": "configs/formal_midclip/f_open_seed2204.json",
-      "sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18"
+      "path": "provenance/configs/formal_midclip/f_open_seed2204.json",
+      "sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18",
+      "source_path": "configs/formal_midclip/f_open_seed2204.json"
     },
     {
-      "path": "configs/formal_midclip/f_open_seed2205.json",
-      "sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043"
+      "path": "provenance/configs/formal_midclip/f_open_seed2205.json",
+      "sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043",
+      "source_path": "configs/formal_midclip/f_open_seed2205.json"
     },
     {
-      "path": "configs/formal_midclip/protocol.json",
-      "sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d"
+      "path": "provenance/configs/formal_midclip/protocol.json",
+      "sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
+      "source_path": "configs/formal_midclip/protocol.json"
     },
     {
-      "path": "configs/formal_midclip/queue.json",
-      "sha256": "11dc9a4c6a8515ff99268b3eb3938c701a71898dba23ead8c0197876d87ed7c1"
+      "path": "provenance/configs/formal_midclip/queue.json",
+      "sha256": "11dc9a4c6a8515ff99268b3eb3938c701a71898dba23ead8c0197876d87ed7c1",
+      "source_path": "configs/formal_midclip/queue.json"
     },
     {
-      "path": "configs/formal_midclip/resources.json",
-      "sha256": "c57f26d135067ccc2e88ccec06ce235beb2287f9bce93ad9366d1b32190a0f36"
+      "path": "provenance/configs/formal_midclip/resources.json",
+      "sha256": "c57f26d135067ccc2e88ccec06ce235beb2287f9bce93ad9366d1b32190a0f36",
+      "source_path": "configs/formal_midclip/resources.json"
     },
     {
-      "path": "configs/preliminary/pv01.json",
-      "sha256": "36307c3a344de08bd103294505d58b1f97b1f0b9865f7e6a59a386f19e7b1f67"
+      "path": "provenance/configs/preliminary/pv01.json",
+      "sha256": "36307c3a344de08bd103294505d58b1f97b1f0b9865f7e6a59a386f19e7b1f67",
+      "source_path": "configs/preliminary/pv01.json"
     },
     {
-      "path": "configs/preliminary/pv04a.json",
-      "sha256": "caa28598782b7bf72e644348615a196c98e5f54a1baf3ae77caee9c23930d504"
+      "path": "provenance/configs/preliminary/pv04a.json",
+      "sha256": "caa28598782b7bf72e644348615a196c98e5f54a1baf3ae77caee9c23930d504",
+      "source_path": "configs/preliminary/pv04a.json"
     },
     {
       "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2201.json",
@@ -1641,7 +1735,9 @@
     },
     {
       "path": "src/ppo_report/formal.py",
-      "sha256": "9083e32750f4de5f39d38ec26e34901320749edc0c723f486a56d4d5415965ad"
+      "sha256": "e83180107518decb8538aff277c23bc0f93baaf87589cac47dbc554c85ebe93d",
+      "source_sha256": "9083e32750f4de5f39d38ec26e34901320749edc0c723f486a56d4d5415965ad",
+      "change": "Protocol path lookup supports provenance directory; validation constraints unchanged."
     },
     {
       "path": "src/ppo_report/run.py",
@@ -1725,5 +1821,6 @@
       "path": "figures/final_success.png",
       "sha256": "badf25bf24327c6ac67eb5674139430105291266421dec2d653e23327b282b9c"
     }
-  ]
+  ],
+  "configuration_index": "configs/index.json"
 }
