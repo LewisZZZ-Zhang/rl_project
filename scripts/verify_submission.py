@@ -25,10 +25,17 @@ def main():
     manifest = load('SUBMISSION_MANIFEST.json')
     for item in manifest['files'] + manifest.get('presentation_files', []):
         assert hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest() == item['sha256'], item['path']
+    files = {item['path']: item for item in manifest['files']}
     prefix = 'doc/final_report/evidence/eightclip/'
     audit = load(prefix+'campaign_audit.json')
     assert audit['passed'] and audit['runs']==80 and audit['conditions']==16
     assert audit['checkpoint_evaluations']==320 and audit['evaluation_episodes']==16000
+    # Audit records identify experiment-time files, before submission metadata edits.
+    for batch, expected in audit['protocols_sha256'].items():
+        item = files[f'provenance/configs/{batch}/protocol.json']
+        assert item.get('source_sha256', item['sha256']) == expected
+    sources = {item['id']: item for item in audit['sources']}
+    assert len(sources) == 80
     seeds = list(csv.DictReader((ROOT/prefix/'final_per_seed.csv').open()))
     groups = list(csv.DictReader((ROOT/prefix/'final_groups.csv').open()))
     assert len(seeds)==80 and len(groups)==16
@@ -50,9 +57,13 @@ def main():
         assert path.read_bytes()==original.read_bytes()
         assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256']
         config=load(entry['config']);validate_config(config,ROOT)
+        source = files[entry['original_config']]
+        assert source.get('source_sha256', source['sha256']) == sources[entry['id']]['config_sha256']
         assert (config['id'],config['group'],config['ppo']['clip_range'],config['task'],config['seed']) == (entry['id'],entry['group'],entry['clip'],entry['task'],entry['seed'])
     for row in seeds:
-        run=load(prefix+'audits/'+row['id'].lower().replace('-','_')+'.json')
+        audit_path = prefix+'audits/'+row['id'].lower().replace('-','_')+'.json'
+        assert hashlib.sha256((ROOT/audit_path).read_bytes()).hexdigest() == sources[row['id']]['audit_sha256']
+        run=load(audit_path)
         assert run['passed'] and run['checkpoint_count']==4 and run['evaluation_episodes']==200
         final=run['evaluations'][-1]
         assert final['successes']==int(row['successes'])

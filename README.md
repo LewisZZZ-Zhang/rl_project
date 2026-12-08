@@ -19,7 +19,11 @@ Mean ± sample SD over five independently trained policies; each final policy is
 
 Start with [Configurations A–G and Z](configs/README.md). Letters retain their original clip values.
 
+- [Results and interpretation](doc/final_report/EIGHTCLIP_RESULTS.md)
+- [Per-seed results](doc/final_report/evidence/eightclip/final_per_seed.csv) and [condition summaries](doc/final_report/evidence/eightclip/final_groups.csv)
 - [Paper-style figures, including final success](figures/)
+- [Individual metric panels and curve data](doc/final_report/evidence/eightclip/figures/)
+- [Experiment audit](doc/final_report/evidence/eightclip/campaign_audit.json)
 - [Paper, slides and source](https://github.com/LewisZZZ-Zhang/RL-Project-Paper) (separate repository; paper evidence pinned to experiment commit `e84d1a44279f38d11151849c128e2501aa28daee`)
 
 ## Structure
@@ -28,13 +32,30 @@ Start with [Configurations A–G and Z](configs/README.md). Letters retain their
 src/ppo_report/       Environment, frozen vision, PPO training/evaluation
 configs/A/ … Z/      Eight group directories; 10 runnable configs each
 configs/index.json   Group, clip, task, seed and source/hash mapping
-provenance/configs/  Original immutable batches and parameter-source snapshots
+provenance/configs/  Protocol batches and preliminary parameter settings
 third_party/LIBERO/   Pinned upstream submodule
 scripts/             Train, runtime check, historical audit, evidence check, plots
 tests/               Reward/model invariants and frozen-protocol guards
 environments/        Normal Conda setup and original pip dependency snapshot
+doc/final_report/    Results, audits, learning curves and source data
 SUBMISSION_MANIFEST.json  Source commit and content hashes
 ```
+
+## Verify and plot results
+
+Verify file hashes, all 80 configurations, audit records, summary statistics and documentation using the Python standard library:
+
+```bash
+python3 scripts/verify_submission.py
+```
+
+Regenerate the eight configuration figures and final-success comparison from the included data:
+
+```bash
+python scripts/plot_results.py
+```
+
+Plotting requires NumPy and matplotlib and writes to `outputs/submission_figures/`. Neither command trains or evaluates policies.
 
 ## Run one frozen configuration
 
@@ -72,7 +93,7 @@ PPO/GAE uses Stable-Baselines3; simulation and assets use LIBERO, MuJoCo and rob
 
 The preliminary configurations record the budget and reward settings used to define the formal experiments. They are excluded from the 80 formal runs. `provenance/configs/` contains the protocol batches. Protocol and configuration hashes identify the submitted files.
 
-The figures are included under `figures/`. Raw checkpoints, videos, audits and curve data are excluded from this submission tree. The historical evidence verification and plotting scripts require the archived `doc/final_report/evidence/eightclip/` data.
+Figures are included under `figures/`; results, audits and curve data are under `doc/final_report/`. Raw checkpoints, episode traces and videos are external. Audit hashes describe the original experiment files. In `SUBMISSION_MANIFEST.json`, `sha256` identifies each submitted file and `source_sha256`, where present, identifies its original experiment version.
 
 ## Consistent figure layout
 

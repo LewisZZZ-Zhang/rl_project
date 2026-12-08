@@ -14,3 +14,5 @@ One configuration per figure, ordered by increasing clipping range. All figures 
 |1.0 (D)|[PDF](config_d.pdf)|[PNG](config_d.png)|
 
 [Final success comparison](final_success.pdf) is a separate cross-configuration summary.
+
+The [individual metric panels and source data](../doc/final_report/evidence/eightclip/figures/) are also included.

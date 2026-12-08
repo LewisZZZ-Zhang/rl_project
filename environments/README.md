@@ -15,6 +15,6 @@ The pip snapshot is the recorded original environment, including transitive depe
 
 LIBERO is imported from the pinned submodule by project code, so no separate editable LIBERO installation is necessary. Its BDDL files, initial states and simulation assets are required. PPO uses no demonstration dataset and no BC; frozen ResNet-18 ImageNet weights are downloaded by torchvision on first use. Offline execution requires those weights to be cached beforehand.
 
-Historical audit scripts check the original registered Conda prefixes; they audit original artifacts, not arbitrary paths of fresh reruns. `verify_submission.py` requires the archived evidence data; it does not require a GPU, training environment, videos or checkpoints.
+Historical audit scripts check the original registered Conda prefixes; they audit original artifacts, not arbitrary paths of fresh reruns. `verify_submission.py` checks the included evidence data without a GPU, training environment, videos or checkpoints.
 
 The original pip snapshot is preserved as provenance. `requirements.txt` replaces its nonportable build-local packaging URL with the exported packaging26.4 version. CUDA-specific PyTorch wheels are installed from the official index first.
