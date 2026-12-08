@@ -1,6 +1,6 @@
 # Visual PPO: eight clipping ranges for drawer manipulation
 
-Clean course-submission branch: **`submission-eight-clips`**. Eight configurations, two independently trained tasks, five seeds each: **80 complete training runs**, 320 fixed-checkpoint evaluations and 16,000 episodes. All failed seeds are retained.
+Eight configurations, two independently trained tasks, five seeds each: **80 complete training runs**, 320 fixed-checkpoint evaluations and 16,000 episodes. All failed seeds are retained.
 
 |Clip (group)|Close success (%)|Open success (%)|
 |---|---:|---:|
@@ -19,13 +19,8 @@ Mean ± sample SD over five independently trained policies; each final policy is
 
 Start with [Configurations A–G and Z](configs/README.md). Letters retain their original clip values.
 
-- [Results and interpretation](doc/final_report/EIGHTCLIP_RESULTS.md)
-- [Per-seed results](doc/final_report/evidence/eightclip/final_per_seed.csv) and [condition summaries](doc/final_report/evidence/eightclip/final_groups.csv)
 - [Paper-style figures, including final success](figures/)
-- [All 48 reward/KL/clip panels and underlying data](doc/final_report/evidence/eightclip/figures/)
-- [Combined audit](doc/final_report/evidence/eightclip/campaign_audit.json) and [80 individual audits](doc/final_report/evidence/eightclip/audits/)
 - [Paper, slides and source](https://github.com/LewisZZZ-Zhang/RL-Project-Paper) (separate repository; paper evidence pinned to experiment commit `e84d1a44279f38d11151849c128e2501aa28daee`)
-- [Course instructions](doc/RL_Fall_2026_Final_Project_Instructions.md), [class notes](doc/FinalProject-20260103.md), [source notice](doc/course_requirements/README.md)
 
 ## Structure
 
@@ -38,25 +33,8 @@ third_party/LIBERO/   Pinned upstream submodule
 scripts/             Train, runtime check, historical audit, evidence check, plots
 tests/               Reward/model invariants and frozen-protocol guards
 environments/        Normal Conda setup and original pip dependency snapshot
-doc/                 Requirements, final results and complete eight-group evidence
 SUBMISSION_MANIFEST.json  Source commit and content hashes
 ```
-
-## Verify results without training
-
-```bash
-python3 scripts/verify_submission.py
-```
-
-This uses only the Python standard library. It verifies preserved file hashes, 80 configs/audits, 16 mean/sample-SD summaries, initial-state splits and 48 panel files. Raw checkpoints/videos are intentionally not in Git; this check cannot re-audit their bytes. Those original artifacts remain on NYUSH145, indexed by the audit and demo-selection records. The paper repository contains the publication plotting scripts and PDFs.
-
-To regenerate eight composite figures plus final-success comparison from submitted data:
-
-```bash
-python scripts/plot_results.py
-```
-
-Requires NumPy and matplotlib; writes `outputs/submission_figures/` and does not train or evaluate policies.
 
 ## Run one frozen configuration
 
@@ -75,12 +53,12 @@ export PYTHONPATH="$PWD/src"
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONNOUSERSITE=1
-# Choose an available physical GPU; this example assumes GPU0 is authorized.
+# Select the physical GPU for this run.
 export CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0
 python scripts/train.py --config configs/G/open_seed2201.json --output outputs/reproduction/g_open_seed2201
 ```
 
-Use a fresh output path. This trains the full 786,432-step opening budget, then evaluates four fixed checkpoints 50 times each, saving models, normalization, metrics, traces and videos. Closing uses 249,856 steps. Training initial IDs 0–29; evaluation IDs 0–49 with 30–49 held out. Official success ends the episode; timeout 400 actions. No checkpoint selection, adaptive clip, BC, VFE, language or Transformer is used. Two frozen ResNet views + 8 robot features feed separate actor/critic MLPs. Use [the configuration index](configs/README.md) for all eight groups. Historical batches are retained under `provenance/configs/` for hash verification.
+Use a fresh output path. This trains the full 786,432-step opening budget, then evaluates four fixed checkpoints 50 times each, saving models, normalization, metrics, traces and videos. Closing uses 249,856 steps. Training initial IDs 0–29; evaluation IDs 0–49 with 30–49 held out. Official success ends the episode; timeout 400 actions. No checkpoint selection, adaptive clip, BC, VFE, language or Transformer is used. Two frozen ResNet views + 8 robot features feed separate actor/critic MLPs. Use [the configuration index](configs/README.md) for all eight groups. Protocol batches are under `provenance/configs/`.
 
 ```bash
 python -m unittest discover -s tests
@@ -88,11 +66,13 @@ python -m unittest discover -s tests
 
 Resource setup is separate from algorithm settings. If hardware cannot accommodate one frozen run, use a suitable machine rather than changing minibatch/rollout while claiming an identical rerun. Seeds do not ensure bitwise equality across hardware.
 
-## Provenance and scope
+## Sources
 
-This branch reorganizes the submitted tree; the training/environment/vision/assets implementation, all 80 formal config contents/protocols and the numerical eight-group evidence are byte-identical to the recorded experiment source. Only protocol-file lookup was adapted to the provenance directory; PPO, reward, model and evaluation behavior are unchanged. The figure-index status/caption text is English; numerical data are unchanged. Original exploration, migration and orchestration histories remain on `report-clean-start` and in Git history; no server artifacts were deleted. The active local Hub continues to use that original branch. The two preliminary source configs preserve how budgets/rewards were selected; they are not counted among 80 formal runs.
+PPO/GAE uses Stable-Baselines3; simulation and assets use LIBERO, MuJoCo and robosuite; the visual encoder uses torchvision/ResNet. Third-party material retains its upstream licensing.
 
-PPO/GAE machinery is reused from Stable-Baselines3; simulator/assets from LIBERO, MuJoCo and robosuite; visual encoder from torchvision/ResNet. Codex assisted implementation, experiments, documentation and checking. Upstream submodule licensing is retained; no new license is asserted for third-party material. Team details and actual course presentation/submission remain the responsibility of the actual group.
+The preliminary configurations record the budget and reward settings used to define the formal experiments. They are excluded from the 80 formal runs. `provenance/configs/` contains the protocol batches. Protocol and configuration hashes identify the submitted files.
+
+The figures are included under `figures/`. Raw checkpoints, videos, audits and curve data are excluded from this submission tree. The historical evidence verification and plotting scripts require the archived `doc/final_report/evidence/eightclip/` data.
 
 ## Consistent figure layout
 

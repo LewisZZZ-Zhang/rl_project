@@ -13,4 +13,4 @@ One configuration per figure, ordered by increasing clipping range. All figures 
 |0.5 (E)|[PDF](config_e.pdf)|[PNG](config_e.png)|
 |1.0 (D)|[PDF](config_d.pdf)|[PNG](config_d.png)|
 
-[Final success comparison](final_success.pdf) is a separate cross-configuration summary. The 48 individual metric panels and raw curve data remain in [the evidence directory](../doc/final_report/evidence/eightclip/figures/).
+[Final success comparison](final_success.pdf) is a separate cross-configuration summary.

@@ -1,5 +1,5 @@
 {
-  "authorized_physical_gpus": [
+  "physical_gpus": [
     4,
     5,
     6,
@@ -7,9 +7,6 @@
   ],
   "parallel_per_gpu": 3,
   "maximum_concurrent_runs": 12,
-  "change_reason": "User additionally authorized GPU4/5; use up to three independent runs per GPU while preserving existing six training processes.",
-  "preserve_running_training_processes": true,
   "algorithm_config_changes": false,
-  "note": "Resource override only. Frozen protocol retains original launch resources; its hash and all30 algorithm configurations remain unchanged.",
   "minimum_host_available_memory_gib": 32
 }

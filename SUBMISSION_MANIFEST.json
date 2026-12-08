@@ -15,343 +15,479 @@
   "files": [
     {
       "path": "provenance/configs/formal/a_close_seed2201.json",
-      "sha256": "4fe83189966a112de1a6968dee17f94b76f91fd3df143f0ac8c1f8237c98444f",
-      "source_path": "configs/formal/a_close_seed2201.json"
+      "sha256": "e8edbf40172445184c984ff64bcb65d6fbfe7bbbf2d7bdbc47656eb6a15981de",
+      "source_path": "configs/formal/a_close_seed2201.json",
+      "source_sha256": "4fe83189966a112de1a6968dee17f94b76f91fd3df143f0ac8c1f8237c98444f",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_close_seed2202.json",
-      "sha256": "d677575201a3d639eedd82e1d6d1b3d0503ee8e52685ea647957288a53baa4b9",
-      "source_path": "configs/formal/a_close_seed2202.json"
+      "sha256": "9202a4eb2ec00f3e4a64cc5443475bcbbb344f86140cf6e53a2e65bb3d114f49",
+      "source_path": "configs/formal/a_close_seed2202.json",
+      "source_sha256": "d677575201a3d639eedd82e1d6d1b3d0503ee8e52685ea647957288a53baa4b9",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_close_seed2203.json",
-      "sha256": "0cfdf5c6f2a26344bb0f99f216ce41b674e15b616d6112fda42cf7461a35396f",
-      "source_path": "configs/formal/a_close_seed2203.json"
+      "sha256": "fcd123f6d78dc5f25a64a011b1f3d9256671ec0c3e1a0d016e4348c6400a4c2e",
+      "source_path": "configs/formal/a_close_seed2203.json",
+      "source_sha256": "0cfdf5c6f2a26344bb0f99f216ce41b674e15b616d6112fda42cf7461a35396f",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_close_seed2204.json",
-      "sha256": "6ba33cf0b4729471ab49f8127df19bf25907bfe817a27c38e60cb586d663d5ef",
-      "source_path": "configs/formal/a_close_seed2204.json"
+      "sha256": "39bd6faa968b74e5a8802d8f1df3cc960720a179dab6650924a88e30a5ed4f03",
+      "source_path": "configs/formal/a_close_seed2204.json",
+      "source_sha256": "6ba33cf0b4729471ab49f8127df19bf25907bfe817a27c38e60cb586d663d5ef",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_close_seed2205.json",
-      "sha256": "db2e0e8756eca5e0edc10fca8303cdbd5b53dc6beafb1f77419906f4ed2a8b58",
-      "source_path": "configs/formal/a_close_seed2205.json"
+      "sha256": "4820822e2959566b2e2fd009edeb2c746e693333ce51ee7448c14b19d8ddbe30",
+      "source_path": "configs/formal/a_close_seed2205.json",
+      "source_sha256": "db2e0e8756eca5e0edc10fca8303cdbd5b53dc6beafb1f77419906f4ed2a8b58",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_open_seed2201.json",
-      "sha256": "f6fbb0bdd2a702fb59bd6abb1a014c98a2b65dde41cbd00d93241864e14e39f6",
-      "source_path": "configs/formal/a_open_seed2201.json"
+      "sha256": "65edefd6a7be5253ce0a16599080b9a91d768ab904a7304af0e47dc9b99398f8",
+      "source_path": "configs/formal/a_open_seed2201.json",
+      "source_sha256": "f6fbb0bdd2a702fb59bd6abb1a014c98a2b65dde41cbd00d93241864e14e39f6",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_open_seed2202.json",
-      "sha256": "7898425347b800ef9763bb4c7891fcb953492b3de5955c64b97dddde5b320a7a",
-      "source_path": "configs/formal/a_open_seed2202.json"
+      "sha256": "fa1f882aeb71e2ff3b44cc3627bb782fb489a40570a7d76302b421efaec975ac",
+      "source_path": "configs/formal/a_open_seed2202.json",
+      "source_sha256": "7898425347b800ef9763bb4c7891fcb953492b3de5955c64b97dddde5b320a7a",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_open_seed2203.json",
-      "sha256": "9d53fb66515d676bbe0ed397a02419a1077644b93e364a63416ce09ac3239746",
-      "source_path": "configs/formal/a_open_seed2203.json"
+      "sha256": "f2062be81c3f35552d0af3c6b5ec3108d3360de10b141aaab03e184edb7753be",
+      "source_path": "configs/formal/a_open_seed2203.json",
+      "source_sha256": "9d53fb66515d676bbe0ed397a02419a1077644b93e364a63416ce09ac3239746",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_open_seed2204.json",
-      "sha256": "881722f4b5d7fcb6f2564044a914c85b7191469d805f66627054264dd18f61ec",
-      "source_path": "configs/formal/a_open_seed2204.json"
+      "sha256": "d311ab00f1faffb80241401d77aa9b9e9d860bea7a90d362ef5444fd59ee4fbb",
+      "source_path": "configs/formal/a_open_seed2204.json",
+      "source_sha256": "881722f4b5d7fcb6f2564044a914c85b7191469d805f66627054264dd18f61ec",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/a_open_seed2205.json",
-      "sha256": "d1a63803cb6cc704708acd3c0a5264cbc62b6e947dfe8ef0bd7866c4e8072856",
-      "source_path": "configs/formal/a_open_seed2205.json"
+      "sha256": "f5bdf92e460fb2e4d1ce63a7fca5d32143bc78783924bbfa26f8334d7f48e89d",
+      "source_path": "configs/formal/a_open_seed2205.json",
+      "source_sha256": "d1a63803cb6cc704708acd3c0a5264cbc62b6e947dfe8ef0bd7866c4e8072856",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_close_seed2201.json",
-      "sha256": "0903a8db15bbec84142ce921b57c2d8759a0c7efc83c5e877a45fa827e038900",
-      "source_path": "configs/formal/b_close_seed2201.json"
+      "sha256": "58807792268d0e56fd7e081f089ea8931c777893ce96e05504f1dd9ca773ca12",
+      "source_path": "configs/formal/b_close_seed2201.json",
+      "source_sha256": "0903a8db15bbec84142ce921b57c2d8759a0c7efc83c5e877a45fa827e038900",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_close_seed2202.json",
-      "sha256": "92c443e76863b0bbe37c0adc106cee935e091da6ac7c419a554e0d7110fe86e6",
-      "source_path": "configs/formal/b_close_seed2202.json"
+      "sha256": "328035b18cedcc4bc93d394010820935eea4c541be85a471941fb04272dc3a2f",
+      "source_path": "configs/formal/b_close_seed2202.json",
+      "source_sha256": "92c443e76863b0bbe37c0adc106cee935e091da6ac7c419a554e0d7110fe86e6",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_close_seed2203.json",
-      "sha256": "2e3874f4c24d90ef72aedff0f37cedd9885707f004cc6abacb9e1dc007ccd54b",
-      "source_path": "configs/formal/b_close_seed2203.json"
+      "sha256": "dc881e02951e20800376f1448d18d63ca561f729a4bab0de13384503cfb2afef",
+      "source_path": "configs/formal/b_close_seed2203.json",
+      "source_sha256": "2e3874f4c24d90ef72aedff0f37cedd9885707f004cc6abacb9e1dc007ccd54b",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_close_seed2204.json",
-      "sha256": "84fb037b988f8fc9e272e47556ea647e0a12ea64b1e53a6ac677575a6d4ed7c5",
-      "source_path": "configs/formal/b_close_seed2204.json"
+      "sha256": "5b057a09fdbd01564f3c5e0c1361d587011c6cd28c184587f6f171953ab6fd1d",
+      "source_path": "configs/formal/b_close_seed2204.json",
+      "source_sha256": "84fb037b988f8fc9e272e47556ea647e0a12ea64b1e53a6ac677575a6d4ed7c5",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_close_seed2205.json",
-      "sha256": "00d55d136fb6e57175ccb3a86f7cfff144cd573cf32f3cf63b4311297881e2f5",
-      "source_path": "configs/formal/b_close_seed2205.json"
+      "sha256": "1ca4685f2c28547d5364e44ebd80bc72eea5e488c56c4990031bda897dae1a72",
+      "source_path": "configs/formal/b_close_seed2205.json",
+      "source_sha256": "00d55d136fb6e57175ccb3a86f7cfff144cd573cf32f3cf63b4311297881e2f5",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_open_seed2201.json",
-      "sha256": "d6c464a9ff3b6eb653a7b526f348f5cf8aa14f2270e38e02fe46631661a4a77f",
-      "source_path": "configs/formal/b_open_seed2201.json"
+      "sha256": "10a8ace9a63250604f7671d37160e8e2c3ddb173a9a0dbadad34004d28fc25d5",
+      "source_path": "configs/formal/b_open_seed2201.json",
+      "source_sha256": "d6c464a9ff3b6eb653a7b526f348f5cf8aa14f2270e38e02fe46631661a4a77f",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_open_seed2202.json",
-      "sha256": "26c1123bcf52932691bbca119a5eeb2070966d17bb579ca5faca4458243e62b3",
-      "source_path": "configs/formal/b_open_seed2202.json"
+      "sha256": "f4f1616d35eb5c51c88d6c34ff06fc6861d29de5784ca42cc657ba873339c077",
+      "source_path": "configs/formal/b_open_seed2202.json",
+      "source_sha256": "26c1123bcf52932691bbca119a5eeb2070966d17bb579ca5faca4458243e62b3",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_open_seed2203.json",
-      "sha256": "622b9f08c5dbf486bb3960f1916614db488216a9c3275aed5f4897ce56330764",
-      "source_path": "configs/formal/b_open_seed2203.json"
+      "sha256": "14698365a38917fe8a2b296d5d3af9e9bc762c23545bbba15a278f56e7c03816",
+      "source_path": "configs/formal/b_open_seed2203.json",
+      "source_sha256": "622b9f08c5dbf486bb3960f1916614db488216a9c3275aed5f4897ce56330764",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_open_seed2204.json",
-      "sha256": "cdf66e608558396401300e6e611ea4c841be604f11b2c973c8b5f0b1d8d01294",
-      "source_path": "configs/formal/b_open_seed2204.json"
+      "sha256": "892ba76803379c27e97b6bdbd35f9642d3a802364b897b5c1cdb1b3ff73f73b1",
+      "source_path": "configs/formal/b_open_seed2204.json",
+      "source_sha256": "cdf66e608558396401300e6e611ea4c841be604f11b2c973c8b5f0b1d8d01294",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/b_open_seed2205.json",
-      "sha256": "341b7076265dc8be33fe04ed641a30029cb0290ebb8e2801ba5beea84da86a8f",
-      "source_path": "configs/formal/b_open_seed2205.json"
+      "sha256": "f3d71ab0f37ff377ace8c60ea5104b8dd546b281494ecffaec49173d35b1e715",
+      "source_path": "configs/formal/b_open_seed2205.json",
+      "source_sha256": "341b7076265dc8be33fe04ed641a30029cb0290ebb8e2801ba5beea84da86a8f",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_close_seed2201.json",
-      "sha256": "34eeb5a65896b38d07400d5390291291f012f25cec149475f701902062090bf3",
-      "source_path": "configs/formal/c_close_seed2201.json"
+      "sha256": "2a3a52350b612a76258f3fbebac8888285b1a58730eb5afe265e6482c32588c0",
+      "source_path": "configs/formal/c_close_seed2201.json",
+      "source_sha256": "34eeb5a65896b38d07400d5390291291f012f25cec149475f701902062090bf3",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_close_seed2202.json",
-      "sha256": "3fa695bf8cb696bdb1969b09c761fbc4b9559eeb9937fbe0e0a8d0d40b0f854f",
-      "source_path": "configs/formal/c_close_seed2202.json"
+      "sha256": "7ac0491797cbe232a2b3d71ce5c1908ef869be3aa9aa972cf8b764aef64b190d",
+      "source_path": "configs/formal/c_close_seed2202.json",
+      "source_sha256": "3fa695bf8cb696bdb1969b09c761fbc4b9559eeb9937fbe0e0a8d0d40b0f854f",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_close_seed2203.json",
-      "sha256": "9368ef37e5775bc5fef56195ec2c1ba60ecb14e6b4e625fbc635a9b1d3959a44",
-      "source_path": "configs/formal/c_close_seed2203.json"
+      "sha256": "df2d944e62ef5f9d92ef62302d676d20ba4968fe12dd30e69f06568623206b21",
+      "source_path": "configs/formal/c_close_seed2203.json",
+      "source_sha256": "9368ef37e5775bc5fef56195ec2c1ba60ecb14e6b4e625fbc635a9b1d3959a44",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_close_seed2204.json",
-      "sha256": "4c181e4c2074c2f10c585b8a7d39f34edb6536e036e3596f44a87b8a1cdfe73e",
-      "source_path": "configs/formal/c_close_seed2204.json"
+      "sha256": "dc6ef8186a53118b893f6b2a2b8c5409c01bd0a04795f5941101adb52da105ad",
+      "source_path": "configs/formal/c_close_seed2204.json",
+      "source_sha256": "4c181e4c2074c2f10c585b8a7d39f34edb6536e036e3596f44a87b8a1cdfe73e",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_close_seed2205.json",
-      "sha256": "9a20cf557cd6fe9ca78aa49db97af897c0a0bc937144ae0a71ae12c8002ea2d7",
-      "source_path": "configs/formal/c_close_seed2205.json"
+      "sha256": "2c35897d252525f61459b50808cf15fef0da75e489234e3aa977ccca158b5b94",
+      "source_path": "configs/formal/c_close_seed2205.json",
+      "source_sha256": "9a20cf557cd6fe9ca78aa49db97af897c0a0bc937144ae0a71ae12c8002ea2d7",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_open_seed2201.json",
-      "sha256": "d0cd0df0afaf284f2cad7d87e426b043bf949a8426dbd30c2350bed3140f2148",
-      "source_path": "configs/formal/c_open_seed2201.json"
+      "sha256": "92f5fc6ebc81be71ce49320554827fded1bb2933ca329490e7052557bd093606",
+      "source_path": "configs/formal/c_open_seed2201.json",
+      "source_sha256": "d0cd0df0afaf284f2cad7d87e426b043bf949a8426dbd30c2350bed3140f2148",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_open_seed2202.json",
-      "sha256": "9ac0bbb2515591fb66bf2b003ca4dd40e35f982b0236e204e74547f3ffd2190e",
-      "source_path": "configs/formal/c_open_seed2202.json"
+      "sha256": "039f13ac61f590792ff7e293dbca0a08e85041be69adae575fb892a12946607c",
+      "source_path": "configs/formal/c_open_seed2202.json",
+      "source_sha256": "9ac0bbb2515591fb66bf2b003ca4dd40e35f982b0236e204e74547f3ffd2190e",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_open_seed2203.json",
-      "sha256": "dbeede13d5239a777ad6b0905396e54edfc483c82b9300b97cb8fad217cb1175",
-      "source_path": "configs/formal/c_open_seed2203.json"
+      "sha256": "0480e8f59cb9de7114d457edcf6ce00ebf11c9eefadaad6579349c731ba77f83",
+      "source_path": "configs/formal/c_open_seed2203.json",
+      "source_sha256": "dbeede13d5239a777ad6b0905396e54edfc483c82b9300b97cb8fad217cb1175",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_open_seed2204.json",
-      "sha256": "1bac2abb4dd9f9cefd8bf58e1a2212d6c08df56a18e5955df43539f714dae999",
-      "source_path": "configs/formal/c_open_seed2204.json"
+      "sha256": "b9e7747e111a8448f7533ef3adad0029e046f0fc70bd5beb7abea4d96e5f5ff2",
+      "source_path": "configs/formal/c_open_seed2204.json",
+      "source_sha256": "1bac2abb4dd9f9cefd8bf58e1a2212d6c08df56a18e5955df43539f714dae999",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/c_open_seed2205.json",
-      "sha256": "a114bfc94a9821c63e9b516fcf4bf4894c694691356bd87fcf5599e769c273cc",
-      "source_path": "configs/formal/c_open_seed2205.json"
+      "sha256": "273d394540fcfa30f7d890e28f75fb6c1a4770f9ba0455443771f12accd97133",
+      "source_path": "configs/formal/c_open_seed2205.json",
+      "source_sha256": "a114bfc94a9821c63e9b516fcf4bf4894c694691356bd87fcf5599e769c273cc",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/protocol.json",
-      "sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
-      "source_path": "configs/formal/protocol.json"
+      "sha256": "6707e15ba4641b84494f69691952f3c6e6ee0de045d284170d870f9dde96e38d",
+      "source_path": "configs/formal/protocol.json",
+      "source_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/queue.json",
-      "sha256": "0186fdaba04aef2ee027f1815109ee324f41128dc7bcb17541cb05f82892b217",
-      "source_path": "configs/formal/queue.json"
+      "sha256": "98b04bbd040f1f8cf26740c8b70c8762e4385dc5b5b88553ad19d875b31d9424",
+      "source_path": "configs/formal/queue.json",
+      "source_sha256": "0186fdaba04aef2ee027f1815109ee324f41128dc7bcb17541cb05f82892b217",
+      "change": "Remove monitoring metadata and update dependent hashes; training and evaluation parameters unchanged."
     },
     {
       "path": "provenance/configs/formal/resources.json",
-      "sha256": "3dd13f517418d9ca6763509b0d49cac23147d1a52d8ce128a733dd9660f10023",
-      "source_path": "configs/formal/resources.json"
+      "sha256": "ee9789842f424574616fddc57958e66c57d1bceecb7b6e57ed13fdac72059021",
+      "source_path": "configs/formal/resources.json",
+      "source_sha256": "3dd13f517418d9ca6763509b0d49cac23147d1a52d8ce128a733dd9660f10023",
+      "change": "Resource metadata naming; hardware settings unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_close_seed2201.json",
-      "sha256": "6b918611726ca24955e0615f2de61ea9a9ac8c98e12015cf30eede1cdfe784a5",
-      "source_path": "configs/formal_extreme/d_close_seed2201.json"
+      "sha256": "7060efdeb562f42372af3d9b6a1c9bf8a58df33e1451b589ac52780c8d7bbc14",
+      "source_path": "configs/formal_extreme/d_close_seed2201.json",
+      "source_sha256": "6b918611726ca24955e0615f2de61ea9a9ac8c98e12015cf30eede1cdfe784a5",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_close_seed2202.json",
-      "sha256": "5ab20695cca10afdf2b603650ee446f2e54bf5cbc21b6a03ded97bf661ac0833",
-      "source_path": "configs/formal_extreme/d_close_seed2202.json"
+      "sha256": "8df0f4b31da77c17e1f0b89912ae18cf7dcb2383c8b6609edc2f855d15edb551",
+      "source_path": "configs/formal_extreme/d_close_seed2202.json",
+      "source_sha256": "5ab20695cca10afdf2b603650ee446f2e54bf5cbc21b6a03ded97bf661ac0833",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_close_seed2203.json",
-      "sha256": "28be2bf487df44df885ce20e437b28fbcd6830bade96adaef17a8557afb8bb03",
-      "source_path": "configs/formal_extreme/d_close_seed2203.json"
+      "sha256": "455779245b86ddcbd8015ff1fc03f1b2331a1322672fbf8c354d807b3ce13009",
+      "source_path": "configs/formal_extreme/d_close_seed2203.json",
+      "source_sha256": "28be2bf487df44df885ce20e437b28fbcd6830bade96adaef17a8557afb8bb03",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_close_seed2204.json",
-      "sha256": "a5341155de0d1e1166f315618e3f9775b75be16f754ee3a23681376d9f766206",
-      "source_path": "configs/formal_extreme/d_close_seed2204.json"
+      "sha256": "bc778fff584ba248877ef0513caaa4e1b7468a86f499ce26bbf2b48f97ca9296",
+      "source_path": "configs/formal_extreme/d_close_seed2204.json",
+      "source_sha256": "a5341155de0d1e1166f315618e3f9775b75be16f754ee3a23681376d9f766206",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_close_seed2205.json",
-      "sha256": "0960e583fa9147324cd8b4588c7701376b9b9eaec869f610edc00329cab69d55",
-      "source_path": "configs/formal_extreme/d_close_seed2205.json"
+      "sha256": "91d33ff920fbca7dd59fbfc0e73a9cbe7457268d06706b3d1d4162432cdf16aa",
+      "source_path": "configs/formal_extreme/d_close_seed2205.json",
+      "source_sha256": "0960e583fa9147324cd8b4588c7701376b9b9eaec869f610edc00329cab69d55",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_open_seed2201.json",
-      "sha256": "4cc61bc8e6cd108e33e9359895bb53bbe589ef54a69abb0c57d24e06a2966b75",
-      "source_path": "configs/formal_extreme/d_open_seed2201.json"
+      "sha256": "d91eb1a5c3b361c7b5509b389e130c33780f89360d236988231d35df6c2007b7",
+      "source_path": "configs/formal_extreme/d_open_seed2201.json",
+      "source_sha256": "4cc61bc8e6cd108e33e9359895bb53bbe589ef54a69abb0c57d24e06a2966b75",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_open_seed2202.json",
-      "sha256": "a907f6a6bc3e61382c7c42c90d2eb93839af2ba3169b3eba3a1979ccec496822",
-      "source_path": "configs/formal_extreme/d_open_seed2202.json"
+      "sha256": "e41f01a0193a442ab5a53331fa5d5554c025f1df4038b458734712b4914bb24c",
+      "source_path": "configs/formal_extreme/d_open_seed2202.json",
+      "source_sha256": "a907f6a6bc3e61382c7c42c90d2eb93839af2ba3169b3eba3a1979ccec496822",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_open_seed2203.json",
-      "sha256": "623cf8a6bc280ba74962e30356e76b5fab00b143ba3aad024d89b03be992cd3d",
-      "source_path": "configs/formal_extreme/d_open_seed2203.json"
+      "sha256": "66786706eab854d49b87df1fbbc597b07b4f060a005d67a2700620ec9e047cc0",
+      "source_path": "configs/formal_extreme/d_open_seed2203.json",
+      "source_sha256": "623cf8a6bc280ba74962e30356e76b5fab00b143ba3aad024d89b03be992cd3d",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_open_seed2204.json",
-      "sha256": "0da235cd2c1b1179da2a93e4ddba6288620f82ae664f8205ef6775a7c1efb3ae",
-      "source_path": "configs/formal_extreme/d_open_seed2204.json"
+      "sha256": "b66650ea7a0226b009e0af60619a49eea8683a1d94ab2fb11f7653879fc8c424",
+      "source_path": "configs/formal_extreme/d_open_seed2204.json",
+      "source_sha256": "0da235cd2c1b1179da2a93e4ddba6288620f82ae664f8205ef6775a7c1efb3ae",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/d_open_seed2205.json",
-      "sha256": "58ca564b863a0fbb205c484af766355675d6a3e503d640a83f1d0add6772efda",
-      "source_path": "configs/formal_extreme/d_open_seed2205.json"
+      "sha256": "358d992350daf7a14c315965a9951788511a76603534f34a604c739940cbb0a6",
+      "source_path": "configs/formal_extreme/d_open_seed2205.json",
+      "source_sha256": "58ca564b863a0fbb205c484af766355675d6a3e503d640a83f1d0add6772efda",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/protocol.json",
-      "sha256": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537",
-      "source_path": "configs/formal_extreme/protocol.json"
+      "sha256": "5c70a350eaba372630154d9fd01c36133176ebdd3c0bcb41e39503a35c775971",
+      "source_path": "configs/formal_extreme/protocol.json",
+      "source_sha256": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/queue.json",
-      "sha256": "6478012ebb2ddc3d1ea93fba8d42032d61ae01e6fd8fcd68e50f396fc2917890",
-      "source_path": "configs/formal_extreme/queue.json"
+      "sha256": "3f9484804a7003e4b4180f0ac00f8c76dcafc2a78bdf5a92a5398eb53c3be107",
+      "source_path": "configs/formal_extreme/queue.json",
+      "source_sha256": "6478012ebb2ddc3d1ea93fba8d42032d61ae01e6fd8fcd68e50f396fc2917890",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/resources.json",
-      "sha256": "1ef44f66f3f40b895a4f7715e8928f2710bf8e5c95a28f159a3bc59a64bda203",
-      "source_path": "configs/formal_extreme/resources.json"
+      "sha256": "2394ae159f256fa8616d5d294a28e4cd76badc4b6218a6cd744b9eab54f644ca",
+      "source_path": "configs/formal_extreme/resources.json",
+      "source_sha256": "1ef44f66f3f40b895a4f7715e8928f2710bf8e5c95a28f159a3bc59a64bda203",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_close_seed2201.json",
-      "sha256": "fad416e5ef775d68a57134836562539e7e1227aafdd9bdeb02f0d209b97a6238",
-      "source_path": "configs/formal_extreme/z_close_seed2201.json"
+      "sha256": "fbe3663da8b867019d242adb17ad41f0d208a686bce723214256746929b33812",
+      "source_path": "configs/formal_extreme/z_close_seed2201.json",
+      "source_sha256": "fad416e5ef775d68a57134836562539e7e1227aafdd9bdeb02f0d209b97a6238",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_close_seed2202.json",
-      "sha256": "1b9b1840767bb4081192805abebdf8d0c870a3b1e715a2c70961846f82188152",
-      "source_path": "configs/formal_extreme/z_close_seed2202.json"
+      "sha256": "677396d03b0680e2a9511c6dc7592189d5f45533cce2f65d2fe2649d54ab89a3",
+      "source_path": "configs/formal_extreme/z_close_seed2202.json",
+      "source_sha256": "1b9b1840767bb4081192805abebdf8d0c870a3b1e715a2c70961846f82188152",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_close_seed2203.json",
-      "sha256": "c0316d251dfc333d09b9cf6a8f0ebd2d70b9b52cedf2c5c69fc23010d1899bed",
-      "source_path": "configs/formal_extreme/z_close_seed2203.json"
+      "sha256": "a047f87f28a405986e2fdddc57215a4c777a242535f1a967adc48923e3beec8d",
+      "source_path": "configs/formal_extreme/z_close_seed2203.json",
+      "source_sha256": "c0316d251dfc333d09b9cf6a8f0ebd2d70b9b52cedf2c5c69fc23010d1899bed",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_close_seed2204.json",
-      "sha256": "a0a33aeb932d57080ab7bac5870c4d38aca55e6ec328347a3fc536fcce1471f1",
-      "source_path": "configs/formal_extreme/z_close_seed2204.json"
+      "sha256": "371d34ac4c84fa10eacb4bef617ba1634cf2b2168f82df25ef03c35a92d45c6c",
+      "source_path": "configs/formal_extreme/z_close_seed2204.json",
+      "source_sha256": "a0a33aeb932d57080ab7bac5870c4d38aca55e6ec328347a3fc536fcce1471f1",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_close_seed2205.json",
-      "sha256": "d1b6ca4bfc0dd96f271d52e87aabdb9f406c7213b6cef3192a1199ddad250fd6",
-      "source_path": "configs/formal_extreme/z_close_seed2205.json"
+      "sha256": "6e49e8bbc1048d21ffc971f2d8b224900068a08e53bc502fbb7c2d45bb05a570",
+      "source_path": "configs/formal_extreme/z_close_seed2205.json",
+      "source_sha256": "d1b6ca4bfc0dd96f271d52e87aabdb9f406c7213b6cef3192a1199ddad250fd6",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_open_seed2201.json",
-      "sha256": "582655295246e64f4be4679a36e5382eb6dc703af002fcb9eef33b37bf8f8914",
-      "source_path": "configs/formal_extreme/z_open_seed2201.json"
+      "sha256": "f7e700433696a1397081a6cfbd4aea0545c84040727f06018da1c3af78dd5576",
+      "source_path": "configs/formal_extreme/z_open_seed2201.json",
+      "source_sha256": "582655295246e64f4be4679a36e5382eb6dc703af002fcb9eef33b37bf8f8914",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_open_seed2202.json",
-      "sha256": "066d87afbc87be44612d22bba4c751a764e36e635efdbb69f73ff6001ec602f5",
-      "source_path": "configs/formal_extreme/z_open_seed2202.json"
+      "sha256": "f0754942cd537cc7b01f0f1a86876be36de3168fb8810418848fd0b087aab315",
+      "source_path": "configs/formal_extreme/z_open_seed2202.json",
+      "source_sha256": "066d87afbc87be44612d22bba4c751a764e36e635efdbb69f73ff6001ec602f5",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_open_seed2203.json",
-      "sha256": "f6d26da6a030cf29ef3fae22dc66fa784e717ae859e76b7b7bf3fbcc14f537a6",
-      "source_path": "configs/formal_extreme/z_open_seed2203.json"
+      "sha256": "cf7b9cbc3318ea17b1fb772e3984337cd0b8691f64e5ffcac1b0267ff37bf7de",
+      "source_path": "configs/formal_extreme/z_open_seed2203.json",
+      "source_sha256": "f6d26da6a030cf29ef3fae22dc66fa784e717ae859e76b7b7bf3fbcc14f537a6",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_open_seed2204.json",
-      "sha256": "5be38be5cc2a2463a4fa99c07df9887edfa1e92f01b9f9cd5a8011ba525d6539",
-      "source_path": "configs/formal_extreme/z_open_seed2204.json"
+      "sha256": "89f09a9934f63eed90740b5d5e842452874bf35699cd70da5ee2fa8bb7cc2ea5",
+      "source_path": "configs/formal_extreme/z_open_seed2204.json",
+      "source_sha256": "5be38be5cc2a2463a4fa99c07df9887edfa1e92f01b9f9cd5a8011ba525d6539",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_extreme/z_open_seed2205.json",
-      "sha256": "a676ab548bbd6c659606542bf434f34a8f8300c133a32a964a3604ef03bfddc0",
-      "source_path": "configs/formal_extreme/z_open_seed2205.json"
+      "sha256": "308409115cd7bc9409476cc085a4633a4d4dca035124c0fd7eb16045fdcc5650",
+      "source_path": "configs/formal_extreme/z_open_seed2205.json",
+      "source_sha256": "a676ab548bbd6c659606542bf434f34a8f8300c133a32a964a3604ef03bfddc0",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_close_seed2201.json",
-      "sha256": "52e4a7b20d9787f79652d0e3e6c1be3f3d1fafe85595c7984d21ff300532c543",
-      "source_path": "configs/formal_lowmid/g_close_seed2201.json"
+      "sha256": "8cfcd16478106064b1c9d2da60552a6833031b79f1adb9bbe63a233e51689b9f",
+      "source_path": "configs/formal_lowmid/g_close_seed2201.json",
+      "source_sha256": "52e4a7b20d9787f79652d0e3e6c1be3f3d1fafe85595c7984d21ff300532c543",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_close_seed2202.json",
-      "sha256": "ce2d6c49fca57dc96a6f79c8157d50a163e56bbd9a7d76b5885daed0dc53b3fb",
-      "source_path": "configs/formal_lowmid/g_close_seed2202.json"
+      "sha256": "60cb43d993660f3a4b492405b3e9704f86ebdb3a157f86dd486a5871fb7b7eb2",
+      "source_path": "configs/formal_lowmid/g_close_seed2202.json",
+      "source_sha256": "ce2d6c49fca57dc96a6f79c8157d50a163e56bbd9a7d76b5885daed0dc53b3fb",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_close_seed2203.json",
-      "sha256": "d0bd4b748c1c3f03640386d2c1262c75771bed20d7a2ac76f54962fdf39da0ce",
-      "source_path": "configs/formal_lowmid/g_close_seed2203.json"
+      "sha256": "4c4f39f0e74fbe9c5e3e933147de0c3e38191b43be953babd663f6ddb1f2ab00",
+      "source_path": "configs/formal_lowmid/g_close_seed2203.json",
+      "source_sha256": "d0bd4b748c1c3f03640386d2c1262c75771bed20d7a2ac76f54962fdf39da0ce",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_close_seed2204.json",
-      "sha256": "e1397515c70de75dfdb9f0072d4bb3d03ea3fdfe2c78ea282545f8bdcbbe42f6",
-      "source_path": "configs/formal_lowmid/g_close_seed2204.json"
+      "sha256": "6131cbb74371d78e0b49953d03b16a4646658c58d6e8548de2437239ed4c2f1e",
+      "source_path": "configs/formal_lowmid/g_close_seed2204.json",
+      "source_sha256": "e1397515c70de75dfdb9f0072d4bb3d03ea3fdfe2c78ea282545f8bdcbbe42f6",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_close_seed2205.json",
-      "sha256": "ec206fecdcdae18f61d76f0408f27db027089d1cabfd0e806c7bf11a1aa82a77",
-      "source_path": "configs/formal_lowmid/g_close_seed2205.json"
+      "sha256": "a4d3fff75a845cf706ef2cc1c1bc80eced06987c848c877d370b03b9ef46a426",
+      "source_path": "configs/formal_lowmid/g_close_seed2205.json",
+      "source_sha256": "ec206fecdcdae18f61d76f0408f27db027089d1cabfd0e806c7bf11a1aa82a77",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_open_seed2201.json",
-      "sha256": "9f1aaba936a0a0f18c53032badd259e5e3c19a0cd5a78843c3490a09ad776dc9",
-      "source_path": "configs/formal_lowmid/g_open_seed2201.json"
+      "sha256": "7876cb688afd8261e10a4ff20f7a7f2122c8ff1a990241a0647ce79d346d38fd",
+      "source_path": "configs/formal_lowmid/g_open_seed2201.json",
+      "source_sha256": "9f1aaba936a0a0f18c53032badd259e5e3c19a0cd5a78843c3490a09ad776dc9",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_open_seed2202.json",
-      "sha256": "dffc60ece8ec7b7010687284046f1579fce4a67cc6f2dab046389015f0ac72cd",
-      "source_path": "configs/formal_lowmid/g_open_seed2202.json"
+      "sha256": "55fa525758797d6d8282b3416c1933d1d6a2001ef9bfdee599ff8dec00e082d8",
+      "source_path": "configs/formal_lowmid/g_open_seed2202.json",
+      "source_sha256": "dffc60ece8ec7b7010687284046f1579fce4a67cc6f2dab046389015f0ac72cd",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_open_seed2203.json",
-      "sha256": "fc54c249df8e26896b254b42b19b954e8b07014af70bc3b67aaeacf488549075",
-      "source_path": "configs/formal_lowmid/g_open_seed2203.json"
+      "sha256": "a5cc53dae66c7162b85b8b58fa2e8b387ffb396accf0cc85ecc732b31957fc04",
+      "source_path": "configs/formal_lowmid/g_open_seed2203.json",
+      "source_sha256": "fc54c249df8e26896b254b42b19b954e8b07014af70bc3b67aaeacf488549075",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_open_seed2204.json",
-      "sha256": "5b1ffed77d7e6423b19e9bf7b96c59610b04d19f2e0a073b26c654b85c88fce3",
-      "source_path": "configs/formal_lowmid/g_open_seed2204.json"
+      "sha256": "604601c84375869d10f09502a3e4a9100775b51690d228ba320b6d420021add8",
+      "source_path": "configs/formal_lowmid/g_open_seed2204.json",
+      "source_sha256": "5b1ffed77d7e6423b19e9bf7b96c59610b04d19f2e0a073b26c654b85c88fce3",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/g_open_seed2205.json",
-      "sha256": "64c51ddc938dd892467e74a87ae52ec44e0ca2c729802fa056ee468d074822ab",
-      "source_path": "configs/formal_lowmid/g_open_seed2205.json"
+      "sha256": "c65fca7a8bc23b599d361ef316068b380489a6518184308fc8f17f29e9ed81f1",
+      "source_path": "configs/formal_lowmid/g_open_seed2205.json",
+      "source_sha256": "64c51ddc938dd892467e74a87ae52ec44e0ca2c729802fa056ee468d074822ab",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/protocol.json",
-      "sha256": "a7ff560effee6e3fa6a637d5f9d27303f6ea320d2aac0ac61912ecd1c7f789b8",
-      "source_path": "configs/formal_lowmid/protocol.json"
+      "sha256": "c2f3c01f9585f7c0ce0c864df5028b700bf35ad20a07c60648ad113c1d165cb5",
+      "source_path": "configs/formal_lowmid/protocol.json",
+      "source_sha256": "a7ff560effee6e3fa6a637d5f9d27303f6ea320d2aac0ac61912ecd1c7f789b8",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/queue.json",
-      "sha256": "b9e7e43b27d201c62bc2b0435c3514b2821c571776d6a90b6c60bcbe090651f2",
-      "source_path": "configs/formal_lowmid/queue.json"
+      "sha256": "f616b2a8938bef3b067e3333a7566a653a83d984bcbc6f00143b81c4441ca254",
+      "source_path": "configs/formal_lowmid/queue.json",
+      "source_sha256": "b9e7e43b27d201c62bc2b0435c3514b2821c571776d6a90b6c60bcbe090651f2",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_lowmid/resources.json",
@@ -360,113 +496,157 @@
     },
     {
       "path": "provenance/configs/formal_midclip/e_close_seed2201.json",
-      "sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e",
-      "source_path": "configs/formal_midclip/e_close_seed2201.json"
+      "sha256": "8e7de85cefcc0a7064d2f52aa5d63692dc7109d7733c51e3e59f94e45d2e2a38",
+      "source_path": "configs/formal_midclip/e_close_seed2201.json",
+      "source_sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_close_seed2202.json",
-      "sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee",
-      "source_path": "configs/formal_midclip/e_close_seed2202.json"
+      "sha256": "bcb44a469fc36d681b278209d4f36dee9c27b5e5efabc30f31f48256bb3aa5e7",
+      "source_path": "configs/formal_midclip/e_close_seed2202.json",
+      "source_sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_close_seed2203.json",
-      "sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299",
-      "source_path": "configs/formal_midclip/e_close_seed2203.json"
+      "sha256": "77fe14de1d472e4a9f729bbbb6765682b9a2effb9558dbff70db6b9854eeb064",
+      "source_path": "configs/formal_midclip/e_close_seed2203.json",
+      "source_sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_close_seed2204.json",
-      "sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099",
-      "source_path": "configs/formal_midclip/e_close_seed2204.json"
+      "sha256": "8584d5cef3e95ff4a3a381b1dbc37325641f5156408cf5e84502f45bdd8f3b9e",
+      "source_path": "configs/formal_midclip/e_close_seed2204.json",
+      "source_sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_close_seed2205.json",
-      "sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504",
-      "source_path": "configs/formal_midclip/e_close_seed2205.json"
+      "sha256": "74b0f4772e2a24492771a029bffacfea23f6a747b7ed204c423a6d17474a00ce",
+      "source_path": "configs/formal_midclip/e_close_seed2205.json",
+      "source_sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_open_seed2201.json",
-      "sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98",
-      "source_path": "configs/formal_midclip/e_open_seed2201.json"
+      "sha256": "d37699793b74f25cf80413d47ed518c7046f9bd4b63a9e55231e4a078f86c7e4",
+      "source_path": "configs/formal_midclip/e_open_seed2201.json",
+      "source_sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_open_seed2202.json",
-      "sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278",
-      "source_path": "configs/formal_midclip/e_open_seed2202.json"
+      "sha256": "e4c017769c62fb909e3ee19521fd7cf4d08eedb08ccf5fe7ef897af42baf57aa",
+      "source_path": "configs/formal_midclip/e_open_seed2202.json",
+      "source_sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_open_seed2203.json",
-      "sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550",
-      "source_path": "configs/formal_midclip/e_open_seed2203.json"
+      "sha256": "3eed664cde3f19593a5cf035af2fd71e12691f6bd6ecc7068d4cd6b5f103a4f7",
+      "source_path": "configs/formal_midclip/e_open_seed2203.json",
+      "source_sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_open_seed2204.json",
-      "sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c",
-      "source_path": "configs/formal_midclip/e_open_seed2204.json"
+      "sha256": "9aff44666ac8836905425dad0ebbd7afb26a05ec24c3156e02c2775804a05361",
+      "source_path": "configs/formal_midclip/e_open_seed2204.json",
+      "source_sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/e_open_seed2205.json",
-      "sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5",
-      "source_path": "configs/formal_midclip/e_open_seed2205.json"
+      "sha256": "c0ab98c64e32fb44645c75f124b4d68bfb61cc26147dfd084b783d1d830923f8",
+      "source_path": "configs/formal_midclip/e_open_seed2205.json",
+      "source_sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_close_seed2201.json",
-      "sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895",
-      "source_path": "configs/formal_midclip/f_close_seed2201.json"
+      "sha256": "bfdd9a4d30da7d8f3085d54fc5bf120ff424ee1f7497b27f67e730d815180670",
+      "source_path": "configs/formal_midclip/f_close_seed2201.json",
+      "source_sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_close_seed2202.json",
-      "sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4",
-      "source_path": "configs/formal_midclip/f_close_seed2202.json"
+      "sha256": "21d19e25b688355bb39813101e7b82b7cddb3512130322ada50b3323cafaf54d",
+      "source_path": "configs/formal_midclip/f_close_seed2202.json",
+      "source_sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_close_seed2203.json",
-      "sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8",
-      "source_path": "configs/formal_midclip/f_close_seed2203.json"
+      "sha256": "92680361bbec6e013b429c77e821537ea7bd3dfef1acb07505ef8df2f61b4b9a",
+      "source_path": "configs/formal_midclip/f_close_seed2203.json",
+      "source_sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_close_seed2204.json",
-      "sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19",
-      "source_path": "configs/formal_midclip/f_close_seed2204.json"
+      "sha256": "f2428c53e3e3ed96f1e3dd0cf608d27c932ec457d68efd67b09af51626de3d38",
+      "source_path": "configs/formal_midclip/f_close_seed2204.json",
+      "source_sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_close_seed2205.json",
-      "sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9",
-      "source_path": "configs/formal_midclip/f_close_seed2205.json"
+      "sha256": "0fbc6cc7968e454b02a6203802b874396e9e5ff41955626b15f631b42e32d4f8",
+      "source_path": "configs/formal_midclip/f_close_seed2205.json",
+      "source_sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_open_seed2201.json",
-      "sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff",
-      "source_path": "configs/formal_midclip/f_open_seed2201.json"
+      "sha256": "661371ac81c7ea0fdad40143abd442068e490bc2452788cca3ca394488643a8d",
+      "source_path": "configs/formal_midclip/f_open_seed2201.json",
+      "source_sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_open_seed2202.json",
-      "sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef",
-      "source_path": "configs/formal_midclip/f_open_seed2202.json"
+      "sha256": "e908be4eb78bce203b506a82955e66f3acfec5d40a71527653e9335c4b576022",
+      "source_path": "configs/formal_midclip/f_open_seed2202.json",
+      "source_sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_open_seed2203.json",
-      "sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070",
-      "source_path": "configs/formal_midclip/f_open_seed2203.json"
+      "sha256": "ccc18aac90f35595b5d6c5e35b92254b56d826c50efd2e17c317b6067617feaa",
+      "source_path": "configs/formal_midclip/f_open_seed2203.json",
+      "source_sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_open_seed2204.json",
-      "sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18",
-      "source_path": "configs/formal_midclip/f_open_seed2204.json"
+      "sha256": "83df9468b83bb6bf6ddd15607b28b72714818c0932046ae665f48d6be94f6e27",
+      "source_path": "configs/formal_midclip/f_open_seed2204.json",
+      "source_sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/f_open_seed2205.json",
-      "sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043",
-      "source_path": "configs/formal_midclip/f_open_seed2205.json"
+      "sha256": "3d7091c001a63726b3707a9294575752d686942fbecfdd3b6fdc4c0affe6e4bd",
+      "source_path": "configs/formal_midclip/f_open_seed2205.json",
+      "source_sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/protocol.json",
-      "sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
-      "source_path": "configs/formal_midclip/protocol.json"
+      "sha256": "d794ff165f0c5f8bad083494476bf64047b2549046396ca3dfc145a79424410b",
+      "source_path": "configs/formal_midclip/protocol.json",
+      "source_sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/queue.json",
-      "sha256": "11dc9a4c6a8515ff99268b3eb3938c701a71898dba23ead8c0197876d87ed7c1",
-      "source_path": "configs/formal_midclip/queue.json"
+      "sha256": "e4e853d7c24b30f0cfbcdcd80879841818f1b2361ee1c4f46ba3ae00394d5d23",
+      "source_path": "configs/formal_midclip/queue.json",
+      "source_sha256": "11dc9a4c6a8515ff99268b3eb3938c701a71898dba23ead8c0197876d87ed7c1",
+      "change": "Remove operational notes and update dependent hashes; experiment parameters unchanged."
     },
     {
       "path": "provenance/configs/formal_midclip/resources.json",
@@ -482,1244 +662,6 @@
       "path": "provenance/configs/preliminary/pv04a.json",
       "sha256": "caa28598782b7bf72e644348615a196c98e5f54a1baf3ae77caee9c23930d504",
       "source_path": "configs/preliminary/pv04a.json"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2201.json",
-      "sha256": "e2263497fcee2c026391a989af67b793a95574e09cdd6cb8bea8e34f70825e87"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2202.json",
-      "sha256": "ad7213516d34fceb60aedb67831e1f668bbf8be990580abe7b4c41ee1c1bd49b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2203.json",
-      "sha256": "e42f7247fa16213636b51eb37479347cd4d801e8911f87237d227b3c74b386b5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2204.json",
-      "sha256": "947484bd1e3c48f81f5d611832ec653c1bd3cd490eb5b8f5ddda0eede2953f49"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_close_seed2205.json",
-      "sha256": "8835984166a0a57ec65369c854decf4ac80e6fb53d10685fc6e572acd2bc55b4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_open_seed2201.json",
-      "sha256": "56193ede286b5894de3b7a2db0458e02c519e342953f19275864fddc5a1dc2f4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_open_seed2202.json",
-      "sha256": "c4b6cb99de4c499a6b99b79530ffccaa8e84fbabe67e408e4f679bb6d1b1827e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_open_seed2203.json",
-      "sha256": "62e6a1b0759a6f52415d98cfd8c50793912ea76c3f2a885faa9ec8955919e3a9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_open_seed2204.json",
-      "sha256": "f81857466332273fecb6d7ce7d8065ae74ac728e8e438335a8ef5c76d6a92e37"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/a_open_seed2205.json",
-      "sha256": "d2772e0305488f817b164a1c59bd99b816d287c456ce8e6b47c3fa7fb9442a9b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_close_seed2201.json",
-      "sha256": "8deccfe429f40a8349b4ad7ac0240d16ccfa708853e9c9a4d4cd419698d1807f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_close_seed2202.json",
-      "sha256": "90af09686ba779a03a8d655529c097a0f21657b9671d55aec5dd1f384bacf3ca"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_close_seed2203.json",
-      "sha256": "814efa6a996375ce0b3574595b3697bf2dd2f8374710860d100793be08d89958"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_close_seed2204.json",
-      "sha256": "985e2f3a394711e4b72a4101ba69ce7e1206f6f3c20a38c233df44be7af525b3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_close_seed2205.json",
-      "sha256": "822b9501cf63bb7492dddc47c2c5d7897e17c0efe1d1825d2da21bd874e400fd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_open_seed2201.json",
-      "sha256": "2a95969132ee24c39b559fca6dae46a21d9929a8ed83a3fdc943bccc77691f6f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_open_seed2202.json",
-      "sha256": "d2702085e8c208b573849db9db55cb61f7147dcf0e461e8e4d20ee92cac15e17"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_open_seed2203.json",
-      "sha256": "e780aa552c5061f8aa9db7bded7c217ba5eef7e5d57fbe844559a4fb5e39f6a5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_open_seed2204.json",
-      "sha256": "2b3c16fac229b90887d810570cd3075e66416287c714142a4bd27b424b44b6d5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/b_open_seed2205.json",
-      "sha256": "0053082fdf7ad6388afa7ba85c98cc678b5d9c0cb4d8053d7dd2a724bb1bd825"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_close_seed2201.json",
-      "sha256": "85b25120f7e5d43c7ded9bbfa2565fe2989228149e4b979338c00b416a394a79"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_close_seed2202.json",
-      "sha256": "b0498dfc37817bbc3dcdb6374af9162cb5b0dde533b6a0bc0626d175efc3abd8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_close_seed2203.json",
-      "sha256": "14dbca1807650f253164e06265e646bab1a545fbb97efa92dcd4737433d33075"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_close_seed2204.json",
-      "sha256": "a70bc891c6181af244aa7caa7f84a808f626f4b986f6fd47c3272c6aea864727"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_close_seed2205.json",
-      "sha256": "4b5141310d0254fea08aaacf16d9bab66a32dc8d8f1f30c17e9eefe8827f4ba9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_open_seed2201.json",
-      "sha256": "0c5b47d635e6e57ce9040030e6eb8e22e382af86ce08cd550f42cd57263d7959"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_open_seed2202.json",
-      "sha256": "3dbf90bc1e10f3621a7a8141fb25b0d7072c48ce1d545932912aa2f66b9c0210"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_open_seed2203.json",
-      "sha256": "3495e20005bec70477fac9c89d74f6d43a5aa4be29c577d3cf651ab5e40206cf"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_open_seed2204.json",
-      "sha256": "ada78ad90e50466a5793715ad7416353dd1f5ea052430d1ab9e1d6c1f2863c60"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/c_open_seed2205.json",
-      "sha256": "3317fae07e843aa1bd6784137644d9b5bb580653744ae9e42e85cdac7831db6b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_close_seed2201.json",
-      "sha256": "f74cdf86742d85501b1b8ab2304b80788ff70ba2dc4cbcb2835179783946c7f8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_close_seed2202.json",
-      "sha256": "48b19c583167d8f08f95988ba360b367568cc374e36c3bb960d0c99009a4abad"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_close_seed2203.json",
-      "sha256": "8d66425befa126293e317f4a7a6ff98204e7d5f010f9776bc971f39fb82c2929"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_close_seed2204.json",
-      "sha256": "4b9f8607cae0d7da62f598d6ed76386c0b03d56289a39ad78171ac9e9a1dc868"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_close_seed2205.json",
-      "sha256": "1a6d09aa3a494909832853b01012a95ab4439496c149bad8c5751156b9e96e77"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_open_seed2201.json",
-      "sha256": "6c4de398125547ba08f1d99f23411242479b72272e1265e32807f8df32099cb8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_open_seed2202.json",
-      "sha256": "37518fdc228a319eabb794eba46baa82ad9fc6c30834db44446a25d42bbdb175"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_open_seed2203.json",
-      "sha256": "99e13469a95a835ae48b32b7e4a8bbc7183d2d6d20df90493e10b8d4b7623718"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_open_seed2204.json",
-      "sha256": "ec219ee0c0568a12ffd149050eddba68b28931e57a356c67a20032cfc558ee49"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/d_open_seed2205.json",
-      "sha256": "7ea04aaebdf5d829054d977441130b24f9250ac1610b8fac5483a54dff28d157"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_close_seed2201.json",
-      "sha256": "97857ec0cdc5fae82ab4cfd71de0f292cb6f1c051bea581f8d9a7113771f2917"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_close_seed2202.json",
-      "sha256": "f9ad9c159d85e9a5d002858f51a0a49ac41e835c66b879dbad74e00f8f905489"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_close_seed2203.json",
-      "sha256": "3641301c1abb03a6250c670ff8ab2afe8339f159551ddcf9c88c33e3440b97a7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_close_seed2204.json",
-      "sha256": "09bfbb4e28d5a0202e9a413af27025e08ae795602a8b8eb86cad7edc00f6a7a2"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_close_seed2205.json",
-      "sha256": "cc47a4c55d187c10f3d10b3b3737dc70461ac0383f6088db5f8ec47c3a17bf21"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_open_seed2201.json",
-      "sha256": "b549a1ae72c61dbdccbd86c6744e7b4303482309b4eadfdd1db2dc803b0632a8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_open_seed2202.json",
-      "sha256": "5e194b16cec581c3db41b5027107380566a40b1106644c6b0bd16c3205ecc040"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_open_seed2203.json",
-      "sha256": "8c237c405935bc70747f56305c80bfefcceef1784ee161b39546fb4f27151c4c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_open_seed2204.json",
-      "sha256": "38d2947c16ed2c4b36f131161791a1be4ceccecf5162c1a0d95557ec978bd183"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/e_open_seed2205.json",
-      "sha256": "719ec74229348204e99c54b56b522f2d6ee59469c6c1472ee8acdba85793c85a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_close_seed2201.json",
-      "sha256": "3e0b2dd57bb78785be3eb7b0e8527df1428c62d70c1395bd7be1506556f5c118"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_close_seed2202.json",
-      "sha256": "56a4be525deb49cf431af2d9f339fc714fb3f13d308220a390de0c4d8a7d6d4d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_close_seed2203.json",
-      "sha256": "7518e1a94359a5e2b8e931f52f1f8dec6d2c1e81b5de9c67b2506a9df490abfc"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_close_seed2204.json",
-      "sha256": "3910c5ca7fa876c8f509da113f26d9a07ccaa24c2c8903b657118895e07c3588"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_close_seed2205.json",
-      "sha256": "0b95e41fcbfab33d216ebd34327914383c1183614a162a3bc6230bd930b3c2ff"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_open_seed2201.json",
-      "sha256": "2d5567d2aa608b000c7c1c9406516a70f5f66ced4eb55fa93bbd3b6f79eb7956"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_open_seed2202.json",
-      "sha256": "9494096f8fa471ee29bae60c005a2a2133f4f19abf08c8890b2e50e67d4abfd7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_open_seed2203.json",
-      "sha256": "9352d427e09f3e4843525b6851f0acaa642169d17ec8a90489ca0425978fa402"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_open_seed2204.json",
-      "sha256": "867999d9a6502a1cc9279e911c23e9e8e31f50ff445fe6ebc8284eafe3b6cc9b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/f_open_seed2205.json",
-      "sha256": "85e9e80e385871ece3b1524546c82a30af6b83a29dff5edbe35b536463d1f039"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_close_seed2201.json",
-      "sha256": "1aa0b5be874be03dead8e276c7e49713570f11e7a50d8a46242561ea8ec3a446"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_close_seed2202.json",
-      "sha256": "11cd592983df101033833ccf4c7a9bdb224be0feda1cf3f399ca9e0fca773e3e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_close_seed2203.json",
-      "sha256": "fa168a20c89a24f47fdbf932b50bdeae1de529c7d308674c3e7c3a121ae919e9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_close_seed2204.json",
-      "sha256": "360a4aeaaca0a9323f09105aa3d73535c4e65612277f1b463833c8008471630b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_close_seed2205.json",
-      "sha256": "566513ae8e906c141c3295a8566a1b50f23ba87e1f24289702c5aedb9dde30a4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_open_seed2201.json",
-      "sha256": "726707e997dc31e70d37f925a2c186b533b0c6afc43d31a5100bf77271f0d270"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_open_seed2202.json",
-      "sha256": "4ee864a5127a08501f11b92a8c8fde11475551fee9ba3abeb522155650f969e8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_open_seed2203.json",
-      "sha256": "f224036f8c8019869000c53f2ad755c38d633a9a0029a1a1eea43be8793aae80"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_open_seed2204.json",
-      "sha256": "d4da8b6b33865efb0a46f755ae0e28a4dc47e8ae6de185fd47d9ae77b4456c4d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/g_open_seed2205.json",
-      "sha256": "bbb1aaa2c0f3c215e2f5932f58a9d000d15e7311fe8519de80ddb2ae8ba6a489"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_close_seed2201.json",
-      "sha256": "7869d7773f3439be4547a12f0bbe28d62291e8b8c69908fff39cee8f57d5e5a6"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_close_seed2202.json",
-      "sha256": "da9d6b9e65bf85905496cf2639835115caa43f9edf71bc1627b16211e2f96a3b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_close_seed2203.json",
-      "sha256": "9094e7f3f242eee0a9c8821dbf10de20a8780271a5b05aa5ad32157aac456dbd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_close_seed2204.json",
-      "sha256": "07ccf500847579936639a371e6e8e80ce0554c71a53aff3a71a6ee31f20b09eb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_close_seed2205.json",
-      "sha256": "a096f1cf114888a3da0a47604f49cc928f4b0c01f3b3fb456025e22fdf74bd9b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_open_seed2201.json",
-      "sha256": "011c47bfc05c19b4225678eebcd8b5c4d2aadfbd7e6f9df7bd2cdcb394979895"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_open_seed2202.json",
-      "sha256": "21429e991564cb9d6f19ea5f2e7fbfb39700c398e85fa95e3be20b8adf0593ce"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_open_seed2203.json",
-      "sha256": "2a2892309de40d95d6e726e47676cb1d74db48d578fc8e3d4ca82859710fdd57"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_open_seed2204.json",
-      "sha256": "01c218ff4d4920d5bb0ce9d5ed344d875a0df1f3103d13d7b7506fb7dcf40058"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/audits/z_open_seed2205.json",
-      "sha256": "09a89f42df43b3dee167acdbc72b86b5b068a350898933aff0740cf5c9206c92"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/campaign_audit.json",
-      "sha256": "f73d117e2462670d5dcf1cdb578e0eb17a222252457fb67a9cc04d02ecb9cffa"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/demo_selection.csv",
-      "sha256": "1aa46912b7b59b38e97601b680a2bdf236339b9fa248b6e3440b0bd63b2aa29c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/approx_kl_aggregate.csv",
-      "sha256": "4919866cd1b25d1f618d03735eb00669b46440f035f5b13ac46c1cc6bdbbfaa0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/clip.pdf",
-      "sha256": "cd9b9e2343e278c5544354c0514edb77832aea15283eaa9dfb2a526c97eb4a29"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/clip.png",
-      "sha256": "5443f24bcdecdb5cd251276a78034fffc0d450bac80aa32d3f3f86e65e5b6a1e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/clip_fraction_aggregate.csv",
-      "sha256": "d6f29ae38beb47fcdd75aefbf0c01da8b3e4a84e2cc87224ade608295151f757"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/data.json",
-      "sha256": "befb4f053164b898cc964c58821e126670f7c3548ff4c768fdc063fb7bb61165"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/evaluation_per_seed.csv",
-      "sha256": "f8566d0a1dee13327468428073b008bd1cffb7d74e31f3f90a61e37cde9a1cad"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/evaluation_return_aggregate.csv",
-      "sha256": "ea3913da1943d15edd6cce163b10e6a8caf8465d39f4fbcbac827354a58927aa"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/kl.pdf",
-      "sha256": "6b5b92a9274baf480816ca41e05aefa6058669bfc6484836fb8467f21c2c461a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/kl.png",
-      "sha256": "ab6e1513ca969e6029fbd2fb379a91c590497c675bc0d92c339c43ee1ef19edc"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/return.pdf",
-      "sha256": "4369feed89e819b048ae998d279203da7ac4cb6f94758e4b999359d2bdf83773"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/return.png",
-      "sha256": "32babd80bd3b2088d4456a940802d83a9ccc9975866f1ce35ecc72705180f7d3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/training_per_seed.csv",
-      "sha256": "e6b92959407c0b404d777c0a9e3c7859a0d6e050d533475c4892e2c821d4a94f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/training_return_aggregate.csv",
-      "sha256": "1bfa6c3a0476b99cbddedb7dbc2456b3b8d150c5849def425c47587210332d8a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-close/updates_per_seed.csv",
-      "sha256": "4cdf29d1032e50fb44fb940c4a84e9af367420d91f3a778f361747411192974a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/approx_kl_aggregate.csv",
-      "sha256": "93b4977949e2c515ed0464bec1f4fbe354c3095fe28d60562477d6d796425a59"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/clip.pdf",
-      "sha256": "e3d59694c0ac7b81e4b9b938bc48e4d2dacdbdbccb5c9063d6da8e0c27c34406"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/clip.png",
-      "sha256": "eed4e2602b27c33e5791b231c993807af88f0369cc8c696eaeb9ea4763034010"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/clip_fraction_aggregate.csv",
-      "sha256": "72d86e9cc06af6c9302ce20cd350e3c636a563a5e41e84e4dd6c99ebb77ad24d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/data.json",
-      "sha256": "5b23b30152f9f7f915d7983831eaafb5fb783bea6be8265ce09c85f23cc41f73"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/evaluation_per_seed.csv",
-      "sha256": "a9725e988160e63aadc2e1f0473ac263182555e636933d996333d326379038e3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/evaluation_return_aggregate.csv",
-      "sha256": "0cb01f13d5fc1893dcbbecf83b60a813160bba03fec43691bf4bd4b578558424"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/kl.pdf",
-      "sha256": "f1f112e1aa1fc3c9749f0039171990b3e52c853011d83da8a86e727c21d6f930"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/kl.png",
-      "sha256": "00d8a16cec90f8e6bdea83a81029a99c444d1229d74223c72bfdf0a307d2f908"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/return.pdf",
-      "sha256": "3594e79ec9dac12f024a0a6abcca2a0199a522dc83c46ae9b2ae8f635358c925"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/return.png",
-      "sha256": "eb2248ef6911f1f1c76b56c732fcbb9a9b27e5d557eb9855b370e4f613744964"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/training_per_seed.csv",
-      "sha256": "172fdba7c673a702e702ff08c6d5b34b29420fd89e5f2e6650a653dc2d08fa62"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/training_return_aggregate.csv",
-      "sha256": "dd444c13eb34820f24ce3951a1fda3dc55f4c0c2f5816181c41f76da23e4031e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/A-open/updates_per_seed.csv",
-      "sha256": "59b4970a98233f488f235507549d1682c5b3e3976d0cc44fcdb9a53f7e66ff6b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/approx_kl_aggregate.csv",
-      "sha256": "ac740a1ed5cffa662b39b362f8421c72936a5f9c7d31fa262422b3a97b641244"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/clip.pdf",
-      "sha256": "c01dac878d39d7ce5d41d5a4eeb31b6cc6c5c4383a8d699cdc0da2ddf889aceb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/clip.png",
-      "sha256": "03cde7dac6c8040929f00b879fd552bb597eab2cc274eba3126decbe0be849f3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/clip_fraction_aggregate.csv",
-      "sha256": "dc7d31618618c1a94a958d2f8e65a61ee5184cb2c37e910c08cdf849077a207c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/data.json",
-      "sha256": "39fc272c630e8ad67272d3ca49cfe7abd0513812ab39212ea98e936c1e65f51b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/evaluation_per_seed.csv",
-      "sha256": "97502e7665c230b51220f32fda686d5d3858c7ffb3e5457241e3fd7841fbe15c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/evaluation_return_aggregate.csv",
-      "sha256": "6912a008f440fd50fdfb6ca8caab235a172060b9067b7959e0d2f562ce617451"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/kl.pdf",
-      "sha256": "4d39c85b04032b2f21eb983cdfc301c4eb71573459324383f79d1be3b8fa3775"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/kl.png",
-      "sha256": "d1bf5a598597756642e1db1e01dbbae324a850c626b0db89b7c52f15fc20b765"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/return.pdf",
-      "sha256": "c65d84939cd877e837b960742c4e19cd42387cf99354cfab1bdeb17ef0d7c2d1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/return.png",
-      "sha256": "fc70fda27836a456eee4c766c6e0d4bd2862f356885346ec28ebfd1969594c69"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/training_per_seed.csv",
-      "sha256": "5ba6d91c299577fc978496d3c4e8ee373e0c5012578568594720ea8bd09523cd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/training_return_aggregate.csv",
-      "sha256": "4809d4d6ac3d923c3eb0b860cf4bc2d930b15a38c3bf333253d37ad562b193f7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-close/updates_per_seed.csv",
-      "sha256": "10ea8fcd95ceeb7e8820b300bdda191208011a4e8c017d2c47d1033029621170"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/approx_kl_aggregate.csv",
-      "sha256": "543fe2e1ea17dfac452647f2eb633e28a83ad3a01ea962e17c7b0f43625687ce"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/clip.pdf",
-      "sha256": "e93fbd320501781711f02c4283c8c1d06f612c2785f40b099f104047c8b6f9b0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/clip.png",
-      "sha256": "ad82e285096773a95b0ac9d5d5ca12a9f439e756532041ba275c460173c450ff"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/clip_fraction_aggregate.csv",
-      "sha256": "282c2b2dd00a6ecdf32b2d5c352f6e39166bfd507ad5a112f0d3125373e4d159"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/data.json",
-      "sha256": "9ca6cb9e17031c3e5ed87774b4ac6665ab2692e25261d3ea93d8cef3ce6c5b8f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/evaluation_per_seed.csv",
-      "sha256": "b2f272fcb6b40da9d8ceec1dd69ffe4ef1dfe96d7267d7967210647319b22766"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/evaluation_return_aggregate.csv",
-      "sha256": "fc507000ad80a69b3bc90815883b61029bf006df9e3bf331c78cf7e9ea7ad684"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/kl.pdf",
-      "sha256": "e4be669c84d82ba6b04270cecf0de6c956a74e6fa7d12998624e79266f60214d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/kl.png",
-      "sha256": "2fdae43b043c4072a8838305871989e08680f3e3d43e2204919895fded84a453"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/return.pdf",
-      "sha256": "abd949abe47f1f637772afb29b5ce2c0ccf011ce6a3cc82c7e20349884cc7d16"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/return.png",
-      "sha256": "28a9d19745895755cfdf703a8d78e18e3e2fca935a3d715a7bdbf41b7220928b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/training_per_seed.csv",
-      "sha256": "e2ed5af1495cb69dba6f343dfaa6f7905d779de4c4dfbcad95b42df6902f6758"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/training_return_aggregate.csv",
-      "sha256": "f5ca02729b455cd9c47ebb884e87048166588224f7ded16a055725bbcc91d65a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/B-open/updates_per_seed.csv",
-      "sha256": "025a9ba8dd5fd01d4357f28602ab9860be8e0e13a59684de2258a88a4261b8f6"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/approx_kl_aggregate.csv",
-      "sha256": "25c61bd32635640bf3dce054ffa76dfafd21f3b1e0a4bb1ab50553a0655908fe"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/clip.pdf",
-      "sha256": "2ceed64fec44f932af738fe67246574b596c0564ed046723d82dea4d529d6eb3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/clip.png",
-      "sha256": "830d41937454e90422dfdaecc86ee3425dd2635a947eea0aa9226057bbec195e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/clip_fraction_aggregate.csv",
-      "sha256": "713c228fa2a641924f6d49b16d24f5760f7157e1dee74e605ec00bee67b53c79"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/data.json",
-      "sha256": "ca86029a302440700b97a4b5ccaaba484fb6ee298f41ce211b0de28dffee57a8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/evaluation_per_seed.csv",
-      "sha256": "4a7b1e5586c84697bf9f8496c1db089b766ede5a070a1a236ec08e0f0ea4c9cb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/evaluation_return_aggregate.csv",
-      "sha256": "99f0705314d98ab1d9c68fffb99c4f1d8cd2dc3031562f06c66bb62e26185920"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/kl.pdf",
-      "sha256": "6affaafda9eab1c298a775e396456fc4b4fc6aed2a9a7723205506b5e7f90099"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/kl.png",
-      "sha256": "bc8c53fb32c3a5b1d33b4ea8d0183880bb4eeb32d2a9b7811f93466380542757"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/return.pdf",
-      "sha256": "55aeb8cade8205a64fbb73b56da973adeda54d21d31ea546d758bd060c8031a7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/return.png",
-      "sha256": "b5f841cd46931050080426433f1358dfe86ef05e6bc41c500de495adb8215aba"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/training_per_seed.csv",
-      "sha256": "1a8ca11ac01fa58300d9d4639dbfc870d7d909d1f3c1a7b8ab0bd7faa036e303"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/training_return_aggregate.csv",
-      "sha256": "d304b2d94e1e94ad643fbe4ea1c69e435cb8d93624ca65c59e926a01d6cef01d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-close/updates_per_seed.csv",
-      "sha256": "45bf7a4281fde01f8e22b6e4e67a4fa1b24e6b0c7e5676a5d7ceb6bf1be162ba"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/approx_kl_aggregate.csv",
-      "sha256": "35f81d63fc25ec7a4c67e4a32bd081a3cfa714df5f1ddb8878df8aa3fd558d2d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/clip.pdf",
-      "sha256": "9dbad61377e053e3b240feb0044580f1b92e918e9b08150d92bfaa77787fc252"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/clip.png",
-      "sha256": "e91519c38eda397f14fd590b898d0a5d5667f559bbcf08d272ff3ad02776c6fd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/clip_fraction_aggregate.csv",
-      "sha256": "2518b1a553c7f57a084c1145fb047fb142015d87431f79a729cc46fddbc81421"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/data.json",
-      "sha256": "827e05e413ebd1876f0282c9ccee08316e838191d43659dc3c12f979fb490ba7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/evaluation_per_seed.csv",
-      "sha256": "cf4b551d7d572f2c59ef4b65db4e25033c08b3aae7f83bc9ee3dab5b3fdc4fe4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/evaluation_return_aggregate.csv",
-      "sha256": "cfcf0bf4e3ffae208c865baa468e3ead059948bd5739726569a834ea2f0b9caf"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/kl.pdf",
-      "sha256": "d6864692ef71b5ce039cd2611f06faf2536c84672cbfaef07550eb5dd711f723"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/kl.png",
-      "sha256": "76dbe2411df6f060a774380a751795cb9c6abe5410c849d0db4bda614c168b0e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/return.pdf",
-      "sha256": "d80cb2f58b4d2aea27e564560f9320b4858d354dde4ae75c3ca18a17535237da"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/return.png",
-      "sha256": "4310917ea90c9a180b645b64c0026c027fbc148bba771ea7910dc5cd0d30fadf"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/training_per_seed.csv",
-      "sha256": "f26f0a326d18871d9121500a128f3fab14cbdf4f0f8917572a04841e2b72926c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/training_return_aggregate.csv",
-      "sha256": "b617222937f8b5dd80d2b21cba11ebaf6f61fda92a6cda2c6a310fabf86a1d2a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/C-open/updates_per_seed.csv",
-      "sha256": "6903b15efee3865362f852ebf7d3c2713a12e06386cb6aad95c6750449a30f88"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/approx_kl_aggregate.csv",
-      "sha256": "a08204124abff5ab4630e63e84924e2a70e7e47a8de9eb94be330e28fd0b81bb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/clip.pdf",
-      "sha256": "6f7455e1989d1c38b73529cd7612e8f5405df54469e953b16b46b896cfe827c9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/clip.png",
-      "sha256": "cef71ed515deec1bf7b07428a35aef488a82dbf4c31939b170a5231258e5cb92"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/clip_fraction_aggregate.csv",
-      "sha256": "25750f371dd7ee166513c9267efedf2ebe198b186592e7978fd42b552d20bede"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/data.json",
-      "sha256": "3ede78150d84f0b5c3a61432f2bda02a6fa29126109d70387833f1c2d32460d2"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/evaluation_per_seed.csv",
-      "sha256": "f74c0670566ce89d50b53e24229f231ffda4adb740730f65857e7baffa3feac0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/evaluation_return_aggregate.csv",
-      "sha256": "75f5d20899dbf7733c073248325cfbce716e0e7f8d699469f64365c2cdc325c0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/kl.pdf",
-      "sha256": "96b3a656a1f5e5e0e7428614db986b37b5d4a5e10642af3f180733bec15e2b42"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/kl.png",
-      "sha256": "d9fc3a64f1fdfc0883d2e74f65d37b6211878d6c3fba944a33b73cfdb9edfc09"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/return.pdf",
-      "sha256": "5f251c2448b7e5ab0219eef6685eb7fc2b06827bf7e9d92576de627d3fa8a0e6"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/return.png",
-      "sha256": "3db813affa316ce617393e7db33b5021fb2415f4127f14c0ce1bff9121a66dea"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/training_per_seed.csv",
-      "sha256": "5a1fb80239b46b1b0339d2867d2877fc3bcabdf44251d3ee048907ec75b4efb4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/training_return_aggregate.csv",
-      "sha256": "a5318de3d69f9e75a01d6f08bba8b0bfc2af0747bebcbc0a2457a8f80ad4f832"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-close/updates_per_seed.csv",
-      "sha256": "f2a5dfe39c0552d21ffe4ea26d7616ea7af821f90850b79e27e0071738de71af"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/approx_kl_aggregate.csv",
-      "sha256": "1e0287dd2780f180c40c7d7d0865cc93b570941496343fae99eae0cb7f4ab083"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/clip.pdf",
-      "sha256": "be1f12c3cbd4e12ce1285b147f7ed0863a4da35da8f5bf1c3f64b20257693b5c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/clip.png",
-      "sha256": "ccfd229a5482221e2caad0aa37fbe5b0847c8fb19fea251c8ebc63a29e8888d2"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/clip_fraction_aggregate.csv",
-      "sha256": "637c125acf11186a82be4f527d73b9f56067cc1240ce24f181104024a93d6abb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/data.json",
-      "sha256": "8f1f8066602408c4d9c75367e95590ca256be448f4ac3d64efde3748068572f8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/evaluation_per_seed.csv",
-      "sha256": "a17af77a51c632eca911c77e218df9874a0924eb97913302ec0569225fd48466"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/evaluation_return_aggregate.csv",
-      "sha256": "b7fc5eedfb92c320930f7dd2fd35f907a9659eaf5e30cdf230fa5fd53cac8242"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/kl.pdf",
-      "sha256": "5b76470521e518439d269b737b44deb24bd2459a192a1cbfc400c0fae41d1562"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/kl.png",
-      "sha256": "a0258ebd4720083c2691bbb0c43f78a5676a24046afe4d56495b6eceb0d259af"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/return.pdf",
-      "sha256": "19245cdcdd4166e3e99900c3792f1a49adba0f09ae739829e83a400b47fd8667"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/return.png",
-      "sha256": "8e13eda15cd1dfdfbea03ddd9d8b67847ac488601fa41b9b331b41ba8cb2a46a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/training_per_seed.csv",
-      "sha256": "69776a8ad66b300826f0ce341cc4422a513a711f624035322dc1db8368e7093a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/training_return_aggregate.csv",
-      "sha256": "0f2bf0da94be8fd959a758e84ac37b46bb8b04feb5b9a96b92ba1c40d236dbdf"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/D-open/updates_per_seed.csv",
-      "sha256": "6f359e37278b3bf323e762d0c3f7309773424c78f8ef99a163dbac298bf9666e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/approx_kl_aggregate.csv",
-      "sha256": "daf0df7af33b4665cba642fe3b527e0791574175ec45ed97871a14a90ee3924c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/clip.pdf",
-      "sha256": "97161a9b549113563a2ed26d712ab1f44af4b3572df67d7479ae1570eeb44869"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/clip.png",
-      "sha256": "08265f8d3cad5805114530c2d98f95d1c5ffb80807fff92059c4ea10648121a1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/clip_fraction_aggregate.csv",
-      "sha256": "ba41596126a4b084deeb52816582f88d6a79250119b942f0d1c22575e5f9315d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/data.json",
-      "sha256": "7b45560f3ced6de7295f260a28073bdedfd330eaa8f87f5bee8f4a4d9e7b794c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/evaluation_per_seed.csv",
-      "sha256": "1954d9b03d1d5c5745676f1f8231afa1a85b7bacceb2c1b8c8d5e81c42c81260"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/evaluation_return_aggregate.csv",
-      "sha256": "15ae867c9384ee76d012c30777a49f17707bdf6c815b4994560b60286cd8ee50"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/kl.pdf",
-      "sha256": "14f400c62c3181e9b78e167e893f44ba039cfc99a82c4cbe960aa82554ed2eb1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/kl.png",
-      "sha256": "1fad94f8fcd56ff0ec05bd82690bad85dd718db3680237fb6acf2f1a52dbf2d4"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/return.pdf",
-      "sha256": "17a4412dd9de4d16657d23fbd97309872d75b34daa88dc61c7185505edea32d5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/return.png",
-      "sha256": "4cf17533102eede6f4ef7f6eb87a30190d94e390fdf1343747ef17b181b1bb3e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/training_per_seed.csv",
-      "sha256": "ab04b0d0deab989b358324844fb44cf1a1e4ce40ca5ef0aac852d06df2927d7a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/training_return_aggregate.csv",
-      "sha256": "910dee88610a5f5e669fbf16b9341319786806488620a4894128d2366a82614c"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-close/updates_per_seed.csv",
-      "sha256": "eebaeecfa568bf42db3f82daeac9866217a2e155d2c724a6af2ed552dc58f752"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/approx_kl_aggregate.csv",
-      "sha256": "8e14de094809e0e0bd4f643e99e479c936773ee23fbdbd6edbae10b23f88275a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/clip.pdf",
-      "sha256": "02711ac4377a8fbeff7adfff9d61263c72f7d052e08bc7221f66ce5a93d21584"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/clip.png",
-      "sha256": "4717bdaa7065a36b4e11283ac2142759e00d74f2bbc0c39952201cb607ceb27e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/clip_fraction_aggregate.csv",
-      "sha256": "d069d8fedb9c5c25dfefeec28462d2fcf81e1a39cf31e0f8194b4344a76b8f01"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/data.json",
-      "sha256": "698c5b019e05cabb25860eeaf3913c00bcb8bf71ffc2032f98967f74cb8fcc37"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/evaluation_per_seed.csv",
-      "sha256": "bc08f1351f7e572358b57e8c8adf506b4c650f683509926c0500ba22a274f702"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/evaluation_return_aggregate.csv",
-      "sha256": "2515c68f8046aae178ec08fae079392680d557656dcaaddc9b3890f935d60038"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/kl.pdf",
-      "sha256": "b746a40b7951ac9fb070630917a1a2181f85ec7a585bc0b5a2a5a0b1de8d0a69"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/kl.png",
-      "sha256": "48cc571dcb92215eca097e2b67f3ffa4bb360e2157b91014a9c1083f0f885021"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/return.pdf",
-      "sha256": "cc55327b871ee6f71fe970d039e0e2846c2989c30d50e42a37cce28a2a97dae1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/return.png",
-      "sha256": "c5ffcec0f0b0ed150a12d55d7cfb0b28613b3a2b953c657d27c91bdb5c9b5d83"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/training_per_seed.csv",
-      "sha256": "454d7fe69f5cdfd1b363958c72078844f5277aa556b0e604cd81765e2602ddcd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/training_return_aggregate.csv",
-      "sha256": "3aeefbece9e29410c1c15e3c4263494454cd6bc140c0741f88a83ddcadd121c0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/E-open/updates_per_seed.csv",
-      "sha256": "8f76dd0b56645eaf64cdd2403b7d63118fc098043366346854608d141cc9875a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/approx_kl_aggregate.csv",
-      "sha256": "ea85ef49f27ac049b8f4c35f2480b036f39eb0dd334fdb21a94d123ab6bde108"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/clip.pdf",
-      "sha256": "7d80428b1c8f407505b7d72d190cf0d7a71fdca7d1bb5c2b9a5d587513d1abc5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/clip.png",
-      "sha256": "a8a5f0047309241d75bf8d3af82068a9fc1db0729b4b012bb86f36ca50bc4d7b"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/clip_fraction_aggregate.csv",
-      "sha256": "a76ccec20cbe37a3c22fc97c69d68762b9ff04d5d129f376726bd38750c2eea6"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/data.json",
-      "sha256": "7d7ce80659d83587d941ec1fe2f8ecd9f390ace5f1f3b7e207b967731526df1f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/evaluation_per_seed.csv",
-      "sha256": "290140b9acfc6d62b97e2d6d36c295982536d6e4e69d77635cf3050f7cbe7ac1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/evaluation_return_aggregate.csv",
-      "sha256": "f98ac70e56721b4e2ef7dfbc5885328a6890257388b69b148e167022016c7dff"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/kl.pdf",
-      "sha256": "eb300abcdd47fed9dac53752ded077ef990243e77efb11c09c98e67c685266c0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/kl.png",
-      "sha256": "e0f00239d6bd07b75e6ffcd313866f581e074e7bb66fba3db2e1dd7143914136"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/return.pdf",
-      "sha256": "62d2d99e04a475190597bf648b4544b2fb81e3dc2aacdbb9e2c531ceba25f731"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/return.png",
-      "sha256": "539422a620902aa279a2bad0771c9ab948b04105c8a0ed944ef6b791423a9153"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/training_per_seed.csv",
-      "sha256": "49f98f6ef62cf58464af55c70b12149c5a65d9110a5626629bd9d0797dba5da7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/training_return_aggregate.csv",
-      "sha256": "5e895651c76f966ec3f580dc122b504f83279a45c1302842474d5f025d418fe3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-close/updates_per_seed.csv",
-      "sha256": "4ee8f60b0b3c50d526cf13e34749f89ddf9601f53d14db3d3f6cb49fbfc68344"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/approx_kl_aggregate.csv",
-      "sha256": "5bdda7c83c67ef325a38e4983f15cd8cb3fb965cb49d96d49cd4360a2a403a77"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/clip.pdf",
-      "sha256": "e8d0e4ad0c2d958e4a548d419e083958a16b4402f30df5d1730282b7a28d15b9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/clip.png",
-      "sha256": "e6b517e408465f9864369deccb6a931dbfbcb4217e5146aeadd91aecddc87898"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/clip_fraction_aggregate.csv",
-      "sha256": "840b8d8ed2806771133f7651b743aef0820bb8b3384f43c1f1a9755a990cfd74"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/data.json",
-      "sha256": "38e1b84013439ab8357c6f0b24082b0888f44b50214ee9f34a77830f692dfba0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/evaluation_per_seed.csv",
-      "sha256": "5c27700dcb5a8e23d12826fd018487afddb7eaae00eaab9dcb79e93addbbb8e5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/evaluation_return_aggregate.csv",
-      "sha256": "2aef02c8979a8e82c0806af4b47ec5a88f000e31695385a6349303656102535e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/kl.pdf",
-      "sha256": "288dc0f10feb73175fb74928dd6764413924884588162624a2a6ac0f73f7a1f7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/kl.png",
-      "sha256": "fd13869eb11391ee0d508b90f6cf2f2a4e2d6a3abaea33231a085767c4d57d5d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/return.pdf",
-      "sha256": "0cde2659e272f32d955cb52d9acc4530c8cb0f35167ab8431eb718744e38cd34"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/return.png",
-      "sha256": "d6fc82deb2d08e17403324e3d88dbdd49af61873ffcb1e3e608b406aaffca163"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/training_per_seed.csv",
-      "sha256": "b70e8bce7695c32dc33c48293ff7a4d6d52f93887a8bd319601a1379a0ac1d2d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/training_return_aggregate.csv",
-      "sha256": "565f828dd7a13423ae28725e1c2f7ff2ee17783b220317684f750b3ffd7e6ece"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/F-open/updates_per_seed.csv",
-      "sha256": "fb302c877158deaf7fad1f9f75500a06f4b1c8d533b65f69ed4c2c527bbc2a3f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/approx_kl_aggregate.csv",
-      "sha256": "30aded309f6c2bfeb189fce0d9bf26035cbb52b2b5c587dc5299b243c0562737"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/clip.pdf",
-      "sha256": "b0c410ba8e4399d421c3532a76c9275c9350e39098c6fbf397779d4972606f58"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/clip.png",
-      "sha256": "394b47ea9467d4683449a754fa2d4410af7be8f67c897a066eaffe43d5245c09"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/clip_fraction_aggregate.csv",
-      "sha256": "13770ed88a5a63c141be7cf2df86b585d81a6dec328c8591ec713b7fcfafd859"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/data.json",
-      "sha256": "a4ee887efc7594342b46391f264131c1d1120a8a1203fc2a246b78d4b2ae7fe7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/evaluation_per_seed.csv",
-      "sha256": "ac498db9f469f7960e519a58e2d2ef57bc2d04a362f1c102ec0f957ba70056fc"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/evaluation_return_aggregate.csv",
-      "sha256": "bb859d258f14a8ffa279930ba33f6eeff94b5a5ec1f10058dade109dc9a7a77a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/kl.pdf",
-      "sha256": "6c1974366b1934fff4e039638378f160f2c34254e7c3cbbe8c3d656894af6cb5"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/kl.png",
-      "sha256": "5e56d3f0b18367aa0dcf831c7155da35bcfb28e532229beaad332d1a1fe76c41"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/return.pdf",
-      "sha256": "9a169c167471c0df59913dad044a8c775a887079987491aff371fba0f66dcb06"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/return.png",
-      "sha256": "5c79e0a30aece4c235c3ac89ae401aa5db45ea590666150103cbd93bdec615d2"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/training_per_seed.csv",
-      "sha256": "efc48b9b0f1f0afffaa563abf3ff7ebf5eb1e1f173e8cbf898d07c82825c72f7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/training_return_aggregate.csv",
-      "sha256": "5a08715d309cdaf89cf488a3f257af5669dfd7fcbb04bd52d2b39376ccd28cdb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-close/updates_per_seed.csv",
-      "sha256": "03a535a7cce868fefe4a6f712355ca677992ca074f6edfc47bbc7097bc190f6d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/approx_kl_aggregate.csv",
-      "sha256": "d0089953c4f7265bfda13791aa206a390762cb7d8ecce26caaf25b1dcb40c807"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/clip.pdf",
-      "sha256": "1ad535f569530c60533254edc42f0fb71de2c187b245fdea151c64ebb50d9b01"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/clip.png",
-      "sha256": "9c6fa5418d149bd708c2ae72717deec08d3646f437dbac081b51723062b518eb"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/clip_fraction_aggregate.csv",
-      "sha256": "ec0d9e723fa0058c8878d4c6c8ae7c85626e128b2e97f207714b85c194a7caea"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/data.json",
-      "sha256": "99bf127031c40d7d48bab4058a9913998b5c39fe8e3a9a68062c7d1f67f4c7a9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/evaluation_per_seed.csv",
-      "sha256": "2af49ffc36f2e10360f403a9815a924c48aaaecfdf5693b5e5b93df7769615a0"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/evaluation_return_aggregate.csv",
-      "sha256": "4c02520bd216a734265fba33e75b4a3a557a4699cdbd0b28dce33afad7c110b2"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/kl.pdf",
-      "sha256": "99ffab2f7bcff4882bccf1aa93f56db196020861b0b9bed991fdc31b65efa106"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/kl.png",
-      "sha256": "8064b8dc82dd0d324bd69240c6d1506c87094d210489602a6870af06877c3f71"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/return.pdf",
-      "sha256": "d5e1fd08d8290d6bda5c60a67d0bde1b851c551e4dfefcba6e5283866fd837a1"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/return.png",
-      "sha256": "c1c7e95a814f3a38d508645d7c25accfd8189d4f46f1b50f1d0f1b479c023419"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/training_per_seed.csv",
-      "sha256": "6df4e6731ac614153504fd4070e93b64a25f732b8bc88078fc7d4f6bdd6ec945"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/training_return_aggregate.csv",
-      "sha256": "257fffcf33709eb9fac0844c3aba0d4a64091cef950d59b76d5c9300d3516acd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/G-open/updates_per_seed.csv",
-      "sha256": "36d42b5f678707e0a150b7dd5086e2114942709fe8eed16dfa9d14ac15d3e5f7"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/approx_kl_aggregate.csv",
-      "sha256": "36813d8cc1dffb5c8a3ec611e9d6089319983286c88d7fffc7b1d0ea807c57d9"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/clip.pdf",
-      "sha256": "7a1672fe92fb0e32907d41b66385447fac23ba42b6936f8f7a8d31b22d238681"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/clip.png",
-      "sha256": "602ee057974c2c76d55c1d18f70ac533d646b1d9b58bfed28300ac65c7350320"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/clip_fraction_aggregate.csv",
-      "sha256": "266150282d0f8078c4e9a1b192cdfe33677933a40e82ce6894c9d374fd520156"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/data.json",
-      "sha256": "65fd919bfca9bfe5c1b96de2e750184d523f0dc698f0688a691c972dcf5ccdf3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/evaluation_per_seed.csv",
-      "sha256": "a2c87d412ddecfd7976a99ea99a85a8cdf4d956993bb58a1ae531f78c06d52f8"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/evaluation_return_aggregate.csv",
-      "sha256": "6ddc6295c297d3d25028bc94f06b3abc9fcbedf96f09473a9a26be6e048e184e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/kl.pdf",
-      "sha256": "9bd0e6490bb863f181cf38b524e8031a3757de2ccd7ccbeae2814a742e291e7a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/kl.png",
-      "sha256": "1c34f311868763daadc691b908c20a8c609cc4ebcff2091386c0ab960f7f96fe"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/return.pdf",
-      "sha256": "5173cd9500124fa034d697ab05739b4dc267870b6d05f972280e4d26219f9dbc"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/return.png",
-      "sha256": "ab8d125e611d901b9c82669d1a5d7e600becf42d31c5d1a0323e7c5aabbfbc5d"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/training_per_seed.csv",
-      "sha256": "252d0705cd1ec91485bede5e27cae9ffedf10b8aa11854a2e15ea1ff42dcedfe"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/training_return_aggregate.csv",
-      "sha256": "99a67839eb9f843414bafba16a4319055cb9666abdef8adfadd8dbe76517a579"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-close/updates_per_seed.csv",
-      "sha256": "5959ed86994453ddd8fc5070164a819059e31769287c445e07b4e3217c4f5ada"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/approx_kl_aggregate.csv",
-      "sha256": "c8b13cd5c5a0a2155eca14cd50f5c1f81955e9289c58119175eeb44e194eb7a3"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/clip.pdf",
-      "sha256": "39d0518434a327749e448f5fb9e708fbeddcf245c258c06f2ae5a3523b4b2b1e"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/clip.png",
-      "sha256": "96ae9b57356209454279c4dd1d3202c98dbab1dcee6c5e854be90563f399683a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/clip_fraction_aggregate.csv",
-      "sha256": "3169753b5945822b7ca28dce167cdac5aea5215ccdfad33690f350e79e6c319f"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/data.json",
-      "sha256": "857b15870718c2c0686ae67cc89f31ffa9e7e8ba521f6be0e8a59046a206028a"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/evaluation_per_seed.csv",
-      "sha256": "c2594a0144e73fadf13cba4657dc50cc940ffb5eeb12443874fd5bd3c1985f95"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/evaluation_return_aggregate.csv",
-      "sha256": "63957a517fc822b731c8068da3a4441358240aefbd42d7bb6b90a66641f42227"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/kl.pdf",
-      "sha256": "fc02412ef72e767b69be002e130ce9bb0d8cf2687f190dc640788492122584dd"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/kl.png",
-      "sha256": "9d9591bc33b60897a2f6280431eb192dbdf27dedfa42cb82b931f0a18dbadd99"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/return.pdf",
-      "sha256": "24f4c31136b463462ac8fe20bcf70e8cd0485c0e40710fcd76b53c6cb5cf1971"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/return.png",
-      "sha256": "816fd65183ebb039e9dbcd2c0400bf5b4efc613288c80bc9b32840824bcf68af"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/training_per_seed.csv",
-      "sha256": "1824178564c61a78c6ea9f77c39c82b486a76065dea96ebbbaba5d6624a82c38"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/training_return_aggregate.csv",
-      "sha256": "497202264bf2a6db7a6498e182793980316252f32b3c3a610bb1fc57a4faa652"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/Z-open/updates_per_seed.csv",
-      "sha256": "07d4b2904e10a875e0130dd8385bb6afac18d013ced42c370dcbe917f702a797"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/figures/manifest.json",
-      "sha256": "100bc445634b6545bc83eee39d5c041f7d85f8014fc0afa43fa7ff2ddb44da58",
-      "source_sha256": "88d9a349407e997934cbb72ba1ba6465dfbb0c0ac92edb1f3ea77bc20ffef9b9",
-      "change": "English-only status/caption metadata; numerical data unchanged."
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/final_groups.csv",
-      "sha256": "6be6608541d347d507d2a450612d229de561f0e3f7b4beee177d3732fa724623"
-    },
-    {
-      "path": "doc/final_report/evidence/eightclip/final_per_seed.csv",
-      "sha256": "13c04a908ecdf69c490006cd055e228b601571a822616f502cbee32ca4582fee"
     },
     {
       "path": "src/ppo_report/__init__.py",
@@ -1741,7 +683,9 @@
     },
     {
       "path": "src/ppo_report/run.py",
-      "sha256": "f24634206f2844ebabf61df3af4914a80742d94bea399d17efbe1122f1f1d98a"
+      "sha256": "bdd1d35e2aa7465d1dd800b23638077be9ad87ff17b32a7df26784a52fcf23ba",
+      "source_sha256": "f24634206f2844ebabf61df3af4914a80742d94bea399d17efbe1122f1f1d98a",
+      "change": "Remove monitoring comment; runtime behavior unchanged."
     },
     {
       "path": "src/ppo_report/vision.py",

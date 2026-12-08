@@ -166,7 +166,7 @@ class ProgressCallback(BaseCallback):
         self.last_recovery_step=step
 
     def _on_rollout_end(self):
-        """Write one small heartbeat per rollout; assistant checks only every1800s."""
+        """Write training progress once per rollout."""
         write(self.output/'progress.json',dict(stage='training',pid=os.getpid(),steps=self.num_timesteps,
             target=self.config['total_timesteps'],elapsed_seconds=time.time()-self.started,updated=time.time()))
 

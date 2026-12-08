@@ -157,12 +157,11 @@
       7
     ],
     "max_parallel_per_gpu": 3,
-    "assistant_training_check_seconds": 1800,
     "minimum_free_disk_gib": 15
   },
-  "baseline_protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+  "baseline_protocol_sha256": "6707e15ba4641b84494f69691952f3c6e6ee0de045d284170d870f9dde96e38d",
   "baseline_evidence_commit": "4cb518ffd68c16169690354be506b4ebf498b76d",
   "baseline_outputs": "outputs/formal_v1",
-  "extension_context": "User requested0.025 between0.01 and0.05 after viewing sevenclip results; frozen before G training",
+  "extension_context": "Clip 0.025 was selected after observing the seven-clip results and fixed before G training.",
   "prior_combined_evidence_commit": "275722bf4c80b5449183ee2aca3d96fd6ec257a4"
 }

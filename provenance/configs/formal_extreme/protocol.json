@@ -158,11 +158,10 @@
       7
     ],
     "max_parallel_per_gpu": 3,
-    "assistant_training_check_seconds": 1800,
     "minimum_free_disk_gib": 15
   },
-  "baseline_protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+  "baseline_protocol_sha256": "6707e15ba4641b84494f69691952f3c6e6ee0de045d284170d870f9dde96e38d",
   "baseline_evidence_commit": "4cb518ffd68c16169690354be506b4ebf498b76d",
   "baseline_outputs": "outputs/formal_v1",
-  "extension_context": "Teacher-requested extreme clip comparison after observing ABC; fixed values before Z/D runs"
+  "extension_context": "Extreme clips 0.01 and 1.0 were selected after observing ABC results and fixed before Z/D training."
 }

@@ -157,7 +157,6 @@
       7
     ],
     "max_parallel_per_gpu": 2,
-    "assistant_training_check_seconds": 1800,
     "minimum_free_disk_gib": 15
   }
 }

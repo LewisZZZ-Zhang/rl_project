@@ -1,6 +1,6 @@
 # Configuration index
 
-Group letters and clip values are unchanged. Each group has two tasks and five seeds per task (10 independent runs). All 80 runnable files are exact copies of the frozen originals.
+Group letters and clip values are unchanged. Each group has two tasks and five seeds per task (10 independent runs). All 80 runnable files match the corresponding configurations under `provenance/configs/`.
 
 |Clip (group)|Configuration directory|Learning curves|
 |---|---|---|
@@ -19,6 +19,6 @@ Filenames are `close_seed2201.json` through `close_seed2205.json`, and `open_see
 python scripts/train.py --config configs/G/open_seed2201.json --output outputs/reproduction/g_open_seed2201
 ```
 
-[index.json](index.json) maps every runnable config to its immutable source and hash. Historical batch folders and resource files are under [provenance/configs](../provenance/configs/); they are not the primary execution interface. Config contents still reference their original protocol names, resolved by the validator through that provenance directory.
+[index.json](index.json) maps every runnable config to its corresponding configuration and hash. Historical batch folders and resource files are under [provenance/configs](../provenance/configs/); they are not the primary execution interface. Config contents still reference their original protocol names, resolved by the validator through that provenance directory.
 
 Directories retain their original letters for lookup. This index and comparison figures are ordered by increasing clip; display labels put the parameter value first and the original letter in parentheses.

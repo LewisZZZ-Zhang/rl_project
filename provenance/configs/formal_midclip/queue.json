@@ -1,125 +1,125 @@
 {
-  "protocol_sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
+  "protocol_sha256": "d794ff165f0c5f8bad083494476bf64047b2549046396ca3dfc145a79424410b",
   "runs": [
     {
       "id": "F-open-seed2201",
       "config": "configs/formal_midclip/f_open_seed2201.json",
       "output": "outputs/formal_midclip_v1/f_open_seed2201",
-      "config_sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff"
+      "config_sha256": "661371ac81c7ea0fdad40143abd442068e490bc2452788cca3ca394488643a8d"
     },
     {
       "id": "F-close-seed2201",
       "config": "configs/formal_midclip/f_close_seed2201.json",
       "output": "outputs/formal_midclip_v1/f_close_seed2201",
-      "config_sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895"
+      "config_sha256": "bfdd9a4d30da7d8f3085d54fc5bf120ff424ee1f7497b27f67e730d815180670"
     },
     {
       "id": "E-open-seed2201",
       "config": "configs/formal_midclip/e_open_seed2201.json",
       "output": "outputs/formal_midclip_v1/e_open_seed2201",
-      "config_sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98"
+      "config_sha256": "d37699793b74f25cf80413d47ed518c7046f9bd4b63a9e55231e4a078f86c7e4"
     },
     {
       "id": "E-close-seed2201",
       "config": "configs/formal_midclip/e_close_seed2201.json",
       "output": "outputs/formal_midclip_v1/e_close_seed2201",
-      "config_sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e"
+      "config_sha256": "8e7de85cefcc0a7064d2f52aa5d63692dc7109d7733c51e3e59f94e45d2e2a38"
     },
     {
       "id": "F-open-seed2202",
       "config": "configs/formal_midclip/f_open_seed2202.json",
       "output": "outputs/formal_midclip_v1/f_open_seed2202",
-      "config_sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef"
+      "config_sha256": "e908be4eb78bce203b506a82955e66f3acfec5d40a71527653e9335c4b576022"
     },
     {
       "id": "F-close-seed2202",
       "config": "configs/formal_midclip/f_close_seed2202.json",
       "output": "outputs/formal_midclip_v1/f_close_seed2202",
-      "config_sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4"
+      "config_sha256": "21d19e25b688355bb39813101e7b82b7cddb3512130322ada50b3323cafaf54d"
     },
     {
       "id": "E-open-seed2202",
       "config": "configs/formal_midclip/e_open_seed2202.json",
       "output": "outputs/formal_midclip_v1/e_open_seed2202",
-      "config_sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278"
+      "config_sha256": "e4c017769c62fb909e3ee19521fd7cf4d08eedb08ccf5fe7ef897af42baf57aa"
     },
     {
       "id": "E-close-seed2202",
       "config": "configs/formal_midclip/e_close_seed2202.json",
       "output": "outputs/formal_midclip_v1/e_close_seed2202",
-      "config_sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee"
+      "config_sha256": "bcb44a469fc36d681b278209d4f36dee9c27b5e5efabc30f31f48256bb3aa5e7"
     },
     {
       "id": "F-open-seed2203",
       "config": "configs/formal_midclip/f_open_seed2203.json",
       "output": "outputs/formal_midclip_v1/f_open_seed2203",
-      "config_sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070"
+      "config_sha256": "ccc18aac90f35595b5d6c5e35b92254b56d826c50efd2e17c317b6067617feaa"
     },
     {
       "id": "F-close-seed2203",
       "config": "configs/formal_midclip/f_close_seed2203.json",
       "output": "outputs/formal_midclip_v1/f_close_seed2203",
-      "config_sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8"
+      "config_sha256": "92680361bbec6e013b429c77e821537ea7bd3dfef1acb07505ef8df2f61b4b9a"
     },
     {
       "id": "E-open-seed2203",
       "config": "configs/formal_midclip/e_open_seed2203.json",
       "output": "outputs/formal_midclip_v1/e_open_seed2203",
-      "config_sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550"
+      "config_sha256": "3eed664cde3f19593a5cf035af2fd71e12691f6bd6ecc7068d4cd6b5f103a4f7"
     },
     {
       "id": "E-close-seed2203",
       "config": "configs/formal_midclip/e_close_seed2203.json",
       "output": "outputs/formal_midclip_v1/e_close_seed2203",
-      "config_sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299"
+      "config_sha256": "77fe14de1d472e4a9f729bbbb6765682b9a2effb9558dbff70db6b9854eeb064"
     },
     {
       "id": "F-open-seed2204",
       "config": "configs/formal_midclip/f_open_seed2204.json",
       "output": "outputs/formal_midclip_v1/f_open_seed2204",
-      "config_sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18"
+      "config_sha256": "83df9468b83bb6bf6ddd15607b28b72714818c0932046ae665f48d6be94f6e27"
     },
     {
       "id": "F-close-seed2204",
       "config": "configs/formal_midclip/f_close_seed2204.json",
       "output": "outputs/formal_midclip_v1/f_close_seed2204",
-      "config_sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19"
+      "config_sha256": "f2428c53e3e3ed96f1e3dd0cf608d27c932ec457d68efd67b09af51626de3d38"
     },
     {
       "id": "E-open-seed2204",
       "config": "configs/formal_midclip/e_open_seed2204.json",
       "output": "outputs/formal_midclip_v1/e_open_seed2204",
-      "config_sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c"
+      "config_sha256": "9aff44666ac8836905425dad0ebbd7afb26a05ec24c3156e02c2775804a05361"
     },
     {
       "id": "E-close-seed2204",
       "config": "configs/formal_midclip/e_close_seed2204.json",
       "output": "outputs/formal_midclip_v1/e_close_seed2204",
-      "config_sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099"
+      "config_sha256": "8584d5cef3e95ff4a3a381b1dbc37325641f5156408cf5e84502f45bdd8f3b9e"
     },
     {
       "id": "F-open-seed2205",
       "config": "configs/formal_midclip/f_open_seed2205.json",
       "output": "outputs/formal_midclip_v1/f_open_seed2205",
-      "config_sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043"
+      "config_sha256": "3d7091c001a63726b3707a9294575752d686942fbecfdd3b6fdc4c0affe6e4bd"
     },
     {
       "id": "F-close-seed2205",
       "config": "configs/formal_midclip/f_close_seed2205.json",
       "output": "outputs/formal_midclip_v1/f_close_seed2205",
-      "config_sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9"
+      "config_sha256": "0fbc6cc7968e454b02a6203802b874396e9e5ff41955626b15f631b42e32d4f8"
     },
     {
       "id": "E-open-seed2205",
       "config": "configs/formal_midclip/e_open_seed2205.json",
       "output": "outputs/formal_midclip_v1/e_open_seed2205",
-      "config_sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5"
+      "config_sha256": "c0ab98c64e32fb44645c75f124b4d68bfb61cc26147dfd084b783d1d830923f8"
     },
     {
       "id": "E-close-seed2205",
       "config": "configs/formal_midclip/e_close_seed2205.json",
       "output": "outputs/formal_midclip_v1/e_close_seed2205",
-      "config_sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504"
+      "config_sha256": "74b0f4772e2a24492771a029bffacfea23f6a747b7ed204c423a6d17474a00ce"
     }
   ]
 }

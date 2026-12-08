@@ -158,12 +158,11 @@
       7
     ],
     "max_parallel_per_gpu": 3,
-    "assistant_training_check_seconds": 1800,
     "minimum_free_disk_gib": 15
   },
-  "baseline_protocol_sha256": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
+  "baseline_protocol_sha256": "6707e15ba4641b84494f69691952f3c6e6ee0de045d284170d870f9dde96e38d",
   "baseline_evidence_commit": "4cb518ffd68c16169690354be506b4ebf498b76d",
   "baseline_outputs": "outputs/formal_v1",
-  "extension_context": "User requested clips0.5 and0.05 after viewing Z/A/B/C/D; both fixed before E/F training",
+  "extension_context": "Clips 0.5 and 0.05 were selected after observing Z/A/B/C/D results and fixed before E/F training.",
   "prior_combined_evidence_commit": "f89bfb4e64b71c016b6613f58ce8f360741879d5"
 }

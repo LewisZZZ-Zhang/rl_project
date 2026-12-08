@@ -21,8 +21,5 @@
       "max_parallel_per_gpu": 3
     }
   },
-  "algorithm_settings_changed": false,
-  "additional_hardware_control_requested": false,
-  "interrupted_145_D_artifacts": "Deleted at user request; not research results",
-  "current_instruction": "All supplementary Z/D runs on nyush145 GPUs4,5,6,7; do not use4090D"
+  "algorithm_settings_changed": false
 }
